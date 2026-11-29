@@ -1,0 +1,14 @@
+{
+  "name": "wolf-mobile-player",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WOLF RPG Editor 게임을 모바일(안드로이드/iOS 브라우저, PWA, APK)에서 실행하는 플레이어",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "sample": "node tools/make-sample.mjs",
+    "serve": "node tools/serve.mjs",
+    "e2e": "node tests/e2e.mjs"
+  },
+  "license": "MIT"
+}

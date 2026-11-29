@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.wolfmobile.player",
+  "appName": "Wolf Mobile Player",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,33 @@
+# 안드로이드 APK 빌드 (Capacitor). Actions 탭에서 수동 실행 → Artifacts 에서 APK 다운로드
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: 테스트
+        run: npm test
+      - name: 웹 자산 준비
+        run: node tools/build-www.mjs
+      - name: Capacitor 설치 및 안드로이드 프로젝트 생성
+        run: |
+          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap add android
+          npx cap sync android
+      - name: 가로/세로 회전 허용 및 디버그 APK 빌드
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wolf-mobile-player-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
