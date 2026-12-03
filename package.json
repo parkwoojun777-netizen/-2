@@ -1,0 +1,12 @@
+{
+  "name": "pose-mannequin",
+  "version": "1.0.0",
+  "description": "3D 데생 인형으로 포즈를 잡고 화면 위에 반투명하게 띄우는 그림 연습 도구",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

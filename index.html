@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>포즈 데생 인형</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday — a drawing tool for an artist
+   IDEA the wooden/3D drawing mannequin on an artist's desk, with the orange centre line of 3D figure tools
+   PICTURE the live posable mannequin, filling the stage
+   COLOUR warm paper-white stage, graphite ink, one orange accent (#e8572a) for selection and guide lines
+   TYPE Noto Sans KR 700 for the title, 400/500 for controls
+   LAYOUT laptop: stage left, 330px control column right; phone: stage top 56%, controls scroll below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1d20);--stage:light-dark(#f4f3f0,#2a2b2f);--ink:light-dark(#1d1e21,#ececec);--mute:light-dark(#6b6d73,#a4a6ad);--line:light-dark(#e2e1dd,#3a3b40);--chip:light-dark(#f2f1ee,#2c2d32);--acc:#e8572a;--acc-ink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Noto Sans KR",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 330px;overflow:hidden}
+body.nopanel{grid-template-columns:minmax(0,1fr)}
+body.nopanel #panel{display:none}
+#stage{position:relative;overflow:hidden;background:var(--stage);touch-action:none}
+#stage.bg-white{background:#fff}#stage.bg-gray{background:#9a9a9a}#stage.bg-dark{background:#232428}
+#stage.bg-check{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/24px 24px}
+#ref{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.float{position:absolute;display:flex;gap:6px;z-index:3}
+#tr{top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}
+#hint{left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));right:12px;color:var(--mute);font-size:13px;pointer-events:none}
+#hint span{background:color-mix(in srgb,var(--stage) 80%,transparent);padding:4px 8px;border-radius:6px}
+#selTag{left:calc(12px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));background:var(--acc);color:var(--acc-ink);font-weight:500;padding:5px 10px;border-radius:999px;font-size:13px}
+#panel{border-left:1px solid var(--line);overflow-y:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1{font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 14px;font-size:13px}
+section{border-top:1px solid var(--line);padding:14px 0 12px}
+h2{font-size:14px;margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input[type=text]{font:inherit;color:inherit}
+button{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:7px 11px;min-height:36px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--mute)}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button.ic{width:38px;height:38px;padding:0;display:grid;place-items:center;background:var(--bg)}
+button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 46px;align-items:center;gap:8px;margin:6px 0}
+.row label{color:var(--mute);font-size:13px}
+.row output{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+input[type=range]:disabled{opacity:.35}
+select,input[type=text]{width:100%;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px;font-size:16px}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}
+#saved{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#saved .empty{color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:13px;margin:6px 0 0}
+kbd{font:12px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--chip)}
+.swatch{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%}
+.swatch.on{outline:2px solid var(--acc);outline-offset:2px;background-clip:padding-box}
+/* desktop overlay (Electron) */
+#bar{display:none}
+body.overlay,body.overlay #stage{background:transparent!important}
+body.overlay #bar{display:flex;position:absolute;top:0;left:0;right:0;height:34px;z-index:4;align-items:center;gap:6px;padding:0 6px 0 12px;background:color-mix(in srgb,#1d1e21 70%,transparent);color:#fff;-webkit-app-region:drag;font-size:13px}
+body.overlay #bar .grow{flex:1}
+body.overlay #bar button{-webkit-app-region:no-drag;min-height:26px;padding:2px 9px;background:#ffffff22;border-color:#ffffff33;color:#fff}
+body.overlay #tr{top:42px}
+body.overlay #selTag{top:42px}
+body.overlay #hint{display:none}
+body.locked #bar,body.locked #tr,body.locked #panel,body.locked #selTag{display:none!important}
+body.locked{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,56%) minmax(0,1fr)}
+ body.nopanel{grid-template-rows:minmax(0,1fr)}
+ #panel{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:12px}
+ h1{font-size:19px}.sub{display:none}
+ #hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="ref" alt="" hidden>
+  <div id="bar"><span>포즈 인형 · 여기를 끌어서 창 이동</span><span class="grow"></span>
+    <button id="bLock" title="클릭이 아래 프로그램으로 통과 (해제: Ctrl+Shift+L)">잠금</button>
+    <button id="bClose" title="닫기">닫기</button></div>
+  <div class="float" id="selTag" hidden></div>
+  <div class="float" id="tr">
+    <button class="ic" id="bUndo" title="되돌리기 (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="ic" id="bPanel" title="패널 숨기기/보이기 (H)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+  </div>
+  <div class="float" id="hint"><span>몸 부위를 눌러 선택 → 고리를 끌어 회전 · 빈 곳을 끌면 시점 회전, 휠/두 손가락으로 확대</span></div>
+</div>
+
+<aside id="panel">
+  <h1>포즈 데생 인형</h1>
+  <p class="sub">자세를 잡고 반투명하게 겹쳐 놓고 그리세요.</p>
+
+  <section>
+    <h2>포즈 프리셋</h2>
+    <div class="chips" id="presets"></div>
+  </section>
+
+  <section>
+    <h2>관절 <small id="selName">선택 안 됨</small></h2>
+    <select id="jointSel" aria-label="관절 선택"></select>
+    <div class="row"><label for="rx">앞뒤 X</label><input type="range" id="rx" min="-180" max="180" step="1"><output id="ox">0°</output></div>
+    <div class="row"><label for="ry">비틀기 Y</label><input type="range" id="ry" min="-180" max="180" step="1"><output id="oy">0°</output></div>
+    <div class="row"><label for="rz">옆 Z</label><input type="range" id="rz" min="-180" max="180" step="1"><output id="oz">0°</output></div>
+    <div class="row" id="rowH"><label for="ph">높이</label><input type="range" id="ph" min="-0.8" max="0.8" step="0.01"><output id="oh">0</output></div>
+    <div class="chips">
+      <button id="bMove" title="골반을 끌어서 몸 전체 이동">이동 모드</button>
+      <button id="bJointReset">이 관절 초기화</button>
+      <button id="bMirror" title="좌우 대칭으로 뒤집기">좌우 반전</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>카메라 <small id="fovOut">35mm</small></h2>
+    <div class="chips" id="views"></div>
+    <div class="row"><label for="fov">원근</label><input type="range" id="fov" min="10" max="90" step="1" value="35"><output id="fovDeg">35°</output></div>
+    <p class="note">화각이 넓을수록 가까이서 본 강한 원근(광각), 좁을수록 평평한 망원 느낌이에요.</p>
+  </section>
+
+  <section>
+    <h2>체형</h2>
+    <div class="chips"><button id="bF" class="on">여성</button><button id="bM">남성</button></div>
+    <div class="row"><label for="hs">머리</label><input type="range" id="hs" min="0.8" max="1.6" step="0.01" value="1"><output id="ohs">7.5등신</output></div>
+  </section>
+
+  <section>
+    <h2>표시</h2>
+    <div class="row"><label for="op">투명도</label><input type="range" id="op" min="10" max="100" step="1" value="100"><output id="oop">100%</output></div>
+    <label class="chk"><input type="checkbox" id="cGuide" checked> 중심선·가이드선</label>
+    <label class="chk"><input type="checkbox" id="cFloor" checked> 바닥 그리드와 그림자</label>
+    <label class="chk"><input type="checkbox" id="cWire"> 와이어프레임</label>
+    <div class="chips" style="margin-top:8px;align-items:center" id="bgs"></div>
+    <div class="chips" style="margin-top:10px">
+      <button id="bRef">내 그림 불러오기</button><button id="bRefClear" hidden>그림 지우기</button>
+      <input type="file" id="fRef" accept="image/*" hidden>
+    </div>
+    <p class="note">내 스케치를 인형 뒤에 깔고 투명도를 낮추면 비율을 비교할 수 있어요.</p>
+  </section>
+
+  <section>
+    <h2>내 포즈</h2>
+    <div class="grid2"><input type="text" id="poseName" placeholder="포즈 이름" maxlength="20"><button id="bSave">저장</button></div>
+    <div id="saved"></div>
+    <div class="chips" style="margin-top:10px">
+      <button id="bPng">투명 PNG 저장</button>
+      <button id="bReset">전체 초기화</button>
+    </div>
+    <p class="note" id="pngNote">PNG를 그리기 앱에 레이어로 넣고 레이어 투명도를 낮춰서 쓰면 돼요.</p>
+    <p class="note">단축키: <kbd>H</kbd> 패널 · <kbd>Ctrl+Z</kbd> 되돌리기 · <kbd>Esc</kbd> 선택 해제 · <kbd>M</kbd> 좌우 반전</p>
+  </section>
+</aside>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TransformControls } from 'three/addons/controls/TransformControls.js';
+{
+const $ = s => document.querySelector(s);
+const D = THREE.MathUtils.DEG2RAD;
+const OVERLAY = new URLSearchParams(location.search).has('overlay');
+const IN_FRAME = (() => { try { return window.self !== window.top; } catch { return true; } })();
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+/* ---------- scene ---------- */
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.id = 'gl';
+stage.insertBefore(renderer.domElement, $('#bar'));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 60);
+camera.position.set(0, 0.95, 3.4);
+const orbit = new OrbitControls(camera, renderer.domElement);
+orbit.target.set(0, 0.9, 0);
+orbit.enableDamping = true;
+orbit.minDistance = 0.4; orbit.maxDistance = 14;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7d7d80, 1.7));
+const sun = new THREE.DirectionalLight(0xffffff, 1.9);
+sun.position.set(-1.6, 3.2, 2.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 2.6, bottom: -1, near: 0.5, far: 9 });
+sun.shadow.bias = -0.0004; sun.shadow.radius = 5;
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(2, 1.5, -2); scene.add(rim);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.2 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(4, 20, 0xa8a8a8, 0xd0d0d0);
+grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+
+/* ---------- mannequin ---------- */
+const SPH = new THREE.SphereGeometry(1, 40, 28);
+const LINE = new THREE.LineBasicMaterial({ color: 0xe8572a });
+const LABEL = { pelvis: '골반 (몸 전체)', spine: '허리', chest: '가슴', neck: '목', head: '머리',
+  upperArmL: '왼 위팔', foreArmL: '왼 아래팔', handL: '왼손', upperArmR: '오른 위팔', foreArmR: '오른 아래팔', handR: '오른손',
+  thighL: '왼 허벅지', shinL: '왼 정강이', footL: '왼발', thighR: '오른 허벅지', shinR: '오른 정강이', footR: '오른발' };
+let figure = null, joints = {}, meshes = [], guides = [], restY = 0.95;
+let body = store.get('mq-body', 'f'), headScale = store.get('mq-head', 1), wire = false;
+
+function limbGeo(r1, r2, len, bulge = 0) {
+  const p = [], N = 26, C = 9;
+  for (let i = 0; i <= C; i++) { const a = -Math.PI / 2 + i / C * Math.PI / 2; p.push(new THREE.Vector2(Math.cos(a) * r2, -len + Math.sin(a) * r2)); }
+  for (let i = 1; i < N; i++) { const t = i / N; p.push(new THREE.Vector2(r2 + (r1 - r2) * t + bulge * Math.sin(Math.PI * t), -len + t * len)); }
+  for (let i = 0; i <= C; i++) { const a = i / C * Math.PI / 2; p.push(new THREE.Vector2(Math.max(Math.cos(a) * r1, 0), Math.sin(a) * r1)); }
+  return new THREE.LatheGeometry(p, 32);
+}
+const mat = () => new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.78, metalness: 0, wireframe: wire });
+function add(j, m) { m.castShadow = true; m.userData.joint = j; j.add(m); meshes.push(m); return m; }
+function ell(j, sx, sy, sz, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(SPH, mat()); m.scale.set(sx, sy, sz); m.position.set(x, y, z); return add(j, m); }
+function limb(j, r1, r2, len, b = 0, up = false) { const m = new THREE.Mesh(limbGeo(r1, r2, len, b), mat()); if (up) m.rotation.z = Math.PI; return add(j, m); }
+function guide(j, pts) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), LINE); l.visible = $('#cGuide').checked; j.add(l); guides.push(l); }
+function ringV(j, s, c, a0 = 0, a1 = Math.PI * 2) { const p = []; for (let i = 0; i <= 64; i++) { const t = a0 + (a1 - a0) * i / 64; p.push(new THREE.Vector3(c[0], c[1] + s[1] * 1.012 * Math.cos(t), c[2] + s[2] * 1.012 * Math.sin(t))); } guide(j, p); }
+function ringH(j, s, c, h) { const k = Math.sqrt(1 - h * h) * 1.012, p = []; for (let i = 0; i <= 64; i++) { const t = i / 64 * Math.PI * 2; p.push(new THREE.Vector3(c[0] + s[0] * k * Math.cos(t), c[1] + s[1] * h, c[2] + s[2] * k * Math.sin(t))); } guide(j, p); }
+
+function build() {
+  const pose = figure ? getPose() : null;
+  if (figure) { scene.remove(figure); figure.traverse(o => { if (o.isMesh) { o.material.dispose(); if (o.geometry !== SPH) o.geometry.dispose(); } }); }
+  joints = {}; meshes = []; guides = [];
+  const F = body === 'f';
+  const TH = F ? 0.43 : 0.45, SH = F ? 0.41 : 0.43, SX = F ? 0.155 : 0.185, HX = F ? 0.088 : 0.09;
+  restY = 0.06 + TH + SH + 0.05;
+  figure = new THREE.Group(); scene.add(figure);
+  const J = (n, p, x, y, z) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); (p ? joints[p] : figure).add(g); joints[n] = g; return g; };
+
+  const pel = J('pelvis', null, 0, restY, 0);
+  const ps = F ? [0.152, 0.11, 0.105] : [0.142, 0.105, 0.1];
+  ell(pel, ...ps, 0, -0.01, 0);
+  ell(pel, F ? 0.075 : 0.065, 0.08, 0.07, 0.06, -0.045, -0.04); ell(pel, F ? 0.075 : 0.065, 0.08, 0.07, -0.06, -0.045, -0.04);
+  ringV(pel, ps, [0, -0.01, 0], -0.2, Math.PI / 2);
+  const sp = J('spine', 'pelvis', 0, 0.08, 0);
+  const as = F ? [0.112, 0.11, 0.085] : [0.13, 0.11, 0.092];
+  ell(sp, ...as, 0, 0.05, 0); ringV(sp, as, [0, 0.05, 0], 0, Math.PI); ringH(sp, as, [0, 0.05, 0], 0);
+  const ch = J('chest', 'spine', 0, 0.12, 0);
+  const cs = F ? [0.14, 0.155, 0.095] : [0.172, 0.165, 0.112];
+  ell(ch, ...cs, 0, 0.12, 0); ringV(ch, cs, [0, 0.12, 0], 0, Math.PI);
+  ringH(ch, cs, [0, 0.12, 0], -0.15);
+  if (F) { ell(ch, 0.058, 0.054, 0.05, 0.062, 0.075, 0.066); ell(ch, 0.058, 0.054, 0.05, -0.062, 0.075, 0.066); }
+  else { ell(ch, 0.075, 0.05, 0.035, 0.07, 0.11, 0.08); ell(ch, 0.075, 0.05, 0.035, -0.07, 0.11, 0.08); }
+  const nk = J('neck', 'chest', 0, 0.255, 0);
+  limb(nk, F ? 0.046 : 0.055, F ? 0.038 : 0.048, 0.085, 0, true);
+  const hd = J('head', 'neck', 0, 0.08, 0);
+  const hs = [0.085, 0.106, 0.096];
+  ell(hd, ...hs, 0, 0.1, -0.006);
+  ell(hd, F ? 0.06 : 0.066, 0.062, 0.07, 0, 0.045, 0.02);
+  ell(hd, 0.011, 0.02, 0.012, 0, 0.078, 0.092);
+  ringV(hd, hs, [0, 0.1, -0.006], -0.9, Math.PI * 0.95); ringH(hd, hs, [0, 0.1, -0.006], -0.22);
+  hd.scale.setScalar(headScale);
+
+  for (const [s, k] of [['L', 1], ['R', -1]]) {
+    const ua = J('upperArm' + s, 'chest', k * SX, 0.2, 0);
+    ell(ua, 0.05, 0.05, 0.05);
+    limb(ua, F ? 0.043 : 0.052, F ? 0.033 : 0.04, 0.28, 0.006);
+    const fa = J('foreArm' + s, 'upperArm' + s, 0, -0.28, 0);
+    limb(fa, F ? 0.034 : 0.041, F ? 0.025 : 0.03, 0.245, 0.006);
+    const h = J('hand' + s, 'foreArm' + s, 0, -0.245, 0);
+    ell(h, 0.019, 0.056, F ? 0.036 : 0.041, 0, -0.055, 0);
+    ell(h, 0.014, 0.048, F ? 0.033 : 0.037, 0, -0.12, 0.003);
+    const th = limb(h, 0.012, 0.009, 0.05); th.position.set(0, -0.025, 0.028); th.rotation.x = -0.55;
+    const tg = J('thigh' + s, 'pelvis', k * HX, -0.06, 0);
+    limb(tg, F ? 0.08 : 0.078, 0.048, TH, 0.01);
+    const sh = J('shin' + s, 'thigh' + s, 0, -TH, 0);
+    limb(sh, 0.051, 0.032, SH, 0.012);
+    const ft = J('foot' + s, 'shin' + s, 0, -SH, 0);
+    ell(ft, 0.043, 0.03, 0.108, 0, -0.022, 0.055); ell(ft, 0.036, 0.03, 0.04, 0, -0.02, 0);
+  }
+  if (pose) setPose(pose); else setPose(PRESETS['기본']);
+  if (sel && joints[sel]) select(sel, true); else select(null);
+  updateHeadOut();
+}
+
+/* ---------- poses ---------- */
+const PRESETS = {
+  '기본': { rot: { upperArmL: [0, 0, 8], upperArmR: [0, 0, -8], foreArmL: [-8, 0, 0], foreArmR: [-8, 0, 0] } },
+  'T 포즈': { rot: { upperArmL: [0, 0, 88], upperArmR: [0, 0, -88] } },
+  '콘트라포스토': { pos: [0.02, -0.012, 0], rot: { pelvis: [0, -8, 6], spine: [0, 0, -4], chest: [0, 10, -7], head: [0, -10, 5],
+    thighL: [-2, 0, -6], shinL: [2, 0, 0], footL: [0, 0, 0], thighR: [-12, 10, -1], shinR: [22, 0, 0], footR: [-6, 0, 4],
+    upperArmL: [6, 0, 10], foreArmL: [-12, 0, 0], upperArmR: [-4, 0, -14], foreArmR: [-25, 0, 0], handR: [0, 0, 10] } },
+  '걷기': { pos: [0, -0.02, 0], rot: { pelvis: [0, -7, 0], chest: [0, 12, 0], head: [0, -4, 0],
+    thighL: [-26, 0, 0], shinL: [8, 0, 0], footL: [0, 0, 0], thighR: [16, 0, 0], shinR: [30, 0, 0], footR: [-22, 0, 0],
+    upperArmL: [24, 0, 6], foreArmL: [-14, 0, 0], upperArmR: [-24, 0, -6], foreArmR: [-30, 0, 0] } },
+  '달리기': { pos: [0, -0.04, 0], rot: { pelvis: [8, -10, 0], spine: [8, 0, 0], chest: [6, 16, 0], head: [-16, -6, 0],
+    thighL: [-70, 0, 0], shinL: [95, 0, 0], footL: [-5, 0, 0], thighR: [22, 0, 0], shinR: [60, 0, 0], footR: [10, 0, 0],
+    upperArmL: [45, 0, 10], foreArmL: [-95, 0, 0], upperArmR: [-55, 0, -10], foreArmR: [-90, 0, 0] } },
+  '의자에 앉기': { pos: [0, -0.43, 0.02], rot: { spine: [-4, 0, 0], chest: [4, 0, 0],
+    thighL: [-88, 0, 6], shinL: [86, 0, -6], footL: [2, 0, 0], thighR: [-88, 0, -6], shinR: [86, 0, 6], footR: [2, 0, 0],
+    upperArmL: [-14, 0, 10], foreArmL: [-58, 0, 0], upperArmR: [-14, 0, -10], foreArmR: [-58, 0, 0] } },
+  '쪼그려 앉기': { pos: [0, -0.66, 0], rot: { pelvis: [-10, 0, 0], spine: [28, 0, 0], chest: [14, 0, 0], head: [-26, 0, 0],
+    thighL: [-112, 0, 14], shinL: [140, 0, 0], footL: [-28, 0, 0], thighR: [-112, 0, -14], shinR: [140, 0, 0], footR: [-28, 0, 0],
+    upperArmL: [-40, 0, 14], foreArmL: [-50, 0, 0], upperArmR: [-40, 0, -14], foreArmR: [-50, 0, 0] } },
+  '점프': { pos: [0, 0.28, 0], rot: { spine: [-8, 0, 0], head: [-10, 0, 0],
+    thighL: [-50, 0, 8], shinL: [95, 0, 0], footL: [35, 0, 0], thighR: [-10, 0, -6], shinR: [70, 0, 0], footR: [35, 0, 0],
+    upperArmL: [0, 0, 150], foreArmL: [0, 0, 10], upperArmR: [0, 0, -150], foreArmR: [0, 0, -10] } },
+  '손 흔들기': { rot: { pelvis: [0, 0, 3], chest: [0, 0, -4], head: [0, -8, 6],
+    upperArmL: [2, 0, 7], foreArmL: [-10, 0, 0], upperArmR: [-10, 0, -78], foreArmR: [0, 0, -95], handR: [0, 0, -10] } },
+  '주먹 지르기': { pos: [0, -0.06, 0], rot: { pelvis: [0, 30, 0], spine: [6, 0, 0], chest: [0, 20, 0], head: [0, -40, 0],
+    thighL: [-35, -20, 10], shinL: [28, 0, 0], footL: [0, 0, 0], thighR: [18, -20, -12], shinR: [16, 0, 0], footR: [-8, 0, 0],
+    upperArmR: [-92, -6, -4], foreArmR: [-6, 0, 0], upperArmL: [-40, 0, 12], foreArmL: [-115, 0, 0] } },
+  '생각하기': { rot: { pelvis: [0, 0, 4], chest: [6, 0, -3], head: [8, 0, 10],
+    upperArmR: [-20, 0, 8], foreArmR: [-140, -20, 0], handR: [-10, 0, 0],
+    upperArmL: [-30, 0, 6], foreArmL: [-90, 10, 0], thighR: [-6, 0, 0], shinR: [14, 0, 0] } }
+};
+function getPose() {
+  const rot = {};
+  for (const n in joints) { const r = joints[n].rotation; rot[n] = [r.x, r.y, r.z].map(v => Math.round(v / D * 10) / 10); }
+  const p = joints.pelvis.position;
+  return { pos: [p.x, p.y - restY, p.z].map(v => Math.round(v * 1000) / 1000), rot };
+}
+function setPose(P) {
+  for (const n in joints) { const v = (P.rot && P.rot[n]) || [0, 0, 0]; joints[n].rotation.set(v[0] * D, v[1] * D, v[2] * D); }
+  const q = P.pos || [0, 0, 0]; joints.pelvis.position.set(q[0], restY + q[1], q[2]);
+}
+const swap = n => /L$/.test(n) ? n.slice(0, -1) + 'R' : /R$/.test(n) ? n.slice(0, -1) + 'L' : n;
+function mirrored(P) { const rot = {}; for (const n in P.rot) { const [x, y, z] = P.rot[n]; rot[swap(n)] = [x, -y, -z]; } return { pos: [-P.pos[0], P.pos[1], P.pos[2]], rot }; }
+
+let tween = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function applyPose(P, record = true) {
+  if (record) pushHist();
+  if (reduce) { setPose(P); syncUI(); return; }
+  const from = {}, to = {};
+  for (const n in joints) {
+    from[n] = joints[n].quaternion.clone();
+    const v = (P.rot && P.rot[n]) || [0, 0, 0];
+    to[n] = new THREE.Quaternion().setFromEuler(new THREE.Euler(v[0] * D, v[1] * D, v[2] * D));
+  }
+  const q = P.pos || [0, 0, 0];
+  tween = { P, from, to, p0: joints.pelvis.position.clone(), p1: new THREE.Vector3(q[0], restY + q[1], q[2]), t0: performance.now() };
+}
+function stepTween(now) {
+  if (!tween) return;
+  let k = Math.min(1, (now - tween.t0) / 380); const e = 1 - Math.pow(1 - k, 3);
+  for (const n in joints) joints[n].quaternion.slerpQuaternions(tween.from[n], tween.to[n], e);
+  joints.pelvis.position.lerpVectors(tween.p0, tween.p1, e);
+  if (k >= 1) { setPose(tween.P); tween = null; syncUI(); }
+}
+
+/* ---------- history ---------- */
+let hist = [];
+function pushHist() { hist.push(JSON.stringify(getPose())); if (hist.length > 80) hist.shift(); }
+function undo() { const h = hist.pop(); if (h) { tween = null; setPose(JSON.parse(h)); syncUI(); } }
+
+/* ---------- selection & gizmo ---------- */
+const tc = new TransformControls(camera, renderer.domElement);
+tc.setMode('rotate'); tc.setSpace('local'); tc.setSize(0.75);
+scene.add(tc.getHelper());
+tc.addEventListener('dragging-changed', e => { orbit.enabled = !e.value; if (e.value) pushHist(); });
+tc.addEventListener('objectChange', () => syncUI());
+let sel = null, moveMode = false;
+function tint(n, on) { const j = joints[n]; meshes.forEach(m => { if (m.userData.joint === j) m.material.emissive.setHex(on ? 0x6a2a12 : 0); }); }
+function select(n, force) {
+  if (sel && joints[sel] && !force) tint(sel, false);
+  sel = n;
+  if (n && joints[n]) { tint(n, true); tc.attach(joints[n]); } else { sel = null; tc.detach(); }
+  tc.setMode(sel === 'pelvis' && moveMode ? 'translate' : 'rotate');
+  tc.setSpace(sel === 'pelvis' && moveMode ? 'world' : 'local');
+  syncUI();
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, g: tc.axis !== null || tc.dragging }; });
+renderer.domElement.addEventListener('pointerup', e => {
+  const d = down; down = null;
+  if (!d || d.g || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  select(hit ? hit.object.userData.joint.name : null);
+});
+
+/* ---------- UI ---------- */
+const jointSel = $('#jointSel');
+jointSel.innerHTML = '<option value="">— 관절 선택 —</option>' + Object.entries(LABEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+jointSel.onchange = () => select(jointSel.value || null);
+$('#presets').innerHTML = Object.keys(PRESETS).map(k => `<button data-p="${k}">${k}</button>`).join('');
+$('#presets').onclick = e => { const b = e.target.closest('button'); if (b) applyPose(PRESETS[b.dataset.p]); };
+
+const axes = [['rx', 'ox', 'x'], ['ry', 'oy', 'y'], ['rz', 'oz', 'z']];
+function syncUI() {
+  const j = sel && joints[sel];
+  $('#selName').textContent = j ? LABEL[sel] : '선택 안 됨';
+  jointSel.value = sel || '';
+  const tag = $('#selTag'); tag.hidden = !j; if (j) tag.textContent = LABEL[sel];
+  for (const [i, o, a] of axes) { const v = j ? Math.round(j.rotation[a] / D) : 0; $('#' + i).value = v; $('#' + i).disabled = !j; $('#' + o).textContent = v + '°'; }
+  const h = joints.pelvis ? joints.pelvis.position.y - restY : 0;
+  $('#ph').value = h; $('#oh').textContent = h.toFixed(2);
+  $('#rowH').hidden = sel !== 'pelvis';
+  $('#bMove').hidden = sel !== 'pelvis'; $('#bMove').classList.toggle('on', moveMode);
+  $('#bJointReset').disabled = !j;
+}
+for (const [i, o, a] of axes) {
+  const el = $('#' + i);
+  el.addEventListener('pointerdown', () => pushHist());
+  el.addEventListener('keydown', () => pushHist(), { once: false });
+  el.addEventListener('input', () => { if (!sel) return; tween = null; joints[sel].rotation[a] = el.value * D; $('#' + o).textContent = el.value + '°'; });
+}
+$('#ph').addEventListener('pointerdown', () => pushHist());
+$('#ph').addEventListener('input', e => { joints.pelvis.position.y = restY + +e.target.value; $('#oh').textContent = (+e.target.value).toFixed(2); });
+$('#bMove').onclick = () => { moveMode = !moveMode; select(sel); };
+$('#bJointReset').onclick = () => { if (!sel) return; pushHist(); joints[sel].rotation.set(0, 0, 0); if (sel === 'pelvis') joints.pelvis.position.set(0, restY, 0); syncUI(); };
+$('#bMirror').onclick = () => applyPose(mirrored(getPose()));
+$('#bReset').onclick = () => applyPose(PRESETS['기본']);
+$('#bUndo').onclick = undo;
+const togglePanel = () => { document.body.classList.toggle('nopanel'); };
+$('#bPanel').onclick = togglePanel;
+
+/* camera */
+const VIEWS = { '정면': [0, 0.02, 1], '3/4': [0.75, 0.15, 0.85], '측면': [1, 0.02, 0], '뒤': [0, 0.05, -1], '부감': [0.3, 0.9, 0.8], '앙각': [0.2, -0.32, 1] };
+$('#views').innerHTML = Object.keys(VIEWS).map(k => `<button data-v="${k}">${k}</button>`).join('');
+$('#views').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = camera.position.distanceTo(orbit.target); camera.position.copy(orbit.target).add(new THREE.Vector3(...VIEWS[b.dataset.v]).normalize().multiplyScalar(d)); };
+function setFov(f) {
+  const dir = camera.position.clone().sub(orbit.target).normalize();
+  const dist = 1.12 / Math.tan(f * D / 2);
+  camera.fov = f; camera.updateProjectionMatrix();
+  camera.position.copy(orbit.target).add(dir.multiplyScalar(dist));
+  $('#fovDeg').textContent = f + '°';
+  $('#fovOut').textContent = '35mm 환산 약 ' + Math.round(12 / Math.tan(f * D / 2)) + 'mm';
+}
+$('#fov').oninput = e => setFov(+e.target.value);
+
+/* body */
+function updateHeadOut() { const total = restY + 0.535 + 0.206 * headScale; $('#ohs').textContent = (total / (0.223 * headScale)).toFixed(1) + '등신'; $('#hs').value = headScale; }
+$('#bF').onclick = () => { body = 'f'; store.set('mq-body', body); $('#bF').classList.add('on'); $('#bM').classList.remove('on'); build(); };
+$('#bM').onclick = () => { body = 'm'; store.set('mq-body', body); $('#bM').classList.add('on'); $('#bF').classList.remove('on'); build(); };
+$('#hs').oninput = e => { headScale = +e.target.value; joints.head.scale.setScalar(headScale); store.set('mq-head', headScale); updateHeadOut(); };
+
+/* display */
+const gl = renderer.domElement;
+$('#op').oninput = e => { gl.style.opacity = e.target.value / 100; $('#oop').textContent = e.target.value + '%'; };
+$('#cGuide').onchange = e => guides.forEach(l => l.visible = e.target.checked);
+$('#cFloor').onchange = e => { grid.visible = floor.visible = e.target.checked; };
+$('#cWire').onchange = e => { wire = e.target.checked; meshes.forEach(m => m.material.wireframe = wire); };
+const BGS = [['', 'var(--stage)', '기본'], ['bg-white', '#fff', '흰색'], ['bg-gray', '#9a9a9a', '회색'], ['bg-dark', '#232428', '어둡게'], ['bg-check', 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px', '투명 확인']];
+$('#bgs').innerHTML = '<span class="note" style="margin:0 4px 0 0">배경</span>' + BGS.map(([c, s, t], i) => `<button class="swatch${i ? '' : ' on'}" data-c="${c}" title="${t}" aria-label="${t}" style="background:${s}"></button>`).join('');
+$('#bgs').onclick = e => { const b = e.target.closest('button'); if (!b) return; stage.className = b.dataset.c; $('#bgs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+let refUrl = null;
+$('#bRef').onclick = () => $('#fRef').click();
+$('#fRef').onchange = e => { const f = e.target.files[0]; if (!f) return; if (refUrl) URL.revokeObjectURL(refUrl); refUrl = URL.createObjectURL(f); $('#ref').src = refUrl; $('#ref').hidden = false; $('#bRefClear').hidden = false; if (+$('#op').value === 100) { $('#op').value = 55; $('#op').oninput({ target: $('#op') }); } e.target.value = ''; };
+$('#bRefClear').onclick = () => { $('#ref').hidden = true; $('#ref').removeAttribute('src'); $('#bRefClear').hidden = true; };
+
+/* saved poses */
+let saved = store.get('mq-poses', []);
+function renderSaved() {
+  const el = $('#saved');
+  if (!saved.length) { el.innerHTML = '<span class="empty">저장한 포즈가 아직 없어요.</span>'; return; }
+  el.innerHTML = '';
+  saved.forEach((s, i) => {
+    const b = document.createElement('button'); b.textContent = s.name; b.title = '불러오기 (길게 누르거나 우클릭하면 삭제)';
+    b.onclick = () => applyPose(s.pose);
+    b.oncontextmenu = ev => { ev.preventDefault(); if (b.dataset.del) { saved.splice(i, 1); store.set('mq-poses', saved); renderSaved(); } else { b.dataset.del = 1; b.textContent = s.name + ' · 다시 우클릭=삭제'; setTimeout(() => renderSaved(), 2500); } };
+    el.appendChild(b);
+  });
+}
+$('#bSave').onclick = () => { const n = $('#poseName').value.trim() || ('포즈 ' + (saved.length + 1)); saved.push({ name: n, pose: getPose() }); store.set('mq-poses', saved); $('#poseName').value = ''; renderSaved(); };
+
+/* PNG */
+if (IN_FRAME) { $('#bPng').hidden = true; $('#pngNote').textContent = '이 미리보기에서는 파일 저장이 막혀 있어요. 화면을 캡처하거나 저장소의 index.html을 직접 열면 투명 PNG로 저장할 수 있어요.'; }
+$('#bPng').onclick = () => {
+  const had = sel; if (had) tint(had, false);
+  const hide = [tc.getHelper(), grid], vis = hide.map(o => o.visible);
+  hide.forEach(o => o.visible = false);
+  renderer.render(scene, camera);
+  const a = document.createElement('a'); a.href = gl.toDataURL('image/png'); a.download = 'pose-' + Date.now() + '.png'; a.click();
+  hide.forEach((o, i) => o.visible = vis[i]); if (had) tint(had, true);
+};
+
+/* overlay mode (desktop app) */
+if (OVERLAY) {
+  document.body.classList.add('overlay');
+  $('#cFloor').checked = false; grid.visible = floor.visible = false;
+  $('#op').value = 60; gl.style.opacity = 0.6; $('#oop').textContent = '60%';
+  const api = window.overlay;
+  $('#bLock').onclick = () => api && api.setClickThrough(true);
+  $('#bClose').onclick = () => api && api.close();
+  if (api) api.onClickThrough(v => { document.body.classList.toggle('locked', v); if (v) { select(null); } });
+}
+
+/* keys */
+addEventListener('keydown', e => {
+  if (e.target.matches('input[type=text],select')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+  else if (e.key === 'Escape') select(null);
+  else if (e.key.toLowerCase() === 'h') togglePanel();
+  else if (e.key.toLowerCase() === 'm') $('#bMirror').click();
+});
+
+/* loop */
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage);
+$(body === 'f' ? '#bF' : '#bM').classList.add('on'); $(body === 'f' ? '#bM' : '#bF').classList.remove('on');
+build(); setFov(35); renderSaved(); resize();
+renderer.setAnimationLoop(now => { stepTween(now); orbit.update(); renderer.render(scene, camera); });
+}
+</script>
+</body>
+</html>
