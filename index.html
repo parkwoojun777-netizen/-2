@@ -116,6 +116,7 @@ body.locked{grid-template-columns:minmax(0,1fr)}
     <div class="row"><label for="ry">비틀기 Y</label><input type="range" id="ry" min="-180" max="180" step="1"><output id="oy">0°</output></div>
     <div class="row"><label for="rz">옆 Z</label><input type="range" id="rz" min="-180" max="180" step="1"><output id="oz">0°</output></div>
     <div class="row" id="rowH"><label for="ph">높이</label><input type="range" id="ph" min="-0.8" max="0.8" step="0.01"><output id="oh">0</output></div>
+    <div class="row" id="rowG"><label for="gp">손 쥐기</label><input type="range" id="gp" min="0" max="1" step="0.01"><output id="og">25%</output></div>
     <div class="chips">
       <button id="bMove" title="골반을 끌어서 몸 전체 이동">이동 모드</button>
       <button id="bJointReset">이 관절 초기화</button>
@@ -132,8 +133,9 @@ body.locked{grid-template-columns:minmax(0,1fr)}
 
   <section>
     <h2>체형</h2>
-    <div class="chips"><button id="bF" class="on">여성</button><button id="bM">남성</button></div>
-    <div class="row"><label for="hs">머리</label><input type="range" id="hs" min="0.8" max="1.6" step="0.01" value="1"><output id="ohs">7.5등신</output></div>
+    <div class="row"><label for="hs">머리</label><input type="range" id="hs" min="0.85" max="1.5" step="0.01" value="1.08"><output id="ohs">6.5등신</output></div>
+    <div class="row"><label for="bs">가슴</label><input type="range" id="bs" min="0.5" max="1.6" step="0.01" value="1"><output id="obs">100%</output></div>
+    <div class="row"><label for="lg">다리</label><input type="range" id="lg" min="0.85" max="1.2" step="0.01" value="1"><output id="olg">100%</output></div>
   </section>
 
   <section>
@@ -170,6 +172,7 @@ body.locked{grid-template-columns:minmax(0,1fr)}
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 {
 const $ = s => document.querySelector(s);
 const D = THREE.MathUtils.DEG2RAD;
@@ -190,9 +193,9 @@ stage.insertBefore(renderer.domElement, $('#bar'));
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 60);
-camera.position.set(0, 0.95, 3.4);
+camera.position.set(0, 0.85, 3.4);
 const orbit = new OrbitControls(camera, renderer.domElement);
-orbit.target.set(0, 0.9, 0);
+orbit.target.set(0, 0.8, 0);
 orbit.enableDamping = true;
 orbit.minDistance = 0.4; orbit.maxDistance = 14;
 
@@ -211,114 +214,194 @@ floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const grid = new THREE.GridHelper(4, 20, 0xa8a8a8, 0xd0d0d0);
 grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
 
-/* ---------- mannequin ---------- */
+/* ---------- mannequin (anime proportions, ~6.5 heads) ---------- */
 const SPH = new THREE.SphereGeometry(1, 40, 28);
 const LINE = new THREE.LineBasicMaterial({ color: 0xe8572a });
 const LABEL = { pelvis: '골반 (몸 전체)', spine: '허리', chest: '가슴', neck: '목', head: '머리',
   upperArmL: '왼 위팔', foreArmL: '왼 아래팔', handL: '왼손', upperArmR: '오른 위팔', foreArmR: '오른 아래팔', handR: '오른손',
   thighL: '왼 허벅지', shinL: '왼 정강이', footL: '왼발', thighR: '오른 허벅지', shinR: '오른 정강이', footR: '오른발' };
-let figure = null, joints = {}, meshes = [], guides = [], restY = 0.95;
-let body = store.get('mq-body', 'f'), headScale = store.get('mq-head', 1), wire = false;
+let figure = null, joints = {}, meshes = [], guides = [], fingers = { L: [], R: [] }, restY = 0.91, wire = false;
+let grip = { L: 0.25, R: 0.25 };
+let headScale = store.get('mq-head2', 1.08), bust = store.get('mq-bust', 1), legLen = store.get('mq-leg', 1);
 
-function limbGeo(r1, r2, len, bulge = 0) {
-  const p = [], N = 26, C = 9;
-  for (let i = 0; i <= C; i++) { const a = -Math.PI / 2 + i / C * Math.PI / 2; p.push(new THREE.Vector2(Math.cos(a) * r2, -len + Math.sin(a) * r2)); }
-  for (let i = 1; i < N; i++) { const t = i / N; p.push(new THREE.Vector2(r2 + (r1 - r2) * t + bulge * Math.sin(Math.PI * t), -len + t * len)); }
-  for (let i = 0; i <= C; i++) { const a = i / C * Math.PI / 2; p.push(new THREE.Vector2(Math.max(Math.cos(a) * r1, 0), Math.sin(a) * r1)); }
-  return new THREE.LatheGeometry(p, 32);
+const cr = (a, b, c, d, t) => { const t2 = t * t, t3 = t2 * t; return 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3); };
+// keys: [y, halfWidth(x), front depth(+z), back depth(-z), z offset], ordered top -> bottom
+function withCaps(keys) {
+  const K = keys.map(k => [k[0], k[1], k[2], k[3] ?? k[2], k[4] ?? 0]);
+  const cap = (k, dir, phs) => phs.map(ph => { const r = ph * D, h = Math.min(k[1], (k[2] + k[3]) / 2) * 0.95, c = Math.cos(r);
+    return [k[0] + dir * h * Math.sin(r), k[1] * c, k[2] * c, k[3] * c, k[4]]; });
+  return [...cap(K[0], 1, [90, 70, 48, 24]), ...K, ...cap(K[K.length - 1], -1, [24, 48, 70, 90])];
 }
-const mat = () => new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.78, metalness: 0, wireframe: wire });
-function add(j, m) { m.castShadow = true; m.userData.joint = j; j.add(m); meshes.push(m); return m; }
-function ell(j, sx, sy, sz, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(SPH, mat()); m.scale.set(sx, sy, sz); m.position.set(x, y, z); return add(j, m); }
-function limb(j, r1, r2, len, b = 0, up = false) { const m = new THREE.Mesh(limbGeo(r1, r2, len, b), mat()); if (up) m.rotation.z = Math.PI; return add(j, m); }
+function loftGeo(keys, seg = 40, sub = 4) {
+  const K = withCaps(keys), R = [];
+  for (let i = 0; i < K.length - 1; i++) for (let s = 0; s < sub; s++) {
+    const a = K[Math.max(i - 1, 0)], b = K[i], c = K[i + 1], d = K[Math.min(i + 2, K.length - 1)];
+    R.push(b.map((_, m) => cr(a[m], b[m], c[m], d[m], s / sub)));
+  }
+  R.push(K[K.length - 1]);
+  const pos = [], idx = [];
+  for (const [y, w, df, db, zo] of R) for (let s = 0; s <= seg; s++) {
+    const a = s / seg * Math.PI * 2, c = Math.cos(a);
+    pos.push(Math.max(w, 0) * Math.sin(a), y, zo + Math.max(c > 0 ? df : db, 0) * c);
+  }
+  for (let j = 0; j < R.length - 1; j++) for (let s = 0; s < seg; s++) { const a = j * (seg + 1) + s, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  g = mergeVertices(g, 1e-6); g.computeVertexNormals();
+  g.userData.keys = K; return g;
+}
+const HS = [0.084, 0.1, 0.092], HC = [0, 0.115, -0.006];
+function headPoint(v, out = 1) {
+  let { x, y, z } = v;
+  const t = THREE.MathUtils.smoothstep(-y, 0.1, 1);          // 0 above the eyes, 1 at the chin
+  const jaw = THREE.MathUtils.smoothstep(-y, 0.55, 1);
+  x *= 1 - 0.12 * t - 0.18 * jaw * jaw;                    // soft cheeks, small chin
+  z *= z < 0 ? 1 - 0.55 * t : 1 - 0.1 * t;                 // back of jaw tucks into the neck
+  z += 0.08 * t; y -= 0.16 * jaw * jaw;                    // chin slightly forward and down
+  if (z < 0 && y > -0.35) z *= 1.06;                       // fuller back of the skull
+  if (z > 0) for (const ex of [-0.38, 0.38]) z -= 0.05 * Math.exp(-((x - ex) ** 2 + (y + 0.1) ** 2) / 0.025);
+  return v.set(x * HS[0] * out + HC[0], y * HS[1] * out + HC[1], z * HS[2] * out + HC[2]);
+}
+function headGeo() {
+  let g = new THREE.SphereGeometry(1, 72, 54); g.deleteAttribute('uv'); g.deleteAttribute('normal');
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { headPoint(v.fromBufferAttribute(p, i)); p.setXYZ(i, v.x, v.y, v.z); }
+  g = mergeVertices(g, 1e-6); g.computeVertexNormals(); return g;
+}
+const mat = () => new THREE.MeshStandardMaterial({ color: 0xf0efed, roughness: 0.72, metalness: 0, wireframe: wire });
+function add(j, m, owner = j) { m.castShadow = true; m.userData.joint = owner; j.add(m); meshes.push(m); return m; }
+function ell(j, sx, sy, sz, x = 0, y = 0, z = 0, owner) { const m = new THREE.Mesh(SPH, mat()); m.scale.set(sx, sy, sz); m.position.set(x, y, z); return add(j, m, owner); }
+function loft(j, keys, owner, seg) { return add(j, new THREE.Mesh(loftGeo(keys, seg), mat()), owner); }
 function guide(j, pts) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), LINE); l.visible = $('#cGuide').checked; j.add(l); guides.push(l); }
-function ringV(j, s, c, a0 = 0, a1 = Math.PI * 2) { const p = []; for (let i = 0; i <= 64; i++) { const t = a0 + (a1 - a0) * i / 64; p.push(new THREE.Vector3(c[0], c[1] + s[1] * 1.012 * Math.cos(t), c[2] + s[2] * 1.012 * Math.sin(t))); } guide(j, p); }
-function ringH(j, s, c, h) { const k = Math.sqrt(1 - h * h) * 1.012, p = []; for (let i = 0; i <= 64; i++) { const t = i / 64 * Math.PI * 2; p.push(new THREE.Vector3(c[0] + s[0] * k * Math.cos(t), c[1] + s[1] * h, c[2] + s[2] * k * Math.sin(t))); } guide(j, p); }
+function frontLine(j, keys) { // centre line down the front of a lofted part
+  const p = []; const K = keys.map(k => [k[0], k[1], k[2], k[3] ?? k[2], k[4] ?? 0]);
+  for (let i = 0; i < K.length - 1; i++) for (let s = 0; s < 6; s++) { const a = K[Math.max(i - 1, 0)], b = K[i], c = K[i + 1], d = K[Math.min(i + 2, K.length - 1)], t = s / 6;
+    p.push(new THREE.Vector3(0, cr(a[0], b[0], c[0], d[0], t), cr(a[4], b[4], c[4], d[4], t) + cr(a[2], b[2], c[2], d[2], t) * 1.012)); }
+  guide(j, p);
+}
+function ringAt(j, k) { const [y, w, df, db = df, zo = 0] = k, p = []; for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, c = Math.cos(a); p.push(new THREE.Vector3(w * 1.012 * Math.sin(a), y, zo + (c > 0 ? df : db) * 1.012 * c)); } guide(j, p); }
+function headGuides(j) {
+  const v = new THREE.Vector3(), a = [], b = [];
+  for (let i = 0; i <= 80; i++) { const t = -0.35 * Math.PI + i / 80 * 1.3 * Math.PI; a.push(headPoint(v.set(0, Math.sin(t), Math.cos(t)), 1.012).clone()); }
+  const k = Math.sqrt(1 - 0.1 * 0.1);
+  for (let i = 0; i <= 80; i++) { const t = i / 80 * Math.PI * 2; b.push(headPoint(v.set(k * Math.sin(t), -0.1, k * Math.cos(t)), 1.012).clone()); }
+  guide(j, a); guide(j, b);
+}
+const capsule = (len, r1, r2) => [[0, r1, r1], [-len, r2, r2]];
 
 function build() {
   const pose = figure ? getPose() : null;
   if (figure) { scene.remove(figure); figure.traverse(o => { if (o.isMesh) { o.material.dispose(); if (o.geometry !== SPH) o.geometry.dispose(); } }); }
-  joints = {}; meshes = []; guides = [];
-  const F = body === 'f';
-  const TH = F ? 0.43 : 0.45, SH = F ? 0.41 : 0.43, SX = F ? 0.155 : 0.185, HX = F ? 0.088 : 0.09;
-  restY = 0.06 + TH + SH + 0.05;
+  joints = {}; meshes = []; guides = []; fingers = { L: [], R: [] };
+  const TL = 0.40 * legLen, SL = 0.40 * legLen, ly = k => k.map(r => [r[0] * legLen, ...r.slice(1)]);
+  restY = 0.05 + TL + SL + 0.06;
   figure = new THREE.Group(); scene.add(figure);
   const J = (n, p, x, y, z) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); (p ? joints[p] : figure).add(g); joints[n] = g; return g; };
 
+  // pelvis / hips
   const pel = J('pelvis', null, 0, restY, 0);
-  const ps = F ? [0.152, 0.11, 0.105] : [0.142, 0.105, 0.1];
-  ell(pel, ...ps, 0, -0.01, 0);
-  ell(pel, F ? 0.075 : 0.065, 0.08, 0.07, 0.06, -0.045, -0.04); ell(pel, F ? 0.075 : 0.065, 0.08, 0.07, -0.06, -0.045, -0.04);
-  ringV(pel, ps, [0, -0.01, 0], -0.2, Math.PI / 2);
+  const PK = [[0.09, 0.086, 0.056, 0.054], [0.05, 0.104, 0.062, 0.066], [0, 0.13, 0.066, 0.08, -0.004], [-0.04, 0.14, 0.066, 0.088, -0.008], [-0.075, 0.128, 0.06, 0.082, -0.01], [-0.105, 0.085, 0.048, 0.06, -0.004]];
+  loft(pel, PK); frontLine(pel, PK.slice(0, 5));
+  // waist
   const sp = J('spine', 'pelvis', 0, 0.08, 0);
-  const as = F ? [0.112, 0.11, 0.085] : [0.13, 0.11, 0.092];
-  ell(sp, ...as, 0, 0.05, 0); ringV(sp, as, [0, 0.05, 0], 0, Math.PI); ringH(sp, as, [0, 0.05, 0], 0);
-  const ch = J('chest', 'spine', 0, 0.12, 0);
-  const cs = F ? [0.14, 0.155, 0.095] : [0.172, 0.165, 0.112];
-  ell(ch, ...cs, 0, 0.12, 0); ringV(ch, cs, [0, 0.12, 0], 0, Math.PI);
-  ringH(ch, cs, [0, 0.12, 0], -0.15);
-  if (F) { ell(ch, 0.058, 0.054, 0.05, 0.062, 0.075, 0.066); ell(ch, 0.058, 0.054, 0.05, -0.062, 0.075, 0.066); }
-  else { ell(ch, 0.075, 0.05, 0.035, 0.07, 0.11, 0.08); ell(ch, 0.075, 0.05, 0.035, -0.07, 0.11, 0.08); }
-  const nk = J('neck', 'chest', 0, 0.255, 0);
-  limb(nk, F ? 0.046 : 0.055, F ? 0.038 : 0.048, 0.085, 0, true);
-  const hd = J('head', 'neck', 0, 0.08, 0);
-  const hs = [0.085, 0.106, 0.096];
-  ell(hd, ...hs, 0, 0.1, -0.006);
-  ell(hd, F ? 0.06 : 0.066, 0.062, 0.07, 0, 0.045, 0.02);
-  ell(hd, 0.011, 0.02, 0.012, 0, 0.078, 0.092);
-  ringV(hd, hs, [0, 0.1, -0.006], -0.9, Math.PI * 0.95); ringH(hd, hs, [0, 0.1, -0.006], -0.22);
+  const AK = [[0.13, 0.092, 0.058, 0.054], [0.09, 0.084, 0.056, 0.05], [0.04, 0.078, 0.056, 0.05], [-0.01, 0.087, 0.058, 0.056], [-0.045, 0.1, 0.06, 0.062]];
+  loft(sp, AK); frontLine(sp, AK); ringAt(sp, [0.04, 0.078, 0.056, 0.05]);
+  // chest
+  const ch = J('chest', 'spine', 0, 0.1, 0);
+  const CK = [[0.195, 0.045, 0.034, 0.036], [0.18, 0.098, 0.044, 0.046], [0.158, 0.12, 0.054, 0.056], [0.12, 0.118, 0.066, 0.062], [0.07, 0.108, 0.066, 0.06], [0.02, 0.094, 0.06, 0.056], [-0.03, 0.088, 0.058, 0.055]];
+  loft(ch, CK); frontLine(ch, CK.slice(1));
+  for (const k of [1, -1]) {
+    const b = ell(ch, 0.047 * bust, 0.044 * bust, 0.04 * bust, k * 0.047, 0.088, 0.05 + 0.006 * (bust - 1)); b.rotation.y = k * 0.28;
+    const cb = ell(ch, 0.042, 0.0045, 0.005, k * 0.056, 0.171, 0.04); cb.rotation.z = -k * 0.16; // collarbone
+    const sb = ell(ch, 0.03, 0.04, 0.008, k * 0.052, 0.13, -0.054); sb.rotation.z = k * 0.2; // shoulder blade
+  }
+  // neck & head
+  const nk = J('neck', 'chest', 0, 0.19, 0);
+  loft(nk, [[0.085, 0.029, 0.028, 0.031], [0.04, 0.028, 0.029, 0.03], [0, 0.034, 0.034, 0.036]]);
+  const hd = J('head', 'neck', 0, 0.065, 0);
+  add(hd, new THREE.Mesh(headGeo(), mat()));
+  ell(hd, 0.0055, 0.011, 0.007, 0, 0.072, 0.075); // nose
+  for (const k of [1, -1]) { const e = ell(hd, 0.006, 0.019, 0.013, k * 0.079, 0.1, -0.012); e.rotation.y = k * 0.3; } // ears
+  headGuides(hd);
   hd.scale.setScalar(headScale);
 
   for (const [s, k] of [['L', 1], ['R', -1]]) {
-    const ua = J('upperArm' + s, 'chest', k * SX, 0.2, 0);
-    ell(ua, 0.05, 0.05, 0.05);
-    limb(ua, F ? 0.043 : 0.052, F ? 0.033 : 0.04, 0.28, 0.006);
-    const fa = J('foreArm' + s, 'upperArm' + s, 0, -0.28, 0);
-    limb(fa, F ? 0.034 : 0.041, F ? 0.025 : 0.03, 0.245, 0.006);
-    const h = J('hand' + s, 'foreArm' + s, 0, -0.245, 0);
-    ell(h, 0.019, 0.056, F ? 0.036 : 0.041, 0, -0.055, 0);
-    ell(h, 0.014, 0.048, F ? 0.033 : 0.037, 0, -0.12, 0.003);
-    const th = limb(h, 0.012, 0.009, 0.05); th.position.set(0, -0.025, 0.028); th.rotation.x = -0.55;
-    const tg = J('thigh' + s, 'pelvis', k * HX, -0.06, 0);
-    limb(tg, F ? 0.08 : 0.078, 0.048, TH, 0.01);
-    const sh = J('shin' + s, 'thigh' + s, 0, -TH, 0);
-    limb(sh, 0.051, 0.032, SH, 0.012);
-    const ft = J('foot' + s, 'shin' + s, 0, -SH, 0);
-    ell(ft, 0.043, 0.03, 0.108, 0, -0.022, 0.055); ell(ft, 0.036, 0.03, 0.04, 0, -0.02, 0);
+    const inward = -k;
+    // arm
+    const ua = J('upperArm' + s, 'chest', k * 0.125, 0.165, 0);
+    ell(ua, 0.033, 0.037, 0.035, 0, -0.008, 0);
+    loft(ua, [[0, 0.034, 0.035, 0.033], [-0.04, 0.033, 0.034, 0.033], [-0.1, 0.028, 0.03, 0.029], [-0.17, 0.024, 0.026, 0.025], [-0.235, 0.022, 0.024, 0.023]]);
+    const fa = J('foreArm' + s, 'upperArm' + s, 0, -0.235, 0);
+    loft(fa, [[0, 0.022, 0.024, 0.024], [-0.035, 0.026, 0.026, 0.025], [-0.09, 0.022, 0.022, 0.021], [-0.16, 0.015, 0.018, 0.017], [-0.205, 0.012, 0.018, 0.018]]);
+    // hand: palm faces the body, thumb forward (+z)
+    const h = J('hand' + s, 'foreArm' + s, 0, -0.205, 0);
+    loft(h, [[0, 0.011, 0.017, 0.017], [-0.02, 0.0125, 0.024, 0.024], [-0.05, 0.0115, 0.028, 0.027], [-0.068, 0.0095, 0.027, 0.026]]);
+    for (const f of [{ z: 0.0185, l: 0.95 }, { z: 0.006, l: 1 }, { z: -0.0065, l: 0.94 }, { z: -0.0185, l: 0.78 }]) {
+      let parent = h, y = -0.064; const lens = [0.026, 0.017, 0.014].map(v => v * f.l);
+      lens.forEach((len, i) => {
+        const g = new THREE.Group(); g.position.set(0, y, i ? 0 : f.z); parent.add(g);
+        const r = (0.0064 - i * 0.0006) * (f.l < 0.8 ? 0.88 : 1);
+        loft(g, capsule(len, r, r * 0.92), h, 16);
+        fingers[s].push({ g, kind: 'f', i }); parent = g; y = -len;
+      });
+    }
+    let tp = h; const tb = new THREE.Group(); tb.position.set(inward * 0.004, -0.012, 0.022); tb.rotation.set(-0.55, 0, inward * 0.35); h.add(tb);
+    [0.024, 0.019, 0.016].forEach((len, i) => {
+      const g = i ? new THREE.Group() : tb; if (i) { g.position.set(0, -[0.024, 0.019][i - 1], 0); tp.add(g); }
+      loft(g, capsule(len, 0.0078 - i * 0.0007, 0.0068 - i * 0.0007), h, 16);
+      fingers[s].push({ g, kind: 't', i }); tp = g;
+    });
+    // leg
+    const tg = J('thigh' + s, 'pelvis', k * 0.076, -0.05, 0);
+    loft(tg, ly([[0.01, 0.07, 0.066, 0.074, -0.004], [-0.06, 0.066, 0.068, 0.071], [-0.15, 0.055, 0.058, 0.058], [-0.26, 0.046, 0.047, 0.046], [-0.34, 0.039, 0.041, 0.039], [-0.4, 0.035, 0.037, 0.034]]));
+    const sh = J('shin' + s, 'thigh' + s, 0, -TL, 0);
+    ell(sh, 0.017, 0.021, 0.01, 0, -0.01, 0.029); // kneecap
+    loft(sh, ly([[0, 0.036, 0.037, 0.035], [-0.05, 0.037, 0.034, 0.044], [-0.12, 0.035, 0.031, 0.045], [-0.21, 0.029, 0.029, 0.033], [-0.31, 0.021, 0.023, 0.023], [-0.4, 0.019, 0.021, 0.021]]));
+    const ft = J('foot' + s, 'shin' + s, 0, -SL, 0);
+    ell(ft, 0.01, 0.012, 0.011, inward * 0.018, 0.004, 0); ell(ft, 0.01, 0.012, 0.011, -inward * 0.019, -0.006, -0.002); // ankle bones
+    const fm = loft(ft, [[0, 0.022, 0.03, 0.025], [-0.03, 0.026, 0.034, 0.025], [-0.08, 0.03, 0.028, 0.022, -0.003], [-0.13, 0.034, 0.019, 0.013, -0.012], [-0.17, 0.032, 0.013, 0.009, -0.016], [-0.2, 0.024, 0.009, 0.007, -0.018]]);
+    fm.rotation.x = -Math.PI / 2; fm.position.set(0, -0.035, -0.045);
   }
   if (pose) setPose(pose); else setPose(PRESETS['기본']);
   if (sel && joints[sel]) select(sel, true); else select(null);
   updateHeadOut();
 }
+function setGrip(s, v) {
+  grip[s] = v; const inward = s === 'L' ? -1 : 1;
+  for (const { g, kind, i } of fingers[s]) {
+    if (kind === 'f') g.rotation.z = inward * (0.12 + v * [1.45, 1.75, 1.2][i]);
+    else if (i > 0) { g.rotation.z = inward * v * 0.6; g.rotation.x = v * 0.25; }
+    else g.rotation.set(-0.55 + v * 0.25, 0, inward * (0.35 + v * 0.45));
+  }
+}
 
 /* ---------- poses ---------- */
 const PRESETS = {
-  '기본': { rot: { upperArmL: [0, 0, 8], upperArmR: [0, 0, -8], foreArmL: [-8, 0, 0], foreArmR: [-8, 0, 0] } },
-  'T 포즈': { rot: { upperArmL: [0, 0, 88], upperArmR: [0, 0, -88] } },
+  '기본': { rot: { upperArmL: [0, 0, 7], upperArmR: [0, 0, -7], foreArmL: [-8, 0, 0], foreArmR: [-8, 0, 0], thighL: [0, 0, -1], thighR: [0, 0, 1] } },
+  'T 포즈': { grip: [0, 0], rot: { upperArmL: [0, 0, 88], upperArmR: [0, 0, -88] } },
   '콘트라포스토': { pos: [0.02, -0.012, 0], rot: { pelvis: [0, -8, 6], spine: [0, 0, -4], chest: [0, 10, -7], head: [0, -10, 5],
-    thighL: [-2, 0, -6], shinL: [2, 0, 0], footL: [0, 0, 0], thighR: [-12, 10, -1], shinR: [22, 0, 0], footR: [-6, 0, 4],
+    thighL: [-2, 0, -6], shinL: [2, 0, 0], thighR: [-12, 10, -1], shinR: [22, 0, 0], footR: [-6, 0, 4],
     upperArmL: [6, 0, 10], foreArmL: [-12, 0, 0], upperArmR: [-4, 0, -14], foreArmR: [-25, 0, 0], handR: [0, 0, 10] } },
   '걷기': { pos: [0, -0.02, 0], rot: { pelvis: [0, -7, 0], chest: [0, 12, 0], head: [0, -4, 0],
-    thighL: [-26, 0, 0], shinL: [8, 0, 0], footL: [0, 0, 0], thighR: [16, 0, 0], shinR: [30, 0, 0], footR: [-22, 0, 0],
+    thighL: [-26, 0, 0], shinL: [8, 0, 0], thighR: [16, 0, 0], shinR: [30, 0, 0], footR: [-22, 0, 0],
     upperArmL: [24, 0, 6], foreArmL: [-14, 0, 0], upperArmR: [-24, 0, -6], foreArmR: [-30, 0, 0] } },
-  '달리기': { pos: [0, -0.04, 0], rot: { pelvis: [8, -10, 0], spine: [8, 0, 0], chest: [6, 16, 0], head: [-16, -6, 0],
+  '달리기': { pos: [0, -0.04, 0], grip: [0.85, 0.85], rot: { pelvis: [8, -10, 0], spine: [8, 0, 0], chest: [6, 16, 0], head: [-16, -6, 0],
     thighL: [-70, 0, 0], shinL: [95, 0, 0], footL: [-5, 0, 0], thighR: [22, 0, 0], shinR: [60, 0, 0], footR: [10, 0, 0],
     upperArmL: [45, 0, 10], foreArmL: [-95, 0, 0], upperArmR: [-55, 0, -10], foreArmR: [-90, 0, 0] } },
-  '의자에 앉기': { pos: [0, -0.43, 0.02], rot: { spine: [-4, 0, 0], chest: [4, 0, 0],
-    thighL: [-88, 0, 6], shinL: [86, 0, -6], footL: [2, 0, 0], thighR: [-88, 0, -6], shinR: [86, 0, 6], footR: [2, 0, 0],
+  '의자에 앉기': { pos: [0, -0.44, 0.02], grip: [0.35, 0.35], rot: { spine: [-4, 0, 0], chest: [4, 0, 0],
+    thighL: [-88, 0, 4], shinL: [86, 0, -4], footL: [2, 0, 0], thighR: [-88, 0, -4], shinR: [86, 0, 4], footR: [2, 0, 0],
     upperArmL: [-14, 0, 10], foreArmL: [-58, 0, 0], upperArmR: [-14, 0, -10], foreArmR: [-58, 0, 0] } },
-  '쪼그려 앉기': { pos: [0, -0.66, 0], rot: { pelvis: [-10, 0, 0], spine: [28, 0, 0], chest: [14, 0, 0], head: [-26, 0, 0],
+  '쪼그려 앉기': { pos: [0, -0.6, 0], grip: [0.5, 0.5], rot: { pelvis: [-10, 0, 0], spine: [28, 0, 0], chest: [14, 0, 0], head: [-26, 0, 0],
     thighL: [-112, 0, 14], shinL: [140, 0, 0], footL: [-28, 0, 0], thighR: [-112, 0, -14], shinR: [140, 0, 0], footR: [-28, 0, 0],
     upperArmL: [-40, 0, 14], foreArmL: [-50, 0, 0], upperArmR: [-40, 0, -14], foreArmR: [-50, 0, 0] } },
-  '점프': { pos: [0, 0.28, 0], rot: { spine: [-8, 0, 0], head: [-10, 0, 0],
+  '점프': { pos: [0, 0.26, 0], grip: [0.1, 0.1], rot: { spine: [-8, 0, 0], head: [-10, 0, 0],
     thighL: [-50, 0, 8], shinL: [95, 0, 0], footL: [35, 0, 0], thighR: [-10, 0, -6], shinR: [70, 0, 0], footR: [35, 0, 0],
     upperArmL: [0, 0, 150], foreArmL: [0, 0, 10], upperArmR: [0, 0, -150], foreArmR: [0, 0, -10] } },
-  '손 흔들기': { rot: { pelvis: [0, 0, 3], chest: [0, 0, -4], head: [0, -8, 6],
-    upperArmL: [2, 0, 7], foreArmL: [-10, 0, 0], upperArmR: [-10, 0, -78], foreArmR: [0, 0, -95], handR: [0, 0, -10] } },
-  '주먹 지르기': { pos: [0, -0.06, 0], rot: { pelvis: [0, 30, 0], spine: [6, 0, 0], chest: [0, 20, 0], head: [0, -40, 0],
-    thighL: [-35, -20, 10], shinL: [28, 0, 0], footL: [0, 0, 0], thighR: [18, -20, -12], shinR: [16, 0, 0], footR: [-8, 0, 0],
+  '손 흔들기': { grip: [0.3, 0], rot: { pelvis: [0, 0, 3], chest: [0, 0, -4], head: [0, -8, 6],
+    upperArmL: [2, 0, 7], foreArmL: [-10, 0, 0], upperArmR: [-10, 0, -78], foreArmR: [0, 0, -95], handR: [0, -70, -10] } },
+  '주먹 지르기': { pos: [0, -0.06, 0], grip: [1, 1], rot: { pelvis: [0, 30, 0], spine: [6, 0, 0], chest: [0, 20, 0], head: [0, -40, 0],
+    thighL: [-35, -20, 10], shinL: [28, 0, 0], thighR: [18, -20, -12], shinR: [16, 0, 0], footR: [-8, 0, 0],
     upperArmR: [-92, -6, -4], foreArmR: [-6, 0, 0], upperArmL: [-40, 0, 12], foreArmL: [-115, 0, 0] } },
-  '생각하기': { rot: { pelvis: [0, 0, 4], chest: [6, 0, -3], head: [8, 0, 10],
+  '생각하기': { grip: [0.3, 0.6], rot: { pelvis: [0, 0, 4], chest: [6, 0, -3], head: [8, 0, 10],
     upperArmR: [-20, 0, 8], foreArmR: [-140, -20, 0], handR: [-10, 0, 0],
     upperArmL: [-30, 0, 6], foreArmL: [-90, 10, 0], thighR: [-6, 0, 0], shinR: [14, 0, 0] } }
 };
@@ -326,14 +409,15 @@ function getPose() {
   const rot = {};
   for (const n in joints) { const r = joints[n].rotation; rot[n] = [r.x, r.y, r.z].map(v => Math.round(v / D * 10) / 10); }
   const p = joints.pelvis.position;
-  return { pos: [p.x, p.y - restY, p.z].map(v => Math.round(v * 1000) / 1000), rot };
+  return { pos: [p.x, p.y - restY, p.z].map(v => Math.round(v * 1000) / 1000), rot, grip: [grip.L, grip.R] };
 }
 function setPose(P) {
   for (const n in joints) { const v = (P.rot && P.rot[n]) || [0, 0, 0]; joints[n].rotation.set(v[0] * D, v[1] * D, v[2] * D); }
   const q = P.pos || [0, 0, 0]; joints.pelvis.position.set(q[0], restY + q[1], q[2]);
+  const g = P.grip || [0.25, 0.25]; setGrip('L', g[0]); setGrip('R', g[1]);
 }
 const swap = n => /L$/.test(n) ? n.slice(0, -1) + 'R' : /R$/.test(n) ? n.slice(0, -1) + 'L' : n;
-function mirrored(P) { const rot = {}; for (const n in P.rot) { const [x, y, z] = P.rot[n]; rot[swap(n)] = [x, -y, -z]; } return { pos: [-P.pos[0], P.pos[1], P.pos[2]], rot }; }
+function mirrored(P) { const rot = {}; for (const n in P.rot) { const [x, y, z] = P.rot[n]; rot[swap(n)] = [x, -y, -z]; } const g = P.grip || [0.25, 0.25]; return { pos: [-P.pos[0], P.pos[1], P.pos[2]], rot, grip: [g[1], g[0]] }; }
 
 let tween = null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -347,13 +431,14 @@ function applyPose(P, record = true) {
     to[n] = new THREE.Quaternion().setFromEuler(new THREE.Euler(v[0] * D, v[1] * D, v[2] * D));
   }
   const q = P.pos || [0, 0, 0];
-  tween = { P, from, to, p0: joints.pelvis.position.clone(), p1: new THREE.Vector3(q[0], restY + q[1], q[2]), t0: performance.now() };
+  tween = { P, from, to, g0: [grip.L, grip.R], g1: P.grip || [0.25, 0.25], p0: joints.pelvis.position.clone(), p1: new THREE.Vector3(q[0], restY + q[1], q[2]), t0: performance.now() };
 }
 function stepTween(now) {
   if (!tween) return;
-  let k = Math.min(1, (now - tween.t0) / 380); const e = 1 - Math.pow(1 - k, 3);
+  const k = Math.min(1, (now - tween.t0) / 380), e = 1 - Math.pow(1 - k, 3);
   for (const n in joints) joints[n].quaternion.slerpQuaternions(tween.from[n], tween.to[n], e);
   joints.pelvis.position.lerpVectors(tween.p0, tween.p1, e);
+  setGrip('L', tween.g0[0] + (tween.g1[0] - tween.g0[0]) * e); setGrip('R', tween.g0[1] + (tween.g1[1] - tween.g0[1]) * e);
   if (k >= 1) { setPose(tween.P); tween = null; syncUI(); }
 }
 
@@ -408,6 +493,7 @@ function syncUI() {
   const h = joints.pelvis ? joints.pelvis.position.y - restY : 0;
   $('#ph').value = h; $('#oh').textContent = h.toFixed(2);
   $('#rowH').hidden = sel !== 'pelvis';
+  const hs = sel === 'handL' ? 'L' : sel === 'handR' ? 'R' : null; $('#rowG').hidden = !hs; if (hs) { $('#gp').value = grip[hs]; $('#og').textContent = Math.round(grip[hs] * 100) + '%'; }
   $('#bMove').hidden = sel !== 'pelvis'; $('#bMove').classList.toggle('on', moveMode);
   $('#bJointReset').disabled = !j;
 }
@@ -418,6 +504,8 @@ for (const [i, o, a] of axes) {
   el.addEventListener('input', () => { if (!sel) return; tween = null; joints[sel].rotation[a] = el.value * D; $('#' + o).textContent = el.value + '°'; });
 }
 $('#ph').addEventListener('pointerdown', () => pushHist());
+$('#gp').addEventListener('pointerdown', () => pushHist());
+$('#gp').addEventListener('input', e => { const hs = sel === 'handL' ? 'L' : 'R'; tween = null; setGrip(hs, +e.target.value); $('#og').textContent = Math.round(e.target.value * 100) + '%'; });
 $('#ph').addEventListener('input', e => { joints.pelvis.position.y = restY + +e.target.value; $('#oh').textContent = (+e.target.value).toFixed(2); });
 $('#bMove').onclick = () => { moveMode = !moveMode; select(sel); };
 $('#bJointReset').onclick = () => { if (!sel) return; pushHist(); joints[sel].rotation.set(0, 0, 0); if (sel === 'pelvis') joints.pelvis.position.set(0, restY, 0); syncUI(); };
@@ -433,7 +521,7 @@ $('#views').innerHTML = Object.keys(VIEWS).map(k => `<button data-v="${k}">${k}<
 $('#views').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = camera.position.distanceTo(orbit.target); camera.position.copy(orbit.target).add(new THREE.Vector3(...VIEWS[b.dataset.v]).normalize().multiplyScalar(d)); };
 function setFov(f) {
   const dir = camera.position.clone().sub(orbit.target).normalize();
-  const dist = 1.12 / Math.tan(f * D / 2);
+  const dist = 0.98 / Math.tan(f * D / 2);
   camera.fov = f; camera.updateProjectionMatrix();
   camera.position.copy(orbit.target).add(dir.multiplyScalar(dist));
   $('#fovDeg').textContent = f + '°';
@@ -442,10 +530,11 @@ function setFov(f) {
 $('#fov').oninput = e => setFov(+e.target.value);
 
 /* body */
-function updateHeadOut() { const total = restY + 0.535 + 0.206 * headScale; $('#ohs').textContent = (total / (0.223 * headScale)).toFixed(1) + '등신'; $('#hs').value = headScale; }
-$('#bF').onclick = () => { body = 'f'; store.set('mq-body', body); $('#bF').classList.add('on'); $('#bM').classList.remove('on'); build(); };
-$('#bM').onclick = () => { body = 'm'; store.set('mq-body', body); $('#bM').classList.add('on'); $('#bF').classList.remove('on'); build(); };
-$('#hs').oninput = e => { headScale = +e.target.value; joints.head.scale.setScalar(headScale); store.set('mq-head', headScale); updateHeadOut(); };
+function updateHeadOut() { const total = restY + 0.435 + 0.215 * headScale; $('#ohs').textContent = (total / (0.223 * headScale)).toFixed(1) + '등신'; $('#hs').value = headScale;
+  $('#bs').value = bust; $('#obs').textContent = Math.round(bust * 100) + '%'; $('#lg').value = legLen; $('#olg').textContent = Math.round(legLen * 100) + '%'; }
+$('#bs').oninput = e => { bust = +e.target.value; store.set('mq-bust', bust); build(); };
+$('#lg').oninput = e => { legLen = +e.target.value; store.set('mq-leg', legLen); build(); };
+$('#hs').oninput = e => { headScale = +e.target.value; joints.head.scale.setScalar(headScale); store.set('mq-head2', headScale); updateHeadOut(); };
 
 /* display */
 const gl = renderer.domElement;
@@ -510,8 +599,8 @@ addEventListener('keydown', e => {
 /* loop */
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(resize); ro.observe(stage);
-$(body === 'f' ? '#bF' : '#bM').classList.add('on'); $(body === 'f' ? '#bM' : '#bF').classList.remove('on');
 build(); setFov(35); renderSaved(); resize();
+if (location.search.includes('debug')) window.__mq = { camera, orbit, select };
 renderer.setAnimationLoop(now => { stepTween(now); orbit.update(); renderer.render(scene, camera); });
 }
 </script>
