@@ -1,0 +1,335 @@
+package com.multigame.launcher
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.LauncherApps
+import android.graphics.Rect
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
+import android.os.UserManager
+import android.provider.Settings
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.BaseAdapter
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.ListView
+import android.widget.ProgressBar
+import android.widget.SeekBar
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
+import java.util.concurrent.Executors
+
+class MainActivity : Activity() {
+
+    companion object {
+        const val MAX_WINDOWS = 6
+        private const val PREFS = "multigame"
+        private const val KEY_LAST = "last_selection"
+        private const val KEY_MODE = "mode"
+        private const val KEY_ARRANGE = "arrangement"
+        private const val KEY_DELAY = "delay_ms"
+        private const val KEY_GAMES_ONLY = "games_only"
+    }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val io = Executors.newSingleThreadExecutor()
+
+    private var allApps: List<AppEntry> = emptyList()
+    private var shown: List<AppEntry> = emptyList()
+
+    /** Selected keys in the order they were tapped; that order decides window position. */
+    private val selected = LinkedHashSet<String>()
+
+    private lateinit var listView: ListView
+    private lateinit var progress: ProgressBar
+    private lateinit var search: EditText
+    private lateinit var gamesOnly: CheckBox
+    private lateinit var summary: TextView
+    private lateinit var modeSpinner: Spinner
+    private lateinit var arrangeSpinner: Spinner
+    private lateinit var delaySeek: SeekBar
+    private lateinit var delayLabel: TextView
+    private lateinit var launchButton: Button
+
+    private val adapter = AppAdapter()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        listView = findViewById(R.id.app_list)
+        progress = findViewById(R.id.progress)
+        search = findViewById(R.id.search)
+        gamesOnly = findViewById(R.id.games_only)
+        summary = findViewById(R.id.summary)
+        modeSpinner = findViewById(R.id.mode_spinner)
+        arrangeSpinner = findViewById(R.id.arrange_spinner)
+        delaySeek = findViewById(R.id.delay_seek)
+        delayLabel = findViewById(R.id.delay_label)
+        launchButton = findViewById(R.id.launch_button)
+
+        val prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+        listView.adapter = adapter
+        listView.onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ ->
+            toggle(shown[pos])
+        }
+
+        modeSpinner.adapter = simpleAdapter(R.array.launch_modes)
+        modeSpinner.setSelection(prefs.getInt(KEY_MODE, 0))
+        arrangeSpinner.adapter = simpleAdapter(R.array.arrangements)
+        arrangeSpinner.setSelection(prefs.getInt(KEY_ARRANGE, 0))
+
+        delaySeek.max = 10 // 0.5s steps: 0s .. 5s
+        delaySeek.progress = prefs.getInt(KEY_DELAY, 1500) / 500
+        updateDelayLabel()
+        delaySeek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(s: SeekBar?, p: Int, fromUser: Boolean) = updateDelayLabel()
+            override fun onStartTrackingTouch(s: SeekBar?) {}
+            override fun onStopTrackingTouch(s: SeekBar?) {}
+        })
+
+        gamesOnly.isChecked = prefs.getBoolean(KEY_GAMES_ONLY, false)
+        gamesOnly.setOnCheckedChangeListener { _, _ -> applyFilter() }
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) = applyFilter()
+        })
+
+        launchButton.setOnClickListener { launchSelected() }
+        findViewById<Button>(R.id.clear_button).setOnClickListener {
+            selected.clear(); refreshSelection()
+        }
+        findViewById<Button>(R.id.restore_button).setOnClickListener {
+            val last = prefs.getString(KEY_LAST, null)
+            if (last.isNullOrEmpty()) {
+                toast(getString(R.string.no_saved))
+            } else {
+                selected.clear()
+                val known = allApps.map { it.key }.toSet()
+                last.split("\n").filter { it in known }.forEach { selected.add(it) }
+                refreshSelection()
+            }
+        }
+        findViewById<Button>(R.id.help_button).setOnClickListener { showHelp() }
+
+        loadApps()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        io.shutdownNow()
+    }
+
+    private fun simpleAdapter(arrayRes: Int) =
+        ArrayAdapter(this, android.R.layout.simple_spinner_item, resources.getStringArray(arrayRes)).also {
+            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+
+    private fun updateDelayLabel() {
+        delayLabel.text = getString(R.string.delay_label, delaySeek.progress * 0.5)
+    }
+
+    // ---------------------------------------------------------------- app list
+
+    private fun loadApps() {
+        progress.visibility = View.VISIBLE
+        io.execute {
+            val apps = queryApps()
+            mainHandler.post {
+                allApps = apps
+                progress.visibility = View.GONE
+                applyFilter()
+            }
+        }
+    }
+
+    private fun queryApps(): List<AppEntry> {
+        val launcherApps = getSystemService(LauncherApps::class.java)
+        val userManager = getSystemService(UserManager::class.java)
+        val me = Process.myUserHandle()
+        val result = ArrayList<AppEntry>()
+        // All profiles visible to us: the main user plus a work profile, if any.
+        for (user in launcherApps.profiles) {
+            val serial = userManager.getSerialNumberForUser(user)
+            for (info in launcherApps.getActivityList(null, user)) {
+                if (info.componentName.packageName == packageName && user == me) continue
+                val appInfo = info.applicationInfo
+                @Suppress("DEPRECATION")
+                val isGame = appInfo.category == ApplicationInfo.CATEGORY_GAME ||
+                    (appInfo.flags and ApplicationInfo.FLAG_IS_GAME) != 0
+                result += AppEntry(
+                    label = info.label.toString(),
+                    component = info.componentName,
+                    user = user,
+                    userSerial = serial,
+                    isMainProfile = user == me,
+                    isGame = isGame,
+                    icon = try { info.getBadgedIcon(0) } catch (_: Throwable) { null },
+                )
+            }
+        }
+        // Games first, then alphabetical.
+        return result.sortedWith(compareBy<AppEntry>({ !it.isGame }, { it.label.lowercase() }, { it.userSerial }))
+    }
+
+    private fun applyFilter() {
+        val q = search.text.toString().trim().lowercase()
+        val onlyGames = gamesOnly.isChecked
+        shown = allApps.filter { e ->
+            (!onlyGames || e.isGame || e.key in selected) &&
+                (q.isEmpty() || e.label.lowercase().contains(q) || e.component.packageName.contains(q))
+        }
+        adapter.notifyDataSetChanged()
+        refreshSelection()
+    }
+
+    private fun toggle(entry: AppEntry) {
+        if (!selected.remove(entry.key)) {
+            if (selected.size >= MAX_WINDOWS) {
+                toast(getString(R.string.max_reached, MAX_WINDOWS))
+                return
+            }
+            selected.add(entry.key)
+        }
+        refreshSelection()
+    }
+
+    private fun refreshSelection() {
+        val byKey = allApps.associateBy { it.key }
+        val names = selected.mapNotNull { byKey[it] }.mapIndexed { i, e -> "${i + 1}. ${displayName(e)}" }
+        summary.text = if (names.isEmpty()) getString(R.string.nothing_selected) else names.joinToString("   ")
+        launchButton.isEnabled = names.isNotEmpty()
+        launchButton.text = getString(R.string.launch_n, names.size)
+        adapter.notifyDataSetChanged()
+    }
+
+    private fun displayName(e: AppEntry) =
+        if (e.isMainProfile) e.label else "${e.label} (${getString(R.string.other_profile)})"
+
+    // ---------------------------------------------------------------- launching
+
+    private fun launchSelected() {
+        val byKey = allApps.associateBy { it.key }
+        val entries = selected.mapNotNull { byKey[it] }
+        if (entries.isEmpty()) return
+
+        val mode = if (modeSpinner.selectedItemPosition == 1) LaunchMode.SPLIT else LaunchMode.FREEFORM
+        val arrangement = Arrangement.entries[arrangeSpinner.selectedItemPosition]
+        val delayMs = delaySeek.progress * 500L
+
+        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_LAST, selected.joinToString("\n"))
+            .putInt(KEY_MODE, modeSpinner.selectedItemPosition)
+            .putInt(KEY_ARRANGE, arrangeSpinner.selectedItemPosition)
+            .putInt(KEY_DELAY, delayMs.toInt())
+            .putBoolean(KEY_GAMES_ONLY, gamesOnly.isChecked)
+            .apply()
+
+        if (mode == LaunchMode.SPLIT && entries.size > 2) {
+            toast(getString(R.string.split_limit))
+        }
+
+        val (w, h) = screenSize()
+        val tiles = LayoutCalculator.tiles(entries.size, w, h, arrangement, gap = dp(6), topInset = statusBarHeight())
+            .map { Rect(it.left, it.top, it.right, it.bottom) }
+
+        // Launch one after another; games need a moment to create their window.
+        entries.forEachIndexed { i, entry ->
+            mainHandler.postDelayed({
+                try {
+                    WindowLauncher.launch(this, entry, tiles[i], mode, i)
+                } catch (t: Throwable) {
+                    toast(getString(R.string.launch_failed, displayName(entry), t.message ?: t.javaClass.simpleName))
+                }
+            }, i * delayMs)
+        }
+    }
+
+    private fun screenSize(): Pair<Int, Int> {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val b = windowManager.maximumWindowMetrics.bounds
+            b.width() to b.height()
+        } else {
+            @Suppress("DEPRECATION")
+            val dm = android.util.DisplayMetrics().also { windowManager.defaultDisplay.getRealMetrics(it) }
+            dm.widthPixels to dm.heightPixels
+        }
+    }
+
+    private fun statusBarHeight(): Int {
+        val id = resources.getIdentifier("status_bar_height", "dimen", "android")
+        return if (id > 0) resources.getDimensionPixelSize(id) else dp(24)
+    }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+
+    private fun showHelp() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.help_title)
+            .setMessage(R.string.help_body)
+            .setPositiveButton(android.R.string.ok, null)
+            .setNeutralButton(R.string.open_dev_options) { _, _ ->
+                try {
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+                } catch (_: Throwable) {
+                    startActivity(Intent(Settings.ACTION_SETTINGS))
+                }
+            }
+            .setNegativeButton(R.string.app_info) { _, _ ->
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+            .show()
+    }
+
+    // ---------------------------------------------------------------- adapter
+
+    private inner class AppAdapter : BaseAdapter() {
+        override fun getCount() = shown.size
+        override fun getItem(position: Int) = shown[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val view = convertView ?: LayoutInflater.from(parent.context).inflate(R.layout.item_app, parent, false)
+            val e = shown[position]
+            view.findViewById<ImageView>(R.id.icon).setImageDrawable(e.icon)
+            view.findViewById<TextView>(R.id.label).text = e.label
+            val tags = buildList {
+                if (e.isGame) add(getString(R.string.tag_game))
+                if (!e.isMainProfile) add(getString(R.string.other_profile))
+                add(e.component.packageName)
+            }
+            view.findViewById<TextView>(R.id.sub).text = tags.joinToString(" · ")
+            val order = selected.indexOf(e.key)
+            val badge = view.findViewById<TextView>(R.id.order)
+            if (order >= 0) {
+                badge.visibility = View.VISIBLE
+                badge.text = (order + 1).toString()
+                view.setBackgroundResource(R.drawable.selected_bg)
+            } else {
+                badge.visibility = View.INVISIBLE
+                view.background = null
+            }
+            return view
+        }
+    }
+}

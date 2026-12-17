@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">멀티 게임 런처</string>
+    <string name="help">도움말</string>
+    <string name="search_hint">앱 검색 (예: roblox)</string>
+    <string name="games_only">게임만</string>
+    <string name="mode">방식</string>
+    <string name="arrangement">배치</string>
+    <string name="delay_label">실행 간격 %.1f초</string>
+    <string name="clear">선택 해제</string>
+    <string name="restore">지난 구성</string>
+    <string name="launch_n">%d개 동시 실행</string>
+    <string name="nothing_selected">실행할 앱을 탭해서 고르세요 (탭한 순서대로 배치됩니다)</string>
+    <string name="max_reached">최대 %d개까지 고를 수 있어요</string>
+    <string name="no_saved">저장된 구성이 없어요</string>
+    <string name="tag_game">게임</string>
+    <string name="other_profile">복제/업무 프로필</string>
+    <string name="split_limit">분할 화면은 보통 앱 2~3개까지만 지원해요. 많이 띄우려면 \'자유 창\' 방식을 쓰세요.</string>
+    <string name="launch_failed">%1$s 실행 실패: %2$s</string>
+    <string name="open_dev_options">개발자 옵션</string>
+    <string name="app_info">앱 정보</string>
+    <string name="help_title">사용 방법</string>
+    <string name="help_body">1) 목록에서 함께 띄울 게임을 탭한 순서대로 고르고 [동시 실행]을 누르세요.\n\n2) 방식\n• 자유 창: 각 게임을 팝업 창으로 열고 화면을 격자로 나눠 배치합니다. (최대 6개)\n• 분할 화면: 안드로이드/삼성 분할 화면으로 나란히 엽니다. (보통 2~3개)\n\n3) 창이 전체 화면으로만 열린다면\n설정 → 휴대전화(태블릿) 정보 → 소프트웨어 정보 → 빌드번호 7번 탭 → 개발자 옵션에서\n• \'액티비티 크기가 조정 가능하도록 설정\' 켜기\n• \'자유 형식 창 사용\' 켜기\n그리고 태블릿을 재부팅하세요.\n삼성: 설정 → 유용한 기능 → 실험실 → \'모든 앱에서 멀티윈도우 사용\'도 켜 두세요.\n\n4) 로블록스 2개를 동시에 띄우려면\n안드로이드는 같은 앱을 한 번만 실행할 수 있어서, 로블록스 사본이 하나 더 필요해요.\n• 업무 프로필(예: Shelter 같은 앱)에 로블록스를 복제해 설치하면 이 목록에 \'복제/업무 프로필\' 표시로 한 번 더 나옵니다. 둘 다 고르면 됩니다.\n• 각 사본에서 다른 계정으로 로그인하세요.\n\n5) 팁\n• 게임마다 그래픽 품질을 낮추면 여러 개를 돌려도 덜 끊깁니다.\n• 게임이 늦게 뜨면 실행 간격을 늘려 보세요.</string>
+
+    <string-array name="launch_modes">
+        <item>자유 창 (격자 배치)</item>
+        <item>분할 화면</item>
+    </string-array>
+    <string-array name="arrangements">
+        <item>자동 (격자)</item>
+        <item>가로로 나란히</item>
+        <item>세로로 쌓기</item>
+    </string-array>
+</resources>
