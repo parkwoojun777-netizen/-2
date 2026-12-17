@@ -32,7 +32,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag || true
+          sleep 5
           gh release create apk-latest MultiGameLauncher.apk \
             --target "${{ github.sha }}" --prerelease \
             --title "MultiGameLauncher APK (latest build)" \
             --notes "Built from ${{ github.ref_name }} @ ${{ github.sha }}"
+          # gh can leave the release as a draft; make sure it is published.
+          id=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | select(.tag_name=="apk-latest") | .id' | head -1)
+          gh api -X PATCH "repos/${{ github.repository }}/releases/$id" -F draft=false > /dev/null
