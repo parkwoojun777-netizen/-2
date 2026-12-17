@@ -21,6 +21,13 @@
             android:textStyle="bold" />
 
         <Button
+            android:id="@+id/clone_button"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/clone_button" />
+
+        <Button
             android:id="@+id/help_button"
             style="?android:attr/borderlessButtonStyle"
             android:layout_width="wrap_content"

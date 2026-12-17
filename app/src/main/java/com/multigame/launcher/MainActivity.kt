@@ -33,6 +33,8 @@ import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import com.multigame.launcher.profile.CloneProfile
+import com.multigame.launcher.profile.ProfileSetup
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -129,8 +131,81 @@ class MainActivity : Activity() {
             }
         }
         findViewById<Button>(R.id.help_button).setOnClickListener { showHelp() }
+        findViewById<Button>(R.id.clone_button).setOnClickListener { onCloneClicked(null) }
+        listView.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
+            onCloneClicked(shown[pos]); true
+        }
+    }
 
+    override fun onResume() {
+        super.onResume()
+        // Picks up games cloned into the profile while we were away.
         loadApps()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CloneProfile.REQUEST_PROVISION) {
+            toast(getString(if (resultCode == RESULT_OK) R.string.profile_ready else R.string.profile_cancelled))
+            mainHandler.postDelayed({ loadApps() }, 2000)
+        }
+    }
+
+    // ---------------------------------------------------------------- cloning
+
+    /** Games to clone: the long-pressed one, else the selected main-profile games, else Roblox. */
+    private fun cloneTargets(pressed: AppEntry?): Array<String> {
+        if (pressed != null) return arrayOf(pressed.component.packageName)
+        val byKey = allApps.associateBy { it.key }
+        val picked = selected.mapNotNull { byKey[it] }.filter { it.isMainProfile }.map { it.component.packageName }.distinct()
+        if (picked.isNotEmpty()) return picked.toTypedArray()
+        return if (allApps.any { it.component.packageName == ProfileSetup.ROBLOX_PACKAGE }) arrayOf(ProfileSetup.ROBLOX_PACKAGE) else emptyArray()
+    }
+
+    private fun onCloneClicked(pressed: AppEntry?) {
+        if (pressed != null && !pressed.isMainProfile) {
+            toast(getString(R.string.already_clone)); return
+        }
+        val targets = cloneTargets(pressed)
+        if (targets.isEmpty()) {
+            toast(getString(R.string.pick_game_to_clone)); return
+        }
+        val names = targets.joinToString { pkg -> allApps.firstOrNull { it.component.packageName == pkg }?.label ?: pkg }
+
+        when {
+            CloneProfile.ours(this) != null -> AlertDialog.Builder(this)
+                .setTitle(R.string.clone_title)
+                .setMessage(getString(R.string.clone_confirm, names))
+                .setPositiveButton(R.string.clone_go) { _, _ -> CloneProfile.cloneInto(this, targets) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+
+            CloneProfile.someoneElses(this) != null -> AlertDialog.Builder(this)
+                .setTitle(R.string.clone_title)
+                .setMessage(R.string.other_profile_exists)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+
+            !CloneProfile.canCreate(this) -> AlertDialog.Builder(this)
+                .setTitle(R.string.clone_title)
+                .setMessage(R.string.cannot_create_profile)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+
+            else -> AlertDialog.Builder(this)
+                .setTitle(R.string.clone_title)
+                .setMessage(getString(R.string.create_profile_confirm, names))
+                .setPositiveButton(R.string.create_profile_go) { _, _ ->
+                    try {
+                        CloneProfile.create(this, targets)
+                    } catch (t: Throwable) {
+                        toast(getString(R.string.cannot_create_profile))
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 
     override fun onDestroy() {
@@ -170,7 +245,7 @@ class MainActivity : Activity() {
         for (user in launcherApps.profiles) {
             val serial = userManager.getSerialNumberForUser(user)
             for (info in launcherApps.getActivityList(null, user)) {
-                if (info.componentName.packageName == packageName && user == me) continue
+                if (info.componentName.packageName == packageName) continue
                 val appInfo = info.applicationInfo
                 @Suppress("DEPRECATION")
                 val isGame = appInfo.category == ApplicationInfo.CATEGORY_GAME ||
@@ -246,6 +321,9 @@ class MainActivity : Activity() {
         if (mode == LaunchMode.SPLIT && entries.size > 2) {
             toast(getString(R.string.split_limit))
         }
+
+        // A paused work profile can't start apps: switch it back on first.
+        entries.filter { !it.isMainProfile }.map { it.user }.distinct().forEach { CloneProfile.wake(this, it) }
 
         val (w, h) = screenSize()
         val tiles = LayoutCalculator.tiles(entries.size, w, h, arrangement, gap = dp(6), topInset = statusBarHeight())
