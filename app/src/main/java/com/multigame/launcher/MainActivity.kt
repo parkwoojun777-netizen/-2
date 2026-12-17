@@ -6,6 +6,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
+import android.content.res.Configuration
+import android.content.res.ColorStateList
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
+import android.graphics.Typeface
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
@@ -21,7 +28,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.BaseAdapter
 import android.widget.Button
 import android.widget.CheckBox
@@ -30,7 +36,7 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.SeekBar
-import android.widget.Spinner
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import com.multigame.launcher.profile.CloneProfile
@@ -63,8 +69,9 @@ class MainActivity : Activity() {
     private lateinit var search: EditText
     private lateinit var gamesOnly: CheckBox
     private lateinit var summary: TextView
-    private lateinit var modeSpinner: Spinner
-    private lateinit var arrangeSpinner: Spinner
+    private lateinit var modeGroup: RadioGroup
+    private lateinit var arrangeGroup: RadioGroup
+    private lateinit var preview: LayoutPreviewView
     private lateinit var delaySeek: SeekBar
     private lateinit var delayLabel: TextView
     private lateinit var launchButton: Button
@@ -80,8 +87,9 @@ class MainActivity : Activity() {
         search = findViewById(R.id.search)
         gamesOnly = findViewById(R.id.games_only)
         summary = findViewById(R.id.summary)
-        modeSpinner = findViewById(R.id.mode_spinner)
-        arrangeSpinner = findViewById(R.id.arrange_spinner)
+        modeGroup = findViewById(R.id.mode_group)
+        arrangeGroup = findViewById(R.id.arrange_group)
+        preview = findViewById(R.id.preview)
         delaySeek = findViewById(R.id.delay_seek)
         delayLabel = findViewById(R.id.delay_label)
         launchButton = findViewById(R.id.launch_button)
@@ -93,10 +101,10 @@ class MainActivity : Activity() {
             toggle(shown[pos])
         }
 
-        modeSpinner.adapter = simpleAdapter(R.array.launch_modes)
-        modeSpinner.setSelection(prefs.getInt(KEY_MODE, 0))
-        arrangeSpinner.adapter = simpleAdapter(R.array.arrangements)
-        arrangeSpinner.setSelection(prefs.getInt(KEY_ARRANGE, 0))
+        modeGroup.check(if (prefs.getInt(KEY_MODE, 0) == 1) R.id.mode_split else R.id.mode_freeform)
+        arrangeGroup.check(ARRANGE_IDS.getOrElse(prefs.getInt(KEY_ARRANGE, 0)) { R.id.arrange_auto })
+        modeGroup.setOnCheckedChangeListener { _, _ -> refreshPreview() }
+        arrangeGroup.setOnCheckedChangeListener { _, _ -> refreshPreview() }
 
         delaySeek.max = 10 // 0.5s steps: 0s .. 5s
         delaySeek.progress = prefs.getInt(KEY_DELAY, 1500) / 500
@@ -213,10 +221,16 @@ class MainActivity : Activity() {
         io.shutdownNow()
     }
 
-    private fun simpleAdapter(arrayRes: Int) =
-        ArrayAdapter(this, android.R.layout.simple_spinner_item, resources.getStringArray(arrayRes)).also {
-            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        }
+    private val ARRANGE_IDS = listOf(R.id.arrange_auto, R.id.arrange_cols, R.id.arrange_rows)
+
+    private fun modeIndex() = if (modeGroup.checkedRadioButtonId == R.id.mode_split) 1 else 0
+
+    private fun arrangeIndex() = ARRANGE_IDS.indexOf(arrangeGroup.checkedRadioButtonId).coerceAtLeast(0)
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        refreshPreview() // screen rotated: preview follows the new aspect ratio
+    }
 
     private fun updateDelayLabel() {
         delayLabel.text = getString(R.string.delay_label, delaySeek.progress * 0.5)
@@ -289,11 +303,48 @@ class MainActivity : Activity() {
 
     private fun refreshSelection() {
         val byKey = allApps.associateBy { it.key }
-        val names = selected.mapNotNull { byKey[it] }.mapIndexed { i, e -> "${i + 1}. ${displayName(e)}" }
-        summary.text = if (names.isEmpty()) getString(R.string.nothing_selected) else names.joinToString("   ")
-        launchButton.isEnabled = names.isNotEmpty()
-        launchButton.text = getString(R.string.launch_n, names.size)
+        val picked = selected.mapNotNull { byKey[it] }
+        if (picked.isEmpty()) {
+            summary.text = getString(R.string.nothing_selected)
+        } else {
+            val sb = SpannableStringBuilder()
+            picked.forEachIndexed { i, e ->
+                if (i > 0) sb.append('\n')
+                val start = sb.length
+                sb.append("● ${i + 1}  ")
+                sb.setSpan(ForegroundColorSpan(slotColor(i)), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                sb.setSpan(StyleSpan(Typeface.BOLD), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                sb.append(displayName(e))
+            }
+            summary.text = sb
+        }
+        launchButton.isEnabled = picked.isNotEmpty()
+        launchButton.text = getString(R.string.launch_n, picked.size)
         adapter.notifyDataSetChanged()
+        refreshPreview()
+    }
+
+    private fun slotColor(i: Int) = LayoutPreviewView.SLOT_COLORS[i % LayoutPreviewView.SLOT_COLORS.size]
+
+    private fun refreshPreview() {
+        if (!::preview.isInitialized) return
+        val byKey = allApps.associateBy { it.key }
+        val slots = selected.mapNotNull { byKey[it] }.map { LayoutPreviewView.Slot(
+                it.label,
+                // Own copy: the list's ImageView sets bounds on the shared drawable.
+                it.icon?.constantState?.newDrawable(resources)?.mutate() ?: it.icon,
+                !it.isMainProfile,
+            ) }
+        val (w, h) = screenSize()
+        // Split screen is decided by the system; show it as plain side-by-side.
+        val arrangement = if (modeIndex() == 1) {
+            if (w >= h) Arrangement.COLUMNS else Arrangement.ROWS
+        } else {
+            Arrangement.entries[arrangeIndex()]
+        }
+        preview.update(slots, w, h, arrangement, getString(R.string.preview_empty))
+        arrangeGroup.alpha = if (modeIndex() == 1) 0.4f else 1f
+        for (i in 0 until arrangeGroup.childCount) arrangeGroup.getChildAt(i).isEnabled = modeIndex() == 0
     }
 
     private fun displayName(e: AppEntry) =
@@ -306,14 +357,14 @@ class MainActivity : Activity() {
         val entries = selected.mapNotNull { byKey[it] }
         if (entries.isEmpty()) return
 
-        val mode = if (modeSpinner.selectedItemPosition == 1) LaunchMode.SPLIT else LaunchMode.FREEFORM
-        val arrangement = Arrangement.entries[arrangeSpinner.selectedItemPosition]
+        val mode = if (modeIndex() == 1) LaunchMode.SPLIT else LaunchMode.FREEFORM
+        val arrangement = Arrangement.entries[arrangeIndex()]
         val delayMs = delaySeek.progress * 500L
 
         getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_LAST, selected.joinToString("\n"))
-            .putInt(KEY_MODE, modeSpinner.selectedItemPosition)
-            .putInt(KEY_ARRANGE, arrangeSpinner.selectedItemPosition)
+            .putInt(KEY_MODE, modeIndex())
+            .putInt(KEY_ARRANGE, arrangeIndex())
             .putInt(KEY_DELAY, delayMs.toInt())
             .putBoolean(KEY_GAMES_ONLY, gamesOnly.isChecked)
             .apply()
@@ -391,21 +442,19 @@ class MainActivity : Activity() {
             val e = shown[position]
             view.findViewById<ImageView>(R.id.icon).setImageDrawable(e.icon)
             view.findViewById<TextView>(R.id.label).text = e.label
-            val tags = buildList {
-                if (e.isGame) add(getString(R.string.tag_game))
-                if (!e.isMainProfile) add(getString(R.string.other_profile))
-                add(e.component.packageName)
-            }
-            view.findViewById<TextView>(R.id.sub).text = tags.joinToString(" · ")
+            view.findViewById<View>(R.id.tag_game).visibility = if (e.isGame) View.VISIBLE else View.GONE
+            view.findViewById<View>(R.id.tag_clone).visibility = if (e.isMainProfile) View.GONE else View.VISIBLE
+            view.findViewById<TextView>(R.id.sub).text = e.component.packageName
             val order = selected.indexOf(e.key)
             val badge = view.findViewById<TextView>(R.id.order)
             if (order >= 0) {
                 badge.visibility = View.VISIBLE
                 badge.text = (order + 1).toString()
+                badge.backgroundTintList = ColorStateList.valueOf(slotColor(order))
                 view.setBackgroundResource(R.drawable.selected_bg)
             } else {
                 badge.visibility = View.INVISIBLE
-                view.background = null
+                view.setBackgroundResource(R.drawable.item_bg)
             }
             return view
         }
