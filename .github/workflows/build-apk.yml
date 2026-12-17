@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,3 +27,12 @@ jobs:
         with:
           name: MultiGameLauncher-apk
           path: MultiGameLauncher.apk
+      - name: Publish APK to the "apk-latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest MultiGameLauncher.apk \
+            --target "${{ github.sha }}" --prerelease \
+            --title "MultiGameLauncher APK (latest build)" \
+            --notes "Built from ${{ github.ref_name }} @ ${{ github.sha }}"
