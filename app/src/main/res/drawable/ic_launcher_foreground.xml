@@ -2,9 +2,13 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- 2x2 window grid -->
-    <path android:fillColor="#FFFFFF" android:pathData="M32,32h20v20h-20z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M56,32h20v20h-20z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M32,56h20v20h-20z" />
-    <path android:fillColor="#9CC0FF" android:pathData="M56,56h20v20h-20z" />
+    <!-- back window -->
+    <path android:fillColor="#59FFFFFF"
+        android:pathData="M35,30h32a5,5 0 0,1 5,5v22a5,5 0 0,1 -5,5h-32a5,5 0 0,1 -5,-5v-22a5,5 0 0,1 5,-5z" />
+    <!-- front window -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M45,44h28a5,5 0 0,1 5,5v20a5,5 0 0,1 -5,5h-28a5,5 0 0,1 -5,-5v-20a5,5 0 0,1 5,-5z" />
+    <!-- play button -->
+    <path android:fillColor="#6D4BFF"
+        android:pathData="M54.5,51.5L66,59L54.5,66.5z" />
 </vector>

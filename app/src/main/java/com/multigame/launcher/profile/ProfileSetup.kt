@@ -22,8 +22,8 @@ import com.multigame.launcher.MainActivity
  */
 object ProfileSetup {
 
-    const val ACTION_CLONE = "com.multigame.launcher.action.CLONE"
-    const val EXTRA_PACKAGES = "com.multigame.launcher.extra.PACKAGES"
+    const val ACTION_CLONE = "com.multirun.app.action.CLONE"
+    const val EXTRA_PACKAGES = "com.multirun.app.extra.PACKAGES"
     const val ROBLOX_PACKAGE = "com.roblox.client"
 
     private const val PREFS = "profile_setup"

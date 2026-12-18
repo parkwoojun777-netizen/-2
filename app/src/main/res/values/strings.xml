@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">멀티 게임 런처</string>
+    <string name="app_name">멀티런</string>
     <string name="help">?</string>
     <string name="search_hint">앱 검색 (예: roblox)</string>
     <string name="games_only">게임만</string>
@@ -23,7 +23,7 @@
     <string name="help_body">1) 목록에서 함께 띄울 게임을 탭한 순서대로 고르고 [동시 실행]을 누르세요.\n\n2) 로블록스 2개 동시 실행\n• 위쪽 [게임 복제]를 누르면 \'업무 프로필\'이라는 별도 공간을 만들고 로블록스를 그곳에 한 번 더 설치합니다. (원본 로블록스 그대로, 업데이트도 자동)\n• 목록에 \'로블록스 (복제본)\'이 생기면 원본과 복제본을 둘 다 골라 실행하세요.\n• 복제본은 데이터가 따로라서 다른 계정으로 로그인하면 됩니다.\n• 다른 게임은 목록에서 길게 눌러 복제할 수 있어요.\n\n3) 로블록스 3개째\n안드로이드는 업무 프로필을 1개만 허용해서, 이 앱으로는 최대 2개입니다. 삼성 태블릿이라면 \'보안 폴더\'에 로블록스를 하나 더 설치한 뒤, 보안 폴더에서 로블록스를 팝업 화면으로 열면 3개까지 띄울 수 있어요.\n\n4) 방식\n• 자유 창: 각 게임을 팝업 창으로 열고 화면을 격자로 나눠 배치합니다. (최대 6개)\n• 분할 화면: 안드로이드/삼성 분할 화면으로 나란히 엽니다. (보통 2~3개)\n\n5) 창이 전체 화면으로만 열린다면\n개발자 옵션(빌드번호 7번 탭)에서 \'액티비티 크기가 조정 가능하도록 설정\'과 \'자유 형식 창 사용\'을 켜고 재부팅하세요. 삼성: 설정 → 유용한 기능 → 실험실 → \'모든 앱에서 멀티윈도우 사용\'.\n\n6) 복제 공간 지우기\n설정 → 계정 및 백업 → 계정 관리(또는 \'업무 프로필\') → 업무 프로필 삭제.\n\n7) 팁: 로블록스 그래픽 품질을 낮추면 여러 개를 돌려도 덜 끊깁니다.</string>
 
     <string name="clone_button">＋ 게임 복제</string>
-    <string name="title_big">MULTI GAME</string>
+    <string name="title_big">MULTIRUN</string>
     <string name="subtitle">게임을 탭한 순서대로 화면에 배치돼요 · 길게 누르면 복제</string>
     <string name="preview">배치 미리보기</string>
     <string name="preview_empty">게임을 골라 주세요</string>

@@ -81,7 +81,7 @@
             android:exported="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="com.multigame.launcher.action.CLONE" />
+                <action android:name="com.multirun.app.action.CLONE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

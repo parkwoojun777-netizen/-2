@@ -8,18 +8,19 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.multigame.launcher"
+        applicationId = "com.multirun.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "2.0"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so the APK installs directly (sideload).
-            signingConfig = signingConfigs.getByName("debug")
+            // Left unsigned here: CI runners make a new debug key every run, and
+            // an APK signed with a different key can't update an installed copy.
+            // The release APK in dist/ is signed with one fixed private key.
         }
     }
 
