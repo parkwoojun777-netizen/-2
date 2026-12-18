@@ -24,6 +24,8 @@
   form { display: flex; gap: 8px; width: 100%; max-width: 440px; }
   input { flex: 1; min-width: 0; padding: 14px; border-radius: 12px; border: 1px solid #2E3242;
     background: #171922; color: #F2F3F8; font-size: 15px; }
+  .label { width: 100%; max-width: 440px; margin-top: 6px; color: #8E93A8; font-size: 12px;
+    font-weight: 700; letter-spacing: .06em; }
   button { padding: 0 18px; border: none; border-radius: 12px; background: var(--c);
     color: #fff; font-size: 15px; font-weight: 700; }
 </style>
@@ -32,12 +34,14 @@
 <div class="wrap">
   <div class="badge" id="badge">1</div>
   <h1 id="title">칸 1</h1>
-  <p>이 칸에서 쓸 클라우드 게임 서비스를 고르세요.<br>로그인은 이 칸에만 따로 저장돼요.</p>
+  <p>이 칸에서 로블록스를 어떻게 열지 고르세요.<br>로그인은 이 칸에만 따로 저장돼요.</p>
 
-  <a class="btn primary" href="https://now.gg/apps/roblox-corporation/5349/roblox.html">
+  <a class="btn primary" href="https://www.roblox.com/login">
+    로블록스 웹 플레이 (공식 베타)<small>로그인 → 게임 페이지의 '브라우저에서 플레이' 버튼</small></a>
+
+  <div class="label">클라우드 게임 서비스</div>
+  <a class="btn" href="https://now.gg/apps/roblox-corporation/5349/roblox.html">
     now.gg에서 로블록스<small>홈으로 넘어가면 now.gg 검색창에 Roblox를 입력하세요</small></a>
-  <a class="btn" href="https://now.gg/">
-    now.gg 홈<small>클라우드에서 안드로이드 게임을 실행하는 서비스</small></a>
   <a class="btn" href="https://easyfun.gg/">
     easyfun.gg<small>다른 클라우드 게임 서비스</small></a>
 
@@ -47,8 +51,8 @@
     <button type="submit">열기</button>
   </form>
 
-  <p>칸 위쪽 가운데의 번호 버튼을 누르면 이 칸의 메뉴가 열려요.<br>
-     소리는 ♪ 표시가 있는 칸에서만 나요.</p>
+  <p>'브라우저에서 플레이' 버튼이 없으면 아직 그 계정에 베타가 안 온 거예요.<br>
+     칸 위쪽 가운데의 번호 버튼을 누르면 이 칸의 메뉴가 열려요. 소리는 ♪ 칸에서만 나요.</p>
 </div>
 <script>
   var colors = ['#7C5CFF', '#22D3EE', '#F472B6', '#FACC15', '#34D399', '#FB923C'];

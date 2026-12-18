@@ -38,3 +38,27 @@ class CloudUrlsTest {
         assertEquals("file:///android_asset/start.html#3", CloudUrls.startPage(3))
     }
 }
+
+class UserAgentsTest {
+    private val webView =
+        "Mozilla/5.0 (Linux; Android 16; SM-X810 Build/BP2A.250605.031; wv) AppleWebKit/537.36 " +
+            "(KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.34 Safari/537.36"
+
+    @Test fun chromeDropsWebViewMarkers() {
+        assertEquals(
+            "Mozilla/5.0 (Linux; Android 16; SM-X810 Build/BP2A.250605.031) AppleWebKit/537.36 " +
+                "(KHTML, like Gecko) Chrome/143.0.7499.34 Safari/537.36",
+            com.multigame.launcher.cloud.UserAgents.chrome(webView),
+        )
+    }
+
+    @Test fun desktopKeepsChromeMajorVersion() {
+        val ua = com.multigame.launcher.cloud.UserAgents.desktop(webView)
+        assertTrue(ua.contains("Chrome/143.0.0.0"))
+        assertTrue(ua.contains("X11; Linux x86_64"))
+    }
+
+    @Test fun webViewModeUsesDefault() {
+        assertNull(com.multigame.launcher.cloud.UserAgents.forMode(com.multigame.launcher.cloud.UserAgents.MODE_WEBVIEW, webView))
+    }
+}

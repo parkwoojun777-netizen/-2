@@ -131,7 +131,7 @@ class CloudSplitActivity : Activity() {
             getString(if (maximized == i) R.string.pane_restore else R.string.pane_maximize),
             getString(R.string.pane_address),
             getString(R.string.pane_start),
-            getString(if (p.desktopMode) R.string.pane_desktop_off else R.string.pane_desktop_on),
+            getString(R.string.pane_browser_mode, browserModeNames()[p.browserMode]),
             getString(R.string.pane_logout),
             getString(R.string.pane_all_menu),
         )
@@ -148,7 +148,7 @@ class CloudSplitActivity : Activity() {
                     }
                     4 -> askAddress(p)
                     5 -> p.goStart()
-                    6 -> p.setDesktop(!p.desktopMode)
+                    6 -> chooseBrowserMode(p)
                     7 -> confirmLogout(p)
                     8 -> showGlobalMenu()
                 }
@@ -207,6 +207,33 @@ class CloudSplitActivity : Activity() {
                 layoutPanes()
             }
             .show()
+    }
+
+    private fun browserModeNames() = arrayOf(
+        getString(R.string.browser_mode_webview),
+        getString(R.string.browser_mode_chrome),
+        getString(R.string.browser_mode_desktop),
+    )
+
+    private fun chooseBrowserMode(p: Pane) {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.pane_title, p.index + 1))
+            .setSingleChoiceItems(browserModeNames(), p.browserMode) { d, which ->
+                d.dismiss()
+                p.setBrowserMode(which)
+            }
+            .show()
+    }
+
+    private var lastAppLinkNotice = 0L
+
+    /** A page tried to open an app (e.g. the Roblox app via roblox: or intent:). */
+    fun onAppLinkBlocked() {
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastAppLinkNotice > 4000) {
+            lastAppLinkNotice = now
+            toast(getString(R.string.app_link_blocked))
+        }
     }
 
     private fun askAddress(p: Pane) {

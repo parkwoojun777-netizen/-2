@@ -74,7 +74,11 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
             updateHandle()
         }
 
-    var desktopMode: Boolean = prefs.getBoolean("desktop_$index", false)
+    /** UserAgents.MODE_*: Chrome-compatible by default; v3.0's desktop switch carries over. */
+    var browserMode: Int = prefs.getInt(
+        "ua_mode_$index",
+        if (prefs.getBoolean("desktop_$index", false)) UserAgents.MODE_DESKTOP else UserAgents.MODE_CHROME,
+    )
         private set
 
     val hasCustomView get() = customView != null
@@ -147,7 +151,7 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
             displayZoomControls = false
             javaScriptCanOpenWindowsAutomatically = true
             setSupportMultipleWindows(false) // window.open / target=_blank stay in this cell
-            if (desktopMode) userAgentString = desktopUserAgent()
+            userAgentString = UserAgents.forMode(browserMode, defaultUserAgent())
         }
         CookieManager.getInstance().setAcceptThirdPartyCookies(w, true)
         w.setBackgroundColor(Color.BLACK)
@@ -203,7 +207,9 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             // Keep web pages in the cell; ignore app links (intent:, market:, roblox: ...).
             val scheme = request.url.scheme?.lowercase() ?: return true
-            return scheme != "http" && scheme != "https" && scheme != "file" && scheme != "about"
+            val blocked = scheme != "http" && scheme != "https" && scheme != "file" && scheme != "about"
+            if (blocked) activity.onAppLinkBlocked()
+            return blocked
         }
 
         override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
@@ -301,11 +307,11 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
 
     fun currentUrl(): String = if (webAlive && CloudUrls.isWebPage(web.url)) web.url.orEmpty() else ""
 
-    fun setDesktop(on: Boolean) {
-        desktopMode = on
-        prefs.edit().putBoolean("desktop_$index", on).apply()
+    fun setBrowserMode(mode: Int) {
+        browserMode = mode
+        prefs.edit().putInt("ua_mode_$index", mode).remove("desktop_$index").apply()
         if (!webAlive) return
-        web.settings.userAgentString = if (on) desktopUserAgent() else null
+        web.settings.userAgentString = UserAgents.forMode(mode, defaultUserAgent())
         web.reload()
     }
 
@@ -359,11 +365,8 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
         errorView.visibility = View.GONE
     }
 
-    private fun desktopUserAgent(): String {
-        val default = runCatching { WebSettings.getDefaultUserAgent(activity) }.getOrDefault("")
-        val major = Regex("Chrome/(\\d+)").find(default)?.groupValues?.get(1) ?: "131"
-        return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$major.0.0.0 Safari/537.36"
-    }
+    private fun defaultUserAgent(): String =
+        runCatching { WebSettings.getDefaultUserAgent(activity) }.getOrDefault("")
 
     private fun dp(v: Int) = (v * activity.resources.displayMetrics.density).toInt()
 }
