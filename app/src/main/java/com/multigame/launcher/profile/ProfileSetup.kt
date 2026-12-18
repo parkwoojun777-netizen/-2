@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.PersistableBundle
+import android.os.UserManager
 import com.multigame.launcher.MainActivity
 
 /**
@@ -24,9 +25,9 @@ object ProfileSetup {
 
     const val ACTION_CLONE = "com.multirun.app.action.CLONE"
     const val EXTRA_PACKAGES = "com.multirun.app.extra.PACKAGES"
+    /** Bundle: package name -> String[] of APK file paths (base + splits) in the main user. */
+    const val EXTRA_APK_PATHS = "com.multirun.app.extra.APK_PATHS"
     const val ROBLOX_PACKAGE = "com.roblox.client"
-
-    private const val PREFS = "profile_setup"
 
     fun admin(context: Context) = ComponentName(context, AdminReceiver::class.java)
 
@@ -40,39 +41,40 @@ object ProfileSetup {
         return extras?.getStringArray(EXTRA_PACKAGES) ?: arrayOf(ROBLOX_PACKAGE)
     }
 
-    /** Finishes profile setup. Safe to call more than once. */
+    /** Finishes profile setup. Every step is idempotent and runs on its own, so a
+     *  failure in one (seen on some Samsung builds) doesn't skip the rest. */
     fun finishSetup(context: Context, packages: Array<String>) {
         if (!isProfileOwner(context)) return
         val dpm = context.getSystemService(DevicePolicyManager::class.java)
         val admin = admin(context)
         val pm = context.packageManager
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-        if (!prefs.getBoolean("done", false)) {
-            try { dpm.setProfileName(admin, "멀티게임 복제") } catch (_: Throwable) {}
-
-            // Let the main profile ask this profile to clone more games later.
+        runCatching { dpm.setProfileName(admin, "멀티런 복제") }
+        // Let the main profile ask this profile to clone games.
+        runCatching {
             pm.setComponentEnabledSetting(
                 ComponentName(context, CloneActivity::class.java),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP,
             )
-            dpm.addCrossProfileIntentFilter(
-                admin,
-                IntentFilter(ACTION_CLONE),
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED,
-            )
-            // No second launcher icon for this app inside the profile.
+        }
+        runCatching {
+            dpm.clearCrossProfileIntentFilters(admin)
+            dpm.addCrossProfileIntentFilter(admin, IntentFilter(ACTION_CLONE), DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED)
+        }
+        // Installing the copied APKs may need the user's OK; make sure it's allowed here.
+        runCatching { dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES) }
+        runCatching { dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_APPS) }
+        runCatching { clonePackages(context, packages) }
+        runCatching { dpm.setProfileEnabled(admin) }
+        // No second launcher icon for this app inside the profile.
+        runCatching {
             pm.setComponentEnabledSetting(
                 ComponentName(context, MainActivity::class.java),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP,
             )
-            prefs.edit().putBoolean("done", true).apply()
         }
-
-        clonePackages(context, packages)
-        dpm.setProfileEnabled(admin)
     }
 
     /** Shares already-installed apps from the main user into this profile. Returns the ones that failed. */
@@ -82,7 +84,7 @@ object ProfileSetup {
         val admin = admin(context)
         val failed = ArrayList<String>()
         for (pkg in packages) {
-            val ok = try {
+            val ok = isInstalledHere(context, pkg) || try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                     dpm.installExistingPackage(admin, pkg).also {
                         if (it) dpm.setApplicationHidden(admin, pkg, false)
@@ -97,6 +99,12 @@ object ProfileSetup {
             if (!ok) failed += pkg
         }
         return failed
+    }
+
+    fun isInstalledHere(context: Context, pkg: String): Boolean = try {
+        context.packageManager.getApplicationInfo(pkg, 0).enabled
+    } catch (_: Throwable) {
+        false
     }
 }
 

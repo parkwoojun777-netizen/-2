@@ -54,4 +54,10 @@
     <string name="copy_diag">진단 정보 복사</string>
     <string name="diag_copied">진단 정보를 복사했어요. 채팅에 붙여 넣어 주세요.</string>
     <string name="try_anyway">그래도 시도</string>
+    <string name="cloning">복제하는 중…</string>
+    <string name="cloning_install">%s 설치 중…</string>
+    <string name="cloning_confirm">안드로이드 설치 확인 창에서 \'설치\'를 눌러 주세요</string>
+    <string name="clone_err_no_files">설치 파일을 찾지 못함</string>
+    <string name="setup_resuming">복제 공간 설정을 마무리하는 중이에요. 몇 초 뒤 [게임 복제]를 다시 눌러 주세요.</string>
+    <string name="profile_setup_done">복제 공간 설정을 마쳤어요</string>
 </resources>

@@ -88,9 +88,40 @@ object CloneProfile {
     }
 
     /** Asks our profile to clone [packages]; the profile shows a toast with the result. */
-    fun cloneInto(activity: Activity, packages: Array<String>) {
-        ours(activity)?.let { wake(activity, it) }
-        activity.startActivity(Intent(ProfileSetup.ACTION_CLONE).putExtra(ProfileSetup.EXTRA_PACKAGES, packages))
+    /**
+     * Asks our profile to clone [packages]. Also sends where the APK files are, so
+     * the profile can install from them when sharing the installed app is refused.
+     * Returns false if the profile isn't reachable yet (setup was interrupted); in
+     * that case the profile's copy of this app is started to finish setup.
+     */
+    fun cloneInto(activity: Activity, packages: Array<String>): Boolean {
+        val profile = ours(activity)
+        profile?.let { wake(activity, it) }
+        val paths = android.os.Bundle()
+        for (pkg in packages) {
+            try {
+                val ai = activity.packageManager.getApplicationInfo(pkg, 0)
+                paths.putStringArray(pkg, arrayOf(ai.sourceDir) + (ai.splitSourceDirs ?: emptyArray()))
+            } catch (_: Throwable) {
+            }
+        }
+        val intent = Intent(ProfileSetup.ACTION_CLONE)
+            .putExtra(ProfileSetup.EXTRA_PACKAGES, packages)
+            .putExtra(ProfileSetup.EXTRA_APK_PATHS, paths)
+        if (activity.packageManager.queryIntentActivities(intent, 0).isNotEmpty()) {
+            activity.startActivity(intent)
+            return true
+        }
+        // Setup in the profile never finished: run it by opening our app there.
+        if (profile != null) {
+            runCatching {
+                activity.getSystemService(LauncherApps::class.java).startMainActivity(
+                    android.content.ComponentName(activity, com.multigame.launcher.MainActivity::class.java),
+                    profile, null, null,
+                )
+            }
+        }
+        return false
     }
 
     /** Turns a paused work profile back on so its games can start. */

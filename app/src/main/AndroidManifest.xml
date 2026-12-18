@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Clone profile: installs the same game APK there when sharing it is refused. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <!-- Needed on Android 11+ to see which launchable apps (games) are installed. -->
     <queries>
         <intent>
@@ -78,8 +81,10 @@
         <activity
             android:name=".profile.CloneActivity"
             android:enabled="false"
+            android:excludeFromRecents="true"
             android:exported="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            android:launchMode="singleTop"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
             <intent-filter>
                 <action android:name="com.multirun.app.action.CLONE" />
                 <category android:name="android.intent.category.DEFAULT" />

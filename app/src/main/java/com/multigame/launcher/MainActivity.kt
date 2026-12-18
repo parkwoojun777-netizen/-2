@@ -80,6 +80,13 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Started inside the clone profile (to finish an interrupted setup): do that and leave.
+        if (ProfileSetup.isProfileOwner(this)) {
+            ProfileSetup.finishSetup(this, arrayOf(ProfileSetup.ROBLOX_PACKAGE))
+            Toast.makeText(this, R.string.profile_setup_done, Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
         setContentView(R.layout.activity_main)
 
         listView = findViewById(R.id.app_list)
@@ -155,8 +162,12 @@ class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CloneProfile.REQUEST_PROVISION) {
-            if (resultCode == RESULT_OK) {
+            // Some Samsung builds report "cancelled" even though the profile was made.
+            if (resultCode == RESULT_OK || CloneProfile.ours(this) != null) {
                 toast(getString(R.string.profile_ready))
+                mainHandler.postDelayed({
+                    if (!CloneProfile.cloneInto(this, pendingCloneTargets)) toast(getString(R.string.setup_resuming))
+                }, 1500)
             } else {
                 showCloneProblem(getString(R.string.profile_cancelled), arrayOf(ProfileSetup.ROBLOX_PACKAGE), allowTry = false)
             }
@@ -194,7 +205,7 @@ class MainActivity : Activity() {
                 .setMessage(getString(R.string.clone_confirm, names))
                 .setPositiveButton(R.string.clone_go) { _, _ ->
                     try {
-                        CloneProfile.cloneInto(this, targets)
+                        if (!CloneProfile.cloneInto(this, targets)) toast(getString(R.string.setup_resuming))
                     } catch (t: Throwable) {
                         showCloneProblem(getString(R.string.clone_request_failed, t.javaClass.simpleName), targets)
                     }
@@ -226,7 +237,11 @@ class MainActivity : Activity() {
         }
     }
 
+    /** What to clone once the profile exists (provisioning returns asynchronously). */
+    private var pendingCloneTargets = arrayOf(ProfileSetup.ROBLOX_PACKAGE)
+
     private fun tryCreateProfile(targets: Array<String>) {
+        pendingCloneTargets = targets
         try {
             CloneProfile.create(this, targets)
         } catch (t: Throwable) {
