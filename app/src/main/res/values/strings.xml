@@ -15,7 +15,7 @@
     <string name="no_saved">저장된 구성이 없어요</string>
     <string name="tag_game">게임</string>
     <string name="other_profile">복제본</string>
-    <string name="split_limit">분할 화면은 보통 앱 2~3개까지만 지원해요. 많이 띄우려면 \'자유 창\' 방식을 쓰세요.</string>
+    <string name="split_limit">분할 화면은 앞의 2개만 실행해요. 3개 이상은 \'자유 창\' 방식을 쓰세요.</string>
     <string name="launch_failed">%1$s 실행 실패: %2$s</string>
     <string name="open_dev_options">개발자 옵션</string>
     <string name="app_info">앱 정보</string>
@@ -58,6 +58,6 @@
     <string name="cloning_install">%s 설치 중…</string>
     <string name="cloning_confirm">안드로이드 설치 확인 창에서 \'설치\'를 눌러 주세요</string>
     <string name="clone_err_no_files">설치 파일을 찾지 못함</string>
-    <string name="setup_resuming">복제 공간 설정을 마무리하는 중이에요. 몇 초 뒤 [게임 복제]를 다시 눌러 주세요.</string>
+    <string name="setup_resuming">복제 공간에 연결하지 못했어요. 앱 서랍의 \'업무\' 탭(가방 표시)에서 멀티런을 한 번 열었다 닫은 뒤, 여기서 [게임 복제]를 다시 눌러 주세요.</string>
     <string name="profile_setup_done">복제 공간 설정을 마쳤어요</string>
 </resources>

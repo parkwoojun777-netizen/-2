@@ -36,6 +36,31 @@ object WindowLauncher {
         return options
     }
 
+    private fun mainIntent(entry: AppEntry) = Intent(Intent.ACTION_MAIN)
+        .addCategory(Intent.CATEGORY_LAUNCHER)
+        .setComponent(entry.component)
+
+    /** Opens [entry] in split screen next to the calling activity. */
+    fun launchAdjacent(context: Context, entry: AppEntry) {
+        if (!entry.isMainProfile) {
+            launchHere(context, entry); return
+        }
+        context.startActivity(
+            mainIntent(entry).addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT,
+            ),
+        )
+    }
+
+    /** Opens [entry] normally; in split screen it takes the caller's side. */
+    fun launchHere(context: Context, entry: AppEntry) {
+        if (entry.isMainProfile) {
+            context.startActivity(mainIntent(entry).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } else {
+            context.getSystemService(LauncherApps::class.java).startMainActivity(entry.component, entry.user, null, null)
+        }
+    }
+
     /** Throws if the system refuses the launch so the caller can report it. */
     fun launch(context: Context, entry: AppEntry, bounds: Rect?, mode: LaunchMode, index: Int) {
         val launcherApps = context.getSystemService(LauncherApps::class.java)

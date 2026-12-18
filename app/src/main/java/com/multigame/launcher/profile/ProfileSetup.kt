@@ -67,11 +67,12 @@ object ProfileSetup {
         runCatching { dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_APPS) }
         runCatching { clonePackages(context, packages) }
         runCatching { dpm.setProfileEnabled(admin) }
-        // No second launcher icon for this app inside the profile.
+        // Keep this app's icon in the profile: opening it there re-runs this setup,
+        // which is the way back if the main app can't reach the profile.
         runCatching {
             pm.setComponentEnabledSetting(
                 ComponentName(context, MainActivity::class.java),
-                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP,
             )
         }

@@ -429,6 +429,11 @@ class MainActivity : Activity() {
         val tiles = LayoutCalculator.tiles(entries.size, w, h, arrangement, gap = dp(6), topInset = statusBarHeight())
             .map { Rect(it.left, it.top, it.right, it.bottom) }
 
+        if (mode == LaunchMode.SPLIT && entries.size >= 2) {
+            launchSplit(entries, delayMs)
+            return
+        }
+
         // Launch one after another; games need a moment to create their window.
         entries.forEachIndexed { i, entry ->
             mainHandler.postDelayed({
@@ -439,6 +444,32 @@ class MainActivity : Activity() {
                 }
             }, i * delayMs)
         }
+    }
+
+    /**
+     * Split screen: game A opens next to MultiRun (LAUNCH_ADJACENT works only while
+     * the launching app is on screen), then game B opens on MultiRun's side,
+     * replacing it, so the result is [B | A].
+     */
+    private fun launchSplit(entries: List<AppEntry>, delayMs: Long) {
+        var (adjacent, second) = entries[0] to entries[1]
+        // Only a main-profile app can take the adjacent flag.
+        if (!adjacent.isMainProfile && second.isMainProfile) {
+            adjacent = entries[1]; second = entries[0]
+        }
+        try {
+            WindowLauncher.launchAdjacent(this, adjacent)
+        } catch (t: Throwable) {
+            toast(getString(R.string.launch_failed, displayName(adjacent), t.message ?: t.javaClass.simpleName))
+            return
+        }
+        mainHandler.postDelayed({
+            try {
+                WindowLauncher.launchHere(this, second)
+            } catch (t: Throwable) {
+                toast(getString(R.string.launch_failed, displayName(second), t.message ?: t.javaClass.simpleName))
+            }
+        }, delayMs.coerceAtLeast(1500))
     }
 
     private fun screenSize(): Pair<Int, Int> {

@@ -108,16 +108,19 @@ object CloneProfile {
         val intent = Intent(ProfileSetup.ACTION_CLONE)
             .putExtra(ProfileSetup.EXTRA_PACKAGES, packages)
             .putExtra(ProfileSetup.EXTRA_APK_PATHS, paths)
-        if (activity.packageManager.queryIntentActivities(intent, 0).isNotEmpty()) {
+        // Send directly: on Android 11+ queryIntentActivities can hide the
+        // cross-profile forwarder, so asking first gave false "not reachable".
+        try {
             activity.startActivity(intent)
             return true
+        } catch (_: android.content.ActivityNotFoundException) {
         }
         // Setup in the profile never finished: run it by opening our app there.
-        if (profile != null) {
+        if (profile != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             runCatching {
-                activity.getSystemService(LauncherApps::class.java).startMainActivity(
+                activity.getSystemService(android.content.pm.CrossProfileApps::class.java).startMainActivity(
                     android.content.ComponentName(activity, com.multigame.launcher.MainActivity::class.java),
-                    profile, null, null,
+                    profile,
                 )
             }
         }
