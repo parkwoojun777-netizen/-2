@@ -23,17 +23,57 @@ object CloneProfile {
         return la.profiles.firstOrNull { it != me && la.isPackageEnabled(context.packageName, it) }
     }
 
-    /** A work profile made by another app (e.g. Shelter). Android allows only one. */
-    fun someoneElses(context: Context): UserHandle? {
-        val la = context.getSystemService(LauncherApps::class.java)
+    /** Every other profile visible to us (work profile, Samsung spaces, private space...). */
+    fun otherProfiles(context: Context): List<UserHandle> {
         val me = Process.myUserHandle()
-        return la.profiles.firstOrNull { it != me && !la.isPackageEnabled(context.packageName, it) }
+        return context.getSystemService(LauncherApps::class.java).profiles.filter { it != me }
     }
 
-    fun canCreate(context: Context): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false // installExistingPackage needs Android 9
-        val dpm = context.getSystemService(DevicePolicyManager::class.java)
-        return dpm.isProvisioningAllowed(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE)
+    /** "managed", "clone", "private"... on Android 15+, else null (unknown). */
+    fun profileType(context: Context, user: UserHandle): String? {
+        if (Build.VERSION.SDK_INT < 35) return null
+        return try {
+            context.getSystemService(LauncherApps::class.java).getLauncherUserInfo(user)
+                ?.userType?.substringAfterLast('.')
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    /** Another profile that already has [pkg] in it: that copy can be used as the clone. */
+    fun profileWith(context: Context, pkg: String): UserHandle? {
+        val la = context.getSystemService(LauncherApps::class.java)
+        return otherProfiles(context).firstOrNull {
+            try { la.getActivityList(pkg, it).isNotEmpty() } catch (_: Throwable) { false }
+        }
+    }
+
+    fun provisioningAllowed(context: Context): Boolean = try {
+        context.getSystemService(DevicePolicyManager::class.java)
+            .isProvisioningAllowed(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE)
+    } catch (_: Throwable) {
+        false
+    }
+
+    /** Facts for the error dialog, so the user can tell us what the tablet reports. */
+    fun diagnostics(context: Context): String {
+        val la = context.getSystemService(LauncherApps::class.java)
+        val um = context.getSystemService(UserManager::class.java)
+        val sb = StringBuilder()
+        sb.append("기기: ${Build.MANUFACTURER} ${Build.MODEL}\n")
+        sb.append("안드로이드: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\n")
+        sb.append("업무 프로필 생성 허용: ${if (provisioningAllowed(context)) "예" else "아니오"}\n")
+        sb.append("앱 버전: ${try { context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (_: Throwable) { "?" }}\n")
+        val others = otherProfiles(context)
+        sb.append("다른 프로필: ${others.size}개")
+        others.forEach { u ->
+            val serial = um.getSerialNumberForUser(u)
+            val type = profileType(context, u) ?: "종류 모름"
+            val ours = try { la.isPackageEnabled(context.packageName, u) } catch (_: Throwable) { false }
+            val roblox = try { la.getActivityList(ProfileSetup.ROBLOX_PACKAGE, u).isNotEmpty() } catch (_: Throwable) { false }
+            sb.append("\n • #$serial $type, 멀티런 ${if (ours) "있음" else "없음"}, 로블록스 ${if (roblox) "있음" else "없음"}, ${if (isPaused(context, u)) "꺼짐" else "켜짐"}")
+        }
+        return sb.toString()
     }
 
     fun create(activity: Activity, packages: Array<String>) {

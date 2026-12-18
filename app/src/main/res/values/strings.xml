@@ -40,10 +40,18 @@
     <string name="clone_done">%d개 게임을 복제했어요. 목록에서 \'복제본\'을 찾아보세요.</string>
     <string name="clone_failed">복제 실패: %s</string>
     <string name="profile_ready">복제 공간이 준비됐어요! 목록의 \'복제본\' 게임과 원본을 같이 골라 실행하세요.</string>
-    <string name="profile_cancelled">복제 공간을 만들지 않았어요.</string>
+    <string name="profile_cancelled">업무 프로필이 만들어지지 않았어요. 중간에 취소했거나 태블릿이 거부했어요.</string>
     <string name="already_clone">이미 복제본이에요. 원본 쪽을 길게 눌러 복제하세요.</string>
     <string name="pick_game_to_clone">복제할 게임을 먼저 고르거나 길게 누르세요. (로블록스가 설치돼 있으면 자동으로 로블록스를 복제해요)</string>
-    <string name="other_profile_exists">이미 다른 앱(예: Shelter)이 만든 업무 프로필이 있어요. 안드로이드는 업무 프로필을 1개만 허용해요.\n\n그 앱에서 로블록스를 업무 프로필로 복제하면, 이 목록에 \'복제본\'으로 나타나고 같이 실행할 수 있어요.</string>
-    <string name="cannot_create_profile">이 태블릿에서는 복제 공간(업무 프로필)을 만들 수 없어요.\n안드로이드 9 이상이 필요하고, 회사 관리 기기이거나 제조사가 막은 경우 만들 수 없어요.\n\n삼성이라면 \'보안 폴더\'에 로블록스를 하나 더 설치해서 팝업 화면으로 함께 띄워 보세요.</string>
+    <string name="other_profile_exists">이 태블릿에는 이미 다른 프로필이 있어서 안드로이드가 새 업무 프로필 생성을 막고 있어요. 삼성 보안 폴더, 듀얼 메신저, 다른 앱(Shelter 등)이 만든 업무 프로필일 수 있어요.\n\n• [그래도 시도]를 눌러 보세요. 막혀 있으면 안드로이드가 이유를 보여줘요.\n• 그 프로필에 로블록스를 설치하면(예: 보안 폴더에 로블록스 추가) 이 목록에 \'복제본\'으로 나타날 수 있어요.</string>
+    <string name="cannot_create_profile">안드로이드가 이 태블릿에서 업무 프로필 생성을 허용하지 않는다고 알려 왔어요. 회사·학교 관리 기기이거나, 이미 업무 프로필이 있거나, 제조사가 막은 경우에 그래요.\n\n[그래도 시도]를 누르면 안드로이드가 정확한 이유를 보여줄 수 있어요.</string>
 
+    <string name="clone_request_failed">복제 공간에 요청을 보내지 못했어요 (%s). 복제 공간이 꺼져 있다면 알림창에서 \'업무 앱\'을 켜고 다시 해 보세요.</string>
+    <string name="copy_already_exists">%s 은(는) 이미 다른 프로필(보안 폴더 등)에 설치돼 있어요. 따로 복제할 필요 없이 목록에서 \'복제본\' 표시가 붙은 것을 원본과 함께 고르면 돼요.</string>
+    <string name="need_android_9">게임 복제는 안드로이드 9 이상에서만 돼요.</string>
+    <string name="provision_start_failed">업무 프로필 만들기 화면을 열지 못했어요 (%s). 이 태블릿은 업무 프로필 기능이 꺼져 있거나 없는 것 같아요.</string>
+    <string name="diag_header">진단 정보</string>
+    <string name="copy_diag">진단 정보 복사</string>
+    <string name="diag_copied">진단 정보를 복사했어요. 채팅에 붙여 넣어 주세요.</string>
+    <string name="try_anyway">그래도 시도</string>
 </resources>

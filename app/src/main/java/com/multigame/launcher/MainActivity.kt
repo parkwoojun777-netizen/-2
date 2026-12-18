@@ -155,7 +155,11 @@ class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CloneProfile.REQUEST_PROVISION) {
-            toast(getString(if (resultCode == RESULT_OK) R.string.profile_ready else R.string.profile_cancelled))
+            if (resultCode == RESULT_OK) {
+                toast(getString(R.string.profile_ready))
+            } else {
+                showCloneProblem(getString(R.string.profile_cancelled), arrayOf(ProfileSetup.ROBLOX_PACKAGE), allowTry = false)
+            }
             mainHandler.postDelayed({ loadApps() }, 2000)
         }
     }
@@ -181,39 +185,69 @@ class MainActivity : Activity() {
         }
         val names = targets.joinToString { pkg -> allApps.firstOrNull { it.component.packageName == pkg }?.label ?: pkg }
 
+        val ours = CloneProfile.ours(this)
+        val existing = targets.mapNotNull { CloneProfile.profileWith(this, it) }.firstOrNull()
+
         when {
-            CloneProfile.ours(this) != null -> AlertDialog.Builder(this)
+            ours != null -> AlertDialog.Builder(this)
                 .setTitle(R.string.clone_title)
                 .setMessage(getString(R.string.clone_confirm, names))
-                .setPositiveButton(R.string.clone_go) { _, _ -> CloneProfile.cloneInto(this, targets) }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-
-            CloneProfile.someoneElses(this) != null -> AlertDialog.Builder(this)
-                .setTitle(R.string.clone_title)
-                .setMessage(R.string.other_profile_exists)
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
-
-            !CloneProfile.canCreate(this) -> AlertDialog.Builder(this)
-                .setTitle(R.string.clone_title)
-                .setMessage(R.string.cannot_create_profile)
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
-
-            else -> AlertDialog.Builder(this)
-                .setTitle(R.string.clone_title)
-                .setMessage(getString(R.string.create_profile_confirm, names))
-                .setPositiveButton(R.string.create_profile_go) { _, _ ->
+                .setPositiveButton(R.string.clone_go) { _, _ ->
                     try {
-                        CloneProfile.create(this, targets)
+                        CloneProfile.cloneInto(this, targets)
                     } catch (t: Throwable) {
-                        toast(getString(R.string.cannot_create_profile))
+                        showCloneProblem(getString(R.string.clone_request_failed, t.javaClass.simpleName), targets)
                     }
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
+
+            // A copy already lives in another profile (Secure Folder, Shelter...): just use it.
+            existing != null && targets.size == 1 -> AlertDialog.Builder(this)
+                .setTitle(R.string.clone_title)
+                .setMessage(getString(R.string.copy_already_exists, names))
+                .setPositiveButton(android.R.string.ok) { _, _ -> gamesOnly.isChecked = false; search.setText(""); loadApps() }
+                .show()
+
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.P ->
+                showCloneProblem(getString(R.string.need_android_9), targets, allowTry = false)
+
+            CloneProfile.provisioningAllowed(this) -> AlertDialog.Builder(this)
+                .setTitle(R.string.clone_title)
+                .setMessage(getString(R.string.create_profile_confirm, names))
+                .setPositiveButton(R.string.create_profile_go) { _, _ -> tryCreateProfile(targets) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+
+            CloneProfile.otherProfiles(this).isNotEmpty() ->
+                showCloneProblem(getString(R.string.other_profile_exists), targets)
+
+            else -> showCloneProblem(getString(R.string.cannot_create_profile), targets)
         }
+    }
+
+    private fun tryCreateProfile(targets: Array<String>) {
+        try {
+            CloneProfile.create(this, targets)
+        } catch (t: Throwable) {
+            showCloneProblem(getString(R.string.provision_start_failed, t.javaClass.simpleName), targets, allowTry = false)
+        }
+    }
+
+    /** Explains why cloning can't go ahead, with device facts and a way to try anyway. */
+    private fun showCloneProblem(reason: String, targets: Array<String>, allowTry: Boolean = true) {
+        val diag = CloneProfile.diagnostics(this)
+        val b = AlertDialog.Builder(this)
+            .setTitle(R.string.clone_title)
+            .setMessage("$reason\n\n— ${getString(R.string.diag_header)} —\n$diag")
+            .setNegativeButton(R.string.copy_diag) { _, _ ->
+                getSystemService(android.content.ClipboardManager::class.java)
+                    .setPrimaryClip(android.content.ClipData.newPlainText("MultiRun", "$reason\n\n$diag"))
+                toast(getString(R.string.diag_copied))
+            }
+            .setNeutralButton(android.R.string.cancel, null)
+        if (allowTry) b.setPositiveButton(R.string.try_anyway) { _, _ -> tryCreateProfile(targets) }
+        b.show()
     }
 
     override fun onDestroy() {
