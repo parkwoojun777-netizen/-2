@@ -147,6 +147,9 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.help_button).setOnClickListener { showHelp() }
         findViewById<Button>(R.id.clone_button).setOnClickListener { onCloneClicked(null) }
+        findViewById<View>(R.id.cloud_button).setOnClickListener {
+            startActivity(Intent(this, com.multigame.launcher.cloud.CloudSplitActivity::class.java))
+        }
         listView.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
             onCloneClicked(shown[pos]); true
         }

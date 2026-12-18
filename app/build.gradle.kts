@@ -11,8 +11,8 @@ android {
         applicationId = "com.multirun.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "2.3"
+        versionCode = 8
+        versionName = "3.0"
     }
 
     buildTypes {
@@ -34,5 +34,7 @@ android {
 }
 
 dependencies {
+    // Separate WebView profiles (one login per cell) and per-frame scripts.
+    implementation("androidx.webkit:webkit:1.12.1")
     testImplementation("junit:junit:4.13.2")
 }
