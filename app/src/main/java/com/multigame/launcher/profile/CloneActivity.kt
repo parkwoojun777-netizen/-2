@@ -42,6 +42,13 @@ class CloneActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Lets MultiRun's Shizuku helper reach this profile too.
+        ProfileSetup.allowShell(this)
+        if (intent.getBooleanExtra(ProfileSetup.EXTRA_FIX_ONLY, false)) {
+            setResult(RESULT_OK)
+            finish()
+            return
+        }
         setFinishOnTouchOutside(false)
         buildUi()
         if (savedInstanceState != null) return

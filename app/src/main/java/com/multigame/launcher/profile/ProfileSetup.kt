@@ -27,6 +27,8 @@ object ProfileSetup {
     const val EXTRA_PACKAGES = "com.multirun.app.extra.PACKAGES"
     /** Bundle: package name -> String[] of APK file paths (base + splits) in the main user. */
     const val EXTRA_APK_PATHS = "com.multirun.app.extra.APK_PATHS"
+    /** Boolean: only run [allowShell] and close (sent by the Shizuku screen). */
+    const val EXTRA_FIX_ONLY = "com.multirun.app.extra.FIX_ONLY"
     const val ROBLOX_PACKAGE = "com.roblox.client"
 
     fun admin(context: Context) = ComponentName(context, AdminReceiver::class.java)
@@ -65,6 +67,7 @@ object ProfileSetup {
         // Installing the copied APKs may need the user's OK; make sure it's allowed here.
         runCatching { dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES) }
         runCatching { dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_APPS) }
+        allowShell(context)
         runCatching { clonePackages(context, packages) }
         runCatching { dpm.setProfileEnabled(admin) }
         // Keep this app's icon in the profile: opening it there re-runs this setup,
@@ -75,6 +78,19 @@ object ProfileSetup {
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP,
             )
+        }
+    }
+
+    /**
+     * Lets the shell user (what Shizuku runs as) reach this profile, so MultiRun's
+     * Shizuku helper can share Roblox into it and start it here. Android refuses
+     * the shell any user that has DISALLOW_DEBUGGING_FEATURES set.
+     */
+    fun allowShell(context: Context) {
+        if (!isProfileOwner(context)) return
+        runCatching {
+            context.getSystemService(DevicePolicyManager::class.java)
+                .clearUserRestriction(admin(context), UserManager.DISALLOW_DEBUGGING_FEATURES)
         }
     }
 

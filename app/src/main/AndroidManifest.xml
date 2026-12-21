@@ -14,6 +14,8 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Shizuku, which gives MultiRun's helper the shell user's rights. -->
+        <package android:name="moe.shizuku.privileged.api" />
     </queries>
 
     <application
@@ -45,6 +47,27 @@
             android:resizeableActivity="true"
             android:theme="@style/CloudTheme"
             android:windowSoftInputMode="adjustPan" />
+
+        <!-- Real Roblox apps on MultiRun's own virtual displays, through Shizuku. -->
+        <activity
+            android:name=".shizuku.NativeSplitActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:resizeableActivity="true"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustNothing" />
+
+        <!-- Shizuku hands its connection to apps through this provider. Only the
+             system and the shell hold INTERACT_ACROSS_USERS_FULL. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <!-- Clone profile (work profile) owner: lets a second copy of a game run. -->
         <receiver

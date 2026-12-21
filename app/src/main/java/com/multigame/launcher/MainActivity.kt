@@ -40,6 +40,7 @@ import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import com.multigame.launcher.profile.CloneProfile
+import com.multigame.launcher.shizuku.NativeSplitActivity
 import com.multigame.launcher.profile.ProfileSetup
 import java.util.concurrent.Executors
 
@@ -53,6 +54,7 @@ class MainActivity : Activity() {
         private const val KEY_ARRANGE = "arrangement"
         private const val KEY_DELAY = "delay_ms"
         private const val KEY_GAMES_ONLY = "games_only"
+        private const val REQUEST_NATIVE = 4310
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -147,6 +149,10 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.help_button).setOnClickListener { showHelp() }
         findViewById<Button>(R.id.clone_button).setOnClickListener { onCloneClicked(null) }
+        findViewById<View>(R.id.native_button).setOnClickListener {
+            @Suppress("DEPRECATION")
+            startActivityForResult(Intent(this, NativeSplitActivity::class.java), REQUEST_NATIVE)
+        }
         findViewById<View>(R.id.cloud_button).setOnClickListener {
             startActivity(Intent(this, com.multigame.launcher.cloud.CloudSplitActivity::class.java))
         }
@@ -164,6 +170,10 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_NATIVE && resultCode == NativeSplitActivity.RESULT_MAKE_CLONE_SPACE) {
+            onCloneClicked(null)
+            return
+        }
         if (requestCode == CloneProfile.REQUEST_PROVISION) {
             // Some Samsung builds report "cancelled" even though the profile was made.
             if (resultCode == RESULT_OK || CloneProfile.ours(this) != null) {

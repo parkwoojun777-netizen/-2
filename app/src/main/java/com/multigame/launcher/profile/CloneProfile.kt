@@ -127,6 +127,31 @@ object CloneProfile {
         return false
     }
 
+    /**
+     * Asks our profile to let the shell (Shizuku) in. The profile's copy of this
+     * app clears the restriction and closes at once. If the profile can't be
+     * reached that way, its copy of this app is opened, which does the same.
+     */
+    fun allowShell(activity: Activity) {
+        ours(activity)?.let { wake(activity, it) }
+        val intent = Intent(ProfileSetup.ACTION_CLONE).putExtra(ProfileSetup.EXTRA_FIX_ONLY, true)
+        try {
+            activity.startActivity(intent)
+            return
+        } catch (_: android.content.ActivityNotFoundException) {
+        } catch (_: SecurityException) {
+        }
+        val profile = ours(activity) ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            runCatching {
+                activity.getSystemService(android.content.pm.CrossProfileApps::class.java).startMainActivity(
+                    android.content.ComponentName(activity, com.multigame.launcher.MainActivity::class.java),
+                    profile,
+                )
+            }
+        }
+    }
+
     /** Turns a paused work profile back on so its games can start. */
     fun wake(context: Context, user: UserHandle) {
         val um = context.getSystemService(UserManager::class.java)
