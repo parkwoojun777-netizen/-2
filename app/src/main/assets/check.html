@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>MultiRun check</title></head>
+<body style="background:#000">
+<script>
+// MultiRun's Web Play compatibility check. Runs inside the app only; sends nothing.
+(function () {
+  var r = {};
+  function safe(name, fn) { try { r[name] = fn(); } catch (e) { r[name] = null; } }
+  safe('brands', function () {
+    var d = navigator.userAgentData;
+    if (!d || !d.brands) return null;
+    return d.brands.filter(function (b) { return !/not.?a.?brand/i.test(b.brand); })
+      .map(function (b) { return b.brand + ' ' + b.version; }).join(', ') || null;
+  });
+  safe('wasm', function () {
+    return typeof WebAssembly === 'object' && typeof WebAssembly.instantiate === 'function';
+  });
+  safe('jspi', function () {
+    return typeof WebAssembly === 'object' && typeof WebAssembly.Suspending === 'function' &&
+      typeof WebAssembly.promising === 'function';
+  });
+  safe('webgl2', function () {
+    var gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return null;
+    var info = gl.getExtension('WEBGL_debug_renderer_info');
+    var name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : null;
+    return name ? String(name) : 'yes';
+  });
+  safe('webtransport', function () { return typeof WebTransport === 'function'; });
+  safe('sharedMemory', function () {
+    if (!self.crossOriginIsolated || typeof SharedArrayBuffer !== 'function') return false;
+    new WebAssembly.Memory({ initial: 1, maximum: 1, shared: true });
+    return true;
+  });
+  safe('memory', function () { return navigator.deviceMemory || null; });
+  safe('cores', function () { return navigator.hardwareConcurrency || null; });
+
+  var finished = false;
+  function done(gpu) {
+    if (finished) return;
+    finished = true;
+    r.webgpu = gpu;
+    window.__mrResult = r;
+  }
+  try {
+    if (!navigator.gpu) { done(null); return; }
+    setTimeout(function () { done(null); }, 4000);
+    navigator.gpu.requestAdapter().then(function (a) {
+      if (!a) { done(null); return; }
+      var i = a.info || {};
+      done([i.vendor, i.architecture].filter(Boolean).join(' ') || 'yes');
+    }, function () { done(null); });
+  } catch (e) { done(null); }
+})();
+</script>
+</body>
+</html>

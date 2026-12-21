@@ -10,12 +10,12 @@ import org.junit.Test
 class CloudUrlsTest {
 
     @Test fun addsHttpsToBareHost() {
-        assertEquals("https://now.gg", CloudUrls.normalize("now.gg"))
-        assertEquals("https://now.gg/apps/x", CloudUrls.normalize("  now.gg/apps/x "))
+        assertEquals("https://roblox.com", CloudUrls.normalize("roblox.com"))
+        assertEquals("https://www.roblox.com/games/1", CloudUrls.normalize("  www.roblox.com/games/1 "))
     }
 
     @Test fun keepsFullUrls() {
-        assertEquals("https://easyfun.gg/", CloudUrls.normalize("https://easyfun.gg/"))
+        assertEquals("https://play.roblox.com/", CloudUrls.normalize("https://play.roblox.com/"))
         assertEquals("http://192.168.0.2:8080", CloudUrls.normalize("http://192.168.0.2:8080"))
     }
 
@@ -29,7 +29,7 @@ class CloudUrlsTest {
     }
 
     @Test fun onlyWebPagesAreRemembered() {
-        assertTrue(CloudUrls.isWebPage("https://now.gg/"))
+        assertTrue(CloudUrls.isWebPage("https://www.roblox.com/home"))
         assertFalse(CloudUrls.isWebPage("file:///android_asset/start.html#1"))
         assertFalse(CloudUrls.isWebPage(null))
     }

@@ -28,31 +28,33 @@
     font-weight: 700; letter-spacing: .06em; }
   button { padding: 0 18px; border: none; border-radius: 12px; background: var(--c);
     color: #fff; font-size: 15px; font-weight: 700; }
+  #err { color: #F472B6; display: none; }
+  .tips { margin-top: 4px; font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="badge" id="badge">1</div>
   <h1 id="title">칸 1</h1>
-  <p>이 칸에서 로블록스를 어떻게 열지 고르세요.<br>로그인은 이 칸에만 따로 저장돼요.</p>
+  <p>이 칸에서 로블록스를 실행해요.<br>로그인은 이 칸에만 따로 저장돼요.</p>
 
   <a class="btn primary" href="https://www.roblox.com/login">
-    로블록스 웹 플레이 (공식 베타)<small>로그인 → 게임 페이지의 '브라우저에서 플레이' 버튼</small></a>
+    로블록스 로그인<small>칸마다 다른 계정으로 로그인할 수 있어요</small></a>
+  <a class="btn" href="https://www.roblox.com/home">
+    로블록스 홈<small>이미 로그인했다면 여기서 게임을 고르세요</small></a>
 
-  <div class="label">클라우드 게임 서비스</div>
-  <a class="btn" href="https://now.gg/apps/roblox-corporation/5349/roblox.html">
-    now.gg에서 로블록스<small>홈으로 넘어가면 now.gg 검색창에 Roblox를 입력하세요</small></a>
-  <a class="btn" href="https://easyfun.gg/">
-    easyfun.gg<small>다른 클라우드 게임 서비스</small></a>
-
+  <div class="label">게임 바로 실행</div>
   <form id="f" novalidate>
     <input id="u" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"
-           placeholder="직접 주소 입력 (예: now.gg)">
-    <button type="submit">열기</button>
+           placeholder="게임 링크 또는 번호">
+    <button type="submit">플레이</button>
   </form>
+  <p id="err">로블록스 게임 링크나 번호(예: 920587237)를 넣어 주세요.</p>
 
-  <p>'브라우저에서 플레이' 버튼이 없으면 아직 그 계정에 베타가 안 온 거예요.<br>
-     칸 위쪽 가운데의 번호 버튼을 누르면 이 칸의 메뉴가 열려요. 소리는 ♪ 칸에서만 나요.</p>
+  <p class="tips">게임 페이지에서 '플레이'를 누르면 로블록스 앱 대신<br>
+     이 칸에서 <b>로블록스 웹 플레이</b>(공식 베타)로 실행돼요.<br>
+     모든 칸에서 같은 게임: 뒤로 버튼 → 🎮 모든 칸에서 같은 게임<br>
+     칸 위쪽 가운데 번호 버튼 = 이 칸 메뉴 · 소리는 ♪ 칸에서만 나요.</p>
 </div>
 <script>
   var colors = ['#7C5CFF', '#22D3EE', '#F472B6', '#FACC15', '#34D399', '#FB923C'];
@@ -60,16 +62,32 @@
   document.documentElement.style.setProperty('--c', colors[(n - 1) % colors.length]);
   document.getElementById('badge').textContent = n;
   document.getElementById('title').textContent = '칸 ' + n;
+
+  // Same rules as the app's RobloxLinks: a place ID, or a link that contains one.
+  function placeId(v) {
+    if (/^\d+$/.test(v)) return v;
+    var m = v.match(/roblox\.com\/(?:[a-z]{2}(?:-[a-z]{2,4})?\/)?games\/(\d+)/i) ||
+            v.match(/placeId(?:=|%3D|:)(\d+)/i);
+    return m ? m[1] : null;
+  }
+  var robloxHost = /^(?:https?:\/\/)?(?:(?:[a-z0-9-]+\.)*roblox\.com|ro\.blox\.com)(?:[\/:?#]|$)/i;
+  var privateServer = /(?:privateServerLinkCode|linkCode|accessCode)=/i;
+
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = document.getElementById('u').value.trim();
+    var err = document.getElementById('err');
+    err.style.display = 'none';
     if (!v) return;
-    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) {
-      v = (v.indexOf(' ') < 0 && v.indexOf('.') > 0)
-        ? 'https://' + v
-        : 'https://www.google.com/search?q=' + encodeURIComponent(v);
+    var id = placeId(v);
+    if (robloxHost.test(v) && (!id || privateServer.test(v))) {
+      // Share and private-server links: Roblox's page knows what they lead to.
+      location.href = /^https?:\/\//i.test(v) ? v : 'https://' + v;
+    } else if (id && Number(id) > 0) {
+      location.href = 'https://play.roblox.com/games/start?placeId=' + id;
+    } else {
+      err.style.display = 'block';
     }
-    location.href = v;
   });
 </script>
 </body>

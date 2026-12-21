@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -32,9 +33,10 @@ import com.multigame.launcher.LayoutPreviewView
 import com.multigame.launcher.R
 
 /**
- * One cell of the cloud split screen: a WebView with its own WebView profile,
+ * One cell of the Roblox split screen: a WebView with its own WebView profile,
  * so its cookies and storage (and therefore its logins) are separate from the
- * other cells. Each cell can be signed in to a different account.
+ * other cells. Each cell can be signed in to a different Roblox account, and
+ * runs games in Roblox's own browser client (Web Play).
  */
 @SuppressLint("SetJavaScriptEnabled")
 class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Boolean) {
@@ -65,6 +67,7 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
     private var customCallback: WebChromeClient.CustomViewCallback? = null
     private var startScript: ScriptHandler? = null
     private val replyProxies = ArrayList<JavaScriptReplyProxy>()
+    private var lastWebPlayStart = 0L
 
     var soundOn: Boolean = soundOn
         set(value) {
@@ -205,7 +208,11 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
 
     private inner class Client : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-            // Keep web pages in the cell; ignore app links (intent:, market:, roblox: ...).
+            val url = request.url.toString()
+            RobloxLinks.appLaunchToWebPlay(url)?.let { target ->
+                return startWebPlay(view, target, request.hasGesture())
+            }
+            // Keep web pages in the cell; other app links (market:, intent: ...) can't open here.
             val scheme = request.url.scheme?.lowercase() ?: return true
             val blocked = scheme != "http" && scheme != "https" && scheme != "file" && scheme != "about"
             if (blocked) activity.onAppLinkBlocked()
@@ -236,11 +243,34 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
             root.post {
                 if (destroyed) return@post
                 createWebView()
-                loadHome()
+                loadHome() // a game that was running comes back as its page, not rejoined
                 activity.onPaneRestarted()
             }
             return true
         }
+    }
+
+    /**
+     * Roblox's "Play" asked for the Roblox app, which can't run inside a cell:
+     * start the same game here in Roblox's browser client instead.
+     */
+    private fun startWebPlay(view: WebView, target: String, userTapped: Boolean): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        // Web Play itself handing over to the app means it isn't available here (beta not
+        // open for this account, or this browser not accepted): don't bounce back and forth.
+        val bouncing = RobloxLinks.isWebPlay(view.url) || (!userTapped && now - lastWebPlayStart < 60_000)
+        if (bouncing) {
+            activity.onWebPlayUnavailable()
+            return true
+        }
+        lastWebPlayStart = now
+        RobloxLinks.placeIdIn(target)?.let { id ->
+            val onPage = RobloxLinks.gameOnPage(view.url, view.title)?.takeIf { it.placeId == id }
+            activity.rememberGame(onPage ?: RobloxLinks.Game(id, null))
+        }
+        activity.onWebPlayStarting()
+        view.loadUrl(target)
+        return true
     }
 
     private inner class Chrome : WebChromeClient() {
@@ -280,7 +310,26 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
 
     fun loadHome() {
         if (!webAlive) return
-        web.loadUrl(prefs.getString("last_url_$index", null) ?: startUrl())
+        web.loadUrl(restoreUrl() ?: startUrl())
+    }
+
+    /**
+     * The cell's last Roblox page. A game that was running reopens on its game page
+     * (one tap on Play to rejoin) instead of every cell joining again at once.
+     */
+    private fun restoreUrl(): String? {
+        val last = prefs.getString("last_url_$index", null) ?: return null
+        if (!RobloxLinks.isRobloxLink(last)) return null // e.g. a cloud service from v3.0/3.1
+        if (RobloxLinks.isWebPlay(last)) return RobloxLinks.placeIdIn(last)?.let(RobloxLinks::gamePage) ?: RobloxLinks.HOME
+        return last
+    }
+
+    /** Opens [url] in this cell as it is. */
+    fun openUrl(url: String) {
+        if (!webAlive) return
+        hideError()
+        hideCustomView()
+        web.loadUrl(url)
     }
 
     fun goStart() {
@@ -306,6 +355,8 @@ class Pane(private val activity: CloudSplitActivity, val index: Int, soundOn: Bo
     }
 
     fun currentUrl(): String = if (webAlive && CloudUrls.isWebPage(web.url)) web.url.orEmpty() else ""
+
+    fun currentTitle(): String? = if (webAlive) web.title else null
 
     fun setBrowserMode(mode: Int) {
         browserMode = mode
