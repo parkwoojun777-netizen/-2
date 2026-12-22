@@ -47,6 +47,21 @@ object ShellOutput {
     /** The user id inside UserHandle.toString(), e.g. "UserHandle{10}" -> 10. */
     fun userIdFrom(handle: String): Int? = USER_HANDLE.find(handle)?.groupValues?.get(1)?.toIntOrNull()
 
+    /**
+     * What a command said, without its stack trace: the first few lines that
+     * aren't "at ..." frames. For errors that is the exception and its message,
+     * which [brief] (the end of the text) would cut off.
+     */
+    fun headline(text: String, maxChars: Int = 300): String {
+        val lines = text.lineSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && !it.startsWith("at ") && !it.startsWith("... ") }
+            .take(3)
+            .toList()
+        val joined = lines.joinToString(" / ")
+        return if (joined.length <= maxChars) joined else joined.take(maxChars - 1).trimEnd() + "…"
+    }
+
     /** Last lines of a long output, for messages and the diagnostics text. */
     fun brief(text: String, maxChars: Int = 400): String {
         val t = text.trim()

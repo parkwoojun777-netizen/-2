@@ -6,6 +6,7 @@ import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.os.Binder
 import android.os.Build
+import android.os.IBinder
 import android.os.Parcel
 import android.os.Process
 import android.os.SystemClock
@@ -61,7 +62,7 @@ class PowerService() : Binder() {
             releaseAll()
             exitProcess(0)
         }
-        if (code < PowerProtocol.INFO || code > PowerProtocol.KEY) {
+        if (code < PowerProtocol.INFO || code > PowerProtocol.LAST) {
             return super.onTransact(code, data, reply, flags)
         }
         data.enforceInterface(PowerProtocol.DESCRIPTOR)
@@ -113,6 +114,17 @@ class PowerService() : Binder() {
                     val count = releaseAll()
                     out.writeInt(PowerProtocol.OK)
                     out.writeInt(count)
+                }
+                PowerProtocol.USER_RESTRICTION -> {
+                    val key = data.readString() ?: ""
+                    val userId = data.readInt()
+                    val clearBase = data.readInt() == 1
+                    val state = userRestriction(key, userId, clearBase)
+                    out.writeInt(PowerProtocol.OK)
+                    out.writeInt(state.effective)
+                    out.writeInt(state.base)
+                    out.writeInt(state.source)
+                    out.writeString(state.notes)
                 }
             }
         } catch (t: Throwable) {
@@ -235,6 +247,63 @@ class PowerService() : Binder() {
         val ids = synchronized(lock) { displays.keys.toList() }
         ids.forEach { release(it) }
         return ids.size
+    }
+
+    // ------------------------------------------------------------------ user restrictions
+
+    /** effective / base: 1 yes, 0 no, -1 unknown. source: UserManager.RESTRICTION_SOURCE_* bits, -1 unknown. */
+    private class RestrictionState(val effective: Int, val base: Int, val source: Int, val notes: String)
+
+    /** The system's IUserManager; the shell holds MANAGE_USERS, which these calls need. */
+    private val userManager: Any by lazy {
+        val binder = Class.forName("android.os.ServiceManager")
+            .getMethod("getService", String::class.java).invoke(null, "user") as? IBinder
+            ?: throw IllegalStateException("no user service")
+        Class.forName("android.os.IUserManager\$Stub")
+            .getMethod("asInterface", IBinder::class.java).invoke(null, binder)
+            ?: throw IllegalStateException("no IUserManager")
+    }
+
+    private fun userManagerMethod(name: String, vararg types: Class<*>): Method =
+        Class.forName("android.os.IUserManager").getMethod(name, *types)
+
+    private fun readRestriction(key: String, userId: Int, notes: StringBuilder): RestrictionState {
+        val types = arrayOf(String::class.java, Int::class.javaPrimitiveType!!)
+        fun flag(name: String): Int = try {
+            if (userManagerMethod(name, *types).invoke(userManager, key, userId) == true) 1 else 0
+        } catch (t: Throwable) {
+            notes.append(name).append(": ").append(describe(t)).append("; ")
+            -1
+        }
+        val effective = flag("hasUserRestriction")
+        val base = flag("hasBaseUserRestriction")
+        val source = try {
+            userManagerMethod("getUserRestrictionSource", *types).invoke(userManager, key, userId) as Int
+        } catch (t: Throwable) {
+            notes.append("source: ").append(describe(t)).append("; ")
+            -1
+        }
+        return RestrictionState(effective, base, source, notes.toString().trim())
+    }
+
+    /**
+     * Android keeps the shell out of a user with "no debugging features" set
+     * (new work profiles get it by default). The system's own copy of a
+     * restriction may be changed with MANAGE_USERS; one set by the profile's
+     * owner can only be cleared by that owner (MultiRun inside the profile).
+     */
+    private fun userRestriction(key: String, userId: Int, clearBase: Boolean): RestrictionState {
+        val notes = StringBuilder()
+        val before = readRestriction(key, userId, notes)
+        if (!clearBase || before.base == 0) return before
+        try {
+            userManagerMethod("setUserRestriction", String::class.java, Boolean::class.javaPrimitiveType!!, Int::class.javaPrimitiveType!!)
+                .invoke(userManager, key, false, userId)
+            notes.append("system copy cleared; ")
+        } catch (t: Throwable) {
+            notes.append("clear: ").append(describe(t)).append("; ")
+        }
+        return readRestriction(key, userId, StringBuilder(notes))
     }
 
     // ------------------------------------------------------------------ input

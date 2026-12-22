@@ -7,6 +7,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.CrossProfileApps
 import android.content.pm.LauncherApps
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -74,6 +75,8 @@ class NativeSplitActivity : Activity() {
         private const val LAUNCH_GAP_MS = 2500L
         private val QUALITIES = intArrayOf(100, 75, 50)
         private const val FLAG_TRUSTED = 1 shl 10
+        /** UserManager.DISALLOW_DEBUGGING_FEATURES: while set, Android refuses the shell that user. */
+        private const val NO_DEBUGGING = "no_debugging_features"
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -399,24 +402,23 @@ class NativeSplitActivity : Activity() {
         io.execute {
             inst.user?.let { CloneProfile.wake(this, it) }
             val command = "pm install-existing --user ${inst.userId} ${RobloxInstances.PACKAGE}"
-            var out = runCatching { helper.exec(command, 60_000).output }.getOrElse { it.message ?: "?" }
-            log("복제 #${inst.userId}: ${ShellOutput.brief(out, 200)}")
-            if (!ShellOutput.installOk(out) && ShellOutput.shellBlocked(out)) {
-                // MultiRun owns the clone space: let it allow the shell there, then try again.
-                main.post { CloneProfile.allowShell(this) }
-                Thread.sleep(4000)
-                out = runCatching { helper.exec(command, 60_000).output }.getOrElse { it.message ?: "?" }
-                log("복제 다시 #${inst.userId}: ${ShellOutput.brief(out, 200)}")
+            var out = shell(helper, command, 60_000)
+            log("복제 #${inst.userId}: ${ShellOutput.headline(out)}")
+            if (!ShellOutput.installOk(out) && ShellOutput.shellBlocked(out) && unlockShell(inst, helper)) {
+                out = shell(helper, command, 60_000)
+                log("복제 다시 #${inst.userId}: ${ShellOutput.headline(out)}")
             }
             val ok = ShellOutput.installOk(out)
+            val blocked = !ok && ShellOutput.shellBlocked(out)
             main.post {
                 if (isDestroyed) return@post
-                if (ok) {
-                    toast(getString(R.string.native_clone_done))
-                } else {
-                    AlertDialog.Builder(this)
+                when {
+                    ok -> toast(getString(R.string.native_clone_done))
+                    // The shell still may not enter: MultiRun inside the clone space installs it instead.
+                    blocked && inst.kind == RobloxInstance.Kind.CLONE_SPACE -> offerInstallInProfile()
+                    else -> AlertDialog.Builder(this)
                         .setTitle(R.string.native_clone_failed_title)
-                        .setMessage(getString(R.string.native_clone_failed, ShellOutput.brief(out, 300)))
+                        .setMessage(getString(R.string.native_clone_failed, ShellOutput.headline(out)))
                         .setPositiveButton(R.string.native_ok, null)
                         .setNeutralButton(R.string.native_diagnostics) { _, _ -> copyDiagnostics() }
                         .show()
@@ -424,6 +426,79 @@ class NativeSplitActivity : Activity() {
                 scannedWithHelper = false
                 scan()
             }
+        }
+    }
+
+    private fun shell(helper: PowerClient, command: String, timeoutMs: Long = 20_000): String =
+        runCatching { helper.exec(command, timeoutMs).output }.getOrElse { it.message ?: "?" }
+
+    /**
+     * Runs on [io]. Android keeps the shell (Shizuku) out of a user that has
+     * "no debugging features" set, and newer Android versions set it on new
+     * work profiles.
+     * Lifts it both ways there are: the system's own copy (the helper may clear
+     * it) and the copy set for the profile's owner (only MultiRun inside the
+     * profile may clear that). Returns true once the shell may enter.
+     */
+    private fun unlockShell(inst: RobloxInstance, helper: PowerClient): Boolean {
+        var readFailed = false
+        fun read(clearBase: Boolean = false): PowerClient.Restriction? = runCatching {
+            helper.userRestriction(NO_DEBUGGING, inst.userId, clearBase)
+        }.onFailure {
+            if (!readFailed) log("셸 제한 확인 실패: ${it.message}")
+            readFailed = true
+        }.getOrNull()
+
+        val first = read()
+        if (first != null) {
+            log("셸 제한 #${inst.userId}: ${first.describe()}")
+            if (!first.blocked) return true
+            if (first.base != 0) {
+                val after = read(clearBase = true)
+                log("시스템 쪽 제한 풀기: ${after?.describe() ?: "확인 불가"}")
+                if (after != null && !after.blocked) return true
+            }
+        }
+        if (inst.kind != RobloxInstance.Kind.CLONE_SPACE) return false
+        // MultiRun owns the clone space: its copy there clears the owner's restriction.
+        main.post {
+            if (isDestroyed) return@post
+            toast(getString(R.string.native_unlocking))
+            log("복제 공간에 요청: ${CloneProfile.allowShell(this)}")
+        }
+        var last = first
+        repeat(24) {
+            Thread.sleep(500)
+            val now = read()
+            if (now != null) {
+                if (!now.blocked) {
+                    log("복제 공간이 셸을 허용했어요")
+                    return true
+                }
+                last = now
+            }
+        }
+        log("복제 공간에 요청한 뒤에도 막힘: ${last?.describe() ?: "확인 불가"}")
+        // If the state can't be read at all, simply let the caller try once more.
+        return first == null
+    }
+
+    private fun offerInstallInProfile() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.native_profile_install_title)
+            .setMessage(R.string.native_profile_install_body)
+            .setPositiveButton(R.string.native_profile_install) { _, _ -> installInProfile() }
+            .setNegativeButton(R.string.native_cancel, null)
+            .setNeutralButton(R.string.native_diagnostics) { _, _ -> copyDiagnostics() }
+            .show()
+    }
+
+    /** MultiRun inside the clone space installs the same Roblox files; Android asks to confirm. */
+    private fun installInProfile() {
+        log("복제 공간 안에서 설치 요청")
+        if (!CloneProfile.cloneInto(this, arrayOf(RobloxInstances.PACKAGE))) {
+            log("복제 공간이 아직 준비 안 됨: 준비부터 시작")
+            toast(getString(R.string.native_profile_preparing))
         }
     }
 
@@ -531,7 +606,7 @@ class NativeSplitActivity : Activity() {
             queueLaunch(cell)
         } catch (e: PowerException) {
             log("칸 ${cell.index + 1}: 가상 화면 실패 ${e.message}")
-            cell.showStatus(getString(R.string.native_err_display, ShellOutput.brief(e.message ?: "", 300)), error = true)
+            cell.showStatus(getString(R.string.native_err_display, ShellOutput.brief(e.message ?: "", 600)), error = true)
         }
     }
 
@@ -590,7 +665,7 @@ class NativeSplitActivity : Activity() {
         if (ShellOutput.unknownOption(out)) {
             out = runCatching { helper.exec(command(false)).output }.getOrElse { it.message ?: "?" }
         }
-        log("칸 ${cell.index + 1}: am start → ${ShellOutput.brief(out, 200)}")
+        log("칸 ${cell.index + 1}: am start → ${ShellOutput.headline(out, 200)}")
         if (ShellOutput.startOk(out)) return Launch(true, "shell", "")
 
         val appError = launchFromApp(inst, displayId)
@@ -599,7 +674,7 @@ class NativeSplitActivity : Activity() {
             return Launch(true, "app", "")
         }
         log("칸 ${cell.index + 1}: 직접 실행 실패 $appError")
-        return Launch(false, "-", ShellOutput.brief(out, 240) + "\n" + appError)
+        return Launch(false, "-", ShellOutput.headline(out, 240) + "\n" + appError)
     }
 
     private fun launchFromApp(inst: RobloxInstance, displayId: Int): String? {
@@ -630,7 +705,7 @@ class NativeSplitActivity : Activity() {
             helper.exec("appops set --user $userId ${RobloxInstances.PACKAGE} PLAY_AUDIO $mode", 15_000)
         }.getOrNull()
         val ok = out != null && out.exitCode == 0 && !out.output.contains("Exception") && !out.output.contains("Error")
-        log("소리 #$userId ${if (mute) "끔" else "켬"}: ${if (ok) "ok" else ShellOutput.brief(out?.output ?: "?", 120)}")
+        log("소리 #$userId ${if (mute) "끔" else "켬"}: ${if (ok) "ok" else ShellOutput.headline(out?.output ?: "?", 160)}")
         if (!ok) return
         cell.muted = mute
         // Remembered so a crash can't leave Roblox muted for good.
@@ -767,6 +842,11 @@ class NativeSplitActivity : Activity() {
         val shizuku = bridge.describe()
         val helper = bridge.client
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (_: Throwable) { "?" }
+        // Profiles MultiRun itself may open (its copy there must be the profile's owner).
+        val targets = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) runCatching {
+            getSystemService(CrossProfileApps::class.java).targetUserProfiles
+                .joinToString { "#" + RobloxInstances.userId(it) }.ifEmpty { "없음" }
+        }.getOrElse { "? (${it.javaClass.simpleName})" } else "-"
         io.execute {
             val text = buildString {
                 appendLine("[멀티런 진단 · 로블록스 동시 실행]")
@@ -778,13 +858,22 @@ class NativeSplitActivity : Activity() {
                     appendLine(" • #${it.userId} ${it.kind} ${if (it.installed) "있음" else "없음"}" +
                         (if (it.paused) " 일시중지" else "") + " ${it.component?.flattenToShortString() ?: ""}")
                 }
+                appendLine("멀티런이 열 수 있는 프로필: $targets")
+                if (helper != null) {
+                    spaces.filter { it.userId != 0 }.forEach { space ->
+                        val state = runCatching { helper.userRestriction(NO_DEBUGGING, space.userId).describe() }
+                            .getOrElse { "확인 실패: ${it.message}" }
+                        appendLine("셸 출입 제한 #${space.userId}: $state")
+                    }
+                    appendLine("관리 앱: " + ShellOutput.headline(shell(helper, "dpm list-owners", 10_000), 400).ifEmpty { "-" })
+                }
                 if (cellLines.isNotEmpty()) {
                     appendLine("칸:")
                     cellLines.forEach { appendLine(" • $it") }
                 }
                 if (helper != null) {
                     val activities = runCatching {
-                        helper.exec("dumpsys activity activities | grep -E 'Display #|com.roblox.client' | head -n 30", 15_000).output
+                        helper.exec("dumpsys activity activities | grep -E 'Display #|Task\\{.*roblox|ActivityRecord\\{.*roblox' | head -n 30", 15_000).output
                     }.getOrDefault("")
                     if (activities.isNotBlank()) {
                         appendLine("화면 상태:")

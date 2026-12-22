@@ -128,27 +128,31 @@ object CloneProfile {
     }
 
     /**
-     * Asks our profile to let the shell (Shizuku) in. The profile's copy of this
-     * app clears the restriction and closes at once. If the profile can't be
-     * reached that way, its copy of this app is opened, which does the same.
+     * Asks our profile to let the shell (Shizuku) in. Opens this app's copy in the
+     * profile, which (as the profile's owner) finishes setup, lifts the restriction
+     * and closes at once; if that can't be opened, sends the request through the
+     * profile's cross-profile filter. Returns which way was used, for the log.
      */
-    fun allowShell(activity: Activity) {
-        ours(activity)?.let { wake(activity, it) }
-        val intent = Intent(ProfileSetup.ACTION_CLONE).putExtra(ProfileSetup.EXTRA_FIX_ONLY, true)
-        try {
-            activity.startActivity(intent)
-            return
-        } catch (_: android.content.ActivityNotFoundException) {
-        } catch (_: SecurityException) {
-        }
-        val profile = ours(activity) ?: return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            runCatching {
+    fun allowShell(activity: Activity): String {
+        val profile = ours(activity)
+        profile?.let { wake(activity, it) }
+        var why = if (profile == null) "no profile" else ""
+        if (profile != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            try {
                 activity.getSystemService(android.content.pm.CrossProfileApps::class.java).startMainActivity(
                     android.content.ComponentName(activity, com.multigame.launcher.MainActivity::class.java),
                     profile,
                 )
+                return "profile app"
+            } catch (t: Throwable) {
+                why = "${t.javaClass.simpleName}: ${t.message}"
             }
+        }
+        return try {
+            activity.startActivity(Intent(ProfileSetup.ACTION_CLONE).putExtra(ProfileSetup.EXTRA_FIX_ONLY, true))
+            "forward ($why)"
+        } catch (t: Throwable) {
+            "failed ($why; ${t.javaClass.simpleName})"
         }
     }
 

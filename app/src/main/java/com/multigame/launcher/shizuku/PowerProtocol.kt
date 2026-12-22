@@ -28,6 +28,11 @@ internal object PowerProtocol {
     const val MOTION = IBinder.FIRST_CALL_TRANSACTION + 6
     /** One-way: a key press (down + up) for one virtual display. */
     const val KEY = IBinder.FIRST_CALL_TRANSACTION + 7
+    /** Reads (and optionally clears the system's own copy of) a user restriction. */
+    const val USER_RESTRICTION = IBinder.FIRST_CALL_TRANSACTION + 8
+
+    /** Highest code above; anything else goes to Binder's default handling. */
+    const val LAST = USER_RESTRICTION
 
     const val OK = 0
     const val FAIL = 1

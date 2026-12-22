@@ -79,4 +79,32 @@ class ShellOutputTest {
         assertTrue(b.startsWith("…"))
         assertTrue(b.endsWith("END"))
     }
+
+    @Test
+    fun headlineKeepsTheErrorNotTheStackTrace() {
+        val text = """
+            Exception occurred while executing 'install-existing':
+            java.lang.SecurityException: Shell does not have permission to access user 10
+             com.android.server.am.ActivityManagerService.handleIncomingUser:16120
+            	at com.android.server.am.UserController.handleIncomingUser(UserController.java:3034)
+            	at android.os.Binder.execTransactInternal(Binder.java:1514)
+            	at android.os.Binder.execTransact(Binder.java:1454)
+        """.trimIndent()
+        val h = ShellOutput.headline(text)
+        assertTrue(h.startsWith("Exception occurred while executing 'install-existing'"))
+        assertTrue(h.contains("Shell does not have permission to access user 10"))
+        assertFalse(h.contains("Binder.java"))
+        assertTrue(ShellOutput.shellBlocked(text))
+    }
+
+    @Test
+    fun headlineOfShortOutputIsTheOutput() {
+        assertEquals("Package com.roblox.client installed for user: 10",
+            ShellOutput.headline("Package com.roblox.client installed for user: 10\n"))
+        assertEquals("", ShellOutput.headline("  \n\n"))
+        val long = "x".repeat(50)
+        val h = ShellOutput.headline(long, 20)
+        assertEquals(20, h.length)
+        assertTrue(h.endsWith("…"))
+    }
 }

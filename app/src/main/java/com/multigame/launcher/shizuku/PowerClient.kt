@@ -43,6 +43,42 @@ class PowerClient(private val binder: IBinder) {
     fun releaseAll(): Int = call(PowerProtocol.RELEASE_ALL, {}) { it.readInt() }
 
     /**
+     * A user restriction of [userId]. [effective] and [base] are 1 (yes), 0 (no)
+     * or -1 (unknown); [source] holds UserManager.RESTRICTION_SOURCE_* bits.
+     */
+    data class Restriction(val effective: Int, val base: Int, val source: Int, val notes: String) {
+        val blocked: Boolean get() = effective != 0
+
+        fun describe(): String = buildString {
+            append(when (effective) { 1 -> "켜짐"; 0 -> "꺼짐"; else -> "모름" })
+            if (effective != 0) {
+                val from = ArrayList<String>()
+                if (base == 1) from += "시스템 기본값"
+                if (source > 0 && source and SOURCE_DEVICE_OWNER != 0) from += "기기 관리자"
+                if (source > 0 && source and SOURCE_PROFILE_OWNER != 0) from += "프로필 관리자"
+                if (source > 0 && source and SOURCE_SYSTEM != 0 && base != 1) from += "시스템"
+                append(" (").append(if (from.isEmpty()) "출처 모름" else from.joinToString()).append(')')
+            }
+            if (notes.isNotEmpty()) append(" · ").append(notes)
+        }
+
+        companion object {
+            // UserManager.RESTRICTION_SOURCE_* (system API).
+            const val SOURCE_SYSTEM = 1
+            const val SOURCE_DEVICE_OWNER = 2
+            const val SOURCE_PROFILE_OWNER = 4
+        }
+    }
+
+    /** Reads [key] for [userId]; with [clearBase] also clears the system's own copy of it. */
+    fun userRestriction(key: String, userId: Int, clearBase: Boolean = false): Restriction =
+        call(PowerProtocol.USER_RESTRICTION, {
+            it.writeString(key)
+            it.writeInt(userId)
+            it.writeInt(if (clearBase) 1 else 0)
+        }) { Restriction(it.readInt(), it.readInt(), it.readInt(), it.readString() ?: "") }
+
+    /**
      * Sends [event] to [displayId] with coordinates scaled by [scaleX]/[scaleY]
      * (view pixels -> display pixels) and clamped to [maxX]/[maxY]. One-way:
      * events stay in order and the UI thread never waits.
