@@ -213,7 +213,7 @@ public class UnityGamesFragment extends Fragment {
             case X86_64: architectureResId = R.string.architecture_64_bit; break;
             default: architectureResId = R.string.architecture_unsupported; break;
         }
-        return version+" · "+backend+" · "+getString(architectureResId);
+        return version+" · "+getString(architectureResId)+" · "+backend;
     }
 
     private class GamesAdapter extends RecyclerView.Adapter<GamesAdapter.ViewHolder> {
