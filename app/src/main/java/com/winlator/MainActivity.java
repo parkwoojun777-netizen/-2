@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         else {
             boolean showShortcutsFirst = preferences.getBoolean("show_shortcuts_first", false);
             int selectedMenuItemId = intent.getIntExtra("selected_menu_item_id", 0);
-            int menuItemId = selectedMenuItemId > 0 ? selectedMenuItemId : (showShortcutsFirst ? R.id.menu_item_shortcuts : R.id.menu_item_containers);
+            int menuItemId = selectedMenuItemId > 0 ? selectedMenuItemId : (showShortcutsFirst ? R.id.menu_item_shortcuts : R.id.menu_item_unity_games);
 
             actionBar.setHomeAsUpIndicator(R.drawable.icon_action_bar_menu);
             onNavigationItemSelected(navigationView.getMenu().findItem(menuItemId));
@@ -100,6 +100,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (requestCode == PERMISSION_WRITE_EXTERNAL_STORAGE_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 RootFSInstaller.installIfNeeded(this);
+                if (currentFragment instanceof UnityGamesFragment) ((UnityGamesFragment)currentFragment).scan();
             }
             else finish();
         }
@@ -127,14 +128,25 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     @Override
     public void onBackPressed() {
+        if (editInputControls) {
+            setResult(RESULT_OK);
+            finish();
+            return;
+        }
+
         if (currentFragment != null && currentFragment.isVisible()) {
             if (currentFragment instanceof BaseFileManagerFragment) {
                 BaseFileManagerFragment fileManagerFragment = (BaseFileManagerFragment)currentFragment;
                 if (fileManagerFragment.onBackPressed()) return;
             }
-            else if (currentFragment instanceof ContainersFragment) {
+            else if (currentFragment instanceof UnityGamesFragment) {
                 finish();
+                return;
             }
+
+            ((NavigationView)findViewById(R.id.NavigationView)).setCheckedItem(R.id.menu_item_unity_games);
+            showFragment(new UnityGamesFragment());
+            return;
         }
 
         showFragment(new ContainersFragment());
@@ -158,6 +170,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         int itemId = menuItem.getItemId();
         if (itemId == R.id.menu_item_add ||
             itemId == R.id.menu_item_home ||
+            itemId == R.id.menu_item_refresh ||
             itemId == R.id.menu_item_view_style ||
             itemId == R.id.menu_item_new_folder) {
             return super.onOptionsItemSelected(menuItem);
@@ -186,6 +199,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
 
         switch (item.getItemId()) {
+            case R.id.menu_item_unity_games:
+                preferences.edit().putBoolean("show_shortcuts_first", false).apply();
+                showFragment(new UnityGamesFragment());
+                break;
             case R.id.menu_item_shortcuts:
                 preferences.edit().putBoolean("show_shortcuts_first", true).apply();
                 showFragment(new ShortcutsFragment());

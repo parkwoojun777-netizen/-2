@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Winlator</string>
+    <string name="app_name">UniRun</string>
     <string name="run">Run</string>
     <string name="edit">Edit</string>
     <string name="remove">Remove</string>
@@ -361,12 +361,28 @@
     <string name="ddraw_wrapper" translatable="false">DDraw Wrapper</string>
     <string name="renderer">Renderer</string>
     <string name="default_no_override">Default (No override)</string>
-    <string name="fgs_notification_channel_desc">Keeps Winlator running in the background so a wine session is not interrupted by Android\'s background process management.</string>
+    <string name="fgs_notification_channel_desc">Keeps the app running in the background so a wine session is not interrupted by Android\'s background process management.</string>
     <string name="fgs_notification_content_container_background">A container session is running in the background</string>
     <string name="fgs_notification_content_container_foreground">There is a container session running</string>
-    <string name="fgs_notification_content_else">Winlator is running in the background</string>
+    <string name="fgs_notification_content_else">The app is running in the background</string>
     <string name="save_mem_on_run_from_steam">Save memory on run from Steam</string>
     <string name="present_mode">Present Mode</string>
     <string name="async_pipeline_creation">Async pipeline creation</string>
     <string name="file_location">File Location</string>
+    <string name="unity_games">Unity Games</string>
+    <string name="search_again">Search again</string>
+    <string name="searching_unity_games">Searching for Unity games…</string>
+    <string name="no_unity_games_found">No Unity games found.\n\nCopy the whole folder of a Windows game (the .exe together with its _Data folder) to Download, then search again. Compressed files must be extracted first.</string>
+    <string name="system_files_are_not_installed">System files are not installed yet</string>
+    <string name="preparing_unity_environment">Preparing the Windows environment (first time only)…</string>
+    <string name="unable_to_prepare_game">Unable to prepare the game</string>
+    <string name="unity_warning_architecture">This executable is not a 32-bit or 64-bit x86 Windows program, so it cannot run.</string>
+    <string name="unity_warning_anti_cheat">This game includes anti-cheat software, which normally refuses to run here. Do you want to try anyway?</string>
+    <string name="unity_warning_steam">This game uses Steam features and may not start without the Steam client. Do you want to start it?</string>
+    <string name="architecture_32_bit">32-bit</string>
+    <string name="architecture_64_bit">64-bit</string>
+    <string name="architecture_unsupported">unsupported</string>
+    <string name="compatibility_level">Compatibility (raise performance if it is stable)</string>
+    <string name="touch_as_mouse">Touch screen as mouse</string>
+    <string name="unity_arguments">Unity arguments</string>
 </resources>

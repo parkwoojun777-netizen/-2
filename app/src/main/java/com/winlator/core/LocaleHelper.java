@@ -10,7 +10,9 @@ import androidx.preference.PreferenceManager;
 import java.util.Locale;
 
 public class LocaleHelper {
-    private static final String[] supportedLocales = {"en_US", "pt_BR", "ru_RU"};
+    private static final String[] supportedLocales = {"en_US", "pt_BR", "ru_RU", "ko_KR"};
+    /** Locales compiled into the rootfs; any other one would make glibc fall back to ASCII. */
+    private static final String[] rootfsLocales = {"en_US", "pt_BR", "ru_RU"};
 
     public static int getLocaleIndex(Context context) {
         Configuration configuration = context.getResources().getConfiguration();
@@ -39,7 +41,7 @@ public class LocaleHelper {
 
     public static void setEnvVars(EnvVars envVars) {
         Locale locale = Locale.getDefault();
-        for (String name : supportedLocales) {
+        for (String name : rootfsLocales) {
             if (locale.toString().startsWith(name.substring(0, 2))) {
                 envVars.put("LC_ALL", name+".UTF-8");
                 return;
