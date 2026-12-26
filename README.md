@@ -1,3 +1,5 @@
+<img src="logo.png" width="96" alt="유니런 로고" />
+
 # 유니런 (UniRun)
 
 PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입니다.
@@ -44,7 +46,7 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일에 다음을 변경했습니다.
 
 - 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, 관련 화면과 테스트, 한국어 번역
-- 수정: `MainActivity`, `LocaleHelper`, 메인 메뉴, 언어 목록, 앱 이름
+- 수정: `MainActivity`, `LocaleHelper`, 메인 메뉴, 언어 목록, 앱 이름과 로고
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 
