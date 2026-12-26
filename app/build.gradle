@@ -1,15 +1,28 @@
 apply plugin: 'com.android.application'
 
+// Must have the same length as com.winlator, see DataDirPatcher.
+def appId = 'com.unirunkr'
+
 android {
     namespace 'com.winlator'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.winlator'
+        applicationId appId
         minSdkVersion 26
         targetSdkVersion 28
-        versionCode 35
-        versionName "11.3.1"
+        versionCode 36
+        versionName "11.3.2"
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DAPPLICATION_ID=${appId}"
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {

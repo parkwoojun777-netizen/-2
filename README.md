@@ -13,6 +13,17 @@ PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입
 
 게임 중 뒤로 가기를 누르거나 네 손가락으로 탭하면 메뉴(키보드, 조작 버튼, 종료)가 열립니다.
 
+## 설치가 안 될 때
+
+| 화면에 나온 말 | 해결 |
+| --- | --- |
+| 보안 위험 자동 차단 (삼성 폰) | 설정에서 `보안 위험 자동 차단`을 검색해 끄고 설치한 뒤 다시 켭니다. |
+| 이 소스의 알 수 없는 앱을 설치할 수 없습니다 | 그 화면의 **설정**을 눌러 설치를 허용합니다. |
+| Play 프로텍트가 차단함 | **세부정보 더보기 → 무시하고 설치하기**를 누릅니다. 실행 환경이 Android 9용 앱에서만 동작해 뜨는 경고입니다. |
+| 기존 패키지와 충돌 | 다른 컴퓨터에서 빌드한 유니런이 깔려 있는 경우입니다. 기존 유니런을 지우고 설치합니다. |
+| 패키지가 잘못되어, 파싱하는 중 문제 | 덜 받아진 파일입니다. APK(약 158MB)를 다시 받습니다. |
+| 휴대전화와 호환되지 않아서 | 안드로이드 8.0 미만이거나 64비트 ARM이 아닌 기기입니다. |
+
 ## 잘 안 될 때
 
 게임 옆 메뉴 버튼에서 게임별 설정을 바꿀 수 있습니다.
@@ -30,7 +41,7 @@ PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입
 - 64비트 ARM(arm64-v8a), 안드로이드 8.0 이상 기기가 필요합니다.
 - PC용 코드를 변환해 실행하므로 모든 게임이 되지는 않으며, 고사양 게임은 느릴 수 있습니다.
 - 안티치트가 있는 온라인 게임은 대부분 실행되지 않습니다.
-- 실행 환경 파일에 경로가 고정되어 있어 패키지 이름이 `com.winlator`입니다. 그래서 원본 Winlator와 함께 설치할 수 없습니다.
+- 11.3.1 이하는 앱 ID가 원본 Winlator와 같았습니다(`com.winlator`). 11.3.2부터는 `com.unirunkr`이라 원본과 함께 설치할 수 있지만, 옛 유니런의 설정은 넘어오지 않습니다.
 
 ## 빌드
 
@@ -41,12 +52,15 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 ./gradlew assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
+- 앱 ID는 `com.winlator`와 같은 12글자여야 합니다. 미리 빌드된 실행 파일에 박힌 `/data/data/com.winlator/` 경로를 압축을 풀 때 같은 길이로 바꾸기 때문입니다(`DataDirPatcher`).
+- APK는 빌드한 컴퓨터의 디버그 키로 서명됩니다. 다른 컴퓨터에서 빌드한 APK로는 업데이트할 수 없습니다.
+
 ## 라이선스
 
-LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일에 다음을 변경했습니다.
+LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일과 26일에 다음을 변경했습니다.
 
-- 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, 관련 화면과 테스트, 한국어 번역
-- 수정: `MainActivity`, `LocaleHelper`, 메인 메뉴, 언어 목록, 앱 이름과 로고
+- 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, `DataDirPatcher`, 관련 화면과 테스트, 한국어 번역
+- 수정: `MainActivity`, `LocaleHelper`, `TarCompressorUtils`, 메인 메뉴, 언어 목록, 앱 ID, 앱 이름과 로고
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 
