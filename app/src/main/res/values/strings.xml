@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">See-through</string>
+
+    <!-- Common -->
+    <string name="back">뒤로</string>
+    <string name="cancel">취소</string>
+    <string name="close">닫기</string>
+    <string name="delete">삭제</string>
+    <string name="retry">다시 시도</string>
+    <string name="settings">설정</string>
+
+    <!-- Home -->
+    <string name="home_headline">그림 한 장을\n레이어로</string>
+    <string name="home_intro">애니메이션 캐릭터 그림을 머리카락, 얼굴, 옷처럼 부위별 레이어로 나눠 PSD로 저장해요.</string>
+    <string name="pick_picture">그림 고르기</string>
+    <string name="open_psd">PSD 열기</string>
+    <string name="works">작업</string>
+    <string name="work_summary">레이어 %1$d개</string>
+    <string name="delete_title">이 작업을 삭제할까요?</string>
+    <string name="delete_text">‘%1$s’의 레이어가 앱에서 지워져요. 이미 내보낸 파일은 그대로 남아요.</string>
+    <string name="error_picture">이 그림은 열 수 없어요. PNG나 JPG로 저장한 뒤 다시 골라 주세요.</string>
+    <string name="error_job_running">다른 그림을 나누는 중이에요. 끝난 뒤에 시작해 주세요.</string>
+
+    <!-- Prepare -->
+    <string name="prepare_title">레이어로 나누기</string>
+    <string name="prepare_server">AI를 실행할 곳</string>
+    <string name="server_demo">공식 데모</string>
+    <string name="server_own">내 PC</string>
+    <string name="server_demo_note">그림이 Hugging Face에 있는 See-through 공식 데모 서버로 전송돼요. 무료지만 하루 사용량이 정해져 있어요.</string>
+    <string name="server_own_note">%1$s에 연결해요.</string>
+    <string name="server_own_missing">PC에서 서버를 켠 뒤 주소를 입력해 주세요.</string>
+    <string name="server_change">주소 바꾸기</string>
+    <string name="server_enter">주소 입력</string>
+    <string name="options">세부 설정</string>
+    <string name="options_loading">서버에서 설정을 불러오는 중…</string>
+    <string name="options_none">이 서버에는 바꿀 수 있는 설정이 없어요.</string>
+    <string name="start">나누기 시작</string>
+
+    <!-- Progress -->
+    <string name="stage_connecting">서버에 연결하는 중</string>
+    <string name="stage_waking">서버를 깨우는 중</string>
+    <string name="stage_uploading">그림을 보내는 중</string>
+    <string name="stage_queued">차례를 기다리는 중</string>
+    <string name="stage_separating">레이어를 나누는 중</string>
+    <string name="stage_downloading">결과를 받는 중</string>
+    <string name="stage_opening">레이어를 정리하는 중</string>
+    <string name="stage_waking_note">쉬고 있던 서버가 켜지는 데 몇 분 걸릴 수 있어요.</string>
+    <string name="stage_queued_note">앞에 %1$d명이 있어요.</string>
+    <string name="progress_note">다른 앱을 써도 계속 진행돼요. 끝나면 알림으로 알려 드려요.</string>
+    <string name="progress_seconds">%1$d초 지남</string>
+    <string name="progress_minutes">%1$d분 %2$d초 지남</string>
+    <string name="channel_progress">진행 상황</string>
+    <string name="channel_result">완료 알림</string>
+    <string name="notify_done">레이어를 다 나눴어요</string>
+    <string name="notify_done_text">‘%1$s’ 결과를 확인해 보세요.</string>
+    <string name="notify_failed">레이어를 나누지 못했어요</string>
+    <string name="open_result">결과 보기</string>
+    <string name="open_problem">이유 보기</string>
+
+    <!-- Problems: what happened, then what to do -->
+    <string name="problem_no_address">서버 주소가 없어요</string>
+    <string name="problem_no_address_text">설정에서 PC 서버 주소를 입력해 주세요.</string>
+    <string name="problem_offline">인터넷에 연결되어 있지 않아요</string>
+    <string name="problem_offline_text">Wi‑Fi나 데이터를 켜고 다시 시도해 주세요.</string>
+    <string name="problem_unreachable">서버에 연결할 수 없어요</string>
+    <string name="problem_unreachable_text">주소가 맞는지, 서버가 켜져 있는지 확인해 주세요. PC 서버라면 휴대폰이 같은 Wi‑Fi에 있어야 해요.</string>
+    <string name="problem_server_down">서버가 응답하지 않아요</string>
+    <string name="problem_server_down_text">서버가 쉬고 있거나 문제가 생긴 것 같아요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="problem_access">서버가 접근을 거부했어요</string>
+    <string name="problem_access_text">Hugging Face 토큰을 입력했다면 올바른지 확인해 주세요.</string>
+    <string name="problem_busy">서버에 요청이 몰렸어요</string>
+    <string name="problem_busy_text">잠시 후 다시 시도해 주세요.</string>
+    <string name="problem_not_see_through">See-through 서버가 아니에요</string>
+    <string name="problem_not_see_through_text">연결은 됐지만 레이어를 나누는 기능을 찾지 못했어요. 주소를 확인하거나 웹 데모를 써 보세요.</string>
+    <string name="problem_quota">오늘 무료 사용량을 다 썼어요</string>
+    <string name="problem_quota_text">Hugging Face 토큰을 설정에 넣으면 로그인한 계정의 사용량으로 실행할 수 있어요. 이미 넣었다면 내일 다시 시도해 주세요.</string>
+    <string name="problem_task">서버가 이 그림을 처리하지 못했어요</string>
+    <string name="problem_task_text">캐릭터가 한 명만 또렷하게 나온 그림인지 확인해 주세요. 그대로 다시 시도하면 될 때도 있어요.</string>
+    <string name="problem_lost">연결이 끊겼어요</string>
+    <string name="problem_lost_text">연결이 끊기면 서버가 작업을 취소해요. 처음부터 다시 시도해 주세요.</string>
+    <string name="problem_timeout">너무 오래 걸려서 멈췄어요</string>
+    <string name="problem_timeout_text">서버가 한 시간 동안 작업을 끝내지 못했어요. 나중에 다시 시도해 주세요.</string>
+    <string name="problem_result">결과 파일을 열 수 없어요</string>
+    <string name="problem_result_text">서버가 보낸 결과에 이 휴대폰에서 읽을 수 있는 PSD가 없어요. 다시 시도해도 같으면 해상도를 낮춰 보세요.</string>
+    <string name="problem_space">저장 공간이 부족해요</string>
+    <string name="problem_space_text">휴대폰에서 필요 없는 파일을 지운 뒤 다시 시도해 주세요.</string>
+    <string name="problem_server_says">서버 메시지: %1$s</string>
+    <string name="open_web_demo">웹 데모 열기</string>
+    <string name="open_settings">설정 열기</string>
+
+    <!-- Viewer -->
+    <string name="layers_shown">레이어 %1$d개 중 %2$d개 표시</string>
+    <string name="show_all">모두 표시</string>
+    <string name="hide_all">모두 숨기기</string>
+    <string name="show_layer">%1$s 표시</string>
+    <string name="hide_layer">%1$s 숨기기</string>
+    <string name="split_left_right">좌우로 나누기</string>
+    <string name="split_done">좌우로 나눴어요</string>
+    <string name="split_single">한 덩어리라서 좌우로 나눌 수 없어요</string>
+    <string name="save_layer">PNG로 저장</string>
+    <string name="undo">되돌리기</string>
+    <string name="export">내보내기</string>
+    <string name="export_psd">PSD 저장</string>
+    <string name="export_psd_note">레이어 전체. 클립스튜디오, 포토샵, Live2D용</string>
+    <string name="export_depth">깊이 PSD 저장</string>
+    <string name="export_depth_note">부위별 앞뒤 거리를 담은 흑백 PSD. 앱에서 나누거나 숨긴 것은 반영되지 않아요</string>
+    <string name="export_zip">레이어별 PNG 저장</string>
+    <string name="export_zip_note">투명 배경 PNG를 ZIP 하나로 묶어요</string>
+    <string name="export_png">보이는 그대로 PNG 저장</string>
+    <string name="export_png_note">숨긴 레이어는 빼고 한 장으로 합쳐요</string>
+    <string name="share_psd">PSD 공유</string>
+    <string name="share_psd_note">다른 앱으로 바로 보내요</string>
+    <string name="saved">저장했어요</string>
+    <string name="error_save">저장하지 못했어요. 저장 공간을 확인해 주세요.</string>
+    <string name="error_psd_not">PSD 파일이 아니에요.</string>
+    <string name="error_psd_unsupported">이 PSD 형식은 지원하지 않아요. 8비트 RGB PSD만 열 수 있어요.</string>
+    <string name="error_psd_no_layers">레이어가 없는 PSD예요.</string>
+    <string name="error_psd_corrupt">PSD 파일이 손상된 것 같아요.</string>
+    <string name="error_psd_memory">PSD가 너무 커서 이 휴대폰에서 열 수 없어요.</string>
+
+    <!-- Settings -->
+    <string name="settings_own_label">PC 서버 주소</string>
+    <string name="settings_own_hint">예: 192.168.0.5:7860</string>
+    <string name="settings_own_help">NVIDIA GPU가 있는 PC에서 server 폴더의 프로그램을 켜면 주소가 나와요.</string>
+    <string name="settings_token_label">Hugging Face 토큰 (선택)</string>
+    <string name="settings_token_help">넣으면 내 계정의 무료 사용량으로 실행돼요. 토큰은 이 휴대폰에만 저장되고 Hugging Face에만 전송돼요.</string>
+    <string name="settings_token_make">토큰 만들기</string>
+    <string name="settings_check">연결 확인</string>
+    <string name="settings_checking">확인하는 중…</string>
+    <string name="settings_ok">연결됐어요</string>
+    <string name="settings_about">앱 정보</string>
+    <string name="settings_about_text">오픈소스 연구 프로젝트 See-through(Apache-2.0)를 휴대폰에서 쓰기 위한 비공식 앱이에요. AI 모델은 휴대폰이 아니라 위에서 고른 서버에서 실행돼요.</string>
+    <string name="settings_project">원본 프로젝트 보기</string>
+
+    <!-- Web demo -->
+    <string name="web_demo">웹 데모</string>
+    <string name="web_demo_note">로그인하고 그림을 올린 뒤 PSD를 내려받으면 앱에서 바로 열려요.</string>
+    <string name="web_demo_receiving">결과를 받는 중…</string>
+    <string name="web_demo_failed">결과를 받지 못했어요. 다시 내려받아 주세요.</string>
+</resources>

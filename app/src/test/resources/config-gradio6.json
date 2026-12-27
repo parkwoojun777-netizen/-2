@@ -1,0 +1,148 @@
+{
+ "version": "6.34.0",
+ "protocol": "sse_v3",
+ "api_prefix": "/gradio_api",
+ "components": [
+  {
+   "id": 1,
+   "type": "state",
+   "props": {
+    "name": "state"
+   }
+  },
+  {
+   "id": 2,
+   "type": "row",
+   "props": {
+    "visible": true,
+    "name": "row"
+   }
+  },
+  {
+   "id": 3,
+   "type": "image",
+   "props": {
+    "label": "Input Image",
+    "visible": true,
+    "name": "image"
+   }
+  },
+  {
+   "id": 4,
+   "type": "column",
+   "props": {
+    "visible": true,
+    "name": "column"
+   }
+  },
+  {
+   "id": 5,
+   "type": "slider",
+   "props": {
+    "minimum": 768,
+    "maximum": 1536,
+    "value": 1280,
+    "step": 64,
+    "label": "Resolution",
+    "visible": true,
+    "name": "slider"
+   }
+  },
+  {
+   "id": 6,
+   "type": "number",
+   "props": {
+    "value": 42,
+    "label": "Seed",
+    "visible": true,
+    "step": 1,
+    "name": "number"
+   }
+  },
+  {
+   "id": 7,
+   "type": "checkbox",
+   "props": {
+    "value": true,
+    "label": "Left-right split",
+    "visible": true,
+    "name": "checkbox"
+   }
+  },
+  {
+   "id": 8,
+   "type": "button",
+   "props": {
+    "value": "Run",
+    "visible": true,
+    "interactive": true,
+    "name": "button"
+   }
+  },
+  {
+   "id": 9,
+   "type": "form",
+   "props": {
+    "name": "form"
+   }
+  },
+  {
+   "id": 10,
+   "type": "file",
+   "props": {
+    "label": "Layers PSD",
+    "visible": true,
+    "name": "file"
+   }
+  },
+  {
+   "id": 11,
+   "type": "file",
+   "props": {
+    "label": "Depth PSD",
+    "visible": true,
+    "name": "file"
+   }
+  }
+ ],
+ "dependencies": [
+  {
+   "id": 0,
+   "targets": [
+    [
+     8,
+     "click"
+    ]
+   ],
+   "inputs": [
+    3,
+    5,
+    6,
+    7
+   ],
+   "outputs": [
+    10,
+    11
+   ],
+   "backend_fn": true,
+   "api_name": "separate",
+   "queue": true
+  },
+  {
+   "id": 1,
+   "targets": [
+    [
+     3,
+     "change"
+    ]
+   ],
+   "inputs": [
+    3
+   ],
+   "outputs": [],
+   "backend_fn": true,
+   "api_name": "lambda",
+   "queue": true
+  }
+ ]
+}
