@@ -52,6 +52,9 @@ class GradioClientTest {
             """{"msg": "estimation", "event_id": "e1", "rank": 2, "queue_size": 3, "rank_eta": 95.5}""",
             """{"msg": "heartbeat"}""",
             """{"msg": "process_starts", "event_id": "e1", "eta": 40.1}""",
+            """{"msg": "log", "level": "info", "title": "ZeroGPU queue", "log": "Waiting for a GPU to become available"}""",
+            """{"msg": "log", "level": "success", "title": "ZeroGPU queue", "log": "Successfully acquired a GPU"}""",
+            """{"msg": "log", "level": "warning", "title": "Warning", "log": "Something else"}""",
             """{"msg": "progress", "progress_data": [{"index": 0, "length": 2}, {"index": 15, "length": 30, "desc": "Body"}]}""",
             """{"msg": "progress", "progress_data": [{"index": 3, "length": null, "progress": 0.75, "desc": ""}]}""",
             """{"msg": "process_completed", "success": true, "output": {"data": [{"path": "/tmp/a.psd"}, null]}}""",
@@ -62,6 +65,8 @@ class GradioClientTest {
         assertEquals(
             listOf(
                 GradioEvent.Queued(2, 95.5),
+                GradioEvent.Started,
+                GradioEvent.Queued(0, null),
                 GradioEvent.Started,
                 GradioEvent.Progress(0.5f, "Body"),
                 GradioEvent.Progress(0.75f, null),
@@ -101,6 +106,8 @@ class GradioClientTest {
     fun passesOnWhatTheServerSaysWentWrong() {
         server.job("""{"msg": "process_completed", "success": false, "output": {"error": "You have exceeded your GPU quota"}}""")
         assertEquals("You have exceeded your GPU quota", failure<ServerException.TaskFailed> { runJob() }.detail)
+        server.job("""{"msg": "process_completed", "success": false, "output": {"error": "Try later", "title": "Too busy"}}""")
+        assertEquals("Too busy", failure<ServerException.TaskFailed> { runJob() }.title)
         server.job("""{"msg": "process_completed", "success": false, "output": {"error": null}}""")
         assertNull(failure<ServerException.TaskFailed> { runJob() }.detail)
         server.job("""{"msg": "unexpected_error", "message": "Session not found"}""")

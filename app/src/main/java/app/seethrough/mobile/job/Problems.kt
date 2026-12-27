@@ -23,13 +23,7 @@ fun problemOf(error: Throwable): Problem = when (error) {
         else -> Problem(Kind.NOT_SEE_THROUGH, "HTTP ${error.code}")
     }
     is ServerException.NotGradio -> Problem(Kind.NOT_SEE_THROUGH)
-    is ServerException.TaskFailed ->
-        // ZeroGPU phrases it as "You have exceeded your ... GPU quota (180s requested vs. 60s left)".
-        if (error.detail.orEmpty().contains("quota", ignoreCase = true)) {
-            Problem(Kind.QUOTA, error.detail)
-        } else {
-            Problem(Kind.TASK_FAILED, error.detail)
-        }
+    is ServerException.TaskFailed -> Problem(kindOf(error), error.detail)
     is PsdException, is NoPsdInResultException, is OutOfMemoryError -> Problem(Kind.BAD_RESULT)
     is TimeoutCancellationException -> Problem(Kind.TIMED_OUT)
     is UnknownHostException -> Problem(Kind.OFFLINE)
@@ -38,4 +32,15 @@ fun problemOf(error: Throwable): Problem = when (error) {
     is IOException ->
         if (error.message.orEmpty().contains("ENOSPC")) Problem(Kind.OUT_OF_SPACE) else Problem(Kind.CONNECTION_LOST, error.message)
     else -> Problem(Kind.TASK_FAILED, error.message ?: error.javaClass.simpleName)
+}
+
+/** The official demo runs on ZeroGPU, which refuses jobs for reasons that have nothing to do with the picture. */
+private fun kindOf(failure: ServerException.TaskFailed): Kind {
+    val text = "${failure.title} ${failure.detail}".lowercase()
+    return when {
+        // "Illegal duration": without an account, a single run may cost more than the whole allowance.
+        "quota" in text || "illegal duration" in text -> Kind.QUOTA
+        "queue timeout" in text || "no gpu was available" in text -> Kind.BUSY
+        else -> Kind.TASK_FAILED
+    }
 }

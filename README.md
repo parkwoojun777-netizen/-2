@@ -4,6 +4,11 @@
 오픈소스 연구 프로젝트 [See-through](https://github.com/shitagaki-lab/see-through)(SIGGRAPH 2026)를
 휴대폰에서 쓰기 위한 **비공식** 앱입니다.
 
+## 설치하기
+
+휴대폰에서 [see-through-1.0.0.apk](apk/see-through-1.0.0.apk?raw=true)를 받아 엽니다. Android 8.0 이상이 필요합니다.
+Play 스토어를 거치지 않은 앱이라 처음에 ‘출처를 알 수 없는 앱’ 설치를 허용할지 묻습니다.
+
 ## AI는 휴대폰이 아니라 서버에서 돌아갑니다
 
 See-through의 AI 모델은 GPU 메모리를 8~16GB 쓰기 때문에 휴대폰에서는 실행할 수 없습니다.
@@ -25,8 +30,6 @@ See-through의 AI 모델은 GPU 메모리를 8~16GB 쓰기 때문에 휴대폰�
 
 공식 데모에 바로 연결되지 않으면 **웹 데모 열기**를 누르세요. 데모 페이지가 앱 안에서 열리고,
 거기서 내려받은 PSD가 앱에 바로 들어옵니다. 다른 곳에서 만든 See-through PSD도 **PSD 열기**로 볼 수 있습니다.
-
-Android 8.0 이상에서 설치됩니다.
 
 ## 직접 빌드하기
 

@@ -7,19 +7,24 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Looper
+import android.view.ViewGroup
+import android.webkit.WebView
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.view.descendants
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import app.seethrough.mobile.Fixtures
 import app.seethrough.mobile.MainActivity
 import app.seethrough.mobile.SeeThroughApp
+import app.seethrough.mobile.data.Settings
 import app.seethrough.mobile.data.ServerKind
 import app.seethrough.mobile.job.JobState
 import app.seethrough.mobile.job.SeparationService
@@ -172,6 +177,26 @@ class FlowTest {
 
     private fun notifications() = shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
         .map { it.extras.getString(Notification.EXTRA_TITLE) }
+
+    @Test
+    fun aDownloadFromTheDemoPageOpens() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            lateinit var page: WebView
+            scenario.onActivity { ViewModelProvider(it)[AppViewModel::class.java].open(Screen.WebDemo) }
+            waitFor("웹 데모")
+            scenario.onActivity { page = it.findViewById<ViewGroup>(android.R.id.content).descendants.filterIsInstance<WebView>().first() }
+            assertEquals(Settings.DEMO_PAGE, shadowOf(page).lastLoadedUrl)
+
+            fun offer(path: String) =
+                shadowOf(page).downloadListener.onDownloadStart(server.url(path).toString(), "agent", null, null, 0)
+            offer("/gone.psd")
+            waitFor("결과를 받지 못했어요")
+            offer("/gradio_api/file=/out/picture.psd")
+            waitFor("레이어 4개 중 4개 표시")
+            compose.onNodeWithContentDescription("뒤로").performClick()
+            waitFor("로그인하고 그림을 올린 뒤") // the page is still there
+        }
+    }
 
     @Test
     fun reopensTheWorkAfterAndroidDroppedTheApp() {

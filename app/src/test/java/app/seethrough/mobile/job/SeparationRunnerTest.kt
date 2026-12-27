@@ -102,6 +102,19 @@ class SeparationRunnerTest {
         server.job("""{"msg": "process_completed", "success": false, "output": {"error": "You have exceeded your free GPU quota (180s requested vs. 60s left)"}}""")
         assertEquals(Problem(Kind.QUOTA, "You have exceeded your free GPU quota (180s requested vs. 60s left)"), problem())
 
+        // The wording of Hugging Face's `spaces` package 0.53.
+        for ((title, text, kind) in listOf(
+            Triple("ZeroGPU quota exceeded", "You have exceeded your ZeroGPU runs limit", Kind.QUOTA),
+            Triple("ZeroGPU quota exceeded", "Space app has reached its GPU limit.", Kind.QUOTA),
+            Triple("ZeroGPU illegal duration", "The requested GPU duration (300s) is larger than the maximum allowed", Kind.QUOTA),
+            Triple("ZeroGPU queue timeout", "No GPU was available after 60s. Retry later", Kind.BUSY),
+            Triple("ZeroGPU client error", "No GPU was available", Kind.BUSY),
+            Triple("ZeroGPU worker error", "GPU task aborted", Kind.TASK_FAILED),
+        )) {
+            server.job("""{"msg": "process_completed", "success": false, "output": {"error": "$text", "title": "$title"}}""")
+            assertEquals(Problem(kind, text), problem())
+        }
+
         server.job("""{"msg": "process_completed", "success": false, "output": {"error": "CUDA out of memory"}}""")
         assertEquals(Problem(Kind.TASK_FAILED, "CUDA out of memory"), problem())
 

@@ -16,7 +16,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
@@ -41,8 +40,8 @@ sealed class ServerException(message: String, cause: Throwable? = null) : IOExce
     /** The server answered, but not the way a Gradio app does. */
     class NotGradio(cause: Throwable? = null) : ServerException("not a Gradio server", cause)
 
-    /** The function ran and failed; [detail] is the message the server shows its own users. */
-    class TaskFailed(val detail: String?) : ServerException("task failed: $detail")
+    /** The function ran and failed; [title] and [detail] are what the server shows its own users. */
+    class TaskFailed(val detail: String?, val title: String? = null) : ServerException("task failed: $title: $detail")
 }
 
 sealed interface GradioEvent {
@@ -173,10 +172,14 @@ class GradioClient(
                 )
                 "process_starts" -> onEvent(GradioEvent.Started)
                 "progress" -> readProgress(message)?.let(onEvent)
+                // On Hugging Face's shared GPUs a job that has started may still wait for its turn.
+                "log" -> if (message["title"].text() == "ZeroGPU queue") {
+                    onEvent(if (message["level"].text() == "success") GradioEvent.Started else GradioEvent.Queued(0, null))
+                }
                 "process_completed" -> {
                     val output = message["output"] as? JsonObject ?: JsonObject(emptyMap())
                     if ((message["success"] as? JsonPrimitive)?.booleanOrNull != true) {
-                        throw ServerException.TaskFailed((output["error"] as? JsonPrimitive)?.contentOrNull)
+                        throw ServerException.TaskFailed(output["error"].text(), output["title"].text())
                     }
                     return output["data"] as? JsonArray ?: throw ServerException.NotGradio()
                 }

@@ -113,7 +113,7 @@ fun SettingsScreen(model: AppViewModel) {
                 when (val result = check) {
                     ServerCheck.Checking -> Unit
                     is ServerCheck.Ready -> Text(stringResource(R.string.settings_ok), style = MaterialTheme.typography.titleMedium)
-                    is ServerCheck.Failed -> ProblemCard(result.problem) {}
+                    is ServerCheck.Failed -> ProblemCard(result.problem, settings.server) {}
                 }
             }
 

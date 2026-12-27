@@ -122,9 +122,9 @@ fun PrepareScreen(model: AppViewModel) {
                     ) { model.open(Screen.Settings) }
                 }
                 (check as? ServerCheck.Failed)?.takeIf { it.problem.kind != Problem.Kind.NO_ADDRESS }?.let {
-                    ProblemCard(it.problem) {
+                    ProblemCard(it.problem, settings.server) {
                         TextButton(model::checkServer) { Text(stringResource(R.string.retry)) }
-                        if (settings.server == ServerKind.DEMO) {
+                        if (settings.server == ServerKind.DEMO && it.problem.kind != Problem.Kind.OFFLINE) {
                             TextButton({ model.open(Screen.WebDemo) }) { Text(stringResource(R.string.open_web_demo)) }
                         }
                     }
@@ -171,11 +171,11 @@ private fun NoteWithAction(text: String, action: Int, onClick: () -> Unit) {
 
 /** What went wrong and what to do about it. */
 @Composable
-fun ProblemCard(problem: Problem, actions: @Composable () -> Unit) {
+fun ProblemCard(problem: Problem, server: ServerKind, actions: @Composable () -> Unit) {
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 6.dp)) {
             Text(stringResource(problem.title), style = MaterialTheme.typography.titleMedium)
-            Note(stringResource(problem.advice), Modifier.padding(top = 4.dp, end = 8.dp))
+            Note(stringResource(problem.advice(server)), Modifier.padding(top = 4.dp, end = 8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { actions() }
         }
     }

@@ -180,7 +180,7 @@ class ScreensTest(private val look: String, qualifiers: String, fontScale: Float
         )
         open(sharePicture()).use {
             waitFor("나누기 시작").performClick()
-            waitFor("오늘 무료 사용량을 다 썼어요")
+            waitFor("무료 사용량이 모자라요")
             shoot("failed")
         }
         server.replies["/config"] = MockResponse(code = 404)

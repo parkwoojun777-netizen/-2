@@ -118,11 +118,11 @@ private fun Failed(state: JobState.Failed, model: AppViewModel) {
     ) {
         if (!isShortWindow()) SheetStack({ 0f }, Modifier.fillMaxWidth().height(220.dp))
         Headline(stringResource(problem.title))
-        Text(stringResource(problem.advice), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(problem.advice(settings.server)), style = MaterialTheme.typography.bodyLarge)
         problem.detail?.takeIf { it.isNotBlank() }?.let {
             SelectionContainer {
                 Text(
-                    stringResource(R.string.problem_server_says, it),
+                    stringResource(R.string.problem_details, it),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -2,6 +2,7 @@ package app.seethrough.mobile.ui
 
 import androidx.annotation.StringRes
 import app.seethrough.mobile.R
+import app.seethrough.mobile.data.ServerKind
 import app.seethrough.mobile.job.Problem
 import app.seethrough.mobile.job.Problem.Kind
 import app.seethrough.mobile.job.Stage
@@ -37,23 +38,24 @@ val Problem.title: Int
         Kind.OUT_OF_SPACE -> R.string.problem_space
     }
 
-@get:StringRes
-val Problem.advice: Int
-    get() = when (kind) {
-        Kind.NO_ADDRESS -> R.string.problem_no_address_text
-        Kind.OFFLINE -> R.string.problem_offline_text
-        Kind.UNREACHABLE -> R.string.problem_unreachable_text
-        Kind.SERVER_DOWN -> R.string.problem_server_down_text
-        Kind.ACCESS_DENIED -> R.string.problem_access_text
-        Kind.BUSY -> R.string.problem_busy_text
-        Kind.NOT_SEE_THROUGH -> R.string.problem_not_see_through_text
-        Kind.QUOTA -> R.string.problem_quota_text
-        Kind.TASK_FAILED -> R.string.problem_task_text
-        Kind.CONNECTION_LOST -> R.string.problem_lost_text
-        Kind.TIMED_OUT -> R.string.problem_timeout_text
-        Kind.BAD_RESULT -> R.string.problem_result_text
-        Kind.OUT_OF_SPACE -> R.string.problem_space_text
-    }
+@StringRes
+fun Problem.advice(server: ServerKind): Int = when (kind) {
+    Kind.NO_ADDRESS -> R.string.problem_no_address_text
+    Kind.OFFLINE -> R.string.problem_offline_text
+    // Only an address the user typed can be wrong.
+    Kind.UNREACHABLE ->
+        if (server == ServerKind.OWN) R.string.problem_unreachable_text else R.string.problem_server_down_text
+    Kind.SERVER_DOWN -> R.string.problem_server_down_text
+    Kind.ACCESS_DENIED -> R.string.problem_access_text
+    Kind.BUSY -> R.string.problem_busy_text
+    Kind.NOT_SEE_THROUGH -> R.string.problem_not_see_through_text
+    Kind.QUOTA -> R.string.problem_quota_text
+    Kind.TASK_FAILED -> R.string.problem_task_text
+    Kind.CONNECTION_LOST -> R.string.problem_lost_text
+    Kind.TIMED_OUT -> R.string.problem_timeout_text
+    Kind.BAD_RESULT -> R.string.problem_result_text
+    Kind.OUT_OF_SPACE -> R.string.problem_space_text
+}
 
 @get:StringRes
 val Reason.message: Int
