@@ -54,17 +54,24 @@ public class ForegroundService extends Service {
 
     private static volatile SharedPreferences prefs;
     private static final String PREF_USE_WAKELOCK = "enable_background_wakelock";
+    // Longer than the programs have to save their data.
+    private static final long MAX_CLOSE_TIME = 20000;
 
     private NotificationUtils notificationUtils;
     private int notificationId = -1;
     private static final String NOTIFICATION_ID_NAME = "winlator.FGS";
+
+    /** Without this service, Android kills all programs as soon as the user removes the app from the recent apps. */
+    public static boolean isEnabled(SharedPreferences preferences) {
+        return preferences.getBoolean("enable_background_protection", true);
+    }
 
     // ── Container / game session lifecycle ──────────────────────────────────────────────
     public static void startSession(Context ctx) {
         if (ctx == null) return;
         prefs = PreferenceManager.getDefaultSharedPreferences(ctx.getApplicationContext());
         if (prefs != null) {
-            if (!prefs.getBoolean("enable_background_protection", false)) {
+            if (!isEnabled(prefs)) {
                 Log.i(TAG, "startSession called with background protection disabled; ignoring");
                 return;
             }
@@ -279,7 +286,7 @@ public class ForegroundService extends Service {
 
         Notification n = notificationUtils.createForegroundNotification(
                 getNotificationContent(),
-                "Winlator",
+                getString(R.string.app_name),
                 XServerDisplayActivity.class, // Service class for the 'Exit' action
                 null, // Exit action here, not used because might cause issues
                 targetActivity // Activity class for the 'Open' (notification tap) action
@@ -320,20 +327,12 @@ public class ForegroundService extends Service {
     @Override
     public void onTaskRemoved(Intent rootIntent) {
         super.onTaskRemoved(rootIntent);
-        Log.i(TAG, "Task removed by user. Tearing down session and exiting process.");
+        Log.i(TAG, "Task removed by user. Waiting for the session to end.");
 
-        sessionActive.set(false);
-        isSessionInBackground = false;
-
-        new Thread(() -> new Handler(Looper.getMainLooper()).post(() -> {
-            serviceRunning.set(false);
-            if (instance != null) {
-                instance.stopForegroundCompat();
-                instance.stopSelf();
-            }
-            new Handler(Looper.getMainLooper()).postDelayed(
-                    () -> android.os.Process.killProcess(android.os.Process.myPid()), 500L);
-        }), "ForegroundServiceCleanup").start();
+        // XServerDisplayActivity ends the programs, so that they can save their data, and then this process. Android
+        // does not kill it as long as this service is in the foreground.
+        new Handler(Looper.getMainLooper()).postDelayed(
+                () -> android.os.Process.killProcess(android.os.Process.myPid()), MAX_CLOSE_TIME);
     }
 
     @Override

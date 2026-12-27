@@ -16,6 +16,7 @@ import javax.microedition.khronos.egl.EGL10;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.egl.EGLContext;
 import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
 
 import dalvik.annotation.optimization.CriticalNative;
@@ -35,13 +36,12 @@ public abstract class GPUHelper {
     }
 
     private static ArrayMap<String, String> loadGPUInformation(Context context) {
-        final Thread thread = Thread.currentThread();
         final ArrayMap<String, String> gpuInfo = new ArrayMap<>();
         gpuInfo.put("renderer", "");
         gpuInfo.put("vendor", "");
         gpuInfo.put("version", "");
 
-        (new Thread(() -> {
+        Thread thread = new Thread(() -> {
             int[] attribList = new int[] {
                 EGL10.EGL_SURFACE_TYPE, EGL10.EGL_PBUFFER_BIT,
                 EGL10.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
@@ -64,7 +64,12 @@ public abstract class GPUHelper {
             attribList = new int[]{EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL10.EGL_NONE};
             EGLContext eglContext = egl.eglCreateContext(eglDisplay, configs[0], EGL10.EGL_NO_CONTEXT, attribList);
 
-            egl.eglMakeCurrent(eglDisplay, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_SURFACE, eglContext);
+            // glGetString crashes without a current context, and not every driver accepts one without a surface.
+            if (!egl.eglMakeCurrent(eglDisplay, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_SURFACE, eglContext)) {
+                int[] surfaceAttribs = new int[]{EGL10.EGL_WIDTH, 1, EGL10.EGL_HEIGHT, 1, EGL10.EGL_NONE};
+                EGLSurface eglSurface = egl.eglCreatePbufferSurface(eglDisplay, configs[0], surfaceAttribs);
+                if (!egl.eglMakeCurrent(eglDisplay, eglSurface, eglSurface, eglContext)) return;
+            }
 
             GL10 gl = (GL10)eglContext.getGL();
             String gpuRenderer = Objects.toString(gl.glGetString(GL10.GL_RENDERER), "");
@@ -81,18 +86,13 @@ public abstract class GPUHelper {
                 .putString("gpu_vendor", gpuVendor)
                 .putString("gpu_version", gpuVersion)
                 .apply();
+        });
+        thread.start();
 
-            synchronized (thread) {
-                thread.notify();
-            }
-        })).start();
-
-        synchronized (thread) {
-            try {
-                thread.wait();
-            }
-            catch (InterruptedException e) {}
+        try {
+            thread.join();
         }
+        catch (InterruptedException e) {}
         return gpuInfo;
     }
 

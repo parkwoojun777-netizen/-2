@@ -15,6 +15,7 @@ import com.winlator.core.FileUtils;
 import com.winlator.core.PreloaderDialog;
 import com.winlator.core.TarCompressorUtils;
 import com.winlator.core.WineInfo;
+import com.winlator.unity.UnityLauncher;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -23,7 +24,6 @@ import org.json.JSONObject;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicLong;
 
 public abstract class RootFSInstaller {
     public static final byte LATEST_VERSION = 24; // TODO increment it on rootfs update
@@ -55,21 +55,13 @@ public abstract class RootFSInstaller {
         dialog.show(R.string.installing_system_files);
         Executors.newSingleThreadExecutor().execute(() -> {
             clearRootDir(rootDir);
-            final long contentLength = TarCompressorUtils.getContentLength(TarCompressorUtils.Type.ZSTD, activity, FILENAME, rootDir);
-            AtomicLong totalSizeRef = new AtomicLong();
-
-            boolean success = TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, activity, FILENAME, rootDir, (file, size) -> {
-                if (size > 0) {
-                    long totalSize = totalSizeRef.addAndGet(size);
-                    final int progress = (int)(((float)totalSize / contentLength) * 100);
-                    activity.runOnUiThread(() -> dialog.setProgress(progress));
-                }
-                return file;
-            });
+            boolean success = TarCompressorUtils.extractWithProgress(TarCompressorUtils.Type.ZSTD, activity, FILENAME, rootDir, (progress) ->
+                activity.runOnUiThread(() -> dialog.setProgress(progress)));
 
             if (success) {
                 rootFS.createRFSVersionFile(LATEST_VERSION);
                 resetContainerRFSVersions(activity);
+                (new UnityLauncher(activity)).prepareInBackground();
             }
             else AppUtils.showToast(activity, R.string.unable_to_install_system_files);
 
@@ -79,7 +71,10 @@ public abstract class RootFSInstaller {
 
     public static void installIfNeeded(final MainActivity activity) {
         RootFS rootFS = RootFS.find(activity);
-        if (!rootFS.isValid() || rootFS.getVersion() < LATEST_VERSION) install(activity);
+        if (!rootFS.isValid() || rootFS.getVersion() < LATEST_VERSION) {
+            install(activity);
+        }
+        else (new UnityLauncher(activity)).prepareInBackground();
     }
 
     private static void clearOptDir(File optDir) {

@@ -18,7 +18,23 @@ public abstract class Box64PresetManager {
     public static EnvVars getEnvVars(Context context, String id) {
         EnvVars envVars = new EnvVars();
 
-        if (id.equals(Box64Preset.STABILITY)) {
+        if (id.equals(Box64Preset.UNITY)) {
+            // The defaults of Box64 with memory barriers for the worker threads of Unity.
+            envVars.put("BOX64_DYNAREC_SAFEFLAGS", "1");
+            envVars.put("BOX64_DYNAREC_FASTNAN", "1");
+            envVars.put("BOX64_DYNAREC_FASTROUND", "1");
+            envVars.put("BOX64_DYNAREC_X87DOUBLE", "0");
+            envVars.put("BOX64_DYNAREC_BIGBLOCK", "2");
+            envVars.put("BOX64_DYNAREC_STRONGMEM", "1");
+            envVars.put("BOX64_DYNAREC_FORWARD", "128");
+            envVars.put("BOX64_DYNAREC_CALLRET", "1");
+            envVars.put("BOX64_DYNAREC_WAIT", "1");
+            envVars.put("BOX64_DYNAREC_NATIVEFLAGS", "1");
+            envVars.put("BOX64_DYNAREC_WEAKBARRIER", "1");
+        }
+        else if (id.equals(Box64Preset.STABILITY)) {
+            // Slower, but does not depend on code that an earlier start has translated.
+            envVars.put("BOX64_DYNACACHE", "0");
             envVars.put("BOX64_DYNAREC_SAFEFLAGS", "2");
             envVars.put("BOX64_DYNAREC_FASTNAN", "0");
             envVars.put("BOX64_DYNAREC_FASTROUND", "0");
@@ -84,6 +100,7 @@ public abstract class Box64PresetManager {
 
     public static ArrayList<Box64Preset> getPresets(Context context) {
         ArrayList<Box64Preset> presets = new ArrayList<>();
+        presets.add(new Box64Preset(Box64Preset.UNITY, context.getString(R.string.unity_recommended)));
         presets.add(new Box64Preset(Box64Preset.STABILITY, context.getString(R.string.stability)));
         presets.add(new Box64Preset(Box64Preset.CONSERVATIVE, context.getString(R.string.conservative)));
         presets.add(new Box64Preset(Box64Preset.INTERMEDIATE, context.getString(R.string.intermediate)));

@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.concurrent.Executors;
-import java.util.regex.Pattern;
 
 public abstract class ProcessHelper {
     public enum PState {RUNNING, SLEEPING, WAITING, ZOMBIE, STOPPED, DEAD, OTHER}
@@ -55,6 +54,19 @@ public abstract class ProcessHelper {
         Process.sendSignal(pid, OsConstants.SIGKILL);
     }
 
+    /**
+     * Ends a Windows program after Box64 has saved the code that it has translated. If another thread than the main one
+     * received the signal, only this thread would end and the program would go on.
+     */
+    public static void quitProcess(int pid) {
+        Signals.sendToMainThread(pid, OsConstants.SIGQUIT);
+    }
+
+    /** Ends wineserver after it has saved the registry. */
+    public static void terminateProcess(int pid) {
+        Process.sendSignal(pid, OsConstants.SIGTERM);
+    }
+
     public static int exec(String command) {
         return exec(command, null);
     }
@@ -76,7 +88,7 @@ public abstract class ProcessHelper {
             Map<String, String> environment = processBuilder.environment();
             for (String name : envVars) environment.put(name, envVars.get(name));
 
-            java.lang.Process process = processBuilder.start();
+            java.lang.Process process = start(processBuilder);
             Field pidField = process.getClass().getDeclaredField("pid");
             pidField.setAccessible(true);
             pid = pidField.getInt(process);
@@ -91,6 +103,20 @@ public abstract class ProcessHelper {
         }
         catch (Exception e) {}
         return pid;
+    }
+
+    /**
+     * Android blocks SIGQUIT in all threads of an app, and so it would be in Wine. But wineserver ends threads and
+     * processes with this signal, and Box64 saves the translated code when it arrives.
+     */
+    private static java.lang.Process start(ProcessBuilder processBuilder) throws IOException {
+        boolean blocked = Signals.setBlocked(OsConstants.SIGQUIT, false);
+        try {
+            return processBuilder.start();
+        }
+        finally {
+            if (blocked) Signals.setBlocked(OsConstants.SIGQUIT, true);
+        }
     }
 
     private static void createDebugThread(final InputStream inputStream) {
@@ -280,71 +306,85 @@ public abstract class ProcessHelper {
         }
     }
 
-    public static List<PStat> getChildProcesses() {
-        File procFile = new File("/proc");
-        String[] pids = procFile.list((file, name) -> (new File(file, name)).isDirectory() && name.matches("[0-9]+"));
-        if (pids == null) return Collections.emptyList();
+    /** The processes that Android shows to this app, which are only its own ones. */
+    private static List<PStat> getProcesses() {
+        String[] names = (new File("/proc")).list((file, name) -> name.matches("[0-9]+"));
         ArrayList<PStat> result = new ArrayList<>();
-        int parentPID = Os.getpid();
-
-        for (String pid : pids) {
-            try (Scanner scanner = new Scanner(new FileInputStream("/proc/"+pid+"/stat"))) {
-                PStat pstat = new PStat();
-                int index = 0;
-
-                while (scanner.hasNext() && index < 4) {
-                    switch (index++) {
-                        case 0:
-                            pstat.pid = scanner.nextInt();
-                            break;
-                        case 1:
-                            Pattern oldDelimiter = scanner.delimiter();
-                            scanner.useDelimiter("\\)");
-                            pstat.shortName = scanner.hasNext() ? scanner.next().substring(2) : "";
-                            scanner.useDelimiter(oldDelimiter);
-                            if (scanner.hasNext()) scanner.next();
-                            break;
-                        case 2: {
-                            switch (scanner.next()) {
-                                case "R":
-                                    pstat.state = PState.RUNNING;
-                                    break;
-                                case "S":
-                                    pstat.state = PState.SLEEPING;
-                                    break;
-                                case "D":
-                                    pstat.state = PState.WAITING;
-                                    break;
-                                case "Z":
-                                    pstat.state = PState.ZOMBIE;
-                                    break;
-                                case "T":
-                                    pstat.state = PState.STOPPED;
-                                    break;
-                                case "X":
-                                    pstat.state = PState.DEAD;
-                                    break;
-                            }
-                            break;
-                        }
-                        case 3:
-                            pstat.parentPID = scanner.nextInt();
-                            break;
-                    }
-                }
-
-                if (pstat.parentPID == parentPID || pstat.pid > parentPID) {
-                    pstat.name = getProcessName(pstat.pid);
-                    if (pstat.name.isEmpty()) pstat.name = pstat.shortName;
-                    pstat.guestProcess = pstat.name.contains("wine") || pstat.name.contains(".exe");
-                    result.add(pstat);
-                }
-            }
-            catch (Exception e) {
-                return Collections.emptyList();
+        if (names != null) {
+            for (String name : names) {
+                PStat pstat = getProcess(Integer.parseInt(name));
+                if (pstat != null) result.add(pstat);
             }
         }
-
         return result;
+    }
+
+    /** Returns null if there is no such process. */
+    public static PStat getProcess(int pid) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/"+pid+"/stat"))) {
+            // pid (name) state parentPID ... - the name can contain spaces and parentheses
+            String line = reader.readLine();
+            int nameStart = line.indexOf('(') + 1;
+            int nameEnd = line.lastIndexOf(')');
+            String[] values = line.substring(nameEnd + 2).split(" ", 3);
+
+            PStat pstat = new PStat();
+            pstat.pid = pid;
+            pstat.shortName = line.substring(nameStart, nameEnd);
+            pstat.parentPID = Integer.parseInt(values[1]);
+
+            switch (values[0]) {
+                case "R":
+                    pstat.state = PState.RUNNING;
+                    break;
+                case "S":
+                    pstat.state = PState.SLEEPING;
+                    break;
+                case "D":
+                    pstat.state = PState.WAITING;
+                    break;
+                case "Z":
+                    pstat.state = PState.ZOMBIE;
+                    break;
+                case "T":
+                    pstat.state = PState.STOPPED;
+                    break;
+                case "X":
+                    pstat.state = PState.DEAD;
+                    break;
+            }
+
+            pstat.name = getProcessName(pid);
+            if (pstat.name.isEmpty()) pstat.name = pstat.shortName;
+            pstat.guestProcess = pstat.name.contains("wine") || pstat.name.contains(".exe");
+            return pstat;
+        }
+        catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** All processes of Wine, wherever they are in the process tree. */
+    public static List<PStat> getGuestProcesses() {
+        ArrayList<PStat> result = new ArrayList<>();
+        for (PStat process : getProcesses()) {
+            if (process.guestProcess) result.add(process);
+        }
+        return result;
+    }
+
+    public static List<PStat> getChildProcesses() {
+        int parentPID = Os.getpid();
+        ArrayList<PStat> result = new ArrayList<>();
+        for (PStat process : getProcesses()) {
+            if (process.parentPID == parentPID || process.pid > parentPID) result.add(process);
+        }
+        return result;
+    }
+
+    /** A process whose main thread has ended counts as not running, even if some of its other threads are left. */
+    public static boolean isRunning(int pid) {
+        PStat process = getProcess(pid);
+        return process != null && process.state != PState.ZOMBIE && process.state != PState.DEAD;
     }
 }

@@ -54,6 +54,7 @@ import com.winlator.core.PreloaderDialog;
 import com.winlator.core.StringUtils;
 import com.winlator.core.WineInfo;
 import com.winlator.core.WineInstaller;
+import com.winlator.services.ForegroundService;
 import com.winlator.services.NotificationUtils;
 import com.winlator.widget.ColorPickerView;
 import com.winlator.widget.LogView;
@@ -157,7 +158,7 @@ public class SettingsFragment extends Fragment {
         cbEnableBackgroundWakelock.setChecked(preferences.getBoolean("enable_background_wakelock", false));
 
         final CheckBox cbEnableBackgroundProtection = view.findViewById(R.id.CBEnableBackgroundProtection);
-        cbEnableBackgroundProtection.setChecked(preferences.getBoolean("enable_background_protection", false));
+        cbEnableBackgroundProtection.setChecked(ForegroundService.isEnabled(preferences));
         cbEnableBackgroundProtection.setOnCheckedChangeListener((buttonView, isChecked) -> {
             cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
             if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);

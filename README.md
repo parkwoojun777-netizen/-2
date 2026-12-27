@@ -13,6 +13,15 @@ PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입
 
 게임 중 뒤로 가기를 누르거나 네 손가락으로 탭하면 메뉴(키보드, 조작 버튼, 종료)가 열립니다.
 
+## 시작 시간
+
+게임마다 처음 실행이 가장 오래 걸립니다. 그때 변환한 코드를 게임을 끌 때 저장해 두므로, 두 번째부터는 더 빨리 시작됩니다.
+
+- 시작 화면에 지금 단계(1/3 시스템 파일, 2/3 Windows, 3/3 게임)와 걸린 시간이 나옵니다.
+- 게임의 종료 버튼, 앱 메뉴의 **종료**, 최근 앱 목록에서 밀어서 닫기 중 무엇으로 꺼도 저장됩니다. 안드로이드 설정의 **강제 중지**로 끄면 저장되지 않습니다.
+- 밀어서 닫을 때도 저장하려고 게임 중에는 알림이 표시됩니다. 앱 설정의 **백그라운드 보호 사용**을 끄면 알림이 사라지지만, 밀어서 닫으면 저장되지 않습니다.
+- 호환성이 `안정성 우선`이면 변환한 코드를 저장하지 않습니다.
+
 ## 설치가 안 될 때
 
 APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운로드 폴더에서 눌러 설치하세요.
@@ -33,7 +42,7 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 
 | 증상 | 해 볼 것 |
 | --- | --- |
-| 느림 | 호환성을 `중간`이나 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
+| 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
 | 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경 |
 
@@ -60,10 +69,11 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 
 ## 라이선스
 
-LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일과 26일에 다음을 변경했습니다.
+LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 27일까지 다음을 변경했습니다.
 
 - 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, `DataDirPatcher`, 관련 화면과 테스트, 한국어 번역
 - 수정: `MainActivity`, `LocaleHelper`, `TarCompressorUtils`, 메인 메뉴, 언어 목록, 앱 ID, 앱 이름과 로고
+- 시작 시간 단축(12월 27일): `ParallelFileWriter`, `Signals` 추가, `WineRegistryEditor`를 자바로 다시 작성, `ContainerManager`, `RootFSInstaller`, `ProcessHelper`, `WineUtils`, `GPUHelper`(`gpu_helper.c`), `PreloaderDialog`, `Box64Preset`, `Box64PresetManager`, `GuestProgramLauncherComponent`, `XServerDisplayActivity`, `WinHandler`, `ForegroundService`, `NotificationUtils`, `SettingsFragment` 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 

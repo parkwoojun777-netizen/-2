@@ -18,8 +18,12 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
 
 public class ContainerManager {
+    /** New containers get their final name at the end, so that an interrupted creation never looks like a container. */
+    private static final String TEMP_DIR_NAME = "new-container";
+    private static final Object creationLock = new Object();
     private final ArrayList<Container> containers = new ArrayList<>();
     private int maxContainerId = 0;
     private final File homeDir;
@@ -44,24 +48,27 @@ public class ContainerManager {
         containers.clear();
         maxContainerId = 0;
 
-        try {
-            File[] files = homeDir.listFiles();
-            if (files != null) {
-                for (File file : files) {
-                    if (file.isDirectory()) {
-                        if (file.getName().startsWith(RootFS.USER+"-")) {
-                            Container container = new Container(Integer.parseInt(file.getName().replace(RootFS.USER+"-", "")));
-                            container.setRootDir(new File(homeDir, RootFS.USER+"-"+container.id));
-                            JSONObject data = new JSONObject(FileUtils.readString(container.getConfigFile()));
-                            container.loadData(data);
-                            containers.add(container);
-                            maxContainerId = Math.max(maxContainerId, container.id);
-                        }
-                    }
-                }
+        File[] files = getContainerDirs();
+        if (files == null) return;
+        for (File file : files) {
+            try {
+                Container container = new Container(getContainerId(file));
+                container.setRootDir(file);
+                if (!container.getConfigFile().isFile()) continue;
+                container.loadData(new JSONObject(FileUtils.readString(container.getConfigFile())));
+                containers.add(container);
+                maxContainerId = Math.max(maxContainerId, container.id);
             }
+            catch (JSONException e) {}
         }
-        catch (JSONException e) {}
+    }
+
+    private File[] getContainerDirs() {
+        return homeDir.listFiles((dir, name) -> name.matches(RootFS.USER+"-[0-9]+"));
+    }
+
+    private static int getContainerId(File containerDir) {
+        return Integer.parseInt(containerDir.getName().substring(RootFS.USER.length() + 1));
     }
 
     public void activateContainer(Container container) {
@@ -95,69 +102,94 @@ public class ContainerManager {
         });
     }
 
-    private Container createContainer(JSONObject data) {
-        try {
-            int id = maxContainerId + 1;
-            data.put("id", id);
+    public Container createContainer(JSONObject data) {
+        synchronized (creationLock) {
+            File tempDir = createTempDir();
+            if (tempDir == null) return null;
 
-            File containerDir = new File(homeDir, RootFS.USER+"-"+id);
-            if (!containerDir.mkdirs()) return null;
+            try {
+                int id = findFreeContainerId();
+                data.put("id", id);
 
-            Container container = new Container(id);
-            container.setRootDir(containerDir);
-            container.loadData(data);
+                Container container = new Container(id);
+                container.setRootDir(tempDir);
+                container.loadData(data);
 
-            boolean isMainWineVersion = !data.has("wineVersion") || WineInfo.isMainWineVersion(data.getString("wineVersion"));
-            if (!isMainWineVersion) container.setWineVersion(data.getString("wineVersion"));
+                boolean isMainWineVersion = !data.has("wineVersion") || WineInfo.isMainWineVersion(data.getString("wineVersion"));
+                if (!isMainWineVersion) container.setWineVersion(data.getString("wineVersion"));
 
-            if (!extractContainerPatternFile(container.getWineVersion(), containerDir)) {
-                FileUtils.delete(containerDir);
-                return null;
+                if (extractContainerPatternFile(container.getWineVersion(), tempDir) && finishContainer(container)) return container;
             }
-
-            container.saveData();
-            maxContainerId++;
-            containers.add(container);
-            return container;
+            catch (JSONException e) {}
+            FileUtils.delete(tempDir);
+            return null;
         }
-        catch (JSONException e) {}
-        return null;
     }
 
     private void duplicateContainer(Container srcContainer) {
-        int id = maxContainerId + 1;
+        synchronized (creationLock) {
+            File tempDir = createTempDir();
+            if (tempDir == null) return;
 
-        File dstDir = new File(homeDir, RootFS.USER+"-"+id);
-        if (!dstDir.mkdirs()) return;
+            if (!FileUtils.copy(srcContainer.getRootDir(), tempDir, (file) -> FileUtils.chmod(file, 0771))) {
+                FileUtils.delete(tempDir);
+                return;
+            }
 
-        if (!FileUtils.copy(srcContainer.getRootDir(), dstDir, (file) -> FileUtils.chmod(file, 0771))) {
-            FileUtils.delete(dstDir);
-            return;
+            Container dstContainer = new Container(findFreeContainerId());
+            dstContainer.setRootDir(tempDir);
+            dstContainer.setName(srcContainer.getName()+" ("+context.getString(R.string.copy)+")");
+            dstContainer.setScreenSize(srcContainer.getScreenSize());
+            dstContainer.setEnvVars(srcContainer.getEnvVars());
+            dstContainer.setCPUList(srcContainer.getCPUList());
+            dstContainer.setCPUListWoW64(srcContainer.getCPUListWoW64());
+            dstContainer.setGraphicsDriver(srcContainer.getGraphicsDriver());
+            dstContainer.setGraphicsDriverConfig(srcContainer.getGraphicsDriverConfig());
+            dstContainer.setDXWrapper(srcContainer.getDXWrapper());
+            dstContainer.setDXWrapperConfig(srcContainer.getDXWrapperConfig());
+            dstContainer.setAudioDriver(srcContainer.getAudioDriver());
+            dstContainer.setAudioDriverConfig(srcContainer.getAudioDriverConfig());
+            dstContainer.setWinComponents(srcContainer.getWinComponents());
+            dstContainer.setDrives(srcContainer.getDrives());
+            dstContainer.setHUDMode(srcContainer.getHUDMode());
+            dstContainer.setStartupSelection(srcContainer.getStartupSelection());
+            dstContainer.setBox64Preset(srcContainer.getBox64Preset());
+            dstContainer.setDesktopTheme(srcContainer.getDesktopTheme());
+            if (!finishContainer(dstContainer)) FileUtils.delete(tempDir);
+        }
+    }
+
+    /** Also removes what is left of earlier containers that were not finished because the app was closed. */
+    private File createTempDir() {
+        File[] files = getContainerDirs();
+        if (files != null) {
+            for (File file : files) {
+                Container container = new Container(getContainerId(file));
+                container.setRootDir(file);
+                if (!container.getConfigFile().exists()) FileUtils.delete(file);
+            }
         }
 
-        Container dstContainer = new Container(id);
-        dstContainer.setRootDir(dstDir);
-        dstContainer.setName(srcContainer.getName()+" ("+context.getString(R.string.copy)+")");
-        dstContainer.setScreenSize(srcContainer.getScreenSize());
-        dstContainer.setEnvVars(srcContainer.getEnvVars());
-        dstContainer.setCPUList(srcContainer.getCPUList());
-        dstContainer.setCPUListWoW64(srcContainer.getCPUListWoW64());
-        dstContainer.setGraphicsDriver(srcContainer.getGraphicsDriver());
-        dstContainer.setGraphicsDriverConfig(srcContainer.getGraphicsDriverConfig());
-        dstContainer.setDXWrapper(srcContainer.getDXWrapper());
-        dstContainer.setDXWrapperConfig(srcContainer.getDXWrapperConfig());
-        dstContainer.setAudioDriver(srcContainer.getAudioDriver());
-        dstContainer.setAudioDriverConfig(srcContainer.getAudioDriverConfig());
-        dstContainer.setWinComponents(srcContainer.getWinComponents());
-        dstContainer.setDrives(srcContainer.getDrives());
-        dstContainer.setHUDMode(srcContainer.getHUDMode());
-        dstContainer.setStartupSelection(srcContainer.getStartupSelection());
-        dstContainer.setBox64Preset(srcContainer.getBox64Preset());
-        dstContainer.setDesktopTheme(srcContainer.getDesktopTheme());
-        dstContainer.saveData();
+        File tempDir = new File(homeDir, TEMP_DIR_NAME);
+        FileUtils.delete(tempDir);
+        return tempDir.mkdirs() ? tempDir : null;
+    }
 
-        maxContainerId++;
-        containers.add(dstContainer);
+    private int findFreeContainerId() {
+        int id = maxContainerId + 1;
+        while ((new File(homeDir, RootFS.USER+"-"+id)).exists()) id++;
+        return id;
+    }
+
+    private boolean finishContainer(Container container) {
+        File containerDir = new File(homeDir, RootFS.USER+"-"+container.id);
+        container.saveData();
+        if (!container.getRootDir().renameTo(containerDir)) return false;
+
+        container.setRootDir(containerDir);
+        maxContainerId = container.id;
+        containers.add(container);
+        return true;
     }
 
     private void removeContainer(Container container) {
@@ -233,15 +265,17 @@ public class ContainerManager {
         return null;
     }
 
-    private void copyCommonDlls(RootFS rootFS, String srcName, String dstName, JSONObject commonDlls, File containerDir) throws JSONException {
+    private boolean copyCommonDlls(RootFS rootFS, String srcName, String dstName, JSONObject commonDlls, File containerDir) throws JSONException {
         File srcDir = new File(rootFS.getRootDir(), rootFS.getWinePath()+"/lib/wine/"+srcName);
+        File dstDir = new File(containerDir, ".wine/drive_c/windows/"+dstName);
         JSONArray dlnames = commonDlls.getJSONArray(dstName);
+        dstDir.mkdirs();
 
-        for (int i = 0; i < dlnames.length(); i++) {
-            String dlname = dlnames.getString(i);
-            File dstFile = new File(containerDir, ".wine/drive_c/windows/"+dstName+"/"+dlname);
-            FileUtils.copy(new File(srcDir, dlname), dstFile);
-        }
+        // These are hundreds of files, therefore several of them are copied at the same time.
+        return IntStream.range(0, dlnames.length()).parallel().allMatch((i) -> {
+            File srcFile = new File(srcDir, dlnames.optString(i));
+            return !srcFile.isFile() || FileUtils.copy(srcFile, new File(dstDir, srcFile.getName()));
+        });
     }
 
     private boolean extractContainerPatternFile(String wineVersion, File containerDir) {
@@ -259,8 +293,8 @@ public class ContainerManager {
         if (result) {
             try {
                 JSONObject commonDlls = new JSONObject(FileUtils.readString(context, "common_dlls.json"));
-                copyCommonDlls(rootFS, "x86_64-windows", "system32", commonDlls, containerDir);
-                copyCommonDlls(rootFS, "i386-windows", "syswow64", commonDlls, containerDir);
+                result = copyCommonDlls(rootFS, "x86_64-windows", "system32", commonDlls, containerDir) &&
+                         copyCommonDlls(rootFS, "i386-windows", "syswow64", commonDlls, containerDir);
             }
             catch (JSONException e) {
                 return false;

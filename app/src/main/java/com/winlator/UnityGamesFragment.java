@@ -3,6 +3,7 @@ package com.winlator;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -33,13 +34,15 @@ import com.winlator.core.Callback;
 import com.winlator.core.PreloaderDialog;
 import com.winlator.unity.UnityGame;
 import com.winlator.unity.UnityGameScanner;
+import com.winlator.unity.UnityGameStore;
 import com.winlator.unity.UnityLauncher;
 import com.winlator.win32.PEParser;
 import com.winlator.xenvironment.RootFS;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +54,7 @@ public class UnityGamesFragment extends Fragment {
     private RecyclerView recyclerView;
     private TextView statusTextView;
     private PreloaderDialog preloaderDialog;
+    private UnityGameStore store;
     private boolean scanning = false;
     private boolean preparing = false;
 
@@ -59,6 +63,7 @@ public class UnityGamesFragment extends Fragment {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
         preloaderDialog = new PreloaderDialog(getActivity());
+        store = new UnityGameStore(new File(getContext().getFilesDir(), "unity-games"));
     }
 
     @Nullable
@@ -86,6 +91,7 @@ public class UnityGamesFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        setSubtitle(null);
         recyclerView = null;
         statusTextView = null;
     }
@@ -111,38 +117,64 @@ public class UnityGamesFragment extends Fragment {
         else return super.onOptionsItemSelected(menuItem);
     }
 
-    /** Looks for games in the shared storage and memory cards. */
+    /** Looks for games in the shared storage and memory cards. The games of the last scan are shown until it is finished. */
     public void scan() {
         if (scanning || recyclerView == null) return;
         scanning = true;
-        recyclerView.setAdapter(null);
-        showStatus(R.string.searching_unity_games);
+        RecyclerView.Adapter<?> adapter = recyclerView.getAdapter();
+        final boolean listIsEmpty = adapter == null || adapter.getItemCount() == 0;
+        if (listIsEmpty) {
+            showStatus(R.string.searching_unity_games);
+        }
+        else setSubtitle(getString(R.string.searching_unity_games));
 
+        final Handler handler = new Handler(Looper.getMainLooper());
         final LinkedHashSet<File> volumeRoots = getVolumeRoots();
         executor.execute(() -> {
-            ArrayList<UnityGame> games = UnityGameScanner.scan(volumeRoots);
-            Map<UnityGame, Bitmap> icons = new HashMap<>();
-            for (UnityGame game : games) {
-                try {
-                    icons.put(game, PEParser.extractIcon(game.executable));
-                }
-                catch (RuntimeException e) {
-                    // A damaged icon must not hide the game.
-                }
+            if (listIsEmpty) {
+                final Map<UnityGame, byte[]> savedGames = store.load();
+                if (!savedGames.isEmpty()) handler.post(() -> showGames(savedGames, true));
             }
-            (new Handler(Looper.getMainLooper())).post(() -> onScanFinished(games, icons));
+
+            final Map<UnityGame, byte[]> games = new LinkedHashMap<>();
+            for (UnityGame game : UnityGameScanner.scan(volumeRoots)) games.put(game, extractIcon(game));
+            if (!games.isEmpty()) store.save(games);
+
+            handler.post(() -> {
+                scanning = false;
+                showGames(games, false);
+            });
         });
     }
 
-    private void onScanFinished(ArrayList<UnityGame> games, Map<UnityGame, Bitmap> icons) {
-        scanning = false;
+    private static byte[] extractIcon(UnityGame game) {
+        ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+        try {
+            Bitmap icon = PEParser.extractIcon(game.executable);
+            if (icon != null) icon.compress(Bitmap.CompressFormat.PNG, 100, outStream);
+        }
+        catch (RuntimeException e) {
+            // A damaged icon must not hide the game.
+        }
+        return outStream.toByteArray();
+    }
+
+    private void showGames(Map<UnityGame, byte[]> games, boolean stillSearching) {
         if (recyclerView == null) return;
-        recyclerView.setAdapter(new GamesAdapter(games, icons));
+        setSubtitle(stillSearching ? getString(R.string.searching_unity_games) : null);
+
+        // The list keeps its scroll position if nothing has changed.
+        GamesAdapter adapter = (GamesAdapter)recyclerView.getAdapter();
+        if (adapter == null || !adapter.hasSameGames(games)) recyclerView.setAdapter(new GamesAdapter(games));
 
         if (games.isEmpty()) {
             showStatus(R.string.no_unity_games_found);
         }
         else statusTextView.setVisibility(View.GONE);
+    }
+
+    private void setSubtitle(String text) {
+        ((AppCompatActivity)getActivity()).getSupportActionBar().setSubtitle(text);
     }
 
     private void showStatus(int textResId) {
@@ -218,7 +250,7 @@ public class UnityGamesFragment extends Fragment {
 
     private class GamesAdapter extends RecyclerView.Adapter<GamesAdapter.ViewHolder> {
         private final List<UnityGame> data;
-        private final Map<UnityGame, Bitmap> icons;
+        private final Map<UnityGame, byte[]> icons;
 
         private class ViewHolder extends RecyclerView.ViewHolder {
             private final ImageView imageView;
@@ -237,9 +269,13 @@ public class UnityGamesFragment extends Fragment {
             }
         }
 
-        private GamesAdapter(List<UnityGame> data, Map<UnityGame, Bitmap> icons) {
-            this.data = data;
-            this.icons = icons;
+        private GamesAdapter(Map<UnityGame, byte[]> games) {
+            data = new ArrayList<>(games.keySet());
+            icons = games;
+        }
+
+        private boolean hasSameGames(Map<UnityGame, byte[]> games) {
+            return data.equals(new ArrayList<>(games.keySet()));
         }
 
         @NonNull
@@ -251,9 +287,9 @@ public class UnityGamesFragment extends Fragment {
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
             final UnityGame game = data.get(position);
-            Bitmap icon = icons.get(game);
-            if (icon != null) {
-                holder.imageView.setImageBitmap(icon);
+            byte[] icon = icons.get(game);
+            if (icon != null && icon.length > 0) {
+                holder.imageView.setImageBitmap(BitmapFactory.decodeByteArray(icon, 0, icon.length));
             }
             else holder.imageView.setImageResource(R.drawable.container_file_link);
 

@@ -25,6 +25,9 @@ public abstract class UnityGameScanner {
     private static final Pattern VERSION_PATTERN = Pattern.compile("\\d+\\.\\d+\\.\\d+[abcfpx]\\d+");
     /** Each of these starts with the editor version, depending on the Unity release and build options. */
     private static final String[] VERSION_FILES = {"globalgamemanagers", "data.unity3d", "mainData"};
+    /** Photos, music and videos can be thousands of files, and asking the storage if each one is a folder takes long. */
+    private static final Pattern MEDIA_FILE_PATTERN = Pattern.compile(
+        ".*\\.(jpe?g|png|gif|webp|heic|dng|mp4|mkv|avi|mov|webm|3gp|mp3|m4a|ogg|flac|wav|opus|lrc|pdf|txt|thumb)", Pattern.CASE_INSENSITIVE);
     private static final int IMAGE_FILE_MACHINE_I386 = 0x014c;
     private static final int IMAGE_FILE_MACHINE_AMD64 = 0x8664;
 
@@ -53,7 +56,7 @@ public abstract class UnityGameScanner {
         if (found || depth >= MAX_DEPTH) return;
         for (File file : files) {
             String name = file.getName();
-            if (name.startsWith(".") || (depth == 0 && name.equals("Android"))) continue;
+            if (name.startsWith(".") || (depth == 0 && name.equals("Android")) || MEDIA_FILE_PATTERN.matcher(name).matches()) continue;
             if (file.isDirectory()) scanDirectory(file, volumeRoot, depth + 1, games);
         }
     }

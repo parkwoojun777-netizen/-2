@@ -13,7 +13,6 @@ import java.lang.ref.WeakReference;
 
 public class NotificationUtils {
     private static final String CHANNEL_ID = "winlator_foreground_service";
-    private static final String CHANNEL_NAME = "Winlator Foreground Service";
 
     private final Context context;
     private final NotificationManager notificationManager;
@@ -161,9 +160,9 @@ public class NotificationUtils {
         createNotificationChannel(
                 context,
                 CHANNEL_ID,
-                CHANNEL_NAME,
+                context.getString(R.string.fgs_notification_channel_name),
                 NotificationManager.IMPORTANCE_LOW,
-                "Allows to display Winlator foreground notifications"
+                context.getString(R.string.fgs_notification_channel_desc)
         );
     }
 

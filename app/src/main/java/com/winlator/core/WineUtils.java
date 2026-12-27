@@ -84,6 +84,10 @@ public abstract class WineUtils {
             registryEditor.setStringValue("Software\\Classes\\lnkfile\\DefaultIcon", null, "shell32.dll,-30");
             registryEditor.setStringValue("Software\\Classes\\inifile\\DefaultIcon", null, "shell32.dll,-151");
 
+            // Updates the menus of a Linux desktop at every start, which nothing here uses. Shortcuts that
+            // installers create are still handled, because Wine starts the program for them separately.
+            registryEditor.removeValue("Software\\Microsoft\\Windows\\CurrentVersion\\RunServices", "winemenubuilder");
+
             File corefontsAddedFile = new File(userConfigDir, "corefonts.added");
             if (!corefontsAddedFile.isFile()) {
                 setupSystemFonts(registryEditor);

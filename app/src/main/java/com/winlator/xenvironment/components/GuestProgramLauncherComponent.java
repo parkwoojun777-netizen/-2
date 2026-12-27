@@ -3,6 +3,7 @@ package com.winlator.xenvironment.components;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Process;
+import android.os.SystemClock;
 
 import androidx.preference.PreferenceManager;
 
@@ -21,9 +22,12 @@ import com.winlator.xenvironment.EnvironmentComponent;
 import com.winlator.xenvironment.RootFS;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 public class GuestProgramLauncherComponent extends EnvironmentComponent {
+    /** In MiB. Box64 removes the oldest files when the limit is reached. */
+    private static final int MAX_CODE_CACHE_SIZE = 1024;
     private String guestExecutable;
     private static int pid = -1;
     private EnvVars envVars;
@@ -35,6 +39,11 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
     public void start() {
         synchronized (lock) {
             stop();
+            // Programs that are left from an earlier session would only slow down the new ones.
+            List<ProcessHelper.PStat> processes = ProcessHelper.getGuestProcesses();
+            for (ProcessHelper.PStat process : processes) ProcessHelper.killProcess(process.pid);
+            waitForProcesses(processes, 1000);
+
             extractBox64File();
             copyDefaultBox64RCFile();
             pid = execGuestProgram();
@@ -49,6 +58,55 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
                 pid = -1;
             }
         }
+    }
+
+    /**
+     * Ends all Windows programs so that nothing gets lost: Box64 saves the code that it has translated and wineserver
+     * the registry, where Unity games keep their settings. Killing the processes would skip both. This can take a few
+     * seconds, therefore it must not be called on the UI thread.
+     */
+    public void shutdown() {
+        synchronized (lock) {
+            // The end of the programs is expected from now on, and they must not be suspended any more.
+            terminationCallback = null;
+            pid = -1;
+        }
+
+        ArrayList<ProcessHelper.PStat> programs = new ArrayList<>();
+        ArrayList<ProcessHelper.PStat> servers = new ArrayList<>();
+        for (ProcessHelper.PStat process : ProcessHelper.getGuestProcesses()) {
+            // A suspended process does not react to other signals.
+            if (process.state == ProcessHelper.PState.STOPPED) ProcessHelper.resumeProcess(process.pid);
+            (process.name.contains("wineserver") ? servers : programs).add(process);
+        }
+
+        // The programs cannot go on without their server, so it comes last.
+        for (ProcessHelper.PStat process : programs) ProcessHelper.quitProcess(process.pid);
+        waitForProcesses(programs, 6000);
+        for (ProcessHelper.PStat process : servers) ProcessHelper.terminateProcess(process.pid);
+        waitForProcesses(servers, 3000);
+        for (ProcessHelper.PStat process : ProcessHelper.getGuestProcesses()) ProcessHelper.killProcess(process.pid);
+    }
+
+    private static void waitForProcesses(List<ProcessHelper.PStat> processes, int timeout) {
+        long deadline = SystemClock.elapsedRealtime() + timeout;
+        for (ProcessHelper.PStat process : processes) {
+            while (ProcessHelper.isRunning(process.pid) && SystemClock.elapsedRealtime() < deadline) SystemClock.sleep(20);
+        }
+    }
+
+    private static File getCodeCacheDir(RootFS rootFS) {
+        return new File(rootFS.getRootDir(), RootFS.USER_CACHE_PATH+"/box64");
+    }
+
+    /** Tells if the programs of the active container have already been translated by an earlier start. */
+    public static boolean hasCodeCache(RootFS rootFS) {
+        return !FileUtils.isEmpty(getCodeCacheDir(rootFS));
+    }
+
+    /** Makes the next start translate all programs again, in case the saved code is the reason for a failure. */
+    public static void clearCodeCache(RootFS rootFS) {
+        FileUtils.clear(getCodeCacheDir(rootFS));
     }
 
     public Callback<Integer> getTerminationCallback() {
@@ -108,10 +166,12 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         String command = rootDir+"/usr/local/bin/box64 "+guestExecutable;
 
         return ProcessHelper.exec(command, envVars, rootDir, (status) -> {
+            Callback<Integer> callback;
             synchronized (lock) {
                 pid = -1;
+                callback = terminationCallback;
             }
-            if (terminationCallback != null) terminationCallback.call(status);
+            if (callback != null) callback.call(status);
         });
     }
 
@@ -142,7 +202,9 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
 
         envVars.put("BOX64_NOBANNER", box64Logs >= 1 ? "0" : "1");
         envVars.put("BOX64_DYNAREC", "1");
-        envVars.put("BOX64_DYNACACHE", "0");
+        // Box64 keeps the translated code of the Windows programs in ~/.cache/box64, which makes the next start faster.
+        envVars.put("BOX64_DYNACACHE", "1");
+        envVars.put("BOX64_DYNACACHE_LIMIT", String.valueOf(MAX_CODE_CACHE_SIZE));
         envVars.put("BOX64_DYNAREC_NOHOSTEXT", "lrcpc2");
 
         if (box64Logs >= 1) {

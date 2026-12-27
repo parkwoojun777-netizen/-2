@@ -3,6 +3,7 @@ package com.winlator.box64;
 import androidx.annotation.NonNull;
 
 public class Box64Preset {
+    public static final String UNITY = "UNITY";
     public static final String STABILITY = "STABILITY";
     public static final String CONSERVATIVE = "CONSERVATIVE";
     public static final String INTERMEDIATE = "INTERMEDIATE";

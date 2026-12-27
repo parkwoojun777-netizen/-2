@@ -1,6 +1,8 @@
 package com.winlator.unity;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.winlator.box64.Box64Preset;
 import com.winlator.container.Container;
@@ -15,52 +17,92 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Prepares the Wine container and the per-game shortcut that XServerDisplayActivity runs. */
 public class UnityLauncher {
     private static final String CONTAINER_NAME = "Unity";
     private static final String CONTAINER_MARKER = "unityContainer";
+    /** Tells which default settings a shortcut has got, so that every change of them is only applied once. */
+    private static final String DEFAULTS_VERSION_KEY = "unityDefaultsVersion";
+    private static final String DEFAULTS_VERSION = "2";
     /** Disables the multithreaded renderer, the most common cause of Unity crashes under Box64. */
     private static final String DEFAULT_EXEC_ARGS = "-force-gfx-direct";
     /** Id of the bundled "FPS" profile: WASD, mouse buttons and common keys. */
     private static final String DEFAULT_CONTROLS_PROFILE = "4";
-    private final ContainerManager manager;
+    /** Does one thing after the other, so that several screens can ask for the container at the same time. */
+    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Context context;
 
     public UnityLauncher(Context context) {
-        manager = new ContainerManager(context);
+        this.context = context.getApplicationContext();
     }
 
     public boolean hasContainer() {
-        return findContainer() != null;
+        return findContainer(new ContainerManager(context)) != null;
+    }
+
+    /**
+     * Does the work of the first start as soon as the app is opened, so that the game does not have to wait for
+     * it. If the user only has other containers, the one for Unity games is not created until a game needs it.
+     */
+    public void prepareInBackground() {
+        executor.execute(() -> {
+            ContainerManager manager = new ContainerManager(context);
+            Container container = findContainer(manager);
+            if (container != null) {
+                updateShortcuts(container);
+            }
+            else if (manager.getContainers().isEmpty()) createContainer(manager);
+        });
     }
 
     /** Calls back on the UI thread with the shortcut of the game, or null on failure. */
     public void prepare(UnityGame game, Callback<Shortcut> callback) {
-        Container container = findContainer();
-        if (container != null) {
-            callback.call(getOrCreateShortcut(container, game));
-            return;
-        }
+        final Handler handler = new Handler(Looper.getMainLooper());
+        executor.execute(() -> {
+            ContainerManager manager = new ContainerManager(context);
+            Container container = findContainer(manager);
+            if (container == null) container = createContainer(manager);
+            final Shortcut shortcut = container != null ? getOrCreateShortcut(container, game) : null;
+            handler.post(() -> callback.call(shortcut));
+        });
+    }
 
+    private Container createContainer(ContainerManager manager) {
         try {
             JSONObject data = new JSONObject();
             data.put("name", CONTAINER_NAME);
-            data.put("graphicsDriver", GraphicsDrivers.getDefaultDriver(manager.getContext()));
+            data.put("graphicsDriver", GraphicsDrivers.getDefaultDriver(context));
             data.put("wincomponents", Container.DEFAULT_WINCOMPONENTS);
             data.put("extraData", (new JSONObject()).put(CONTAINER_MARKER, "t"));
-            manager.createContainerAsync(data, (newContainer) ->
-                callback.call(newContainer != null ? getOrCreateShortcut(newContainer, game) : null));
+            return manager.createContainer(data);
         }
         catch (JSONException e) {
-            callback.call(null);
+            return null;
         }
     }
 
-    private Container findContainer() {
+    private static Container findContainer(ContainerManager manager) {
         for (Container container : manager.getContainers()) {
             if (container.getExtra(CONTAINER_MARKER).equals("t")) return container;
         }
         return null;
+    }
+
+    private static void updateShortcuts(Container container) {
+        File[] files = (new File(container.getUserDir(), "Desktop")).listFiles((dir, name) -> name.endsWith(".desktop"));
+        if (files == null) return;
+        for (File file : files) updateDefaults(new Shortcut(container, file));
+    }
+
+    /** Games that were added by an earlier version have its slow default preset. */
+    private static void updateDefaults(Shortcut shortcut) {
+        if (shortcut.getExtra(DEFAULTS_VERSION_KEY).equals(DEFAULTS_VERSION)) return;
+        if (shortcut.getExtra("box64Preset").equals(Box64Preset.STABILITY)) shortcut.putExtra("box64Preset", Box64Preset.UNITY);
+        shortcut.putExtra(DEFAULTS_VERSION_KEY, DEFAULTS_VERSION);
+        shortcut.saveData();
     }
 
     private static Shortcut getOrCreateShortcut(Container container, UnityGame game) {
@@ -74,7 +116,10 @@ public class UnityLauncher {
         File file = new File(desktopDir, game.getName()+".desktop");
         for (int i = 2; file.exists(); i++) {
             Shortcut shortcut = new Shortcut(container, file);
-            if (dosPath.equals(shortcut.path)) return shortcut;
+            if (dosPath.equals(shortcut.path)) {
+                updateDefaults(shortcut);
+                return shortcut;
+            }
             file = new File(desktopDir, game.getName()+" ("+i+").desktop");
         }
 
@@ -86,9 +131,10 @@ public class UnityLauncher {
         if (!FileUtils.writeString(file, content)) return null;
 
         Shortcut shortcut = new Shortcut(container, file);
-        shortcut.putExtra("box64Preset", Box64Preset.STABILITY);
+        shortcut.putExtra("box64Preset", Box64Preset.UNITY);
         shortcut.putExtra("execArgs", DEFAULT_EXEC_ARGS);
         shortcut.putExtra("controlsProfile", DEFAULT_CONTROLS_PROFILE);
+        shortcut.putExtra(DEFAULTS_VERSION_KEY, DEFAULTS_VERSION);
         shortcut.saveData();
 
         // Used by the "File Location" action of the shortcuts screen.

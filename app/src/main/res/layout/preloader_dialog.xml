@@ -25,11 +25,36 @@
             android:layout_marginRight="16dp"
             android:indeterminateDrawable="?attr/progressBarIndeterminateImage" />
 
-        <TextView
-            android:id="@+id/TextView"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="20dp"
-            android:textColor="?attr/colorPrimaryText" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/TextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20dp"
+                android:textColor="?attr/colorPrimaryText" />
+
+            <Chronometer
+                android:id="@+id/Chronometer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="16dp"
+                android:textColor="?attr/colorPrimaryText"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/TVHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:maxWidth="280dp"
+                android:textSize="14dp"
+                android:textColor="?attr/colorPrimaryText"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

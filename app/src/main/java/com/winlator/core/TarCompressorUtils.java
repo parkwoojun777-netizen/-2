@@ -21,10 +21,10 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.util.concurrent.atomic.AtomicLong;
 
 public abstract class TarCompressorUtils {
     public enum Type {XZ, ZSTD}
@@ -117,6 +117,16 @@ public abstract class TarCompressorUtils {
         }
     }
 
+    /** Calls back with the progress in percent, on the calling thread. */
+    public static boolean extractWithProgress(Type type, Context context, String assetFile, File destination, Callback<Integer> progressCallback) {
+        try {
+            return extract(type, new ProgressInputStream(context.getAssets().open(assetFile), progressCallback), destination, null);
+        }
+        catch (IOException e) {
+            return false;
+        }
+    }
+
     public static boolean extract(Type type, Context context, Uri source, File destination) {
         return extract(type, context, source, destination, null);
     }
@@ -148,7 +158,8 @@ public abstract class TarCompressorUtils {
     private static boolean extract(Type type, InputStream source, File destination, OnExtractFileListener onExtractFileListener) {
         if (source == null) return false;
         try (InputStream inStream = getCompressorInputStream(type, source);
-             ArchiveInputStream tar = new TarArchiveInputStream(inStream)) {
+             ArchiveInputStream tar = new TarArchiveInputStream(inStream);
+             ParallelFileWriter fileWriter = new ParallelFileWriter((file) -> FileUtils.chmod(file, 0771))) {
             TarArchiveEntry entry;
             while ((entry = (TarArchiveEntry)tar.getNextEntry()) != null) {
                 if (!tar.canReadEntryData(entry)) continue;
@@ -162,15 +173,12 @@ public abstract class TarCompressorUtils {
                 if (entry.isDirectory()) {
                     if (!file.isDirectory()) file.mkdirs();
                 }
+                else if (entry.isSymbolicLink()) {
+                    FileUtils.symlink(DataDirPatcher.patch(entry.getLinkName()), file.getAbsolutePath());
+                }
                 else {
-                    if (entry.isSymbolicLink()) {
-                        FileUtils.symlink(DataDirPatcher.patch(entry.getLinkName()), file.getAbsolutePath());
-                    }
-                    else {
-                        try (BufferedOutputStream outStream = new BufferedOutputStream(new FileOutputStream(file), StreamUtils.BUFFER_SIZE)) {
-                            if (!DataDirPatcher.copy(tar, outStream)) return false;
-                        }
-                    }
+                    if (!fileWriter.write(file, tar, entry.getRealSize())) return false;
+                    continue;
                 }
 
                 FileUtils.chmod(file, 0771);
@@ -180,15 +188,6 @@ public abstract class TarCompressorUtils {
         catch (IOException e) {
             return false;
         }
-    }
-
-    public static long getContentLength(Type type, Context context, String assetFile, File destination) {
-        AtomicLong totalSizeRef = new AtomicLong();
-        extract(type, context, assetFile, destination, (file, size) -> {
-            totalSizeRef.addAndGet(size);
-            return null;
-        });
-        return totalSizeRef.get();
     }
 
     public static byte[] read(Type type, File source, String localPath) {
@@ -245,5 +244,48 @@ public abstract class TarCompressorUtils {
             return new ZstdCompressorOutputStream(new BufferedOutputStream(new FileOutputStream(destination), StreamUtils.BUFFER_SIZE), level);
         }
         return null;
+    }
+
+    private static class ProgressInputStream extends FilterInputStream {
+        private final Callback<Integer> callback;
+        private final long length;
+        private long position = 0;
+        private int progress = 0;
+
+        private ProgressInputStream(InputStream inStream, Callback<Integer> callback) throws IOException {
+            super(inStream);
+            this.callback = callback;
+            length = Math.max(inStream.available(), 1);
+        }
+
+        private void advance(long amountRead) {
+            if (amountRead <= 0) return;
+            position += amountRead;
+            int newProgress = (int)Math.min(position * 100 / length, 100);
+            if (newProgress == progress) return;
+            progress = newProgress;
+            callback.call(progress);
+        }
+
+        @Override
+        public int read() throws IOException {
+            int value = super.read();
+            if (value != -1) advance(1);
+            return value;
+        }
+
+        @Override
+        public int read(byte[] buffer, int offset, int length) throws IOException {
+            int amountRead = super.read(buffer, offset, length);
+            advance(amountRead);
+            return amountRead;
+        }
+
+        @Override
+        public long skip(long amount) throws IOException {
+            long amountSkipped = super.skip(amount);
+            advance(amountSkipped);
+            return amountSkipped;
+        }
     }
 }

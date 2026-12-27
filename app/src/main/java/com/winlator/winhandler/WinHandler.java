@@ -318,6 +318,7 @@ public class WinHandler {
                 synchronized (actions) {
                     actions.notify();
                 }
+                activity.onWindowsStarted();
                 break;
             }
             case RequestCodes.GET_PROCESS: {

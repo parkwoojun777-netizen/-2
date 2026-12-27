@@ -2,8 +2,11 @@ package com.winlator.core;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.os.SystemClock;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.Chronometer;
 import android.widget.TextView;
 
 import com.winlator.R;
@@ -31,12 +34,35 @@ public class PreloaderDialog {
         }
     }
 
+    /** Changes only the text if the dialog is already visible. */
     public synchronized void show(int textResId) {
-        if (isShowing()) return;
-        close();
         if (dialog == null) create();
         ((TextView)dialog.findViewById(R.id.TextView)).setText(textResId);
-        dialog.show();
+        if (!isShowing()) dialog.show();
+    }
+
+    /** Shows how long the user has been waiting. */
+    public synchronized void startTimer() {
+        if (dialog == null) create();
+        Chronometer chronometer = dialog.findViewById(R.id.Chronometer);
+        chronometer.setBase(SystemClock.elapsedRealtime());
+        chronometer.setVisibility(View.VISIBLE);
+        chronometer.start();
+    }
+
+    /** Shows a second, smaller text below the first one, or hides it if the id is 0. */
+    public synchronized void setHint(int textResId) {
+        if (dialog == null) create();
+        TextView hint = dialog.findViewById(R.id.TVHint);
+        if (textResId != 0) hint.setText(textResId);
+        hint.setVisibility(textResId != 0 ? View.VISIBLE : View.GONE);
+    }
+
+    /** Lets the user close the dialog with the back button. */
+    public synchronized void setOnCancelCallback(Runnable callback) {
+        if (dialog == null) create();
+        dialog.setCancelable(callback != null);
+        dialog.setOnCancelListener(callback != null ? (d) -> callback.run() : null);
     }
 
     public void showOnUiThread(final int textResId) {

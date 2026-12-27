@@ -56,7 +56,7 @@ public abstract class DataDirPatcher {
         }
     }
 
-    private static void patch(byte[] buffer, int length) {
+    static void patch(byte[] buffer, int length) {
         int last = SEARCH.length - 1;
         int position = 0;
         while (position + last < length) {

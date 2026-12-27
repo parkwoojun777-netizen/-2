@@ -1,6 +1,7 @@
 package com.winlator;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.PictureInPictureParams;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -9,6 +10,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.Process;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -24,6 +26,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ProcessLifecycleOwner;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.material.navigation.NavigationView;
@@ -100,7 +104,9 @@ import org.json.JSONObject;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class XServerDisplayActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     private XServerView xServerView;
@@ -136,6 +142,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     public int frameRatingWindowId = -1;
     private Win32AppWorkarounds win32AppWorkarounds;
     private String screenEffectProfile;
+    private PreloaderDialog preloaderDialog;
+    private boolean singleProgram = false;
+    private volatile boolean programWindowShown = false;
+    private final AtomicBoolean exiting = new AtomicBoolean(false);
+    /** Shared by all instances, so that a session starts after the previous one has ended. */
+    private static final ExecutorService sessionExecutor = Executors.newSingleThreadExecutor();
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -146,7 +158,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         setContentView(R.layout.xserver_display_activity);
         ForegroundService.startSession(this);
 
-        final PreloaderDialog preloaderDialog = new PreloaderDialog(this);
+        preloaderDialog = new PreloaderDialog(this);
         preferences = PreferenceManager.getDefaultSharedPreferences(this);
         boolean useAndroidClipboardOnWine = preferences.getBoolean("use_android_clipboard_on_wine", false);
         clipboardManager = useAndroidClipboardOnWine ? (ClipboardManager)getSystemService(CLIPBOARD_SERVICE) : null;
@@ -230,27 +242,29 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             this.dxwrapperConfig = DXWrappers.parseConfigs(dxwrapper, dxwrapperConfig);
         }
 
-        preloaderDialog.show(R.string.starting_up);
+        preloaderDialog.startTimer();
+        if (!isGenerateWineprefix()) {
+            if (!GuestProgramLauncherComponent.hasCodeCache(rootFS)) preloaderDialog.setHint(R.string.first_start_hint);
+            preloaderDialog.show(R.string.starting_step_system_files);
+        }
+        else preloaderDialog.show(R.string.starting_up);
 
         inputControlsManager = new InputControlsManager(this);
         xServer = new XServer(this, screenInfo);
         xServer.setWinHandler(winHandler);
-        final boolean[] flags = {false, shortcut != null || getIntent().hasExtra("exec_path")};
+        singleProgram = shortcut != null || getIntent().hasExtra("exec_path");
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUpdateWindowContent(Window window) {
+                if (!programWindowShown) checkProgramWindow(window);
                 if (window.id == frameRatingWindowId) frameRating.update();
             }
 
             @Override
             public void onMapWindow(Window window) {
-                if (!flags[0] && window.isRenderable() && !window.getClassName().isEmpty()) {
-                    updateCursorVisibility();
-                    preloaderDialog.closeOnUiThread();
-                    flags[0] = true;
-                }
+                if (!programWindowShown) checkProgramWindow(window);
 
-                if (flags[1] && window.attributes.isViewable() && window.isDesktopWindow()) {
+                if (singleProgram && window.attributes.isViewable() && window.isDesktopWindow()) {
                     window.attributes.setViewable(false);
                     if (window.attributes.isEnabled()) window.disableAllDescendants();
                 }
@@ -267,13 +281,37 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         setupUI();
 
-        Executors.newSingleThreadExecutor().execute(() -> {
+        sessionExecutor.execute(() -> {
             if (!isGenerateWineprefix()) {
                 setupWineSystemFiles();
                 extractGraphicsDriverFiles();
                 changeWineAudioDriver();
+                if (exiting.get()) return;
+                preloaderDialog.showOnUiThread(R.string.starting_step_windows);
             }
             setupXEnvironment();
+            // If no window ever appears, the user can still get to the menu.
+            runOnUiThread(() -> {
+                if (!exiting.get()) preloaderDialog.setOnCancelCallback(() -> drawerLayout.openDrawer(GravityCompat.START));
+            });
+        });
+    }
+
+    /**
+     * Closes the start dialog when the first window appears. If the user has started a single program, the hidden
+     * desktop of Wine does not count, because the screen would stay black until the window of the program is there.
+     */
+    private void checkProgramWindow(Window window) {
+        if (!window.isRenderable() || window.getClassName().isEmpty() || (singleProgram && window.isDesktopWindow())) return;
+        programWindowShown = true;
+        updateCursorVisibility();
+        preloaderDialog.closeOnUiThread();
+    }
+
+    /** Wine is running now, and the program that the user has started comes next. */
+    public void onWindowsStarted() {
+        runOnUiThread(() -> {
+            if (singleProgram && !exiting.get() && preloaderDialog.isShowing()) preloaderDialog.show(R.string.starting_step_program);
         });
     }
 
@@ -341,10 +379,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     @Override
     protected void onDestroy() {
-        winHandler.stop();
-        if (environment != null) environment.stopEnvironmentComponents();
-        ForegroundService.stopSession(this);
         super.onDestroy();
+        // The user has removed the app from the list of recent apps, or Android has closed this activity.
+        if (exiting.compareAndSet(false, true)) endSession(isChangingConfigurations() ? () -> {} : this::endProcess);
     }
 
     @Override
@@ -427,10 +464,50 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         return preferences;
     }
 
+    /** Called by the menu and when all programs have ended by themselves. */
     private void exit() {
-        winHandler.stop();
-        if (environment != null) environment.stopEnvironmentComponents();
+        if (!exiting.compareAndSet(false, true)) return;
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            preloaderDialog.setOnCancelCallback(null);
+            preloaderDialog.setHint(0);
+            preloaderDialog.startTimer();
+            preloaderDialog.show(R.string.saving_and_exiting);
+        });
+        endSession(this::returnToMainActivity);
+    }
 
+    /** Ends the programs, which can take a few seconds, and then calls the callback on the UI thread. */
+    private void endSession(Runnable callback) {
+        sessionExecutor.execute(() -> {
+            winHandler.stop();
+            if (environment != null) {
+                environment.getComponent(GuestProgramLauncherComponent.class).shutdown();
+                environment.stopEnvironmentComponents();
+            }
+            runOnUiThread(callback);
+        });
+    }
+
+    /** The next session needs a new process, but the user has left the app, so it must not come back by itself. */
+    private void endProcess() {
+        ForegroundService.stopSession(this);
+        ActivityManager activityManager = (ActivityManager)getSystemService(ACTIVITY_SERVICE);
+        boolean openedAgain = !activityManager.getAppTasks().isEmpty() &&
+            ProcessLifecycleOwner.get().getLifecycle().getCurrentState() == Lifecycle.State.RESUMED;
+        if (openedAgain) {
+            AppUtils.restartApplication(getApplicationContext());
+        }
+        else Process.killProcess(Process.myPid());
+    }
+
+    private void returnToMainActivity() {
+        if (isDestroyed()) {
+            endProcess();
+            return;
+        }
+
+        ForegroundService.stopSession(this);
         Intent intent = getIntent();
         if (intent.hasExtra("exec_path")) {
             AppUtils.RestartApplicationOptions options = new AppUtils.RestartApplicationOptions();
@@ -439,7 +516,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             AppUtils.restartApplication(this, options);
         }
         else AppUtils.restartApplication(this);
-        ForegroundService.stopSession(this);
     }
 
     private void setupWineSystemFiles() {
@@ -556,7 +632,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         }
 
         guestProgramLauncherComponent.setEnvVars(envVars);
-        guestProgramLauncherComponent.setTerminationCallback((status) -> exit());
+        guestProgramLauncherComponent.setTerminationCallback((status) -> {
+            // The start has failed, so the next one must not depend on anything that this one has saved.
+            if (!programWindowShown) GuestProgramLauncherComponent.clearCodeCache(rootFS);
+            exit();
+        });
         environment.addComponent(guestProgramLauncherComponent);
 
         if (isGenerateWineprefix()) {

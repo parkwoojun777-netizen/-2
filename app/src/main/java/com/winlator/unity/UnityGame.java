@@ -1,6 +1,7 @@
 package com.winlator.unity;
 
 import java.io.File;
+import java.util.Objects;
 
 /** A Windows build of a Unity game found on the device. */
 public class UnityGame {
@@ -30,5 +31,19 @@ public class UnityGame {
     public String getName() {
         String name = executable.getName();
         return name.substring(0, name.length() - UnityGameScanner.EXE_SUFFIX.length());
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!(obj instanceof UnityGame)) return false;
+        UnityGame other = (UnityGame)obj;
+        return executable.equals(other.executable) && volumeRoot.equals(other.volumeRoot) && Objects.equals(unityVersion, other.unityVersion) &&
+               architecture == other.architecture && scriptingBackend == other.scriptingBackend &&
+               hasAntiCheat == other.hasAntiCheat && usesSteam == other.usesSteam;
+    }
+
+    @Override
+    public int hashCode() {
+        return executable.hashCode();
     }
 }

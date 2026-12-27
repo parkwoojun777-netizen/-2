@@ -40,7 +40,7 @@
             android:theme="@style/AppThemeFullscreenDark"
             android:supportsPictureInPicture="true"
             android:launchMode="singleTask"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation|touchscreen|uiMode|colorMode|fontScale|locale|layoutDirection"
             android:screenOrientation="sensorLandscape" />
 
         <activity android:name="com.winlator.ControlsEditorActivity"
