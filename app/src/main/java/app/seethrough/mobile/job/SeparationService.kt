@@ -60,6 +60,9 @@ class SeparationService : Service() {
         return START_NOT_STICKY
     }
 
+    /** Android 15 allows six hours of this a day, then insists. The job goes on while the app lives. */
+    override fun onTimeout(startId: Int, fgsType: Int) = stopSelf()
+
     override fun onDestroy() {
         scope?.cancel()
         wakeLock?.takeIf { it.isHeld }?.release()

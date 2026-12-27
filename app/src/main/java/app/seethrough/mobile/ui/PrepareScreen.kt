@@ -95,7 +95,9 @@ fun PrepareScreen(model: AppViewModel) {
             Image(
                 remember(current) { current.preview.asImageBitmap() },
                 null,
-                Modifier.heightIn(max = 300.dp).clip(MaterialTheme.shapes.large).checkerboard(),
+                // Leaves room for what went wrong and the button that fixes it.
+                Modifier.heightIn(max = if (check is ServerCheck.Failed) 160.dp else 300.dp)
+                    .clip(MaterialTheme.shapes.large).checkerboard(),
             )
 
             Section(R.string.prepare_server) {

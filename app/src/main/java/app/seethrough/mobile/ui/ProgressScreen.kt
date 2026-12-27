@@ -29,9 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.seethrough.mobile.R
@@ -74,11 +71,7 @@ private fun Running(job: JobState.Running, onBack: () -> Unit, onCancel: () -> U
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SheetStack(rememberSpread(job), Modifier.fillMaxWidth().height(if (isShortWindow()) 140.dp else 360.dp), picture)
-        Text(
-            stringResource(job.stage.headline) + job.fraction?.let { " ${(it * 100).toInt()}%" }.orEmpty(),
-            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            style = MaterialTheme.typography.headlineSmall,
-        )
+        Headline(stringResource(job.stage.headline) + job.fraction?.let { " ${(it * 100).toInt()}%" }.orEmpty())
         JobProgressBar(job)
         when (job.stage) {
             Stage.WAKING -> stringResource(R.string.stage_waking_note)
@@ -124,7 +117,7 @@ private fun Failed(state: JobState.Failed, model: AppViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (!isShortWindow()) SheetStack({ 0f }, Modifier.fillMaxWidth().height(220.dp))
-        Text(stringResource(problem.title), style = MaterialTheme.typography.headlineSmall)
+        Headline(stringResource(problem.title))
         Text(stringResource(problem.advice), style = MaterialTheme.typography.bodyLarge)
         problem.detail?.takeIf { it.isNotBlank() }?.let {
             SelectionContainer {

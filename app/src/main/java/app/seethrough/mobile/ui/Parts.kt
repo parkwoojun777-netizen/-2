@@ -33,8 +33,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
@@ -57,6 +62,20 @@ fun TopBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -
         actions()
     }
 }
+
+/** A headline that wraps between words only. Android would break a Korean word anywhere. */
+@Composable
+fun Headline(text: String, modifier: Modifier = Modifier) = Text(
+    remember(text) { text.replace(INSIDE_WORDS, "\u2060") },
+    // Screen readers get the text without the invisible joiners.
+    modifier.clearAndSetSemantics {
+        this.text = AnnotatedString(text)
+        liveRegion = LiveRegionMode.Polite
+    },
+    style = MaterialTheme.typography.headlineSmall,
+)
+
+private val INSIDE_WORDS = Regex("(?<=\\S)(?=\\S)")
 
 @Composable
 fun IconAction(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {

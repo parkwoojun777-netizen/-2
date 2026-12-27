@@ -22,22 +22,35 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.seethrough.mobile.R
+import app.seethrough.mobile.job.JobState
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun AppRoot(model: AppViewModel) {
     val screens by model.screens.collectAsStateWithLifecycle()
+    val job by model.job.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalResources.current
 
-    LaunchedEffect(Unit) {
-        model.messages.collectLatest { message ->
-            val result = snackbar.showSnackbar(
-                resources.getString(message.text),
-                message.action?.let(resources::getString),
-                duration = if (message.action == null) SnackbarDuration.Short else SnackbarDuration.Long,
-            )
-            if (result == SnackbarResult.ActionPerformed) message.onAction()
+    suspend fun show(message: Message) {
+        val result = snackbar.showSnackbar(
+            resources.getString(message.text),
+            message.action?.let(resources::getString),
+            duration = if (message.action == null) SnackbarDuration.Short else SnackbarDuration.Long,
+        )
+        if (result == SnackbarResult.ActionPerformed) message.onAction()
+    }
+
+    LaunchedEffect(Unit) { model.messages.collectLatest(::show) }
+
+    // The progress screen shows how a job ended. Anywhere else a line does, until the user follows it.
+    val ended = job.takeIf { Screen.Progress !in screens }
+    LaunchedEffect(ended) {
+        when (ended) {
+            is JobState.Done -> show(Message(R.string.notify_done, R.string.open_result) { model.openResult(ended.work) })
+            is JobState.Failed -> show(Message(R.string.notify_failed, R.string.open_problem) { model.open(Screen.Progress) })
+            is JobState.Running, JobState.Idle, null -> Unit
         }
     }
 

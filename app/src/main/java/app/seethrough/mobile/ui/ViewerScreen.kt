@@ -203,7 +203,11 @@ private fun LayerPanel(state: ViewerState, viewer: ViewerModel, modifier: Modifi
             val shown = state.layers.count { it.visible }
             Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(R.string.layers_shown, state.layers.size, shown),
+                    if (state.layers.isEmpty()) { // still loading
+                        stringResource(R.string.work_summary, state.work.layerCount)
+                    } else {
+                        stringResource(R.string.layers_shown, state.layers.size, shown)
+                    },
                     Modifier.weight(1f),
                     style = MaterialTheme.typography.titleSmall,
                 )

@@ -94,17 +94,6 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
                 openWork(works.mapNotNull { all -> all.find { it.id == id } }.first())
             }
         }
-        viewModelScope.launch { job.collect(::announce) }
-    }
-
-    /** Tells the user how a job ended when they are on a screen that does not show it. */
-    private fun announce(state: JobState) {
-        if (_screens.value.last() == Screen.Progress) return
-        when (state) {
-            is JobState.Done -> show(Message(R.string.notify_done, R.string.open_result) { openResult(state.work) })
-            is JobState.Failed -> show(Message(R.string.notify_failed, R.string.open_problem) { open(Screen.Progress) })
-            is JobState.Running, JobState.Idle -> Unit
-        }
     }
 
     // Navigation
@@ -194,6 +183,7 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
     // Works
 
     fun openWork(work: Work) {
+        if ((job.value as? JobState.Done)?.work?.id == work.id) app.runner.acknowledge()
         closeViewer()
         saved[VIEWED_WORK] = work.id
         _viewer.value = ViewerModel(app, work, viewModelScope, ::show)
