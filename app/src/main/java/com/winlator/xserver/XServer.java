@@ -1,5 +1,7 @@
 package com.winlator.xserver;
 
+import android.os.SystemClock;
+
 import com.winlator.XServerDisplayActivity;
 import com.winlator.contentdialog.DebugDialog;
 import com.winlator.core.CursorLocker;
@@ -46,6 +48,9 @@ public class XServer {
     private WinHandler winHandler;
     private final EnumMap<Lockable, ReentrantLock> locks = new EnumMap<>(Lockable.class);
     private boolean relativeMouseMovement = false;
+    private volatile short lastRequest;
+    private volatile long lastRequestTime;
+    private volatile int requestCount = 0;
 
     public XServer(XServerDisplayActivity activity, ScreenInfo screenInfo) {
         this.activity = activity;
@@ -126,6 +131,19 @@ public class XServer {
                 locks.get(lockables[i]).unlock();
             }
         }
+    }
+
+    /** Called for each request. Only one thread does this, so that the counter needs no lock. */
+    void setLastRequest(byte opcode, byte requestData) {
+        lastRequest = (short)((opcode << 8) | (requestData & 0xff));
+        lastRequestTime = SystemClock.uptimeMillis();
+        requestCount++;
+    }
+
+    /** Tells what the programs have asked for last, for the case that a start does not go on. */
+    public String describeLastRequest() {
+        if (requestCount == 0) return "none";
+        return requestCount+", "+((lastRequest >> 8) & 0xff)+"/"+(lastRequest & 0xff)+" "+(SystemClock.uptimeMillis() - lastRequestTime)+" ms ago";
     }
 
     public XLock lock(Lockable lockable) {

@@ -77,7 +77,9 @@ public class GLXExtension extends Extension {
         }
 
         long context = createGLContext(client.fd);
-        if (context != 0) contexts.put(contextId, context);
+        // The program would wait forever for the answer.
+        if (context == 0) throw new IOException("The OpenGL context could not be created");
+        contexts.put(contextId, context);
     }
 
     private void destroyGLContext(XClient client, XInputStream inputStream, XOutputStream outputStream) throws IOException, XRequestError {

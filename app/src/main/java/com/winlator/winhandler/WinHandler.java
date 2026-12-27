@@ -1,11 +1,13 @@
 package com.winlator.winhandler;
 
+import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 
 import com.winlator.XServerDisplayActivity;
 import com.winlator.core.Callback;
 import com.winlator.core.DefaultVersion;
+import com.winlator.core.ErrorLog;
 import com.winlator.core.FileUtils;
 import com.winlator.core.GeneralComponents;
 import com.winlator.core.StringUtils;
@@ -27,14 +29,14 @@ import java.util.concurrent.atomic.AtomicReference;
 public class WinHandler {
     private static final short SERVER_PORT = 7947;
     private static final short CLIENT_PORT = 7946;
-    private DatagramSocket socket;
+    private volatile DatagramSocket socket;
     protected final ByteBuffer sendData = ByteBuffer.allocate(256).order(ByteOrder.LITTLE_ENDIAN);
     protected final ByteBuffer receiveData = ByteBuffer.allocate(64).order(ByteOrder.LITTLE_ENDIAN);
     private final DatagramPacket sendPacket = new DatagramPacket(sendData.array(), sendData.capacity());
     private final DatagramPacket receivePacket = new DatagramPacket(receiveData.array(), receiveData.capacity());
     private final ArrayDeque<Runnable> actions = new ArrayDeque<>();
-    protected boolean initReceived = false;
-    private boolean running = false;
+    protected volatile boolean initReceived = false;
+    private volatile boolean running = false;
     private OnGetProcessInfoListener onGetProcessInfoListener;
     private OnPreExecListener onPreExecListener;
     private InetAddress localhost;
@@ -267,6 +269,11 @@ public class WinHandler {
         return onGetProcessInfoListener;
     }
 
+    /** Tells if Wine is running. */
+    public boolean isInitReceived() {
+        return initReceived;
+    }
+
     public void setOnGetProcessInfoListener(OnGetProcessInfoListener onGetProcessInfoListener) {
         synchronized (actions) {
             this.onGetProcessInfoListener = onGetProcessInfoListener;
@@ -281,7 +288,7 @@ public class WinHandler {
         Executors.newSingleThreadExecutor().execute(() -> {
             while (running) {
                 synchronized (actions) {
-                    while (initReceived && !actions.isEmpty()) actions.poll().run();
+                    while (initReceived && !actions.isEmpty()) runAction(actions.poll());
                     try {
                         actions.wait();
                     }
@@ -291,13 +298,22 @@ public class WinHandler {
         });
     }
 
+    /** A failed action must not end the thread, because nothing would be sent to Windows any more. */
+    private void runAction(Runnable action) {
+        try {
+            action.run();
+        }
+        catch (RuntimeException e) {
+            ErrorLog.add("WinHandler", e);
+        }
+    }
+
     public void stop() {
         running = false;
 
-        if (socket != null) {
-            socket.close();
-            socket = null;
-        }
+        DatagramSocket socket = this.socket;
+        this.socket = null;
+        if (socket != null) socket.close();
 
         synchronized (actions) {
             actions.notify();
@@ -308,6 +324,19 @@ public class WinHandler {
             midiHandler.destroy();
             midiHandler = null;
         }
+    }
+
+    /** Longer data follows the request in a packet of its own. */
+    private byte[] receiveRequestData(int length) throws IOException {
+        byte[] data = new byte[length];
+        socket.setSoTimeout(2000);
+        try {
+            socket.receive(new DatagramPacket(data, data.length));
+        }
+        finally {
+            socket.setSoTimeout(0);
+        }
+        return data;
     }
 
     private void handleRequest(byte requestCode, final int port) throws IOException {
@@ -361,8 +390,7 @@ public class WinHandler {
             }
             case RequestCodes.OPEN_URL: {
                 int requestLength = receiveData.getInt();
-                byte[] data = new byte[requestLength];
-                socket.receive(new DatagramPacket(data, data.length));
+                byte[] data = receiveRequestData(requestLength);
                 FileUtils.openIntent(activity, new String(data));
                 break;
             }
@@ -394,8 +422,7 @@ public class WinHandler {
                 int requestLength = receiveData.getInt();
                 String path = "";
                 if (requestLength > 0) {
-                    byte[] data = new byte[requestLength];
-                    socket.receive(new DatagramPacket(data, data.length));
+                    byte[] data = receiveRequestData(requestLength);
                     path = new String(data, StandardCharsets.UTF_16LE);
                 }
                 if (requestCallback != null) {
@@ -410,8 +437,7 @@ public class WinHandler {
                 int requestLength = receiveData.getInt();
                 boolean shouldExit = false;
                 if (requestLength > 0) {
-                    byte[] data = new byte[requestLength];
-                    socket.receive(new DatagramPacket(data, data.length));
+                    byte[] data = receiveRequestData(requestLength);
                     String path = new String(data, StandardCharsets.UTF_8);
                     if (onPreExecListener != null) shouldExit = onPreExecListener.onPreExec(path);
                 }
@@ -423,24 +449,17 @@ public class WinHandler {
 
     public void start() {
         try {
-            localhost = InetAddress.getLocalHost();
+            // Looking up the name of the device could wait for the network.
+            localhost = InetAddress.getByAddress(new byte[]{127, 0, 0, 1});
         }
-        catch (UnknownHostException e) {
-            try {
-                localhost = InetAddress.getByName("127.0.0.1");
-            }
-            catch (UnknownHostException ex) {}
-        }
+        catch (UnknownHostException e) {}
 
         running = true;
         startSendThread();
         Executors.newSingleThreadExecutor().execute(() -> {
-            try {
-                socket = new DatagramSocket(null);
-                socket.setReuseAddress(true);
-                socket.bind(new InetSocketAddress((InetAddress)null, SERVER_PORT));
-
-                while (running) {
+            while (running) {
+                try {
+                    if (socket == null) openSocket();
                     socket.receive(receivePacket);
 
                     synchronized (actions) {
@@ -449,9 +468,33 @@ public class WinHandler {
                         handleRequest(requestCode, receivePacket.getPort());
                     }
                 }
+                catch (IOException | RuntimeException e) {
+                    if (!running) break;
+                    // Windows waits for some of the answers, so one bad request must not be the last one.
+                    ErrorLog.add("WinHandler", e);
+                    SystemClock.sleep(100);
+                }
             }
-            catch (IOException e) {}
         });
+    }
+
+    /**
+     * Another app of this kind can use the same port. Linux prefers the socket with the more exact address, therefore
+     * the requests arrive here even then.
+     */
+    private void openSocket() throws IOException {
+        DatagramSocket socket = new DatagramSocket(null);
+        try {
+            socket.setReuseAddress(true);
+            socket.bind(new InetSocketAddress(localhost, SERVER_PORT));
+        }
+        catch (IOException e) {
+            socket.close();
+            throw e;
+        }
+
+        this.socket = socket;
+        if (!running) socket.close();
     }
 
     public boolean onGenericMotionEvent(MotionEvent event) {

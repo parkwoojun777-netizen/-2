@@ -160,10 +160,8 @@ public class VortekRendererComponent extends EnvironmentComponent implements Con
 
         if (requestCode == REQUEST_CODE_CREATE_CONTEXT) {
             long contextPtr = createVkContext(client.fd, options);
-            if (contextPtr > 0) {
-                client.setTag(contextPtr);
-            }
-            else connector.killConnection(client);
+            if (contextPtr == 0) throw new IOException("Failed to create a Vulkan context.");
+            client.setTag(contextPtr);
         }
         else if (requestCode > Short.MAX_VALUE && (requestCode >> 16) == REQUEST_CODE_SEND_EXTRA_DATA) {
             int requestId = requestCode & 0xffff;
@@ -182,4 +180,7 @@ public class VortekRendererComponent extends EnvironmentComponent implements Con
     private native void initVulkanWrapper(String nativeLibraryDir, String libvulkanPath);
 
     private native boolean handleExtraDataRequest(long contextPtr, int requestCode, int requestLength);
+
+    /** Lists the running Vulkan function of each program and for how long it has been running. */
+    public static native String describeCurrentRequests();
 }

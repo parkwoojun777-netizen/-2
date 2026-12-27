@@ -1,6 +1,8 @@
 #ifndef VORTEK_CONTEXT_H
 #define VORTEK_CONTEXT_H
 
+#include <stdatomic.h>
+
 #include "vortek.h"
 #include "xwindow_swapchain.h"
 #include "texture_decoder.h"
@@ -32,6 +34,9 @@ typedef struct VkContext {
     MemoryPool memoryPool;
 
     pthread_t requestHandlerThread;
+    /** The request that is being handled, and when this has started in milliseconds, or 0 while there is none. */
+    atomic_int currentRequest;
+    atomic_llong currentRequestStart;
     RingBuffer* clientRing;
     RingBuffer* serverRing;
     RingBufferPool ringPool[RING_POOL_ARRAY_LEN];
@@ -63,5 +68,6 @@ typedef struct ExtraDataRequest {
 extern VkContext* createVkContext(JNIEnv *env, jobject obj, int clientFd, jobject options);
 extern void destroyVkContext(JNIEnv *env, VkContext* context);
 extern bool handleExtraDataRequest(VkContext* context, uint16_t requestId, int requestLength);
+extern void describeCurrentRequests(char* buffer, int size);
 
 #endif

@@ -9,6 +9,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <malloc.h>
+#include <errno.h>
 #include <jni.h>
 #include <android/log.h>
 #include <pthread.h>
@@ -80,6 +81,14 @@ static void loadJMethods(JMethods* jmethods) {
     jmethods->killAllConnections = (*env)->GetMethodID(env, cls, "killAllConnections", "()V");
 }
 
+/** An exception that is left behind would end this thread, or the whole app, at the next call of a Java method. */
+static bool clearException(JNIEnv* env) {
+    if (!(*env)->ExceptionCheck(env)) return false;
+    (*env)->ExceptionDescribe(env);
+    (*env)->ExceptionClear(env);
+    return true;
+}
+
 static bool addFdToEpoll(int epollFd, int fd, void* ptr) {
     struct epoll_event event = {0};
     if (ptr) {
@@ -103,7 +112,12 @@ static int waitForSocketRead(jint clientFd, jint shutdownFd) {
     pfds[1].fd = shutdownFd;
     pfds[1].events = POLLIN;
 
-    int res = poll(pfds, 2, -1);
+    int res;
+    do {
+        res = poll(pfds, 2, -1);
+    }
+    while (res < 0 && errno == EINTR);
+
     if (res < 0 || (pfds[1].revents & POLLIN)) return -1;
     return (pfds[0].revents & POLLIN) ? 1 : 0;
 }
@@ -177,25 +191,41 @@ static void XConnectorEpoll_killConnection(XConnectorEpoll* connector, Connected
 
     if (client->tag) {
         (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->handleConnectionShutdown, client->tag);
+        clearException(jmethods->env);
         client->tag = NULL;
     }
+}
+
+/** Without its Java object, nobody would ever answer the client, so the caller has to close the connection then. */
+static bool createClientTag(JMethods* jmethods, ConnectedClient* client) {
+    client->tag = (*jmethods->env)->CallObjectMethod(jmethods->env, jmethods->obj, jmethods->handleNewConnection, (jlong)client, client->fd);
+    return !clearException(jmethods->env) && client->tag;
 }
 
 static void* pollThread(void* param) {
     ConnectedClient* client = param;
     loadJMethods(&client->jmethods);
     JMethods* jmethods = &client->jmethods;
-    client->tag = (*jmethods->env)->CallObjectMethod(jmethods->env, jmethods->obj, jmethods->handleNewConnection, (jlong)client, client->fd);
+    if (!createClientTag(jmethods, client)) {
+        CLOSEFD(client->shutdownFd);
+        CLOSEFD(client->fd);
+        (*jmethods->jvm)->DetachCurrentThread(jmethods->jvm);
+        return NULL;
+    }
 
     int res;
     do {
         res = waitForSocketRead(client->fd, client->shutdownFd);
-        if (res == 1) (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->handleExistingConnection, client->tag);
+        if (res == 1) {
+            (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->handleExistingConnection, client->tag);
+            clearException(jmethods->env);
+        }
     }
     while (client->running && res >= 0);
 
     if (client->tag) {
         (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->handleConnectionShutdown, client->tag);
+        clearException(jmethods->env);
         client->tag = NULL;
     }
     (*jmethods->jvm)->DetachCurrentThread(jmethods->jvm);
@@ -216,7 +246,10 @@ static void XConnectorEpoll_handleNewConnection(XConnectorEpoll* connector, int 
     }
     else {
         addFdToEpoll(connector->epollFd, clientFd, client);
-        client->tag = (*jmethods->env)->CallObjectMethod(jmethods->env, jmethods->obj, jmethods->handleNewConnection, (jlong)client, clientFd);
+        if (!createClientTag(jmethods, client)) {
+            removeFdFromEpoll(connector->epollFd, clientFd);
+            CLOSEFD(client->fd);
+        }
     }
 }
 
@@ -228,7 +261,13 @@ static void* epollThread(void* param) {
 
     while (connector->running) {
         int numFds = epoll_wait(connector->epollFd, events, MAX_EVENTS, -1);
-        if (numFds < 0) break;
+        if (numFds < 0) {
+            // Linux interrupts epoll_wait, but not poll, when a process goes on after it has been stopped or frozen,
+            // and Android freezes apps in the background. Nobody would answer the programs any more without this check.
+            if (errno == EINTR) continue;
+            break;
+        }
+
         for (int i = 0; i < numFds; i++) {
             if (events[i].data.ptr == &connector->serverFd) {
                 int clientFd = accept(connector->serverFd, NULL, NULL);
@@ -237,12 +276,20 @@ static void* epollThread(void* param) {
             else if (events[i].data.ptr != &connector->shutdownFd &&
                     (events[i].events & EPOLLIN)) {
                 ConnectedClient* client = events[i].data.ptr;
-                (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->handleExistingConnection, client->tag);
+                if (client->tag) {
+                    (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->handleExistingConnection, client->tag);
+                    clearException(jmethods->env);
+                }
             }
         }
     }
 
+    // New clients get an error now instead of waiting for an answer that never comes.
+    removeFdFromEpoll(connector->epollFd, connector->serverFd);
+    CLOSEFD(connector->serverFd);
+
     (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->killAllConnections);
+    clearException(jmethods->env);
     (*jmethods->jvm)->DetachCurrentThread(jmethods->jvm);
     return NULL;
 }

@@ -15,6 +15,7 @@ import com.winlator.R;
 import com.winlator.ShortcutsFragment;
 import com.winlator.box64.Box64PresetManager;
 import com.winlator.container.GraphicsDrivers;
+import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
 import com.winlator.core.AppUtils;
 import com.winlator.container.DXWrapperPicker;
@@ -190,6 +191,7 @@ public class ShortcutSettingsDialog extends ContentDialog {
             int dinputMapperType = sDInputMapperType.getSelectedItemPosition();
             shortcut.putExtra("dinputMapperType", dinputMapperType != GamepadHandler.DINPUT_MAPPER_TYPE_XINPUT ? String.valueOf(dinputMapperType) : null);
 
+            SafeStart.reset(shortcut);
             shortcut.saveData();
             if (!shortcut.name.equals(name) && !name.isEmpty()) renameShortcut(name);
 

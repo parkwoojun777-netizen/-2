@@ -72,3 +72,11 @@ Java_com_winlator_xenvironment_components_VortekRendererComponent_handleExtraDat
                                                                                          int requestLength) {
     return handleExtraDataRequest((VkContext*)contextPtr, requestId, requestLength);
 }
+
+JNIEXPORT jstring JNICALL
+Java_com_winlator_xenvironment_components_VortekRendererComponent_describeCurrentRequests(JNIEnv *env,
+                                                                                          jclass obj) {
+    char buffer[1024];
+    describeCurrentRequests(buffer, sizeof(buffer));
+    return (*env)->NewStringUTF(env, buffer);
+}

@@ -1,10 +1,12 @@
 package com.winlator.xserver;
 
+import com.winlator.core.ErrorLog;
 import com.winlator.xconnector.ConnectedClient;
 import com.winlator.xconnector.RequestHandler;
 import com.winlator.xconnector.XInputStream;
 import com.winlator.xconnector.XOutputStream;
 import com.winlator.xconnector.XStreamLock;
+import com.winlator.xserver.errors.BadImplementation;
 import com.winlator.xserver.errors.XRequestError;
 import com.winlator.xserver.extensions.Extension;
 import com.winlator.xserver.requests.AtomRequests;
@@ -20,13 +22,17 @@ import com.winlator.xserver.requests.SelectionRequests;
 import com.winlator.xserver.requests.WindowRequests;
 
 import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.Arrays;
 
 public class XClientRequestHandler implements RequestHandler {
     public static final byte RESPONSE_CODE_ERROR = 0;
     public static final byte RESPONSE_CODE_SUCCESS = 1;
     public static final int MAX_REQUEST_LENGTH = 65535;
+    /** The core requests that make the client wait for a reply. */
+    private static final byte[] OPCODES_WITH_REPLY = {
+        3, 14, 15, 16, 17, 20, 21, 23, 26, 31, 38, 39, 40, 43, 44, 47, 48, 49, 50, 52, 73, 83, 84, 85, 86, 87, 91, 92,
+        97, 98, 99, 101, 103, 106, 108, 110, 116, 117, 118, 119
+    };
 
     @Override
     public boolean handleRequest(ConnectedClient client) throws IOException {
@@ -154,14 +160,17 @@ public class XClientRequestHandler implements RequestHandler {
         else requestLength = inputStream.readInt() * 4 - 8;
         if (inputStream.available() < requestLength) return false;
 
+        client.xServer.setLastRequest(opcode, requestData);
         client.generateSequenceNumber();
         client.setRequestData(requestData);
         client.setRequestLength(requestLength);
+        int replyCount = outputStream.getReplyCount();
 
         try {
             if (opcode < 0) {
                 Extension extension = client.xServer.getExtension(opcode);
-                if (extension != null) extension.handleRequest(client, inputStream, outputStream);
+                if (extension == null) throw new UnsupportedOperationException("Unsupported extension "+opcode+".");
+                extension.handleRequest(client, inputStream, outputStream);
             }
             else {
                 switch (opcode) {
@@ -426,7 +435,20 @@ public class XClientRequestHandler implements RequestHandler {
             client.skipRequest();
             e.sendError(client, opcode);
         }
+        catch (RuntimeException | OutOfMemoryError e) {
+            // The client could not make sense of an error in the middle of a reply, so its connection has to be closed.
+            if (outputStream.getReplyCount() != replyCount) throw e;
+            ErrorLog.add("X11 "+Byte.toUnsignedInt(opcode)+"/"+requestData, e);
+            client.skipRequest();
+            // Wine ends a program after an unexpected error, but it can go on if only something has not been drawn.
+            if (hasReply(opcode)) (new BadImplementation()).sendError(client, opcode);
+        }
 
         return true;
+    }
+
+    /** It is not known for the requests of extensions, so they count as if they had one. */
+    private static boolean hasReply(byte opcode) {
+        return opcode < 0 || Arrays.binarySearch(OPCODES_WITH_REPLY, opcode) >= 0;
     }
 }

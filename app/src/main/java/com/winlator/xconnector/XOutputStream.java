@@ -9,8 +9,13 @@ import java.util.concurrent.locks.ReentrantLock;
 import dalvik.annotation.optimization.CriticalNative;
 
 public class XOutputStream implements XStreamLock {
+    /** The first byte of a reply of the X server. Events and errors start with other values. */
+    private static final byte REPLY = 1;
     private final ReentrantLock lock = new ReentrantLock();
     private final long nativePtr;
+    private boolean empty = true;
+    private boolean reply = false;
+    private int replyCount = 0;
 
     static {
         System.loadLibrary("winlator");
@@ -25,6 +30,10 @@ public class XOutputStream implements XStreamLock {
     }
 
     public void writeByte(byte value) {
+        if (empty) {
+            empty = false;
+            reply = value == REPLY;
+        }
         writeByte(nativePtr, value);
     }
 
@@ -111,8 +120,17 @@ public class XOutputStream implements XStreamLock {
         destroy(nativePtr);
     }
 
+    /** The number of replies that have been sent, including those that an exception has left incomplete. */
+    public int getReplyCount() {
+        return replyCount;
+    }
+
     @Override
     public void close() throws IOException {
+        if (reply) replyCount++;
+        empty = true;
+        reply = false;
+
         try {
             if (!sendData(nativePtr)) throw new IOException("Failed to send data.");
         }

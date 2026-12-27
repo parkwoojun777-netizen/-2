@@ -58,6 +58,14 @@ public class PreloaderDialog {
         hint.setVisibility(textResId != 0 ? View.VISIBLE : View.GONE);
     }
 
+    /** Shows a button with which the user can copy information about the start. */
+    public synchronized void setOnCopyReportCallback(Runnable callback) {
+        if (dialog == null) create();
+        View button = dialog.findViewById(R.id.BTCopyReport);
+        button.setOnClickListener((v) -> callback.run());
+        button.setVisibility(View.VISIBLE);
+    }
+
     /** Lets the user close the dialog with the back button. */
     public synchronized void setOnCancelCallback(Runnable callback) {
         if (dialog == null) create();

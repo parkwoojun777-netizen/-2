@@ -5,6 +5,51 @@
 #include "string_utils.h"
 #include "jni_utils.h"
 
+#define MAX_KNOWN_CONTEXTS 16
+
+/** Only for describeCurrentRequests. */
+static VkContext* knownContexts[MAX_KNOWN_CONTEXTS];
+static pthread_mutex_t knownContextsMutex = PTHREAD_MUTEX_INITIALIZER;
+
+static void replaceKnownContext(VkContext* oldContext, VkContext* newContext) {
+    pthread_mutex_lock(&knownContextsMutex);
+    for (int i = 0; i < MAX_KNOWN_CONTEXTS; i++) {
+        if (knownContexts[i] == oldContext) {
+            knownContexts[i] = newContext;
+            break;
+        }
+    }
+    pthread_mutex_unlock(&knownContextsMutex);
+}
+
+static int64_t uptimeMillis() {
+    struct timespec time;
+    clock_gettime(CLOCK_MONOTONIC, &time);
+    return time.tv_sec * 1000LL + time.tv_nsec / 1000000;
+}
+
+/**
+ * Tells for each client the code of the running request (request_codes.h) and for how long it has been running, because
+ * a driver can hang in a Vulkan function.
+ */
+void describeCurrentRequests(char* buffer, int size) {
+    int position = 0;
+    buffer[0] = '\0';
+
+    pthread_mutex_lock(&knownContextsMutex);
+    for (int i = 0; i < MAX_KNOWN_CONTEXTS && position < size; i++) {
+        VkContext* context = knownContexts[i];
+        if (!context) continue;
+        int64_t start = atomic_load(&context->currentRequestStart);
+        int requestCode = atomic_load(&context->currentRequest);
+        if (start) {
+            position += snprintf(buffer + position, size - position, "[%d for %lld ms]", requestCode, (long long)(uptimeMillis() - start));
+        }
+        else position += snprintf(buffer + position, size - position, "[%d done]", requestCode);
+    }
+    pthread_mutex_unlock(&knownContextsMutex);
+}
+
 static void loadJMethods(JMethods* jmethods) {
     JNIEnv* env;
     (*jmethods->jvm)->AttachCurrentThread(jmethods->jvm, &env, NULL);
@@ -58,7 +103,11 @@ static void* requestHandlerThread(void* param) {
             context->inputBufferSize = extraDataRequest->size;
             context->inputBuffer = extraDataRequest->data;
         }
-        else if (requestCode == REQUEST_CODE_GET_PIPELINE_READY) {
+
+        atomic_store(&context->currentRequest, requestCode);
+        atomic_store(&context->currentRequestStart, uptimeMillis());
+
+        if (requestCode == REQUEST_CODE_GET_PIPELINE_READY) {
             uint64_t pendingPipelineId = *(uint64_t*)(context->inputBuffer + 0);
             VkPipeline pipeline = AsyncPipelineManager_getHandle(&context->asyncPipelineManager, pendingPipelineId);
             uint64_t pipelineId = pipeline ? (uint64_t)pipeline : 0;
@@ -73,6 +122,7 @@ static void* requestHandlerThread(void* param) {
             if (handleRequestFunc) handleRequestFunc(context);
         }
 
+        atomic_store(&context->currentRequestStart, 0);
         mp_free(&context->memoryPool);
 
         if (extraDataRequest) {
@@ -103,9 +153,9 @@ static bool setupRingBuffers(VkContext* context) {
     for (int i = 0; i < RING_POOL_ARRAY_LEN; i++) {
         shmFds[2+i] = ashmemCreateRegion("vt-ring-pool", RingBuffer_getSHMemSize(RING_POOL_BUFFER_SIZE));
         context->ringPool[i].ring = RingBuffer_create(shmFds[2+i], RING_POOL_BUFFER_SIZE);
+        if (!context->ringPool[i].ring) return false;
         context->ringPool[i].ring->useSemaphores = true;
         context->ringPool[i].acquired = false;
-        if (!context->ringPool[i].ring) return false;
     }
 
     int result = send_fds(context->clientFd, shmFds, ARRAY_SIZE(shmFds), NULL, 0);
@@ -149,10 +199,12 @@ VkContext* createVkContext(JNIEnv* env, jobject obj, int clientFd, jobject optio
         return NULL;
     }
 
+    replaceKnownContext(NULL, context);
     return context;
 }
 
 void destroyVkContext(JNIEnv* env, VkContext* context) {
+    replaceKnownContext(context, NULL);
     context->status = VK_ERROR_DEVICE_LOST;
 
     if (context->requestHandlerThread) {

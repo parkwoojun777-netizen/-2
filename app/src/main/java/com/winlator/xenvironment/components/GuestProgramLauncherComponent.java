@@ -12,6 +12,7 @@ import com.winlator.box64.Box64PresetManager;
 import com.winlator.core.Callback;
 import com.winlator.core.DefaultVersion;
 import com.winlator.core.EnvVars;
+import com.winlator.core.ErrorLog;
 import com.winlator.core.FileUtils;
 import com.winlator.core.GeneralComponents;
 import com.winlator.core.LocaleHelper;
@@ -37,6 +38,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
 
     @Override
     public void start() {
+        boolean started;
         synchronized (lock) {
             stop();
             // Programs that are left from an earlier session would only slow down the new ones.
@@ -44,10 +46,19 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
             for (ProcessHelper.PStat process : processes) ProcessHelper.killProcess(process.pid);
             waitForProcesses(processes, 1000);
 
-            extractBox64File();
+            extractBox64File(false);
             copyDefaultBox64RCFile();
             pid = execGuestProgram();
+            if (pid == -1) {
+                // The file can be damaged, for example because the storage was full.
+                extractBox64File(true);
+                pid = execGuestProgram();
+            }
+            started = pid != -1;
         }
+
+        // There is no process whose end could be noticed.
+        if (!started && terminationCallback != null) terminationCallback.call(-1);
     }
 
     @Override
@@ -86,6 +97,18 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         for (ProcessHelper.PStat process : servers) ProcessHelper.terminateProcess(process.pid);
         waitForProcesses(servers, 3000);
         for (ProcessHelper.PStat process : ProcessHelper.getGuestProcesses()) ProcessHelper.killProcess(process.pid);
+    }
+
+    /** Ends all Windows programs at once, without giving them the time to save anything. */
+    public void kill() {
+        synchronized (lock) {
+            terminationCallback = null;
+            pid = -1;
+        }
+
+        List<ProcessHelper.PStat> processes = ProcessHelper.getGuestProcesses();
+        for (ProcessHelper.PStat process : processes) ProcessHelper.killProcess(process.pid);
+        waitForProcesses(processes, 1000);
     }
 
     private static void waitForProcesses(List<ProcessHelper.PStat> processes, int timeout) {
@@ -163,7 +186,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         File shmDir = new File(rootDir, "/tmp/shm");
         if (!shmDir.isDirectory()) shmDir.mkdirs();
 
-        String command = rootDir+"/usr/local/bin/box64 "+guestExecutable;
+        String command = getBox64File(rootFS)+" "+guestExecutable;
 
         return ProcessHelper.exec(command, envVars, rootDir, (status) -> {
             Callback<Integer> callback;
@@ -175,15 +198,21 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         });
     }
 
-    private void extractBox64File() {
+    public static File getBox64File(RootFS rootFS) {
+        return new File(rootFS.getRootDir(), "/usr/local/bin/box64");
+    }
+
+    private void extractBox64File(boolean force) {
         Context context = environment.getContext();
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
         String box64Version = preferences.getString("box64_version", DefaultVersion.BOX64);
         String currentBox64Version = preferences.getString("current_box64_version", "");
 
-        if (!box64Version.equals(currentBox64Version)) {
-            GeneralComponents.extractFile(GeneralComponents.Type.BOX64, context, box64Version, DefaultVersion.BOX64);
-            preferences.edit().putString("current_box64_version", box64Version).apply();
+        if (force || !box64Version.equals(currentBox64Version) || !getBox64File(environment.getRootFS()).canExecute()) {
+            boolean success = GeneralComponents.extractFile(GeneralComponents.Type.BOX64, context, box64Version, DefaultVersion.BOX64);
+            // Without the version, the next start tries it again.
+            preferences.edit().putString("current_box64_version", success ? box64Version : "").apply();
+            if (!success) ErrorLog.add("Box64 "+box64Version+" could not be unpacked");
         }
     }
 

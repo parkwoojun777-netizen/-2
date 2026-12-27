@@ -5,12 +5,17 @@ import android.app.ActivityManager;
 import android.app.PictureInPictureParams;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.PowerManager;
 import android.os.Process;
+import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -32,11 +37,13 @@ import androidx.preference.PreferenceManager;
 
 import com.google.android.material.navigation.NavigationView;
 import com.winlator.alsaserver.ALSAClient;
+import com.winlator.box64.Box64Preset;
 import com.winlator.container.AudioDrivers;
 import com.winlator.container.Container;
 import com.winlator.container.ContainerManager;
 import com.winlator.container.DXWrappers;
 import com.winlator.container.GraphicsDrivers;
+import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
 import com.winlator.contentdialog.ActiveWindowsDialog;
 import com.winlator.contentdialog.AudioDriverConfigDialog;
@@ -44,6 +51,7 @@ import com.winlator.contentdialog.ContentDialog;
 import com.winlator.contentdialog.DXVKConfigDialog;
 import com.winlator.contentdialog.DebugDialog;
 import com.winlator.contentdialog.ScreenEffectDialog;
+import com.winlator.contentdialog.StartFailedDialog;
 import com.winlator.contentdialog.TurnipConfigDialog;
 import com.winlator.contentdialog.VKD3DConfigDialog;
 import com.winlator.contentdialog.VirGLConfigDialog;
@@ -57,6 +65,8 @@ import com.winlator.core.KeyValueSet;
 import com.winlator.core.LocaleHelper;
 import com.winlator.core.PreloaderDialog;
 import com.winlator.core.ProcessHelper;
+import com.winlator.core.StartMonitor;
+import com.winlator.core.StartReport;
 import com.winlator.core.StringUtils;
 import com.winlator.core.TarCompressorUtils;
 import com.winlator.core.Win32AppWorkarounds;
@@ -72,6 +82,7 @@ import com.winlator.inputcontrols.InputControlsManager;
 import com.winlator.math.Mathf;
 import com.winlator.renderer.GLRenderer;
 import com.winlator.services.ForegroundService;
+import com.winlator.unity.UnityPlayerLog;
 import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
 import com.winlator.widget.MagnifierView;
@@ -146,6 +157,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private boolean singleProgram = false;
     private volatile boolean programWindowShown = false;
     private final AtomicBoolean exiting = new AtomicBoolean(false);
+    /** The program has not started, so this is another attempt. */
+    private static final String EXTRA_START_AGAIN = "start_again";
+    private static final long MAX_START_TIME_IN_BACKGROUND = 10 * 60 * 1000;
+    private static final long NORMAL_START_TIME = 2 * 60 * 1000;
+    /** Longer than the programs have to save their data. */
+    private static final long MAX_CLOSE_TIME = 15000;
+    private static final long MAX_KILL_TIME = 5000;
+    private boolean secondAttempt = false;
+    /** Uses the settings that are the least likely to fail, although they are slow. */
+    private boolean safeStart = false;
+    private StartMonitor startMonitor;
+    private PowerManager.WakeLock startWakeLock;
+    private long startTime;
+    private volatile String settingsDescription = "";
+    private volatile boolean usesVortek = false;
+    private boolean paused = false;
+    private int pauseCount = 0;
+    private long pauseTime = 0;
+    private long lastPauseTime = 0;
+    private boolean suspended = false;
+    private Runnable pausedAction;
     /** Shared by all instances, so that a session starts after the previous one has ended. */
     private static final ExecutorService sessionExecutor = Executors.newSingleThreadExecutor();
 
@@ -238,14 +270,36 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
             this.graphicsDriver = GraphicsDrivers.parseIdentifiers(graphicsDriver);
             this.graphicsDriverConfig = GraphicsDrivers.parseConfigs(graphicsDriver, graphicsDriverConfig);
+
+            secondAttempt = getIntent().getBooleanExtra(EXTRA_START_AGAIN, false);
+            safeStart = secondAttempt || SafeStart.isNeeded(shortcut);
+            if (safeStart && this.graphicsDriver[0].equals(GraphicsDrivers.TURNIP)) {
+                // Turnip does not know all chips, while the driver of the device itself always fits.
+                this.graphicsDriver[0] = GraphicsDrivers.VORTEK;
+                this.graphicsDriverConfig[0] = new KeyValueSet();
+            }
             this.dxwrapper = DXWrappers.parseIdentifier(dxwrapper);
             this.dxwrapperConfig = DXWrappers.parseConfigs(dxwrapper, dxwrapperConfig);
         }
 
+        startTime = SystemClock.elapsedRealtime();
         preloaderDialog.startTimer();
         if (!isGenerateWineprefix()) {
-            if (!GuestProgramLauncherComponent.hasCodeCache(rootFS)) preloaderDialog.setHint(R.string.first_start_hint);
+            if (secondAttempt) {
+                preloaderDialog.setHint(R.string.start_again_hint);
+                ProcessHelper.addDebugCallback(StartReport::addOutput);
+            }
+            else if (!GuestProgramLauncherComponent.hasCodeCache(rootFS)) preloaderDialog.setHint(R.string.first_start_hint);
             preloaderDialog.show(R.string.starting_step_system_files);
+            (new Handler(Looper.getMainLooper())).postDelayed(this::onStartSlow, NORMAL_START_TIME);
+
+            startMonitor = new StartMonitor(this::onStartFailed);
+            startMonitor.setSlow(safeStart);
+
+            // The start goes on if the user looks at something else or turns the screen off.
+            startWakeLock = ((PowerManager)getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "UniRun:Start");
+            startWakeLock.setReferenceCounted(false);
+            startWakeLock.acquire(MAX_START_TIME_IN_BACKGROUND);
         }
         else preloaderDialog.show(R.string.starting_up);
 
@@ -288,11 +342,16 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 changeWineAudioDriver();
                 if (exiting.get()) return;
                 preloaderDialog.showOnUiThread(R.string.starting_step_windows);
+                startMonitor.start();
             }
             setupXEnvironment();
             // If no window ever appears, the user can still get to the menu.
             runOnUiThread(() -> {
-                if (!exiting.get()) preloaderDialog.setOnCancelCallback(() -> drawerLayout.openDrawer(GravityCompat.START));
+                if (exiting.get()) return;
+                preloaderDialog.setOnCancelCallback(() -> drawerLayout.openDrawer(GravityCompat.START));
+                // There were no programs to suspend until now.
+                suspended = false;
+                updateSuspension();
             });
         });
     }
@@ -306,10 +365,117 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         programWindowShown = true;
         updateCursorVisibility();
         preloaderDialog.closeOnUiThread();
+        runOnUiThread(this::onProgramStarted);
+    }
+
+    private void onProgramStarted() {
+        if (startMonitor != null) startMonitor.stop();
+        if (startWakeLock != null) startWakeLock.release();
+        if (exiting.get()) return;
+
+        // From now on the program would play without the user.
+        updateSuspension();
+        if (suspended) ForegroundService.onProgramReady(this);
+        SafeStart.onProgramStarted(shortcut, secondAttempt);
+    }
+
+    /** The user must be able to find out what happens if the app does not notice by itself that something is wrong. */
+    private void onStartSlow() {
+        if (exiting.get() || programWindowShown || !preloaderDialog.isShowing()) return;
+        preloaderDialog.setHint(ForegroundService.isSessionActive() ? R.string.slow_start_hint_background : R.string.slow_start_hint);
+        preloaderDialog.setOnCopyReportCallback(() -> StartReport.copyToClipboard(this, createStartReport("slow")));
+    }
+
+    /**
+     * Called on any thread if the program has ended without a window or if nothing goes on any more. The first time,
+     * the app tries it again by itself. If this does not help, the user can send the reports about both starts.
+     */
+    private void onStartFailed(String reason) {
+        if (exiting.get() || programWindowShown) return;
+        String report = createStartReport(reason);
+        runOnUiThread(() -> {
+            if (exiting.get() || programWindowShown) return;
+            startMonitor.stop();
+            startWakeLock.release();
+            if (paused) {
+                // Android does not let an app open a window from the background.
+                pausedAction = () -> handleFailedStart(report);
+            }
+            else handleFailedStart(report);
+        });
+    }
+
+    private void handleFailedStart(String report) {
+        if (!secondAttempt) {
+            // The process ends soon, so this must not be written later.
+            preferences.edit().putString("start_report", report).commit();
+            startAgain();
+            return;
+        }
+
+        preloaderDialog.close();
+        String firstReport = preferences.getString("start_report", "");
+        StartFailedDialog dialog = new StartFailedDialog(this, report+"\n\n"+firstReport);
+        dialog.setOnConfirmCallback(this::startAgain);
+        dialog.setOnCancelCallback(this::exit);
+        dialog.show();
+    }
+
+    private String createStartReport(String reason) {
+        long elapsedTime = SystemClock.elapsedRealtime() - startTime;
+        String session = (winHandler.isInitReceived() ? "3/3 " : "2/3 ")+reason+", "+elapsedTime / 1000+" s, away "+pauseCount+"x "+pauseTime / 1000+" s, "+
+            (shortcut != null ? shortcut.name+", " : "")+(safeStart ? "safe, " : "")+settingsDescription;
+        File logFile = UnityPlayerLog.find(container.getUserDir(), System.currentTimeMillis() - elapsedTime);
+        return StartReport.create(this, session, xServer, usesVortek, logFile);
+    }
+
+    /** Starts the same program in a new process and with safe settings. */
+    private void startAgain() {
+        if (!exiting.compareAndSet(false, true)) return;
+        preloaderDialog.setOnCancelCallback(null);
+        preloaderDialog.show(R.string.starting_again);
+
+        Runnable onEnd = () -> {
+            // Without the main activity below this one, the launcher would open the list of games instead of this one.
+            Intent mainIntent = Intent.makeRestartActivityTask(new ComponentName(this, MainActivity.class));
+            Intent intent = new Intent(this, XServerDisplayActivity.class);
+            intent.putExtras(getIntent());
+            intent.putExtra(EXTRA_START_AGAIN, true);
+            startActivities(new Intent[]{mainIntent, intent});
+            // Unlike a normal end of the process, this does not wait for anything.
+            Process.killProcess(Process.myPid());
+        };
+
+        // Whatever has stopped the start can also keep the programs from being ended here.
+        (new Handler(Looper.getMainLooper())).postDelayed(onEnd, MAX_KILL_TIME);
+        Executors.newSingleThreadExecutor().execute(() -> {
+            winHandler.stop();
+            if (environment != null) environment.getComponent(GuestProgramLauncherComponent.class).kill();
+            GuestProgramLauncherComponent.clearCodeCache(rootFS);
+            runOnUiThread(onEnd);
+        });
+    }
+
+    /**
+     * Suspends the programs while the user cannot see them. But a start goes on, because it can take a while and the
+     * user should not have to watch it. Without the service, Android would end the app for its use of the CPU.
+     */
+    private void updateSuspension() {
+        if (environment == null) return;
+        boolean suspend = paused && (programWindowShown || !ForegroundService.isSessionActive());
+        if (suspend == suspended) return;
+        suspended = suspend;
+        if (startMonitor != null) startMonitor.setSuspended(suspend);
+
+        if (suspend) {
+            environment.onPause();
+        }
+        else environment.onResume();
     }
 
     /** Wine is running now, and the program that the user has started comes next. */
     public void onWindowsStarted() {
+        if (startMonitor != null) startMonitor.onWindowsStarted();
         runOnUiThread(() -> {
             if (singleProgram && !exiting.get() && preloaderDialog.isShowing()) preloaderDialog.show(R.string.starting_step_program);
         });
@@ -354,19 +520,31 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     @Override
     public void onResume() {
         super.onResume();
+        if (paused) {
+            paused = false;
+            pauseTime += SystemClock.elapsedRealtime() - lastPauseTime;
+        }
         if (environment != null) {
             xServerView.onResume();
-            environment.onResume();
+            updateSuspension();
         }
         ForegroundService.onResumeSession(this);
+
+        Runnable action = pausedAction;
+        pausedAction = null;
+        if (action != null) action.run();
     }
 
     @Override
     public void onPause() {
         ForegroundService.onPauseSession(this);
         super.onPause();
-        if (environment != null && !isInPictureInPictureMode()) {
-            environment.onPause();
+        if (isInPictureInPictureMode()) return;
+        paused = true;
+        pauseCount++;
+        lastPauseTime = SystemClock.elapsedRealtime();
+        if (environment != null) {
+            updateSuspension();
             xServerView.onPause();
         }
     }
@@ -479,13 +657,23 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     /** Ends the programs, which can take a few seconds, and then calls the callback on the UI thread. */
     private void endSession(Runnable callback) {
+        if (startMonitor != null) startMonitor.stop();
+        if (startWakeLock != null) startWakeLock.release();
+
+        AtomicBoolean ended = new AtomicBoolean(false);
+        Runnable onEnd = () -> {
+            if (ended.compareAndSet(false, true)) callback.run();
+        };
+        // A part that hangs must not keep the user from leaving. The callbacks end the process and so all of its parts.
+        (new Handler(Looper.getMainLooper())).postDelayed(onEnd, MAX_CLOSE_TIME);
+
         sessionExecutor.execute(() -> {
             winHandler.stop();
             if (environment != null) {
                 environment.getComponent(GuestProgramLauncherComponent.class).shutdown();
                 environment.stopEnvironmentComponents();
             }
-            runOnUiThread(callback);
+            runOnUiThread(onEnd);
         });
     }
 
@@ -577,7 +765,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         boolean enableWineDebug = preferences.getBoolean("enable_wine_debug", false);
         String wineDebugChannels = preferences.getString("wine_debug_channels", SettingsFragment.DEFAULT_WINE_DEBUG_CHANNELS);
-        envVars.put("WINEDEBUG", enableWineDebug && !wineDebugChannels.isEmpty() ? "+"+wineDebugChannels.replace(",", ",+") : "-all");
+        // The errors are for the report about the start.
+        String defaultWineDebug = secondAttempt ? "err+all" : "-all";
+        envVars.put("WINEDEBUG", enableWineDebug && !wineDebugChannels.isEmpty() ? "+"+wineDebugChannels.replace(",", ",+") : defaultWineDebug);
 
         FileUtils.clear(rootFS.getTmpDir());
 
@@ -594,7 +784,16 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             if (shortcut != null) envVars.putAll(shortcut.getExtra("envVars"));
             if (!envVars.has("WINEESYNC")) envVars.put("WINEESYNC", "1");
 
-            guestProgramLauncherComponent.setBox64Preset(shortcut != null ? shortcut.getExtra("box64Preset", container.getBox64Preset()) : container.getBox64Preset());
+            String box64Preset = shortcut != null ? shortcut.getExtra("box64Preset", container.getBox64Preset()) : container.getBox64Preset();
+            if (safeStart) {
+                box64Preset = Box64Preset.STABILITY;
+                envVars.put("BOX64_DYNACACHE", "0");
+                envVars.put("WINEESYNC", "0");
+            }
+            guestProgramLauncherComponent.setBox64Preset(box64Preset);
+
+            usesVortek = graphicsDriver[0].equals(GraphicsDrivers.VORTEK);
+            settingsDescription = box64Preset+", "+graphicsDriver[0]+", "+graphicsDriver[1]+", "+container.getExtra("dxwrapper")+", "+audioDriver+", "+screenInfo;
         }
 
         environment = new XEnvironment(this, rootFS);
@@ -633,9 +832,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         guestProgramLauncherComponent.setEnvVars(envVars);
         guestProgramLauncherComponent.setTerminationCallback((status) -> {
-            // The start has failed, so the next one must not depend on anything that this one has saved.
-            if (!programWindowShown) GuestProgramLauncherComponent.clearCodeCache(rootFS);
-            exit();
+            if (!isGenerateWineprefix() && !programWindowShown) {
+                onStartFailed(status != -1 ? "ended with status "+status : "Box64 not started");
+            }
+            else exit();
         });
         environment.addComponent(guestProgramLauncherComponent);
 
@@ -647,9 +847,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             envVars.putAll(overrideEnvVars);
             overrideEnvVars = null;
         }
-        environment.startEnvironmentComponents();
-
         winHandler.start();
+        environment.startEnvironmentComponents();
         envVars.clear();
         graphicsDriver = null;
         dxwrapperConfig = null;
@@ -1172,6 +1371,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         container.putExtra("dxwrapper", null);
         container.putExtra("desktopTheme", null);
         SettingsFragment.resetPreferenceVersions(this);
+
+        // The saved code can come from another version of Box64 or from starts that have failed.
+        GuestProgramLauncherComponent.clearCodeCache(rootFS);
+        if (!secondAttempt) runOnUiThread(() -> preloaderDialog.setHint(R.string.first_start_hint));
     }
 
     public void changeFrameRatingVisibility(Window window, boolean visible) {

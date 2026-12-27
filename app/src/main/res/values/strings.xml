@@ -22,6 +22,16 @@
     <string name="starting_step_program">3/3 Loading the game…</string>
     <string name="saving_and_exiting">Saving and closing…</string>
     <string name="first_start_hint">The first start takes the longest. The next ones will be faster.</string>
+    <string name="starting_again">Starting again…</string>
+    <string name="start_again_hint">The game did not start. The app is trying it again with safer settings.</string>
+    <string name="slow_start_hint">This takes longer than usual.</string>
+    <string name="slow_start_hint_background">This takes longer than usual. The start goes on even if you use another app or turn the screen off.</string>
+    <string name="start_failed">The game did not start</string>
+    <string name="start_failed_message">The app has tried it twice. Tap \"Copy information\", paste the text into a message and send it, so that the cause can be found.</string>
+    <string name="copy_start_report">Copy information</string>
+    <string name="start_report_copied">Copied. Now you can paste it into a message.</string>
+    <string name="try_again">Try again</string>
+    <string name="close">Close</string>
     <string name="unable_to_install_system_files">Unable to install system files</string>
     <string name="keyboard">Keyboard</string>
     <string name="toggle_fullscreen">Toggle Fullscreen</string>
@@ -371,6 +381,7 @@
     <string name="fgs_notification_channel_desc">Keeps the app running in the background so a wine session is not interrupted by Android\'s background process management.</string>
     <string name="fgs_notification_content_container_background">A container session is running in the background</string>
     <string name="fgs_notification_content_container_foreground">There is a container session running</string>
+    <string name="fgs_notification_content_program_ready">The game is ready. Tap here to play.</string>
     <string name="fgs_notification_content_else">The app is running in the background</string>
     <string name="save_mem_on_run_from_steam">Save memory on run from Steam</string>
     <string name="present_mode">Present Mode</string>

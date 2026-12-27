@@ -7,6 +7,7 @@ import android.widget.Spinner;
 
 import com.winlator.R;
 import com.winlator.box64.Box64PresetManager;
+import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
 import com.winlator.inputcontrols.ControlsProfile;
 import com.winlator.inputcontrols.InputControlsManager;
@@ -55,6 +56,7 @@ public class UnityGameSettingsDialog extends ContentDialog {
             shortcut.putExtra("screenSize", screenSizes.get(sScreenSize.getSelectedItemPosition()));
             shortcut.putExtra("controlsProfile", profilePosition > 0 ? String.valueOf(profiles.get(profilePosition - 1).id) : null);
             shortcut.putExtra("execArgs", !execArgs.isEmpty() ? execArgs : null);
+            SafeStart.reset(shortcut);
             shortcut.saveData();
         });
     }

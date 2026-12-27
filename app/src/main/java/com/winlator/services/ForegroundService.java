@@ -39,6 +39,7 @@ public class ForegroundService extends Service {
     private static final AtomicBoolean serviceRunning = new AtomicBoolean(false);
     private static volatile boolean serviceStopping = false;
     private static volatile boolean isSessionInBackground = false;
+    private static volatile boolean isProgramReady = false;
 
     // ── App visibility state ──────────────────────────────────────────────
     // isAppInBackground: true when no Activity is STARTED (ProcessLifecycleOwner).
@@ -105,10 +106,18 @@ public class ForegroundService extends Service {
             return;
         }
         isSessionInBackground = false;
+        isProgramReady = false;
         Log.d(TAG, "onResumeSession");
         if (instance != null) {
             instance.releaseWakeLock();
         }
+        updateForegroundState(ctx);
+    }
+
+    /** Tells the user, who is using another app, that the program has started and waits. */
+    public static void onProgramReady(Context ctx) {
+        if (!sessionActive.get()) return;
+        isProgramReady = true;
         updateForegroundState(ctx);
     }
 
@@ -373,6 +382,7 @@ public class ForegroundService extends Service {
         if (svc == null) return "Winlator is running in the background";
 
         if (sessionActive.get()) {
+            if (isProgramReady) return svc.getString(R.string.fgs_notification_content_program_ready);
             return isSessionInBackground && (isDeviceLocked() || !isInPictureInPictureMode())
                     ? svc.getString(R.string.fgs_notification_content_container_background)
                     : svc.getString(R.string.fgs_notification_content_container_foreground);

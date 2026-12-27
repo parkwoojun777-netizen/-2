@@ -55,6 +55,13 @@
                 android:textSize="14dp"
                 android:textColor="?attr/colorPrimaryText"
                 android:visibility="gone" />
+
+            <Button
+                style="@style/ButtonNeutral"
+                android:id="@+id/BTCopyReport"
+                android:layout_marginTop="8dp"
+                android:text="@string/copy_start_report"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

@@ -33,6 +33,8 @@ public abstract class ProcessHelper {
         public String shortName = "";
         public PState state = PState.OTHER;
         public int parentPID = 0;
+        /** The CPU time that it has used so far, in units of 10 ms. */
+        public long cpuTicks = 0;
         public boolean guestProcess = false;
 
         @NonNull
@@ -101,7 +103,9 @@ public abstract class ProcessHelper {
 
             if (terminationCallback != null) createWaitForThread(process, terminationCallback);
         }
-        catch (Exception e) {}
+        catch (Exception e) {
+            ErrorLog.add("exec", e);
+        }
         return pid;
     }
 
@@ -326,12 +330,13 @@ public abstract class ProcessHelper {
             String line = reader.readLine();
             int nameStart = line.indexOf('(') + 1;
             int nameEnd = line.lastIndexOf(')');
-            String[] values = line.substring(nameEnd + 2).split(" ", 3);
+            String[] values = line.substring(nameEnd + 2).split(" ");
 
             PStat pstat = new PStat();
             pstat.pid = pid;
             pstat.shortName = line.substring(nameStart, nameEnd);
             pstat.parentPID = Integer.parseInt(values[1]);
+            pstat.cpuTicks = Long.parseLong(values[11]) + Long.parseLong(values[12]);
 
             switch (values[0]) {
                 case "R":
@@ -356,12 +361,17 @@ public abstract class ProcessHelper {
 
             pstat.name = getProcessName(pid);
             if (pstat.name.isEmpty()) pstat.name = pstat.shortName;
-            pstat.guestProcess = pstat.name.contains("wine") || pstat.name.contains(".exe");
+            // Box64 and Wine set both names, but the short one has only 15 characters.
+            pstat.guestProcess = isGuestName(pstat.name) || isGuestName(pstat.shortName);
             return pstat;
         }
         catch (Exception e) {
             return null;
         }
+    }
+
+    private static boolean isGuestName(String name) {
+        return name.contains("wine") || name.contains(".exe");
     }
 
     /** All processes of Wine, wherever they are in the process tree. */
@@ -370,6 +380,13 @@ public abstract class ProcessHelper {
         for (PStat process : getProcesses()) {
             if (process.guestProcess) result.add(process);
         }
+        return result;
+    }
+
+    /** The CPU time that all processes of Wine have used so far, in units of 10 ms. */
+    public static long getGuestCpuTicks() {
+        long result = 0;
+        for (PStat process : getGuestProcesses()) result += process.cpuTicks;
         return result;
     }
 

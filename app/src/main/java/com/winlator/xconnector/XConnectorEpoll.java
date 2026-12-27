@@ -2,6 +2,8 @@ package com.winlator.xconnector;
 
 import androidx.annotation.Keep;
 
+import com.winlator.core.ErrorLog;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,7 +48,12 @@ public class XConnectorEpoll {
     @Keep
     private void handleConnectionShutdown(Object tag) {
         ConnectedClient client = (ConnectedClient)tag;
-        connectionHandler.handleConnectionShutdown(client);
+        try {
+            connectionHandler.handleConnectionShutdown(client);
+        }
+        catch (RuntimeException e) {
+            ErrorLog.add(connectionHandler.getClass().getSimpleName(), e);
+        }
         client.destroy();
 
         synchronized (connectedClients) {
@@ -56,15 +63,22 @@ public class XConnectorEpoll {
 
     @Keep
     private Object handleNewConnection(long clientPtr, int fd) {
-        ConnectedClient client = connectionHandler.newConnectedClient(clientPtr, fd);
-        client.createInputStream(initialInputBufferCapacity);
-        client.createOutputStream(initialOutputBufferCapacity);
-        connectionHandler.handleNewConnection(client);
+        try {
+            ConnectedClient client = connectionHandler.newConnectedClient(clientPtr, fd);
+            client.createInputStream(initialInputBufferCapacity);
+            client.createOutputStream(initialOutputBufferCapacity);
+            connectionHandler.handleNewConnection(client);
 
-        synchronized (connectedClients) {
-            connectedClients.add(client);
+            synchronized (connectedClients) {
+                connectedClients.add(client);
+            }
+            return client;
         }
-        return client;
+        catch (RuntimeException | OutOfMemoryError e) {
+            // The native code closes the connection if there is no client object.
+            ErrorLog.add(connectionHandler.getClass().getSimpleName(), e);
+            return null;
+        }
     }
 
     @Keep
@@ -84,6 +98,11 @@ public class XConnectorEpoll {
             else requestHandler.handleRequest(client);
         }
         catch (IOException e) {
+            killConnection(client);
+        }
+        catch (RuntimeException | OutOfMemoryError e) {
+            // Only this client must go. Without its connection it ends, while it would wait for an answer forever.
+            ErrorLog.add(requestHandler.getClass().getSimpleName(), e);
             killConnection(client);
         }
     }
