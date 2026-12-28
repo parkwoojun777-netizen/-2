@@ -65,7 +65,8 @@ done:
 JNIEXPORT jint JNICALL
 Java_com_winlator_core_GPUHelper_vkGetApiVersion() {
     int version = 0;
-    char* content = fileGetContents(APP_CACHE_DIR "/.vk-api-version", NULL, NULL);
+    char cacheFile[PATH_MAX];
+    char* content = fileGetContents(getAppCachePath(cacheFile, ".vk-api-version"), NULL, NULL);
     if (content) {
         version = strtol(content, NULL, 10);
         MEMFREE(content);
@@ -117,7 +118,7 @@ Java_com_winlator_core_GPUHelper_vkGetApiVersion() {
 
     char value[32] = {0};
     sprintf(value, "%d", version);
-    filePutContents(APP_CACHE_DIR "/.vk-api-version", value, strlen(value));
+    filePutContents(cacheFile, value, strlen(value));
 
 done:
     if (instance) vkDestroyInstance(instance, NULL);

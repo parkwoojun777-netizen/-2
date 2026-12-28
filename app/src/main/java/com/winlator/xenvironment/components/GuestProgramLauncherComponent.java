@@ -29,10 +29,12 @@ import java.util.List;
 public class GuestProgramLauncherComponent extends EnvironmentComponent {
     /** In MiB. Box64 removes the oldest files when the limit is reached. */
     private static final int MAX_CODE_CACHE_SIZE = 1024;
+    public static final int NOT_STARTED = -1;
     private String guestExecutable;
     private static int pid = -1;
     private EnvVars envVars;
     private String box64Preset = Box64Preset.CONSERVATIVE;
+    /** Called with the exit status of the program, or with {@link #NOT_STARTED}. */
     private Callback<Integer> terminationCallback;
     private static final Object lock = new Object();
 
@@ -53,12 +55,13 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
                 // The file can be damaged, for example because the storage was full.
                 extractBox64File(true);
                 pid = execGuestProgram();
+                if (pid == -1) ErrorLog.add(ProcessHelper.describeFailedExec(getBox64File(environment.getRootFS())));
             }
             started = pid != -1;
         }
 
         // There is no process whose end could be noticed.
-        if (!started && terminationCallback != null) terminationCallback.call(-1);
+        if (!started && terminationCallback != null) terminationCallback.call(NOT_STARTED);
     }
 
     @Override

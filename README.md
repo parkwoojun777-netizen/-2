@@ -44,7 +44,9 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 
 | 증상 | 해 볼 것 |
 | --- | --- |
-| 시작이 끝나지 않음 | 11.3.4 이상으로 업데이트. 11.3.3 이하는 시작 중에 안드로이드가 앱을 잠깐 얼리면 영원히 기다립니다. |
+| 시작이 끝나지 않음 | 11.3.5 이상으로 업데이트. 11.3.3 이하는 시작 중에 안드로이드가 앱을 잠깐 얼리면 영원히 기다립니다. |
+| 보안 폴더, 업무 프로필, 듀얼 앱 안에서 시작되지 않음 | 11.3.5 이상으로 업데이트. 11.3.4 이하는 기본 사용자 공간에서만 동작합니다. 그래도 안 되면 그 공간 밖에 설치하고 게임 폴더도 밖으로 옮깁니다. |
+| 폴더나 파일 이름에 한글·한자가 있는 게임이 시작되지 않음 | 11.3.5 이상으로 업데이트하거나 이름을 영문으로 바꿉니다. |
 | 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
 | 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경 |
@@ -67,17 +69,19 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 ./gradlew assembleDebug    # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-- 앱 ID는 `com.winlator`와 같은 12글자여야 합니다. 미리 빌드된 실행 파일에 박힌 `/data/data/com.winlator/` 경로를 압축을 풀 때 같은 길이로 바꾸기 때문입니다(`DataDirPatcher`).
+- 앱 ID는 `com.winlator`와 같은 12글자여야 합니다. 미리 빌드된 실행 파일에 박힌 `/data/data/com.winlator/` 경로를 압축을 풀 때 같은 길이로 바꾸기 때문입니다(`DataDirPatcher`). 보안 폴더 같은 다른 사용자 공간에서는 데이터 폴더가 `/data/user/150/...`처럼 더 길어서, 그 안에 만든 `rootfs` 링크를 거치는 경로로 바꿉니다.
 - APK는 빌드한 컴퓨터의 디버그 키로 서명됩니다. 다른 컴퓨터에서 빌드한 APK로는 업데이트할 수 없습니다.
 
 ## 라이선스
 
-LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 27일까지 다음을 변경했습니다.
+LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 28일까지 다음을 변경했습니다.
 
 - 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, `DataDirPatcher`, 관련 화면과 테스트, 한국어 번역
 - 수정: `MainActivity`, `LocaleHelper`, `TarCompressorUtils`, 메인 메뉴, 언어 목록, 앱 ID, 앱 이름과 로고
 - 시작 시간 단축(12월 27일): `ParallelFileWriter`, `Signals` 추가, `WineRegistryEditor`를 자바로 다시 작성, `ContainerManager`, `RootFSInstaller`, `ProcessHelper`, `WineUtils`, `GPUHelper`(`gpu_helper.c`), `PreloaderDialog`, `Box64Preset`, `Box64PresetManager`, `GuestProgramLauncherComponent`, `XServerDisplayActivity`, `WinHandler`, `ForegroundService`, `NotificationUtils`, `SettingsFragment` 수정
 - 끝나지 않는 시작 해결(12월 27일): `ErrorLog`, `StartMonitor`, `StartReport`, `StartFailedDialog`, `SafeStart`, `UnityPlayerLog` 추가, `xconnector_epoll.c`, Vortek(`vk_context.c`, `vk_context.h`, `main.c`), `XConnectorEpoll`, `XOutputStream`, `XClientRequestHandler`, `XServer`, `DrawableManager`, `GLXExtension`, `VortekRendererComponent`, `GuestProgramLauncherComponent`, `GeneralComponents`, `ProcessHelper`, `WinHandler`, `PreloaderDialog`, `ForegroundService`, `ShortcutSettingsDialog`, `XServerDisplayActivity` 수정
+- 보안 폴더와 다른 프로필 지원(12월 28일): `DataDirPatcher`, `RootFS`, `Container`, `AppUtils`, `TarCompressorUtils`, `ParallelFileWriter`, `ElfHelper`, `ProcessHelper`, `GuestProgramLauncherComponent`, `StartFailedDialog`, `XServerDisplayActivity`, `winlator.h`, `gpu_helper.c`, `texture_decoder.c`, `shader_inspector.c`, `debug_utils.h` 수정
+- 한글·한자 이름의 게임 실행(12월 28일): `winhandler.exe.manifest` 추가, `XServerDisplayActivity` 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 

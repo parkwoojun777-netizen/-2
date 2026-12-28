@@ -4,6 +4,7 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import com.winlator.core.DataDirPatcher;
 import com.winlator.core.FileUtils;
 
 import java.io.File;
@@ -27,6 +28,7 @@ public class RootFS {
         File legacyDir = new File(context.getFilesDir(), "imagefs");
         File rootDir = new File(context.getFilesDir(), "rootfs");
         if (legacyDir.isDirectory()) legacyDir.renameTo(rootDir);
+        DataDirPatcher.getInstance().createRootFSLink();
         return new RootFS(rootDir);
     }
 
@@ -35,7 +37,13 @@ public class RootFS {
     }
 
     public boolean isValid() {
-        return rootDir.isDirectory() && getRFSVersionFile().exists();
+        return rootDir.isDirectory() && getRFSVersionFile().exists() && getPatchedPath().equals(DataDirPatcher.getInstance().getRootFSPath());
+    }
+
+    /** The path of the rootfs that its files contain. */
+    private String getPatchedPath() {
+        File file = getRFSPathFile();
+        return file.exists() ? FileUtils.readString(file).trim() : DataDirPatcher.getMainUserRootFSPath();
     }
 
     public int getVersion() {
@@ -49,6 +57,7 @@ public class RootFS {
 
     public void createRFSVersionFile(int version) {
         getImageInfoDir().mkdirs();
+        FileUtils.writeString(getRFSPathFile(), DataDirPatcher.getInstance().getRootFSPath());
         File file = getRFSVersionFile();
         try {
             file.createNewFile();
@@ -73,6 +82,10 @@ public class RootFS {
 
     public File getRFSVersionFile() {
         return new File(getImageInfoDir(), ".rfs_version");
+    }
+
+    private File getRFSPathFile() {
+        return new File(getImageInfoDir(), ".rfs_path");
     }
 
     public File getInstalledWineDir() {

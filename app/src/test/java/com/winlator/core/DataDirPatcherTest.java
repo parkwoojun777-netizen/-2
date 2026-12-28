@@ -10,16 +10,18 @@ import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Random;
 
 public class DataDirPatcherTest {
-    private static final String ORIGINAL = DataDirPatcher.ORIGINAL_DATA_DIR;
-    private static final String PATCHED = DataDirPatcher.DATA_DIR;
+    private static final String ORIGINAL = "/data/data/com.winlator/files/rootfs";
+    /** The main user, a work profile, Dual Messenger, the Secure Folder, the copies of other manufacturers, and the last one that is possible. */
+    private static final int[] USER_IDS = {0, 10, 95, 150, 999, 21473};
 
-    private static byte[] copy(byte[] data, final int maxRead) {
+    private static byte[] copy(DataDirPatcher patcher, byte[] data, final int maxRead) {
         InputStream inStream = new ByteArrayInputStream(data) {
             @Override
             public synchronized int read(byte[] buffer, int offset, int length) {
@@ -27,7 +29,7 @@ public class DataDirPatcherTest {
             }
         };
         ByteArrayOutputStream outStream = new ByteArrayOutputStream();
-        assertTrue(DataDirPatcher.copy(inStream, outStream));
+        assertTrue(patcher.copy(inStream, outStream));
         return outStream.toByteArray();
     }
 
@@ -36,53 +38,99 @@ public class DataDirPatcherTest {
     }
 
     @Test
-    public void usesAnotherDataDirOfTheSameLength() {
-        assertNotEquals(ORIGINAL, PATCHED);
-        assertEquals(ORIGINAL.length(), PATCHED.length());
+    public void usesAnotherPathOfTheSameLength() {
+        for (int userId : USER_IDS) {
+            String path = new DataDirPatcher(userId).getRootFSPath();
+            assertNotEquals(ORIGINAL, path);
+            assertEquals(ORIGINAL.length(), path.length());
+        }
+    }
+
+    @Test
+    public void usesTheDataDirOfTheUser() {
+        DataDirPatcher mainUser = new DataDirPatcher(0);
+        assertTrue(mainUser.isMainUser());
+        assertEquals("/data/data/com.unirunkr/", mainUser.getDataDir());
+        assertEquals("/data/data/com.unirunkr/files/rootfs", mainUser.getRootFSPath());
+        assertEquals(DataDirPatcher.getMainUserRootFSPath(), mainUser.getRootFSPath());
+
+        DataDirPatcher secureFolder = new DataDirPatcher(150);
+        assertFalse(secureFolder.isMainUser());
+        assertEquals("/data/user/150/com.unirunkr/", secureFolder.getDataDir());
+        assertEquals("/data/user/150/com.unirunkr///rootfs", secureFolder.getRootFSPath());
+
+        for (int userId : USER_IDS) {
+            if (userId == 0) continue;
+            DataDirPatcher patcher = new DataDirPatcher(userId);
+            assertEquals(new File(patcher.getDataDir(), "rootfs"), new File(patcher.getRootFSPath()));
+        }
     }
 
     @Test
     public void patchesPathsAndLinkTargets() {
-        assertEquals(PATCHED+"files/rootfs", DataDirPatcher.patch("/data/data/com.winlator/files/rootfs"));
-        assertEquals("../drive_c", DataDirPatcher.patch("../drive_c"));
-        assertEquals("/data/data/com.winlator.other/files", DataDirPatcher.patch("/data/data/com.winlator.other/files"));
+        for (int userId : USER_IDS) {
+            DataDirPatcher patcher = new DataDirPatcher(userId);
+            assertEquals(patcher.getRootFSPath()+"/usr/lib", patcher.patch(ORIGINAL+"/usr/lib"));
+            assertEquals("../drive_c", patcher.patch("../drive_c"));
+            assertEquals("/data/data/com.winlator.other/files", patcher.patch("/data/data/com.winlator.other/files"));
+        }
+    }
+
+    @Test
+    public void correctsSavedPathsOfOtherUsers() {
+        String drives = "D:/storage/emulated/150/DownloadE:/data/data/com.unirunkr/storage";
+        assertEquals(drives, new DataDirPatcher(0).toCurrentUser(drives));
+        assertEquals("D:/storage/emulated/150/DownloadE:/data/user/150/com.unirunkr/storage", new DataDirPatcher(150).toCurrentUser(drives));
+        assertEquals("E:/data/data/com.unirunkr/storage", new DataDirPatcher(0).toCurrentUser("E:/data/user/150/com.unirunkr/storage"));
+        assertEquals("E:/data/user/10/com.unirunkr/storage", new DataDirPatcher(10).toCurrentUser("E:/data/user/10/com.unirunkr/storage"));
+        assertEquals("E:/data/data/com.other/storage", new DataDirPatcher(150).toCurrentUser("E:/data/data/com.other/storage"));
     }
 
     @Test
     public void patchesEveryOccurrenceInText() {
-        String text = "rpath="+ORIGINAL+"files/rootfs/usr/lib:"+ORIGINAL+"files\0"+ORIGINAL;
-        assertEquals(text.replace(ORIGINAL, PATCHED), new String(copy(bytes(text), 4096), StandardCharsets.ISO_8859_1));
+        for (int userId : USER_IDS) {
+            DataDirPatcher patcher = new DataDirPatcher(userId);
+            String text = "rpath="+ORIGINAL+"/usr/lib:"+ORIGINAL+"\0"+ORIGINAL;
+            assertEquals(text.replace(ORIGINAL, patcher.getRootFSPath()), new String(copy(patcher, bytes(text), 4096), StandardCharsets.ISO_8859_1));
+        }
     }
 
     @Test
     public void leavesSimilarTextUnchanged() {
         String text = "com.winlator /data/data/com.winlator.cmod/files /data/data/com.winlato /data/data//data/data/com.termux/ com/winlator/core";
-        assertArrayEquals(bytes(text), copy(bytes(text), 4096));
+        for (int userId : USER_IDS) assertArrayEquals(bytes(text), copy(new DataDirPatcher(userId), bytes(text), 4096));
     }
 
     @Test
     public void copiesShortAndEmptyFiles() {
-        assertArrayEquals(new byte[0], copy(new byte[0], 4096));
-        assertArrayEquals(bytes("a"), copy(bytes("a"), 4096));
-        assertArrayEquals(bytes(PATCHED), copy(bytes(ORIGINAL), 4096));
+        for (int userId : USER_IDS) {
+            DataDirPatcher patcher = new DataDirPatcher(userId);
+            assertArrayEquals(new byte[0], copy(patcher, new byte[0], 4096));
+            assertArrayEquals(bytes("a"), copy(patcher, bytes("a"), 4096));
+            assertArrayEquals(bytes(patcher.getRootFSPath()), copy(patcher, bytes(ORIGINAL), 4096));
+        }
     }
 
     @Test
     public void patchesPathsSplitBetweenReads() {
-        String text = "0123456789"+ORIGINAL+"files"+ORIGINAL+"end";
-        byte[] expected = bytes(text.replace(ORIGINAL, PATCHED));
-        for (int maxRead = 1; maxRead <= text.length(); maxRead++) assertArrayEquals(expected, copy(bytes(text), maxRead));
+        String text = "0123456789"+ORIGINAL+"/lib"+ORIGINAL+"/end";
+        for (int userId : USER_IDS) {
+            DataDirPatcher patcher = new DataDirPatcher(userId);
+            byte[] expected = bytes(text.replace(ORIGINAL, patcher.getRootFSPath()));
+            for (int maxRead = 1; maxRead <= text.length(); maxRead++) assertArrayEquals(expected, copy(patcher, bytes(text), maxRead));
+        }
     }
 
     @Test
     public void patchesPathsAroundBufferBoundaries() {
+        DataDirPatcher patcher = new DataDirPatcher(150);
         for (int offset = StreamUtils.BUFFER_SIZE - ORIGINAL.length() * 2; offset <= StreamUtils.BUFFER_SIZE + 2; offset++) {
             byte[] data = new byte[StreamUtils.BUFFER_SIZE * 3 + 17];
             new Random(offset).nextBytes(data);
             byte[] expected = data.clone();
             System.arraycopy(bytes(ORIGINAL), 0, data, offset, ORIGINAL.length());
-            System.arraycopy(bytes(PATCHED), 0, expected, offset, PATCHED.length());
-            assertArrayEquals("offset "+offset, expected, copy(data, Integer.MAX_VALUE));
+            System.arraycopy(bytes(patcher.getRootFSPath()), 0, expected, offset, ORIGINAL.length());
+            assertArrayEquals("offset "+offset, expected, copy(patcher, data, Integer.MAX_VALUE));
         }
     }
 
@@ -94,6 +142,6 @@ public class DataDirPatcherTest {
                 throw new IOException();
             }
         };
-        assertFalse(DataDirPatcher.copy(inStream, new ByteArrayOutputStream()));
+        assertFalse(new DataDirPatcher(0).copy(inStream, new ByteArrayOutputStream()));
     }
 }

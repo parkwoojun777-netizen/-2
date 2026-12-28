@@ -22,11 +22,13 @@ class ParallelFileWriter implements Closeable {
     private final ExecutorService executor = Executors.newFixedThreadPool(NUM_THREADS);
     private final Semaphore freeSize = new Semaphore(MAX_PENDING_SIZE);
     private final HashSet<String> paths = new HashSet<>();
+    private final DataDirPatcher dataDirPatcher;
     private final Callback<File> onFileWritten;
     private volatile boolean failed = false;
 
     /** The callback is called for every complete file, mostly on other threads. */
-    ParallelFileWriter(Callback<File> onFileWritten) {
+    ParallelFileWriter(DataDirPatcher dataDirPatcher, Callback<File> onFileWritten) {
+        this.dataDirPatcher = dataDirPatcher;
         this.onFileWritten = onFileWritten;
     }
 
@@ -37,7 +39,7 @@ class ParallelFileWriter implements Closeable {
 
         if (size > MAX_FILE_SIZE) {
             try (FileOutputStream outStream = new FileOutputStream(file)) {
-                if (!DataDirPatcher.copy(inStream, outStream)) failed = true;
+                if (!dataDirPatcher.copy(inStream, outStream)) failed = true;
             }
             if (!failed) onFileWritten.call(file);
             return !failed;
@@ -55,7 +57,7 @@ class ParallelFileWriter implements Closeable {
         freeSize.acquireUninterruptibly(pendingSize);
         executor.execute(() -> {
             try {
-                DataDirPatcher.patch(data, data.length);
+                dataDirPatcher.patch(data, data.length);
                 try (FileOutputStream outStream = new FileOutputStream(file)) {
                     outStream.write(data);
                 }

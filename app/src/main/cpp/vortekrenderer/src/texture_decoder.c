@@ -8,7 +8,7 @@
 #include "string_utils.h"
 #include "file_utils.h"
 
-#define CACHE_DIR APP_CACHE_DIR "/vortek"
+#define CACHE_DIR "vortek"
 #define CACHE_MIN_IMAGE_WIDTH 1024
 
 #define VK_FORMAT_BC_FLAG(f) (1 << (f - VK_FORMAT_BC1_RGB_UNORM_BLOCK))
@@ -79,19 +79,22 @@ static void internalDestroyImage(VkDevice device, TextureDecoder_Image* targetIm
 }
 
 static bool readCachedImage(TextureDecoder_Image* image, uint64_t hash, void* result) {
-    char filename[128] = {0};
-    sprintf(filename, CACHE_DIR "/%lx-%dx%d-%d.imd", hash, image->width, image->height, image->format);
+    char cacheDir[PATH_MAX];
+    char filename[PATH_MAX + 64];
+    createDirectory(getAppCachePath(cacheDir, CACHE_DIR));
+    sprintf(filename, "%s/%lx-%dx%d-%d.imd", cacheDir, hash, image->width, image->height, image->format);
 
-    createDirectory(CACHE_DIR);
     size_t size = image->width * image->height * 4;
     return fileGetContents(filename, result, &size) ? true : false;
 }
 
 static void writeImageToCache(TextureDecoder* textureDecoder, TextureDecoder_Image* image, uint64_t hash) {
     if (textureDecoder->imageCacheSize == 0) return;
-    createDirectory(CACHE_DIR);
+    char cacheDir[PATH_MAX];
+    char sizeFile[PATH_MAX];
+    createDirectory(getAppCachePath(cacheDir, CACHE_DIR));
 
-    char* content = fileGetContents(CACHE_DIR "/.cache-size", NULL, NULL);
+    char* content = fileGetContents(getAppCachePath(sizeFile, CACHE_DIR "/.cache-size"), NULL, NULL);
     uint64_t currentCacheSize = 0;
     if (content) {
         currentCacheSize = strtoll(content, NULL, 10);
@@ -101,14 +104,14 @@ static void writeImageToCache(TextureDecoder* textureDecoder, TextureDecoder_Ima
     uint64_t maxCacheSize = (uint64_t)textureDecoder->imageCacheSize << 20;
     while (currentCacheSize > maxCacheSize) {
         FindFileInfo fileInfo = {0};
-        if (findFirstFile(CACHE_DIR, &fileInfo) && remove(fileInfo.path) == 0) {
+        if (findFirstFile(cacheDir, &fileInfo) && remove(fileInfo.path) == 0) {
             currentCacheSize -= fileInfo.size;
         }
         else return;
     }
 
-    char filename[128] = {0};
-    sprintf(filename, CACHE_DIR "/%lx-%dx%d-%d.imd", hash, image->width, image->height, image->format);
+    char filename[PATH_MAX + 64];
+    sprintf(filename, "%s/%lx-%dx%d-%d.imd", cacheDir, hash, image->width, image->height, image->format);
     size_t size = image->width * image->height * 4;
 
     bool success = false;
@@ -116,7 +119,7 @@ static void writeImageToCache(TextureDecoder* textureDecoder, TextureDecoder_Ima
         currentCacheSize += size;
         char value[32] = {0};
         sprintf(value, "%ld", currentCacheSize);
-        success = filePutContents(CACHE_DIR "/.cache-size", value, strlen(value));
+        success = filePutContents(sizeFile, value, strlen(value));
     }
 
     if (!success) remove(filename);

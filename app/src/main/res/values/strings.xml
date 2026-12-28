@@ -28,6 +28,7 @@
     <string name="slow_start_hint_background">This takes longer than usual. The start goes on even if you use another app or turn the screen off.</string>
     <string name="start_failed">The game did not start</string>
     <string name="start_failed_message">The app has tried it twice. Tap \"Copy information\", paste the text into a message and send it, so that the cause can be found.</string>
+    <string name="start_failed_profile_message">UniRun is installed in a separate space of the device, for example in the Secure Folder, and the device does not let it start programs there. Install UniRun outside of it and also move the game folder out. If this does not help, tap \"Copy information\", paste the text into a message and send it.</string>
     <string name="copy_start_report">Copy information</string>
     <string name="start_report_copied">Copied. Now you can paste it into a message.</string>
     <string name="try_again">Try again</string>

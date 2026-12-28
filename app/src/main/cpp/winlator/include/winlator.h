@@ -15,7 +15,6 @@
 #define APPLICATION_ID "com.winlator"
 #endif
 
-#define APP_CACHE_DIR "/data/data/" APPLICATION_ID "/cache"
 #define LIBVULKAN_PATH "/system/lib64/libvulkan.so"
 
 #define CLOSEFD(x) \
@@ -39,8 +38,19 @@
 #ifndef WINLATOR_H
 #define WINLATOR_H
 
+#include <stdio.h>
 #include <unistd.h>
 #include <syscall.h>
+
+#define UIDS_PER_USER 100000
+
+/** Android gives every user of a device, for example the Secure Folder of Samsung, an own data directory. */
+static inline char* getAppCachePath(char* result, const char* name) {
+    int userId = getuid() / UIDS_PER_USER;
+    if (userId == 0) sprintf(result, "/data/data/" APPLICATION_ID "/cache/%s", name);
+    else sprintf(result, "/data/user/%d/" APPLICATION_ID "/cache/%s", userId, name);
+    return result;
+}
 
 static inline pid_t currentThreadId() {
 #ifdef __ANDROID__

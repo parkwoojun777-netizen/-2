@@ -157,9 +157,10 @@ public abstract class TarCompressorUtils {
 
     private static boolean extract(Type type, InputStream source, File destination, OnExtractFileListener onExtractFileListener) {
         if (source == null) return false;
+        DataDirPatcher dataDirPatcher = DataDirPatcher.getInstance();
         try (InputStream inStream = getCompressorInputStream(type, source);
              ArchiveInputStream tar = new TarArchiveInputStream(inStream);
-             ParallelFileWriter fileWriter = new ParallelFileWriter((file) -> FileUtils.chmod(file, 0771))) {
+             ParallelFileWriter fileWriter = new ParallelFileWriter(dataDirPatcher, (file) -> FileUtils.chmod(file, 0771))) {
             TarArchiveEntry entry;
             while ((entry = (TarArchiveEntry)tar.getNextEntry()) != null) {
                 if (!tar.canReadEntryData(entry)) continue;
@@ -174,7 +175,7 @@ public abstract class TarCompressorUtils {
                     if (!file.isDirectory()) file.mkdirs();
                 }
                 else if (entry.isSymbolicLink()) {
-                    FileUtils.symlink(DataDirPatcher.patch(entry.getLinkName()), file.getAbsolutePath());
+                    FileUtils.symlink(dataDirPatcher.patch(entry.getLinkName()), file.getAbsolutePath());
                 }
                 else {
                     if (!fileWriter.write(file, tar, entry.getRealSize())) return false;

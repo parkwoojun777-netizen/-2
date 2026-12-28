@@ -2,6 +2,7 @@ package com.winlator.container;
 
 import com.winlator.box64.Box64Preset;
 import com.winlator.core.AppUtils;
+import com.winlator.core.DataDirPatcher;
 import com.winlator.core.EnvVars;
 import com.winlator.core.FileUtils;
 import com.winlator.core.KeyValueSet;
@@ -356,7 +357,7 @@ public class Container {
                     setAudioDriverConfig(data.getString(key));
                     break;
                 case "drives" :
-                    setDrives(data.getString(key));
+                    setDrives(DataDirPatcher.getInstance().toCurrentUser(data.getString(key)));
                     break;
                 case "showFPS" :
                     setHUDMode((byte)(data.getBoolean(key) ? FrameRating.Mode.SIMPLE.ordinal() : FrameRating.Mode.DISABLED.ordinal()));

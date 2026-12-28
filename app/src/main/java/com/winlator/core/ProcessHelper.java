@@ -1,8 +1,10 @@
 package com.winlator.core;
 
 import android.os.Process;
+import android.system.ErrnoException;
 import android.system.Os;
 import android.system.OsConstants;
+import android.system.StructStat;
 
 import androidx.annotation.NonNull;
 
@@ -22,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public abstract class ProcessHelper {
     public enum PState {RUNNING, SLEEPING, WAITING, ZOMBIE, STOPPED, DEAD, OTHER}
@@ -107,6 +110,48 @@ public abstract class ProcessHelper {
             ErrorLog.add("exec", e);
         }
         return pid;
+    }
+
+    /** Tells what keeps the device from starting a program although the file is there. */
+    public static String describeFailedExec(File file) {
+        File loader = new File(ElfHelper.getInterpreter(file));
+        return "user "+Process.myUid() / 100000+" "+getSecurityLabel(Process.myPid())+", program "+describeFile(file)+" "+tryExec(file, "--version")+
+            ", loader "+loader+" "+describeFile(loader)+" "+tryExec(loader, "--version")+", system "+tryExec(new File("/system/bin/true"));
+    }
+
+    private static String getSecurityLabel(int pid) {
+        byte[] content = FileUtils.read(new File("/proc/"+pid+"/attr/current"));
+        return content != null ? new String(content).trim() : "?";
+    }
+
+    private static String describeFile(File file) {
+        try {
+            String path = file.getPath();
+            StructStat stat = Os.stat(path);
+            String mountFlags = Long.toHexString(Os.statvfs(path).f_flag);
+            return Integer.toOctalString(stat.st_mode)+" "+stat.st_uid+" "+(new String(Os.getxattr(path, "security.selinux"))).trim()+" "+mountFlags;
+        }
+        catch (ErrnoException e) {
+            return OsConstants.errnoName(e.errno);
+        }
+    }
+
+    private static String tryExec(File file, String... arguments) {
+        ArrayList<String> command = new ArrayList<>();
+        command.add(file.getPath());
+        Collections.addAll(command, arguments);
+        try {
+            java.lang.Process process = (new ProcessBuilder(command)).redirectErrorStream(true).redirectOutput(new File("/dev/null")).start();
+            if (process.waitFor(2, TimeUnit.SECONDS)) return "= "+process.exitValue();
+            process.destroy();
+            return "= running";
+        }
+        catch (IOException e) {
+            return "= "+(e.getCause() != null ? e.getCause() : e).getMessage();
+        }
+        catch (InterruptedException e) {
+            return "= ?";
+        }
     }
 
     /**

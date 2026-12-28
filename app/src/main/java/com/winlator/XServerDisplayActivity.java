@@ -57,6 +57,7 @@ import com.winlator.contentdialog.VKD3DConfigDialog;
 import com.winlator.contentdialog.VirGLConfigDialog;
 import com.winlator.contentdialog.WineD3DConfigDialog;
 import com.winlator.core.AppUtils;
+import com.winlator.core.DataDirPatcher;
 import com.winlator.core.DefaultVersion;
 import com.winlator.core.EnvVars;
 import com.winlator.core.FileUtils;
@@ -156,6 +157,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private PreloaderDialog preloaderDialog;
     private boolean singleProgram = false;
     private volatile boolean programWindowShown = false;
+    private volatile boolean programsBlocked = false;
     private final AtomicBoolean exiting = new AtomicBoolean(false);
     /** The program has not started, so this is another attempt. */
     private static final String EXTRA_START_AGAIN = "start_again";
@@ -415,7 +417,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         preloaderDialog.close();
         String firstReport = preferences.getString("start_report", "");
-        StartFailedDialog dialog = new StartFailedDialog(this, report+"\n\n"+firstReport);
+        boolean profileBlocked = programsBlocked && !DataDirPatcher.getInstance().isMainUser();
+        StartFailedDialog dialog = new StartFailedDialog(this, profileBlocked, report+"\n\n"+firstReport);
         dialog.setOnConfirmCallback(this::startAgain);
         dialog.setOnCancelCallback(this::exit);
         dialog.show();
@@ -833,7 +836,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         guestProgramLauncherComponent.setEnvVars(envVars);
         guestProgramLauncherComponent.setTerminationCallback((status) -> {
             if (!isGenerateWineprefix() && !programWindowShown) {
-                onStartFailed(status != -1 ? "ended with status "+status : "Box64 not started");
+                programsBlocked = status == GuestProgramLauncherComponent.NOT_STARTED;
+                onStartFailed(programsBlocked ? "Box64 not started" : "ended with status "+status);
             }
             else exit();
         });
@@ -1366,6 +1370,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         File rootDir = rootFS.getRootDir();
         FileUtils.delete(new File(rootDir, "/opt/apps"));
         TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "rootfs_patches.tzst", rootDir);
+        // Without it, the program that starts the game could not open paths that contain other letters than Latin ones.
+        FileUtils.copy(this, "winhandler.exe.manifest", new File(rootDir, RootFS.WINEPREFIX+"/drive_c/windows/winhandler.exe.manifest"));
         TarCompressorUtils.extract(TarCompressorUtils.Type.ZSTD, this, "pulseaudio.tzst", new File(getFilesDir(), "pulseaudio"));
         WineUtils.applySystemTweaks(this, wineInfo);
         container.putExtra("dxwrapper", null);
