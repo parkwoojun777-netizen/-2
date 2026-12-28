@@ -24,11 +24,16 @@
     <string name="first_start_hint">The first start takes the longest. The next ones will be faster.</string>
     <string name="starting_again">Starting again…</string>
     <string name="start_again_hint">The game did not start. The app is trying it again with safer settings.</string>
+    <string name="start_again_crash_hint">The game has crashed. The app is trying it again with safer settings.</string>
     <string name="slow_start_hint">This takes longer than usual.</string>
     <string name="slow_start_hint_background">This takes longer than usual. The start goes on even if you use another app or turn the screen off.</string>
     <string name="start_failed">The game did not start</string>
-    <string name="start_failed_message">The app has tried it twice. Tap \"Copy information\", paste the text into a message and send it, so that the cause can be found.</string>
+    <string name="start_failed_message">The app has also tried it with safer settings. Tap \"Copy information\", paste the text into a message and send it, so that the cause can be found.</string>
     <string name="start_failed_profile_message">UniRun is installed in a separate space of the device, for example in the Secure Folder, and the device does not let it start programs there. Install UniRun outside of it and also move the game folder out. If this does not help, tap \"Copy information\", paste the text into a message and send it.</string>
+    <string name="program_crashed">The game has crashed</string>
+    <string name="program_crashed_message">The app has tried it several times with different settings, but the error remains. Tap \"Copy information\", paste the text into a message and send it, so that the cause can be found.</string>
+    <string name="program_ended">The game has ended right after its start</string>
+    <string name="program_ended_message">If this happens again, tap \"Copy information\", paste the text into a message and send it, so that the cause can be found.</string>
     <string name="copy_start_report">Copy information</string>
     <string name="start_report_copied">Copied. Now you can paste it into a message.</string>
     <string name="try_again">Try again</string>

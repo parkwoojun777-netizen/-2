@@ -8,9 +8,11 @@ import com.winlator.box64.Box64Preset;
 import com.winlator.container.Container;
 import com.winlator.container.ContainerManager;
 import com.winlator.container.GraphicsDrivers;
+import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
 import com.winlator.core.Callback;
 import com.winlator.core.FileUtils;
+import com.winlator.core.WineUtils;
 import com.winlator.win32.MSLink;
 
 import org.json.JSONException;
@@ -26,9 +28,10 @@ public class UnityLauncher {
     private static final String CONTAINER_MARKER = "unityContainer";
     /** Tells which default settings a shortcut has got, so that every change of them is only applied once. */
     private static final String DEFAULTS_VERSION_KEY = "unityDefaultsVersion";
-    private static final String DEFAULTS_VERSION = "2";
+    private static final String DEFAULTS_VERSION = "3";
     /** Disables the multithreaded renderer, the most common cause of Unity crashes under Box64. */
     private static final String DEFAULT_EXEC_ARGS = "-force-gfx-direct";
+    private static final String DIRECT3D11_ARG = "-force-d3d11";
     /** Id of the bundled "FPS" profile: WASD, mouse buttons and common keys. */
     private static final String DEFAULT_CONTROLS_PROFILE = "4";
     /** Does one thing after the other, so that several screens can ask for the container at the same time. */
@@ -97,12 +100,37 @@ public class UnityLauncher {
         for (File file : files) updateDefaults(new Shortcut(container, file));
     }
 
-    /** Games that were added by an earlier version have its slow default preset. */
+    /** Games that were added by an earlier version have its default settings. */
     private static void updateDefaults(Shortcut shortcut) {
-        if (shortcut.getExtra(DEFAULTS_VERSION_KEY).equals(DEFAULTS_VERSION)) return;
-        if (shortcut.getExtra("box64Preset").equals(Box64Preset.STABILITY)) shortcut.putExtra("box64Preset", Box64Preset.UNITY);
+        String version = shortcut.getExtra(DEFAULTS_VERSION_KEY);
+        if (version.equals(DEFAULTS_VERSION)) return;
+
+        UnityGame game = UnityGameScanner.inspect(new File(WineUtils.dosToUnixPath(shortcut.path, shortcut.container)));
+        // It can be on a memory card that is not there at the moment.
+        if (game == null) return;
+
+        // The first version had a slow preset as the default.
+        if (version.isEmpty() && shortcut.getExtra("box64Preset").equals(Box64Preset.STABILITY)) shortcut.putExtra("box64Preset", Box64Preset.UNITY);
+        shortcut.putExtra("execArgs", addGraphicsArg(shortcut.getExtra("execArgs"), game));
         shortcut.putExtra(DEFAULTS_VERSION_KEY, DEFAULTS_VERSION);
+        // With the new settings, the game may not need the safe ones any more.
+        SafeStart.reset(shortcut);
         shortcut.saveData();
+    }
+
+    /**
+     * Tells if the scripts of the game become code only while it runs. Box64 recommends to translate such code in small
+     * blocks, because it changes so often.
+     */
+    public static boolean usesMono(Shortcut shortcut) {
+        UnityGame game = UnityGameScanner.inspect(new File(WineUtils.dosToUnixPath(shortcut.path, shortcut.container)));
+        return game != null && game.scriptingBackend == UnityGame.ScriptingBackend.MONO;
+    }
+
+    /** Lets a game use DirectX 11 if it would try DirectX 12 first, unless the user has chosen something else. */
+    static String addGraphicsArg(String execArgs, UnityGame game) {
+        if (UnityGraphicsAPI.isChosen(execArgs) || !UnityGraphicsAPI.prefersDirect3D12(game.executable, game.unityVersion)) return execArgs;
+        return (execArgs+" "+DIRECT3D11_ARG).trim();
     }
 
     private static Shortcut getOrCreateShortcut(Container container, UnityGame game) {
@@ -132,7 +160,7 @@ public class UnityLauncher {
 
         Shortcut shortcut = new Shortcut(container, file);
         shortcut.putExtra("box64Preset", Box64Preset.UNITY);
-        shortcut.putExtra("execArgs", DEFAULT_EXEC_ARGS);
+        shortcut.putExtra("execArgs", addGraphicsArg(DEFAULT_EXEC_ARGS, game));
         shortcut.putExtra("controlsProfile", DEFAULT_CONTROLS_PROFILE);
         shortcut.putExtra(DEFAULTS_VERSION_KEY, DEFAULTS_VERSION);
         shortcut.saveData();

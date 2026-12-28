@@ -13,6 +13,13 @@ import android.system.OsConstants;
 import androidx.preference.PreferenceManager;
 
 import com.winlator.R;
+import com.winlator.container.Shortcut;
+import com.winlator.unity.UnityCrashHandler;
+import com.winlator.unity.UnityGame;
+import com.winlator.unity.UnityGameScanner;
+import com.winlator.unity.UnityGraphicsAPI;
+import com.winlator.unity.UnityPlayerLog;
+import com.winlator.win32.MiniDump;
 import com.winlator.xenvironment.RootFS;
 import com.winlator.xenvironment.components.GuestProgramLauncherComponent;
 import com.winlator.xenvironment.components.VortekRendererComponent;
@@ -26,16 +33,21 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Describes the device and the state of all parts of the app when a program does not start, as a text that the user can
- * read and send. Nothing is sent by the app itself.
+ * Describes the device, the program and the state of all parts of the app when a program does not start or crashes, as
+ * a text that the user can read and send. Nothing is sent by the app itself.
  */
-public abstract class StartReport {
-    private static final int MAX_LENGTH = 7000;
+public class StartReport {
+    private static final int MAX_LENGTH = 9000;
     private static final int MAX_LINE_LENGTH = 200;
     private static final int MAX_OUTPUT_LINES = 15;
     private static final int MAX_PROCESSES = 14;
     private static final int MAX_STACK_DEPTH = 5;
     private static final ArrayDeque<String> output = new ArrayDeque<>();
+    private final ArrayList<String> lines = new ArrayList<>();
+
+    public StartReport(String session) {
+        lines.add(session);
+    }
 
     /** Remembers the last lines that the programs have written. */
     public static void addOutput(String line) {
@@ -45,21 +57,8 @@ public abstract class StartReport {
         }
     }
 
-    /** The log file of the program is added if it is not null. */
-    public static String create(Context context, String session, XServer xServer, boolean usesVortek, File logFile) {
-        ArrayList<String> lines = new ArrayList<>();
-        lines.add(session);
-        addPart(lines, () -> addDevice(lines, context));
-        addPart(lines, () -> lines.add("X11: "+xServer.describeLastRequest()));
-        if (usesVortek) addPart(lines, () -> lines.add("Vulkan: "+VortekRendererComponent.describeCurrentRequests()));
-        addPart(lines, () -> addProcesses(lines, context));
-        for (String entry : ErrorLog.getEntries()) lines.add("! "+entry);
-        synchronized (output) {
-            for (String line : output) lines.add("> "+line);
-        }
-        if (logFile != null) addPart(lines, () -> addLogFile(lines, logFile));
-        addPart(lines, () -> addThreads(lines));
-
+    @Override
+    public String toString() {
         StringBuilder report = new StringBuilder();
         for (String line : lines) {
             report.append(line, 0, Math.min(line.length(), line.startsWith("!") ? 3 * MAX_LINE_LENGTH : MAX_LINE_LENGTH)).append('\n');
@@ -68,7 +67,7 @@ public abstract class StartReport {
     }
 
     /** An incomplete report is better than none. */
-    private static void addPart(List<String> lines, Runnable part) {
+    private void addPart(Runnable part) {
         try {
             part.run();
         }
@@ -83,7 +82,60 @@ public abstract class StartReport {
         AppUtils.showToast(context, R.string.start_report_copied);
     }
 
-    private static void addDevice(List<String> lines, Context context) {
+    public void addDevice(Context context) {
+        addPart(() -> describeDevice(context));
+    }
+
+    /** The version, the graphics interfaces and the plugins of a Unity game decide what the app has to support. */
+    public void addGame(Shortcut shortcut) {
+        addPart(() -> {
+            File executable = new File(WineUtils.dosToUnixPath(shortcut.path, shortcut.container));
+            UnityGame game = UnityGameScanner.inspect(executable);
+            lines.add("Game: "+(game != null ? "Unity "+game.unityVersion+", "+game.architecture+", "+game.scriptingBackend+", "+UnityGraphicsAPI.describe(executable)+", " : "")+
+                shortcut.getExtra("execArgs"));
+
+            StringBuilder line = new StringBuilder("Plugins:");
+            for (String plugin : UnityGameScanner.findPlugins(executable)) {
+                if (line.length() + 1 + plugin.length() > MAX_LINE_LENGTH) {
+                    lines.add(line.toString());
+                    line = new StringBuilder("  ");
+                }
+                line.append(' ').append(plugin);
+            }
+            if (line.toString().contains(" ")) lines.add(line.toString());
+        });
+    }
+
+    /** What the program itself has saved about its start, or about its crash. */
+    public void addGameFiles(File userDir, long since) {
+        addPart(() -> {
+            File logFile = UnityPlayerLog.find(userDir, since);
+            if (logFile != null) lines.addAll(UnityPlayerLog.summarize(logFile));
+        });
+        addPart(() -> {
+            File dumpFile = UnityCrashHandler.findDump(userDir, since);
+            byte[] dump = dumpFile != null ? FileUtils.read(dumpFile) : null;
+            if (dump != null) lines.addAll(MiniDump.describe(dump));
+        });
+    }
+
+    /** What the programs and the app have reported. */
+    public void addOutput() {
+        for (String entry : ErrorLog.getEntries()) lines.add("! "+entry);
+        synchronized (output) {
+            for (String line : output) lines.add("> "+line);
+        }
+    }
+
+    /** What the programs and the parts of the app that answer them are doing right now. */
+    public void addState(Context context, XServer xServer, boolean usesVortek) {
+        addPart(() -> lines.add("X11: "+xServer.describeLastRequest()));
+        if (usesVortek) addPart(() -> lines.add("Vulkan: "+VortekRendererComponent.describeCurrentRequests()));
+        addPart(() -> addProcesses(context));
+        addPart(this::addThreads);
+    }
+
+    private void describeDevice(Context context) {
         String device = "UniRun "+getVersionName(context)+", "+Build.MANUFACTURER+" "+Build.MODEL+", Android "+Build.VERSION.RELEASE;
         int samsungVersion = getSamsungVersion();
         if (samsungVersion > 0) device += ", One UI "+samsungVersion / 10000+"."+samsungVersion % 10000 / 100;
@@ -120,7 +172,7 @@ public abstract class StartReport {
         }
     }
 
-    private static void addProcesses(List<String> lines, Context context) {
+    private void addProcesses(Context context) {
         File box64File = GuestProgramLauncherComponent.getBox64File(RootFS.find(context));
         List<ProcessHelper.PStat> processes = ProcessHelper.getChildProcesses();
         lines.add("Processes: "+processes.size()+(box64File.canExecute() ? "" : ", Box64 not executable ("+box64File.length()+" bytes)"));
@@ -144,20 +196,7 @@ public abstract class StartReport {
         return content != null ? new String(content).trim() : "";
     }
 
-    private static void addLogFile(List<String> lines, File logFile) {
-        List<String> logLines = FileUtils.readLines(logFile);
-        ArrayDeque<String> lastLines = new ArrayDeque<>();
-        for (String line : logLines) {
-            if (line.trim().isEmpty()) continue;
-            if (lastLines.size() == MAX_OUTPUT_LINES) lastLines.removeFirst();
-            lastLines.addLast(line.trim());
-        }
-        lines.add(logFile.getName()+": "+logLines.size()+" lines");
-        for (String line : lastLines) lines.add("| "+line);
-    }
-
-    /** What the parts of the app are doing that answer the programs. */
-    private static void addThreads(List<String> lines) {
+    private void addThreads() {
         for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
             if (entry.getKey() == Thread.currentThread()) continue;
             StackTraceElement[] stackTrace = entry.getValue();

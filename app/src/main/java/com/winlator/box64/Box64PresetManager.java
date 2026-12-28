@@ -19,15 +19,16 @@ public abstract class Box64PresetManager {
         EnvVars envVars = new EnvVars();
 
         if (id.equals(Box64Preset.UNITY)) {
-            // The defaults of Box64 with memory barriers for the worker threads of Unity.
+            // The defaults of Box64 with memory barriers for the worker threads of Unity. FASTROUND and CALLRET would be faster,
+            // but the first converts numbers in another way than a PC, and the second skips checks when a function returns.
             envVars.put("BOX64_DYNAREC_SAFEFLAGS", "1");
             envVars.put("BOX64_DYNAREC_FASTNAN", "1");
-            envVars.put("BOX64_DYNAREC_FASTROUND", "1");
+            envVars.put("BOX64_DYNAREC_FASTROUND", "0");
             envVars.put("BOX64_DYNAREC_X87DOUBLE", "0");
             envVars.put("BOX64_DYNAREC_BIGBLOCK", "2");
             envVars.put("BOX64_DYNAREC_STRONGMEM", "1");
             envVars.put("BOX64_DYNAREC_FORWARD", "128");
-            envVars.put("BOX64_DYNAREC_CALLRET", "1");
+            envVars.put("BOX64_DYNAREC_CALLRET", "0");
             envVars.put("BOX64_DYNAREC_WAIT", "1");
             envVars.put("BOX64_DYNAREC_NATIVEFLAGS", "1");
             envVars.put("BOX64_DYNAREC_WEAKBARRIER", "1");

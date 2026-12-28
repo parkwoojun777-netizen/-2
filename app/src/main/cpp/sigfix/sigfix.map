@@ -1,0 +1,10 @@
+{
+    global:
+        __longjmp_chk;
+        pthread_mutex_lock;
+        pthread_mutex_trylock;
+        pthread_mutex_unlock;
+        sigaction;
+    local:
+        *;
+};

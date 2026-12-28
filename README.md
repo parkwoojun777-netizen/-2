@@ -19,7 +19,8 @@ PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입
 
 - 시작 화면에 지금 단계(1/3 시스템 파일, 2/3 Windows, 3/3 게임)와 걸린 시간이 나옵니다.
 - 다른 앱을 쓰거나 화면을 꺼도 시작은 계속되고, 준비가 끝나면 알림이 바뀝니다. 앱 설정의 **백그라운드 보호 사용**을 끄면 돌아올 때까지 멈춥니다.
-- 1분 넘게 아무 진행이 없으면 앱이 더 안전한 설정으로 한 번 다시 시도합니다. 그래도 안 되면 안내 창이 뜹니다. 창의 **정보 복사**로 원인을 찾는 데 필요한 정보(기기, 설정, 멈춘 곳)를 복사할 수 있습니다.
+- 1분 넘게 아무 진행이 없거나 게임이 불러오는 중에 오류로 꺼지면 앱이 더 안전한 설정으로 다시 시도합니다(1단계: 변환 설정, 2단계: 그래픽 드라이버). 그래도 안 되면 안내 창이 뜹니다. 창의 **정보 복사**로 원인을 찾는 데 필요한 정보(기기, 설정, 멈춘 곳, 게임이 남긴 오류 기록)를 복사할 수 있습니다.
+- 안전한 설정이 두 번 연속 필요했던 게임은 다음부터 그 설정으로 시작합니다. 게임 설정 창에서 **확인**을 누르면 처음 설정으로 돌아갑니다.
 - 게임의 종료 버튼, 앱 메뉴의 **종료**, 최근 앱 목록에서 밀어서 닫기 중 무엇으로 꺼도 저장됩니다. 안드로이드 설정의 **강제 중지**로 끄면 저장되지 않습니다.
 - 밀어서 닫을 때도 저장하려고 게임 중에는 알림이 표시됩니다. 앱 설정의 **백그라운드 보호 사용**을 끄면 알림이 사라지지만, 밀어서 닫으면 저장되지 않습니다.
 - 호환성이 `안정성 우선`이면 변환한 코드를 저장하지 않습니다.
@@ -47,6 +48,7 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 | 시작이 끝나지 않음 | 11.3.5 이상으로 업데이트. 11.3.3 이하는 시작 중에 안드로이드가 앱을 잠깐 얼리면 영원히 기다립니다. |
 | 보안 폴더, 업무 프로필, 듀얼 앱 안에서 시작되지 않음 | 11.3.5 이상으로 업데이트. 11.3.4 이하는 기본 사용자 공간에서만 동작합니다. 그래도 안 되면 그 공간 밖에 설치하고 게임 폴더도 밖으로 옮깁니다. |
 | 폴더나 파일 이름에 한글·한자가 있는 게임이 시작되지 않음 | 11.3.5 이상으로 업데이트하거나 이름을 영문으로 바꿉니다. |
+| 불러오는 중에 멈추거나 꺼짐 | 11.3.6 이상으로 업데이트. 11.3.5 이하는 Mono를 쓰는 게임이 메모리를 정리할 때 영원히 멈출 수 있습니다. |
 | 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
 | 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경 |
@@ -70,6 +72,7 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 ```
 
 - 앱 ID는 `com.winlator`와 같은 12글자여야 합니다. 미리 빌드된 실행 파일에 박힌 `/data/data/com.winlator/` 경로를 압축을 풀 때 같은 길이로 바꾸기 때문입니다(`DataDirPatcher`). 보안 폴더 같은 다른 사용자 공간에서는 데이터 폴더가 `/data/user/150/...`처럼 더 길어서, 그 안에 만든 `rootfs` 링크를 거치는 경로로 바꿉니다.
+- `libsigfix.so`는 Box64와 함께 glibc 환경에서 동작하므로 NDK로 빌드하지 않습니다. `app/src/main/cpp/sigfix/build.sh`로 만들어 `app/src/main/assets/box64`에 넣습니다.
 - APK는 빌드한 컴퓨터의 디버그 키로 서명됩니다. 다른 컴퓨터에서 빌드한 APK로는 업데이트할 수 없습니다.
 
 ## 라이선스
@@ -82,6 +85,7 @@ LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/bruno
 - 끝나지 않는 시작 해결(12월 27일): `ErrorLog`, `StartMonitor`, `StartReport`, `StartFailedDialog`, `SafeStart`, `UnityPlayerLog` 추가, `xconnector_epoll.c`, Vortek(`vk_context.c`, `vk_context.h`, `main.c`), `XConnectorEpoll`, `XOutputStream`, `XClientRequestHandler`, `XServer`, `DrawableManager`, `GLXExtension`, `VortekRendererComponent`, `GuestProgramLauncherComponent`, `GeneralComponents`, `ProcessHelper`, `WinHandler`, `PreloaderDialog`, `ForegroundService`, `ShortcutSettingsDialog`, `XServerDisplayActivity` 수정
 - 보안 폴더와 다른 프로필 지원(12월 28일): `DataDirPatcher`, `RootFS`, `Container`, `AppUtils`, `TarCompressorUtils`, `ParallelFileWriter`, `ElfHelper`, `ProcessHelper`, `GuestProgramLauncherComponent`, `StartFailedDialog`, `XServerDisplayActivity`, `winlator.h`, `gpu_helper.c`, `texture_decoder.c`, `shader_inspector.c`, `debug_utils.h` 수정
 - 한글·한자 이름의 게임 실행(12월 28일): `winhandler.exe.manifest` 추가, `XServerDisplayActivity` 수정
+- 불러오는 중의 멈춤과 오류(12월 28일): `sigfix.c`(`libsigfix.so`), `UnityGraphicsAPI`, `UnityCrashHandler`, `MiniDump` 추가, `UnityPlayerLog`, `UnityLauncher`, `UnityGameScanner`, `Box64PresetManager`, `GuestProgramLauncherComponent`, `SafeStart`, `StartReport`, `StartFailedDialog`, `XServerDisplayActivity` 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 

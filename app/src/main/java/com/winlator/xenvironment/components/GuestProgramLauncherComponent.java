@@ -50,6 +50,7 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
 
             extractBox64File(false);
             copyDefaultBox64RCFile();
+            copySignalFixLibrary();
             pid = execGuestProgram();
             if (pid == -1) {
                 // The file can be damaged, for example because the storage was full.
@@ -181,6 +182,8 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         envVars.put("DISPLAY", ":0");
         envVars.put("PATH", rootDir+rootFS.getWinePath()+"/bin:"+rootDir+"/usr/local/bin:"+rootDir+"/usr/bin");
         envVars.put("LD_LIBRARY_PATH", rootFS.getLibDir().getPath());
+        File signalFixLibrary = getSignalFixLibrary(rootFS);
+        if (signalFixLibrary.isFile()) envVars.put("LD_PRELOAD", signalFixLibrary.getPath());
         envVars.put("BOX64_LD_LIBRARY_PATH", rootDir+"/lib/x86_64-linux-gnu");
         envVars.put("ANDROID_SYSVSHM_SERVER", rootDir+UnixSocketConfig.SYSVSHM_SERVER_PATH);
 
@@ -223,6 +226,16 @@ public class GuestProgramLauncherComponent extends EnvironmentComponent {
         Context context = environment.getContext();
         RootFS rootFS = environment.getRootFS();
         FileUtils.copy(context, "box64/default.box64rc", new File(rootFS.getRootDir(), "/etc/config.box64rc"));
+    }
+
+    /** Without this library, games hang when Box64 handles certain signals. The source is in app/src/main/cpp/sigfix. */
+    private void copySignalFixLibrary() {
+        File file = getSignalFixLibrary(environment.getRootFS());
+        FileUtils.copy(environment.getContext(), "box64/"+file.getName(), file);
+    }
+
+    private static File getSignalFixLibrary(RootFS rootFS) {
+        return new File(rootFS.getLibDir(), "libsigfix.so");
     }
 
     private void addBox64EnvVars(EnvVars envVars) {

@@ -83,7 +83,8 @@ import com.winlator.inputcontrols.InputControlsManager;
 import com.winlator.math.Mathf;
 import com.winlator.renderer.GLRenderer;
 import com.winlator.services.ForegroundService;
-import com.winlator.unity.UnityPlayerLog;
+import com.winlator.unity.UnityCrashHandler;
+import com.winlator.unity.UnityLauncher;
 import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
 import com.winlator.widget.MagnifierView;
@@ -157,21 +158,33 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private PreloaderDialog preloaderDialog;
     private boolean singleProgram = false;
     private volatile boolean programWindowShown = false;
+    private volatile boolean programCrashed = false;
     private volatile boolean programsBlocked = false;
+    private final AtomicBoolean programsEnded = new AtomicBoolean(false);
     private final AtomicBoolean exiting = new AtomicBoolean(false);
-    /** The program has not started, so this is another attempt. */
-    private static final String EXTRA_START_AGAIN = "start_again";
+    /** The number of the starts before this one that have failed. */
+    private static final String EXTRA_FAILED_STARTS = "failed_starts";
+    private static final String EXTRA_SAFE_LEVEL = "safe_level";
+    private static final String EXTRA_CRASHED = "crashed";
     private static final long MAX_START_TIME_IN_BACKGROUND = 10 * 60 * 1000;
     private static final long NORMAL_START_TIME = 2 * 60 * 1000;
+    /** A program that crashes earlier is still loading, so that the user does not lose anything if it starts again. */
+    private static final long MAX_LOADING_TIME = 60 * 1000;
+    /** Nobody can use a program and close it again in this time. */
+    private static final long MIN_USAGE_TIME = 10 * 1000;
+    /** The crash handler of Unity normally needs one or two seconds to save the information about the error. */
+    private static final long MAX_CRASH_HANDLER_TIME = 30 * 1000;
     /** Longer than the programs have to save their data. */
     private static final long MAX_CLOSE_TIME = 15000;
     private static final long MAX_KILL_TIME = 5000;
-    private boolean secondAttempt = false;
-    /** Uses the settings that are the least likely to fail, although they are slow. */
-    private boolean safeStart = false;
+    private int failedStarts = 0;
+    /** One of the levels of SafeStart. */
+    private int safeLevel = SafeStart.NORMAL;
+    private int maxSafeLevel = SafeStart.CAREFUL;
     private StartMonitor startMonitor;
     private PowerManager.WakeLock startWakeLock;
     private long startTime;
+    private volatile long programWindowTime;
     private volatile String settingsDescription = "";
     private volatile boolean usesVortek = false;
     private boolean paused = false;
@@ -180,6 +193,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private long lastPauseTime = 0;
     private boolean suspended = false;
     private Runnable pausedAction;
+    private StartFailedDialog startFailedDialog;
     /** Shared by all instances, so that a session starts after the previous one has ended. */
     private static final ExecutorService sessionExecutor = Executors.newSingleThreadExecutor();
 
@@ -273,30 +287,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             this.graphicsDriver = GraphicsDrivers.parseIdentifiers(graphicsDriver);
             this.graphicsDriverConfig = GraphicsDrivers.parseConfigs(graphicsDriver, graphicsDriverConfig);
 
-            secondAttempt = getIntent().getBooleanExtra(EXTRA_START_AGAIN, false);
-            safeStart = secondAttempt || SafeStart.isNeeded(shortcut);
-            if (safeStart && this.graphicsDriver[0].equals(GraphicsDrivers.TURNIP)) {
-                // Turnip does not know all chips, while the driver of the device itself always fits.
-                this.graphicsDriver[0] = GraphicsDrivers.VORTEK;
-                this.graphicsDriverConfig[0] = new KeyValueSet();
-            }
             this.dxwrapper = DXWrappers.parseIdentifier(dxwrapper);
             this.dxwrapperConfig = DXWrappers.parseConfigs(dxwrapper, dxwrapperConfig);
+
+            failedStarts = getIntent().getIntExtra(EXTRA_FAILED_STARTS, 0);
+            safeLevel = Math.max(getIntent().getIntExtra(EXTRA_SAFE_LEVEL, SafeStart.NORMAL), SafeStart.getLevel(shortcut));
+            changeGraphicsForSafeLevel();
         }
 
         startTime = SystemClock.elapsedRealtime();
         preloaderDialog.startTimer();
         if (!isGenerateWineprefix()) {
-            if (secondAttempt) {
-                preloaderDialog.setHint(R.string.start_again_hint);
-                ProcessHelper.addDebugCallback(StartReport::addOutput);
+            ProcessHelper.addDebugCallback(StartReport::addOutput);
+            if (failedStarts > 0) {
+                preloaderDialog.setHint(getIntent().getBooleanExtra(EXTRA_CRASHED, false) ? R.string.start_again_crash_hint : R.string.start_again_hint);
             }
             else if (!GuestProgramLauncherComponent.hasCodeCache(rootFS)) preloaderDialog.setHint(R.string.first_start_hint);
             preloaderDialog.show(R.string.starting_step_system_files);
             (new Handler(Looper.getMainLooper())).postDelayed(this::onStartSlow, NORMAL_START_TIME);
 
             startMonitor = new StartMonitor(this::onStartFailed);
-            startMonitor.setSlow(safeStart);
+            startMonitor.setSlow(safeLevel > SafeStart.NORMAL);
 
             // The start goes on if the user looks at something else or turns the screen off.
             startWakeLock = ((PowerManager)getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "UniRun:Start");
@@ -318,7 +329,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
             @Override
             public void onMapWindow(Window window) {
-                if (!programWindowShown) checkProgramWindow(window);
+                if (UnityCrashHandler.isWindowClass(window.getClassName())) {
+                    onProgramCrashed();
+                }
+                else if (!programWindowShown) checkProgramWindow(window);
 
                 if (singleProgram && window.attributes.isViewable() && window.isDesktopWindow()) {
                     window.attributes.setViewable(false);
@@ -364,6 +378,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      */
     private void checkProgramWindow(Window window) {
         if (!window.isRenderable() || window.getClassName().isEmpty() || (singleProgram && window.isDesktopWindow())) return;
+        // This window tells that the program has failed. The start dialog stays until it is clear how to go on.
+        if (UnityCrashHandler.isWindowClass(window.getClassName())) return;
+        programWindowTime = SystemClock.elapsedRealtime();
         programWindowShown = true;
         updateCursorVisibility();
         preloaderDialog.closeOnUiThread();
@@ -374,11 +391,48 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         if (startMonitor != null) startMonitor.stop();
         if (startWakeLock != null) startWakeLock.release();
         if (exiting.get()) return;
+        // It was only slow.
+        if (startFailedDialog != null) startFailedDialog.dismiss();
 
         // From now on the program would play without the user.
         updateSuspension();
         if (suspended) ForegroundService.onProgramReady(this);
-        SafeStart.onProgramStarted(shortcut, secondAttempt);
+        // It can still fail as long as it loads its data.
+        (new Handler(Looper.getMainLooper())).postDelayed(() -> {
+            if (!programCrashed && !exiting.get()) SafeStart.onProgramStarted(shortcut, safeLevel);
+        }, MAX_LOADING_TIME);
+    }
+
+    /**
+     * Called when the crash handler of Unity shows its window. It saves information about the error and then ends, just
+     * like the program. But it could also hang.
+     */
+    private void onProgramCrashed() {
+        if (!singleProgram || programCrashed || exiting.get()) return;
+        programCrashed = true;
+        if (startMonitor != null) startMonitor.stop();
+        (new Handler(Looper.getMainLooper())).postDelayed(() -> Executors.newSingleThreadExecutor().execute(() -> onProgramEnded("crashed")), MAX_CRASH_HANDLER_TIME);
+    }
+
+    /** Called on a background thread when all programs have ended, with the exit status or another reason. */
+    private void onProgramEnded(Object status) {
+        if (!programsEnded.compareAndSet(false, true) || exiting.get()) return;
+        // The crash handler does not always show its window.
+        if (singleProgram && UnityCrashHandler.findDump(container.getUserDir(), getStartTimeMillis()) != null) programCrashed = true;
+        long usageTime = programWindowShown ? SystemClock.elapsedRealtime() - programWindowTime : 0;
+        String reason = programCrashed ? "crashed" : "ended with status "+status;
+
+        if (!programWindowShown || (programCrashed && usageTime < MAX_LOADING_TIME)) {
+            onStartFailed(reason);
+        }
+        else if (programCrashed || (singleProgram && usageTime < MIN_USAGE_TIME)) {
+            String report = createStartReport(reason+" after "+usageTime / 1000+" s");
+            runOnUiThread(() -> {
+                if (exiting.get()) return;
+                showFailure(programCrashed ? StartFailedDialog.Reason.CRASHED_LATER : StartFailedDialog.Reason.ENDED, report, programCrashed ? safeLevel : getNextSafeLevel());
+            });
+        }
+        else exit();
     }
 
     /** The user must be able to find out what happens if the app does not notice by itself that something is wrong. */
@@ -389,14 +443,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     }
 
     /**
-     * Called on any thread if the program has ended without a window or if nothing goes on any more. The first time,
-     * the app tries it again by itself. If this does not help, the user can send the reports about both starts.
+     * Called on any thread if the program has ended without a window, if it has crashed or if nothing goes on any more.
+     * The app tries it again by itself with safer settings. If none of them help, the user can send the reports about
+     * all starts.
      */
     private void onStartFailed(String reason) {
-        if (exiting.get() || programWindowShown) return;
+        if (exiting.get() || (programWindowShown && !programCrashed)) return;
         String report = createStartReport(reason);
         runOnUiThread(() -> {
-            if (exiting.get() || programWindowShown) return;
+            if (exiting.get() || (programWindowShown && !programCrashed)) return;
             startMonitor.stop();
             startWakeLock.release();
             if (paused) {
@@ -408,32 +463,61 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     }
 
     private void handleFailedStart(String report) {
-        if (!secondAttempt) {
-            // The process ends soon, so this must not be written later.
-            preferences.edit().putString("start_report", report).commit();
-            startAgain();
+        int nextLevel = getNextSafeLevel();
+        if (nextLevel == safeLevel) {
+            StartFailedDialog.Reason reason = StartFailedDialog.Reason.NOT_STARTED;
+            // In a profile like the Secure Folder of Samsung it can be the device that does not let the app start programs.
+            if (programsBlocked && !DataDirPatcher.getInstance().isMainUser()) reason = StartFailedDialog.Reason.BLOCKED;
+            if (programCrashed) reason = StartFailedDialog.Reason.CRASHED;
+            showFailure(reason, failedStarts > 0 ? preferences.getString("start_report", "")+"\n\n"+report : report, safeLevel);
             return;
         }
 
+        String earlierReports = failedStarts > 0 ? preferences.getString("start_report", "")+"\n\n" : "";
+        // The process ends soon, so this must not be written later.
+        preferences.edit().putString("start_report", earlierReports+report).commit();
+        startAgain(nextLevel, failedStarts + 1);
+    }
+
+    /** A program that has not run at all gives no hint about its settings, so all of them are changed at once. */
+    private int getNextSafeLevel() {
+        if (safeLevel >= maxSafeLevel) return safeLevel;
+        return winHandler.isInitReceived() ? safeLevel + 1 : maxSafeLevel;
+    }
+
+    private void showFailure(StartFailedDialog.Reason reason, String report, int nextLevel) {
+        // The programs can still end while the user reads the report.
+        if (startFailedDialog != null && startFailedDialog.isShowing()) return;
         preloaderDialog.close();
-        String firstReport = preferences.getString("start_report", "");
-        boolean profileBlocked = programsBlocked && !DataDirPatcher.getInstance().isMainUser();
-        StartFailedDialog dialog = new StartFailedDialog(this, profileBlocked, report+"\n\n"+firstReport);
-        dialog.setOnConfirmCallback(this::startAgain);
-        dialog.setOnCancelCallback(this::exit);
-        dialog.show();
+        startFailedDialog = new StartFailedDialog(this, reason, report);
+        startFailedDialog.setOnConfirmCallback(() -> startAgain(nextLevel, 0));
+        startFailedDialog.setOnCancelCallback(this::exit);
+        startFailedDialog.show();
+    }
+
+    /** Files that are older are from an earlier start. */
+    private long getStartTimeMillis() {
+        return System.currentTimeMillis() - (SystemClock.elapsedRealtime() - startTime);
     }
 
     private String createStartReport(String reason) {
         long elapsedTime = SystemClock.elapsedRealtime() - startTime;
         String session = (winHandler.isInitReceived() ? "3/3 " : "2/3 ")+reason+", "+elapsedTime / 1000+" s, away "+pauseCount+"x "+pauseTime / 1000+" s, "+
-            (shortcut != null ? shortcut.name+", " : "")+(safeStart ? "safe, " : "")+settingsDescription;
-        File logFile = UnityPlayerLog.find(container.getUserDir(), System.currentTimeMillis() - elapsedTime);
-        return StartReport.create(this, session, xServer, usesVortek, logFile);
+            (shortcut != null ? shortcut.name+", " : "")+(safeLevel > SafeStart.NORMAL ? "safe "+safeLevel+", " : "")+settingsDescription;
+
+        StartReport report = new StartReport(session);
+        if (failedStarts == 0) {
+            report.addDevice(this);
+            if (shortcut != null) report.addGame(shortcut);
+        }
+        report.addGameFiles(container.getUserDir(), getStartTimeMillis());
+        report.addOutput();
+        if (!programsEnded.get()) report.addState(this, xServer, usesVortek);
+        return report.toString();
     }
 
-    /** Starts the same program in a new process and with safe settings. */
-    private void startAgain() {
+    /** Starts the same program in a new process. */
+    private void startAgain(int safeLevel, int failedStarts) {
         if (!exiting.compareAndSet(false, true)) return;
         preloaderDialog.setOnCancelCallback(null);
         preloaderDialog.show(R.string.starting_again);
@@ -443,7 +527,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             Intent mainIntent = Intent.makeRestartActivityTask(new ComponentName(this, MainActivity.class));
             Intent intent = new Intent(this, XServerDisplayActivity.class);
             intent.putExtras(getIntent());
-            intent.putExtra(EXTRA_START_AGAIN, true);
+            intent.putExtra(EXTRA_SAFE_LEVEL, safeLevel);
+            intent.putExtra(EXTRA_FAILED_STARTS, failedStarts);
+            intent.putExtra(EXTRA_CRASHED, programCrashed);
             startActivities(new Intent[]{mainIntent, intent});
             // Unlike a normal end of the process, this does not wait for anything.
             Process.killProcess(Process.myPid());
@@ -769,7 +855,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         boolean enableWineDebug = preferences.getBoolean("enable_wine_debug", false);
         String wineDebugChannels = preferences.getString("wine_debug_channels", SettingsFragment.DEFAULT_WINE_DEBUG_CHANNELS);
         // The errors are for the report about the start.
-        String defaultWineDebug = secondAttempt ? "err+all" : "-all";
+        String defaultWineDebug = failedStarts > 0 ? "err+all" : "-all";
         envVars.put("WINEDEBUG", enableWineDebug && !wineDebugChannels.isEmpty() ? "+"+wineDebugChannels.replace(",", ",+") : defaultWineDebug);
 
         FileUtils.clear(rootFS.getTmpDir());
@@ -788,10 +874,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             if (!envVars.has("WINEESYNC")) envVars.put("WINEESYNC", "1");
 
             String box64Preset = shortcut != null ? shortcut.getExtra("box64Preset", container.getBox64Preset()) : container.getBox64Preset();
-            if (safeStart) {
+            if (safeLevel >= SafeStart.CAREFUL) {
                 box64Preset = Box64Preset.STABILITY;
                 envVars.put("BOX64_DYNACACHE", "0");
+                // The program does not see the newer instructions, whose translation is the most complicated.
+                envVars.put("BOX64_AVX", "0");
                 envVars.put("WINEESYNC", "0");
+            }
+            else if (box64Preset.equals(Box64Preset.UNITY) && shortcut != null && !envVars.has("BOX64_DYNAREC_BIGBLOCK") && UnityLauncher.usesMono(shortcut)) {
+                envVars.put("BOX64_DYNAREC_BIGBLOCK", "0");
             }
             guestProgramLauncherComponent.setBox64Preset(box64Preset);
 
@@ -835,11 +926,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         guestProgramLauncherComponent.setEnvVars(envVars);
         guestProgramLauncherComponent.setTerminationCallback((status) -> {
-            if (!isGenerateWineprefix() && !programWindowShown) {
-                programsBlocked = status == GuestProgramLauncherComponent.NOT_STARTED;
-                onStartFailed(programsBlocked ? "Box64 not started" : "ended with status "+status);
+            programsBlocked = status == GuestProgramLauncherComponent.NOT_STARTED;
+            if (isGenerateWineprefix()) {
+                exit();
             }
-            else exit();
+            else if (programsBlocked) {
+                onStartFailed("Box64 not started");
+            }
+            else onProgramEnded(status);
         });
         environment.addComponent(guestProgramLauncherComponent);
 
@@ -1002,6 +1096,20 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private void updateCursorVisibility() {
         ControlsProfile profile = inputControlsView.getProfile();
         xServerView.getRenderer().setCursorVisible(profile == null || profile.isCursorVisible());
+    }
+
+    /** Turnip does not know all chips, while the driver of the device itself always fits. */
+    private void changeGraphicsForSafeLevel() {
+        boolean usesTurnip = graphicsDriver[0].equals(GraphicsDrivers.TURNIP);
+        boolean usesNewDXVK = dxwrapper.equals(DXWrappers.DXVK) && !dxwrapperConfig[0].get("version", DefaultVersion.DXVK(graphicsDriver[0])).equals(DefaultVersion.MINOR_DXVK);
+        if (usesTurnip || usesNewDXVK) maxSafeLevel = SafeStart.OTHER_GRAPHICS;
+        if (safeLevel < SafeStart.OTHER_GRAPHICS) return;
+
+        if (usesTurnip) {
+            graphicsDriver[0] = GraphicsDrivers.VORTEK;
+            graphicsDriverConfig[0] = new KeyValueSet();
+        }
+        else if (usesNewDXVK) dxwrapperConfig[0].put("version", DefaultVersion.MINOR_DXVK);
     }
 
     private void extractGraphicsDriverFiles() {
@@ -1380,7 +1488,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         // The saved code can come from another version of Box64 or from starts that have failed.
         GuestProgramLauncherComponent.clearCodeCache(rootFS);
-        if (!secondAttempt) runOnUiThread(() -> preloaderDialog.setHint(R.string.first_start_hint));
+        if (failedStarts == 0) runOnUiThread(() -> preloaderDialog.setHint(R.string.first_start_hint));
     }
 
     public void changeFrameRatingVisibility(Window window, boolean visible) {

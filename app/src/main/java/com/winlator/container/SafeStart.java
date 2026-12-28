@@ -1,31 +1,44 @@
 package com.winlator.container;
 
 /**
- * Remembers which games only start with the safe settings. A single failure can have other reasons, and the safe
- * settings make a game slower, so only a game that has failed twice in a row keeps them.
+ * If a program does not start or crashes, it is started again with settings that are less likely to fail. Every level
+ * includes the ones before. A single failure can have other reasons, and the safe settings make a game slower, so only
+ * a game that has needed them twice in a row keeps them.
  */
 public abstract class SafeStart {
+    /** The settings that the user has chosen. */
+    public static final int NORMAL = 0;
+    /** Careful settings for the translation of the program and for Windows. */
+    public static final int CAREFUL = 1;
+    /** Also another graphics driver. */
+    public static final int OTHER_GRAPHICS = 2;
     private static final String EXTRA_FAILED = "startFailed";
-    private static final String EXTRA_NEEDED = "safeStart";
+    private static final String EXTRA_LEVEL = "safeStart";
 
-    public static boolean isNeeded(Shortcut shortcut) {
-        return shortcut != null && shortcut.getExtra(EXTRA_NEEDED).equals("1");
+    /** Returns the level that the program needs according to its earlier starts. */
+    public static int getLevel(Shortcut shortcut) {
+        switch (shortcut != null ? shortcut.getExtra(EXTRA_LEVEL) : "") {
+            case "1": return CAREFUL;
+            case "2": return OTHER_GRAPHICS;
+            default: return NORMAL;
+        }
     }
 
-    /** The program has started, either at once or after a failure with the safe settings. */
-    public static void onProgramStarted(Shortcut shortcut, boolean afterFailure) {
-        if (shortcut == null || isNeeded(shortcut)) return;
-        boolean failedBefore = shortcut.getExtra(EXTRA_FAILED).equals("1");
-        if (!afterFailure && !failedBefore) return;
+    /** The program works with this level. */
+    public static void onProgramStarted(Shortcut shortcut, int level) {
+        if (shortcut == null) return;
+        boolean neededMore = level > getLevel(shortcut);
+        boolean neededMoreBefore = !shortcut.getExtra(EXTRA_FAILED).isEmpty();
+        if (!neededMore && !neededMoreBefore) return;
 
-        shortcut.putExtra(EXTRA_FAILED, afterFailure && !failedBefore ? "1" : null);
-        if (afterFailure && failedBefore) shortcut.putExtra(EXTRA_NEEDED, "1");
+        shortcut.putExtra(EXTRA_FAILED, neededMore && !neededMoreBefore ? "1" : null);
+        if (neededMore && neededMoreBefore) shortcut.putExtra(EXTRA_LEVEL, String.valueOf(level));
         shortcut.saveData();
     }
 
-    /** The user has changed the settings of the program and wants to use them. The caller saves the shortcut. */
+    /** The settings have changed, so that the earlier starts do not count any more. The caller saves the shortcut. */
     public static void reset(Shortcut shortcut) {
         shortcut.putExtra(EXTRA_FAILED, null);
-        shortcut.putExtra(EXTRA_NEEDED, null);
+        shortcut.putExtra(EXTRA_LEVEL, null);
     }
 }

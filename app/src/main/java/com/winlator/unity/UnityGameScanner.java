@@ -24,7 +24,8 @@ public abstract class UnityGameScanner {
     private static final int VERSION_HEADER_SIZE = 128;
     private static final Pattern VERSION_PATTERN = Pattern.compile("\\d+\\.\\d+\\.\\d+[abcfpx]\\d+");
     /** Each of these starts with the editor version, depending on the Unity release and build options. */
-    private static final String[] VERSION_FILES = {"globalgamemanagers", "data.unity3d", "mainData"};
+    private static final String SETTINGS_FILE = "globalgamemanagers";
+    private static final String[] VERSION_FILES = {SETTINGS_FILE, "data.unity3d", "mainData"};
     /** Photos, music and videos can be thousands of files, and asking the storage if each one is a folder takes long. */
     private static final Pattern MEDIA_FILE_PATTERN = Pattern.compile(
         ".*\\.(jpe?g|png|gif|webp|heic|dng|mp4|mkv|avi|mov|webm|3gp|mp3|m4a|ogg|flac|wav|opus|lrc|pdf|txt|thumb)", Pattern.CASE_INSENSITIVE);
@@ -61,10 +62,52 @@ public abstract class UnityGameScanner {
         }
     }
 
-    private static UnityGame inspect(File executable, File[] siblings, File volumeRoot) {
+    /** Returns the game that the executable starts, or null if it is not a Unity game. */
+    public static UnityGame inspect(File executable) {
+        File dir = executable.getParentFile();
+        File[] siblings = dir != null ? dir.listFiles() : null;
+        return siblings != null && executable.isFile() ? inspect(executable, siblings, dir) : null;
+    }
+
+    /** Returns the file with the settings of the engine, or null if it is in a compressed archive. */
+    static File findSettingsFile(File executable) {
+        File[] dataFiles = listDataFiles(executable);
+        return dataFiles != null ? findChild(dataFiles, SETTINGS_FILE) : null;
+    }
+
+    /** Returns the names of the native libraries that a game brings along. */
+    public static List<String> findPlugins(File executable) {
+        ArrayList<String> names = new ArrayList<>();
+        File[] dataFiles = listDataFiles(executable);
+        File pluginsDir = dataFiles != null ? findChild(dataFiles, "Plugins") : null;
+        File[] plugins = pluginsDir != null ? pluginsDir.listFiles() : null;
+        if (plugins == null) return names;
+
+        for (File file : plugins) {
+            File[] files = file.listFiles();
+            for (File plugin : files != null ? files : new File[]{file}) {
+                if (plugin.getName().toLowerCase(Locale.ENGLISH).endsWith(".dll")) names.add(plugin.getName());
+            }
+        }
+        return names;
+    }
+
+    private static File[] listDataFiles(File executable) {
+        File[] siblings = executable.getParentFile() != null ? executable.getParentFile().listFiles() : null;
+        File dataDir = siblings != null ? findDataDir(executable, siblings) : null;
+        return dataDir != null ? dataDir.listFiles() : null;
+    }
+
+    private static File findDataDir(File executable, File[] siblings) {
         String name = executable.getName().toLowerCase(Locale.ENGLISH);
+        if (!name.endsWith(EXE_SUFFIX)) return null;
         File dataDir = findChild(siblings, name.substring(0, name.length() - EXE_SUFFIX.length())+DATA_SUFFIX);
-        if (dataDir == null || !dataDir.isDirectory()) return null;
+        return dataDir != null && dataDir.isDirectory() ? dataDir : null;
+    }
+
+    private static UnityGame inspect(File executable, File[] siblings, File volumeRoot) {
+        File dataDir = findDataDir(executable, siblings);
+        if (dataDir == null) return null;
 
         File[] dataFiles = dataDir.listFiles();
         if (dataFiles == null) return null;
