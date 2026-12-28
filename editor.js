@@ -2850,6 +2850,7 @@
       h("div", { class: "row" },
         h("button", { class: "btn", onclick: () => newProject(blankProject()) }, "+ 빈 작품"),
         h("button", { class: "btn", onclick: () => newProject(sampleProject()) }, "+ 샘플 (샬럿)"),
+        (window.EXAMPLES || []).map((x) => h("button", { class: "btn", onclick: () => newProject(normalize(clone(x.project))) }, "+ 예시: " + x.label)),
         (() => { const d = h("button", { class: "btn danger", onclick: () => {
           if (!d.classList.contains("armed")) { d.classList.add("armed"); d.textContent = "정말 이 작품 삭제"; return; }
           deleteProject();

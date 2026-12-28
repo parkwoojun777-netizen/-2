@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000">
+<title>샬럿의 방구 참기 대작전</title>
+<meta name="claude:search" content="A short comedy visual novel in Korean. Charlotte must hold in a fart during a silent math class, then use a ten-minute break to pick places around school to deal with it. Features a rising gas gauge, a suspicion meter, a place-picking map and five endings.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{position:fixed;inset:0}</style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="examples/fart.js"></script>
+  <script src="engine.js"></script>
+  <script>const P = window.EXAMPLES.find((x) => x.id === "fart").project; document.title = P.title; VN.mount(document.getElementById("game"), P);</script>
+</body>
+</html>

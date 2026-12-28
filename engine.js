@@ -214,16 +214,16 @@
   .vn-pick-ttl b{display:block;font-size:15px}
   .vn-pick-end{background:var(--vn-accent);color:#0b1020;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;white-space:nowrap}
   .vn-pick-msg{z-index:3;cursor:pointer}
-  .vn-mg.vn-map-list{background:rgba(5,8,18,.55)}
+  .vn-mg.vn-map-list{z-index:auto;background:rgba(5,8,18,.6)}
   .vn-map-art{position:absolute;background:center/100% 100% no-repeat}
   .vn-map-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:inherit;font:inherit;touch-action:manipulation;animation:vn-pop .3s both}
   .vn-map-pin .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(18,24,44,.88);border:2px solid var(--vn-accent);box-shadow:0 0 14px rgba(143,211,255,.55);animation:vn-pulse 1.8s ease-in-out infinite}
   .vn-map-pin .lb{font-size:13px;font-weight:700;background:rgba(10,14,26,.85);border:1px solid var(--vn-line);padding:3px 10px;border-radius:999px;white-space:nowrap}
   .vn-map-pin.locked{pointer-events:none}.vn-map-pin.locked .ic{border-color:#777;box-shadow:none;animation:none;filter:grayscale(1);opacity:.6}
   .vn-map-pin.done .ic{animation:none;box-shadow:none;opacity:.55}
-  .vn-map-grid{position:absolute;left:0;right:0;top:calc(84px + env(safe-area-inset-top,0px));bottom:0;overflow:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;align-content:start}
-  .vn-map-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:16px;background:rgba(18,24,44,.92);border:1px solid var(--vn-line);color:inherit;font:inherit;font-size:15px;font-weight:700;animation:vn-pop .25s both}
-  .vn-map-card .ic{font-size:30px}.vn-map-card:active{background:var(--vn-accent);color:#0b1020}
+  .vn-map-grid{position:absolute;left:0;right:0;top:84px;bottom:0;overflow:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;align-content:start}
+  .vn-map-card{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:16px;background:rgba(18,24,44,.92);border:1px solid var(--vn-line);color:inherit;font:inherit;font-size:15px;font-weight:700;animation:vn-pop .25s both}
+  .vn-map-card .ic{font-size:24px}.vn-map-card:active{background:var(--vn-accent);color:#0b1020}
   .vn-map-card.locked{opacity:.45;pointer-events:none}.vn-map-card.done{opacity:.6}
   .vn-place-head{width:min(560px,100%);text-align:center;font-size:17px;font-weight:700;padding:10px 14px;border-radius:14px;background:rgba(10,14,26,.8);border:1px solid var(--vn-line);animation:vn-pop .25s both}
   .vn-place-head small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:2px}
@@ -1340,6 +1340,11 @@
     // { places: [{ name, icon, x, y, bg, if, lock, actions: [{ text, set, say, line, then: "back"|"next"|"goto"|"signal", goto, signal, once, if }] }],
     //   title, hint, image, turns (행동 횟수), leave (그만하기 버튼), goto (다 하면 갈 장면) }
     // 행동 하나를 할 때마다 횟수가 줄고, 다 쓰면 다음 블록(또는 goto)으로 넘어가요.
+    // 위쪽 메뉴 · 게이지가 끝나는 높이 (그 아래부터 내용을 놓아요)
+    function topClear() {
+      const rb = R.getBoundingClientRect();
+      return Math.max(0, ...[el.menu, ...R.querySelectorAll(".vn-hud")].filter((x) => x && x.offsetParent && x.childElementCount).map((x) => x.getBoundingClientRect().bottom - rb.top));
+    }
     function placeMap(cmd) {
       const mapIdx = S.lineIndex;
       const at = S.scene + "#" + mapIdx;
@@ -1370,9 +1375,7 @@
         if (pl.bg) setBg(pl.bg);
         el.choices.innerHTML = ""; el.choices.hidden = false; el.box.hidden = true; el.choices.classList.add("vn-place");
         // 위쪽 메뉴 · 게이지 아래부터 보여줘요
-        const rb = R.getBoundingClientRect();
-        const below = Math.max(0, ...[el.menu, ...R.querySelectorAll(".vn-hud")].filter((x) => x && x.offsetParent && x.childElementCount).map((x) => x.getBoundingClientRect().bottom - rb.top));
-        el.choices.style.paddingTop = Math.max(20, below + 12) + "px";
+        el.choices.style.paddingTop = Math.max(20, topClear() + 12) + "px";
         const head = add(el.choices, "div", `${pl.icon || "📍"} ${pl.name}`, "vn-place-head");
         add(head, "small", pl.hint || "무엇을 할까?");
         actionsOf(pl).forEach((a) => {
@@ -1443,6 +1446,12 @@
         const total = Math.max(1, +cmd.turns || 1);
         add(ttl, "span", (cmd.hint ? cmd.hint + " · " : "") + (total > 1 ? `남은 행동 ${run0.left}번` : "한 곳을 골라 보세요"));
         if (cmd.leave) { const end = add(top, "button", "그만하기", "vn-pick-end"); end.onclick = (e) => { e.stopPropagation(); M.hidden = true; leaveMap(); }; }
+        // 목록 모드: 메뉴 · 게이지는 그대로 보이게 하고, 그 아래에 제목과 장소 카드를 놓아요
+        if (!src) {
+          const grid = M.querySelector(".vn-map-grid");
+          const place = () => { const t = topClear(); top.style.top = t + 8 + "px"; grid.style.top = t + 8 + top.offsetHeight + 10 + "px"; };
+          place(); mgFit = place; window.addEventListener("resize", place);
+        }
       }
       showMap();
       return true;
