@@ -65,6 +65,12 @@ fun SettingsScreen(model: AppViewModel) {
                 ServerKind.DEMO -> {
                     // Fields keep their own text: feeding back the saved value drops fast keystrokes.
                     var token by rememberSaveable { mutableStateOf(settings.hfToken) }
+                    Text(
+                        stringResource(R.string.settings_token_steps),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    SecondaryButton(R.string.settings_token_make, { links.openUri(NEW_TOKEN_PAGE) }, Modifier.fillMaxWidth())
                     OutlinedTextField(
                         token,
                         {
@@ -79,7 +85,6 @@ fun SettingsScreen(model: AppViewModel) {
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         singleLine = true,
                     )
-                    TextButton({ links.openUri(TOKEN_PAGE) }) { Text(stringResource(R.string.settings_token_make)) }
                 }
                 ServerKind.OWN -> {
                     var address by rememberSaveable { mutableStateOf(settings.ownServer) }
@@ -155,5 +160,6 @@ private fun ServerChoice(label: Int, selected: Boolean, onSelect: () -> Unit) {
     }
 }
 
-private const val TOKEN_PAGE = "https://huggingface.co/settings/tokens"
+/** Opens with the form filled in: a token that can only read, named after this app. */
+private const val NEW_TOKEN_PAGE = "https://huggingface.co/settings/tokens/new?tokenType=read&displayName=See-through"
 private const val PROJECT_PAGE = "https://github.com/shitagaki-lab/see-through"

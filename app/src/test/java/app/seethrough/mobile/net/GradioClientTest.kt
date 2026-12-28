@@ -65,9 +65,9 @@ class GradioClientTest {
         assertEquals(
             listOf(
                 GradioEvent.Queued(2, 95.5),
-                GradioEvent.Started,
+                GradioEvent.Started(40.1),
                 GradioEvent.Queued(0, null),
-                GradioEvent.Started,
+                GradioEvent.Started(),
                 GradioEvent.Progress(0.5f, "Body"),
                 GradioEvent.Progress(0.75f, null),
             ),
@@ -167,6 +167,27 @@ class GradioClientTest {
         assertNull(tokenSentTo("https://evil-hf.space/"))
         // A result stored elsewhere is fetched without it, too.
         assertNull(tokenSentTo(space, file = "https://bucket.example.com/a.psd".toHttpUrl()))
+    }
+
+    @Test
+    fun asksHuggingFaceAboutTheToken() = runBlocking {
+        fun client(base: String, answer: () -> Int) = GradioClient(
+            base.toHttpUrl(), "hf_secret",
+            OkHttpClient.Builder().addInterceptor { chain ->
+                assertEquals("https://huggingface.co/api/whoami-v2", chain.request().url.toString())
+                assertEquals("Bearer hf_secret", chain.request().header("Authorization"))
+                Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(answer()).message("")
+                    .body("{}".toResponseBody()).build()
+            }.build(),
+        )
+        val space = "https://someone-see-through.hf.space/"
+        assertNotNull(failure<ServerException.BadToken> { client(space) { 401 }.checkToken() })
+        // Only a clear no counts.
+        client(space) { 200 }.checkToken()
+        client(space) { 429 }.checkToken()
+        client(space) { throw IOException("offline") }.checkToken()
+        client("http://192.168.0.5:7860/") { error("no reason to ask") }.checkToken()
+        assertNotNull(failure<ServerException.BadToken> { GradioClient(space.toHttpUrl(), "ㅗㄹ_토큰").connect() })
     }
 
     private fun tokenSentTo(base: String, file: HttpUrl? = null): String? = runBlocking {

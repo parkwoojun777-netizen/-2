@@ -28,6 +28,9 @@ data class Settings(
         val DEMO_URL = "https://24yearsold-see-through-demo.hf.space/".toHttpUrl()
         const val DEMO_PAGE = "https://huggingface.co/spaces/24yearsold/see-through-demo"
 
+        /** Goes on to the demo once signed in. */
+        const val DEMO_LOGIN = "https://huggingface.co/login?next=%2Fspaces%2F24yearsold%2Fsee-through-demo"
+
         /** Accepts what people type: "192.168.0.5:7860" as well as a full URL. */
         fun parseAddress(typed: String): HttpUrl? {
             val trimmed = typed.trim().ifEmpty { return null }

@@ -31,6 +31,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
+import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -78,6 +79,16 @@ class ScreensTest(private val look: String, qualifiers: String, fontScale: Float
     fun stop() = server.close()
 
     private fun useServer() = app.settings.update { it.copy(server = ServerKind.OWN, ownServer = server.url().toString()) }
+
+    /** The official demo as the app sees it, played by the fake server. Hugging Face knows no tokens yet. */
+    private fun useDemo() {
+        server.replies["/config"] = MockResponse(body = Fixtures.bytes("config-demo.json").decodeToString())
+        server.replies["/api/whoami-v2"] = MockResponse(code = 401)
+        app.http = OkHttpClient.Builder().addInterceptor { chain ->
+            val url = chain.request().url.newBuilder().scheme("http").host(server.url().host).port(server.url().port).build()
+            chain.proceed(chain.request().newBuilder().url(url).build())
+        }.build()
+    }
 
     private fun addWork() = runBlocking {
         val psd = File(app.cacheDir, "fixture.psd").apply { writeBytes(Fixtures.bytes("pipeline.psd")) }
@@ -154,7 +165,7 @@ class ScreensTest(private val look: String, qualifiers: String, fontScale: Float
         useServer()
         server.replies["/gradio_api/queue/data"] = MockResponse.Builder()
             .body(
-                "data: {\"msg\": \"process_starts\"}\n\n" +
+                "data: {\"msg\": \"process_starts\", \"eta\": 86.7}\n\n" +
                     "data: {\"msg\": \"progress\", \"progress_data\": [{\"index\": 13, \"length\": 30}]}\n\n" +
                     "data: {\"msg\": \"heartbeat\"}\n\n".repeat(1000),
             )
@@ -166,6 +177,7 @@ class ScreensTest(private val look: String, qualifiers: String, fontScale: Float
             shoot("prepare")
             compose.onNodeWithText("나누기 시작").performClick()
             waitFor("레이어를 나누는 중 43%")
+            waitFor("보통 2분쯤 걸려요")
             shoot("progress")
             compose.onNodeWithText("취소").performScrollTo().performClick()
             waitFor("그림 고르기")
@@ -173,15 +185,58 @@ class ScreensTest(private val look: String, qualifiers: String, fontScale: Float
     }
 
     @Test
+    fun theOfficialDemo() {
+        useDemo()
+        server.job(
+            """{"msg": "process_completed", "success": false, "output": {"title": "ZeroGPU quota exceeded", "error": "You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"}}""",
+        )
+        open(sharePicture()).use {
+            waitFor("토큰 없이는 거절될 때가 많아요")
+            waitFor("세부 설정").performScrollTo().performClick()
+            waitFor("공식 데모에서는 기본값이 알맞아요").performScrollTo()
+            shoot("prepare-demo")
+            compose.onNodeWithText("나누기 시작").performClick()
+            waitFor("토큰이 필요해요")
+            shoot("failed-guest")
+
+            compose.onNodeWithText("토큰 넣기").performScrollTo().performClick()
+            compose.onNode(hasText("Hugging Face 토큰")).performScrollTo().performTextInput("hf_mine")
+            compose.onNodeWithText("연결 확인").performScrollTo().performClick()
+            waitFor("토큰이 맞지 않아요").performScrollTo()
+            shoot("settings-bad-token")
+
+            server.replies["/api/whoami-v2"] = MockResponse(body = """{"name": "someone"}""")
+            compose.onNodeWithText("연결 확인").performScrollTo().performClick()
+            waitFor("연결됐어요")
+            // The demo sends its pictures of the layers along, which the app has no use for.
+            server.job(
+                """{"msg": "process_completed", "success": true, "output": {"data": [{"path": "/out/picture.psd", "orig_name": "seethrough_output.psd"}, [{"image": {"path": "/out/face.webp"}, "caption": "face"}]]}}""",
+            )
+            compose.onNodeWithContentDescription("뒤로").performClick()
+            waitFor("다시 시도").performScrollTo().performClick()
+            waitFor("레이어 4개 중 4개 표시")
+        }
+    }
+
+    @Test
     fun failing() {
         useServer()
+        app.settings.update { it.copy(hfToken = "hf_mine") }
         server.job(
             """{"msg": "process_completed", "success": false, "output": {"error": "You have exceeded your free GPU quota (180s requested vs. 60s left). Try again in 21:13:05"}}""",
         )
         open(sharePicture()).use {
             waitFor("나누기 시작").performClick()
-            waitFor("무료 사용량이 모자라요")
+            waitFor("오늘 무료 사용량을 다 썼어요")
+            waitFor("약 21시간 뒤에 다시 쓸 수 있어요")
             shoot("failed")
+
+            server.job("""{"msg": "process_completed", "success": false, "output": {"title": "ZeroGPU worker error", "error": "GPU task aborted"}}""")
+            compose.onNodeWithText("다시 시도").performScrollTo().performClick()
+            waitFor("서버가 작업을 중간에 끊었어요")
+            shoot("failed-cut-off")
+            compose.onNodeWithText("세부 설정 바꾸기").performScrollTo().performClick()
+            waitFor("나누기 시작")
         }
         server.replies["/config"] = MockResponse(code = 404)
         open(sharePicture()).use {
@@ -194,7 +249,7 @@ class ScreensTest(private val look: String, qualifiers: String, fontScale: Float
     fun settings() {
         open().use {
             compose.onNodeWithContentDescription("설정").performClick()
-            waitFor("Hugging Face 토큰 (선택)")
+            waitFor("Create token")
             shoot("settings-demo")
             compose.onNodeWithText("내 PC").performClick()
             compose.onNode(hasText("PC 서버 주소")).performTextInput(server.url().toString())

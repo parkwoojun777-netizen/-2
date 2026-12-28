@@ -141,9 +141,10 @@ class AppViewModel(application: Application, private val saved: SavedStateHandle
         checking?.cancel()
         _serverCheck.value = ServerCheck.Checking
         checking = viewModelScope.launch {
-            _serverCheck.value = app.runner.probe(settings.value).fold(
+            val settings = settings.value
+            _serverCheck.value = app.runner.probe(settings).fold(
                 onSuccess = { ServerCheck.Ready(it) },
-                onFailure = { ServerCheck.Failed(problemOf(it)) },
+                onFailure = { ServerCheck.Failed(problemOf(it, settings)) },
             )
         }
     }

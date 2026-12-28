@@ -51,7 +51,7 @@ class LiveServerTest {
             println("$server: ${doc.width}x${doc.height}, ${doc.layers.map { it.name }}, depth ${files.depth?.name}")
             assertTrue(doc.layers.size > 1)
         }
-        assertTrue(GradioEvent.Started in events)
+        assertTrue(events.any { it is GradioEvent.Started })
     }
 
     private val picture by lazy {

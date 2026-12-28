@@ -17,7 +17,9 @@ class SeeThroughApp : Application() {
 
     val settings by lazy { SettingsStore(this) }
     val works by lazy { WorkStore(File(filesDir, "works")) }
-    val http by lazy { OkHttpClient() }
+    /** Tests put their own server behind it. */
+    var http = OkHttpClient()
+
     /** Whether the user is looking at the app right now. */
     @Volatile
     var inFront = false

@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import okhttp3.HttpUrl
 
@@ -64,3 +65,4 @@ class GradioComponent(val id: Int, val type: String, private val props: JsonObje
 
 internal fun JsonElement?.text(): String? = (this as? JsonPrimitive)?.takeIf { it.isString }?.content
 internal fun JsonElement?.int(): Int? = (this as? JsonPrimitive)?.intOrNull
+internal fun JsonElement?.double(): Double? = (this as? JsonPrimitive)?.doubleOrNull

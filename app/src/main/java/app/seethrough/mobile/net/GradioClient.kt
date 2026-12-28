@@ -16,7 +16,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 import okhttp3.Call
@@ -42,12 +41,16 @@ sealed class ServerException(message: String, cause: Throwable? = null) : IOExce
 
     /** The function ran and failed; [title] and [detail] are what the server shows its own users. */
     class TaskFailed(val detail: String?, val title: String? = null) : ServerException("task failed: $title: $detail")
+
+    /** Hugging Face does not know the token. */
+    class BadToken : ServerException("Hugging Face refused the token")
 }
 
 sealed interface GradioEvent {
     /** [ahead] is the number of jobs in front of ours. */
     data class Queued(val ahead: Int, val etaSeconds: Double?) : GradioEvent
-    data object Started : GradioEvent
+    /** [etaSeconds] is how long the server's recent jobs took. */
+    data class Started(val etaSeconds: Double? = null) : GradioEvent
     data class Progress(val fraction: Float?, val description: String?) : GradioEvent
 }
 
@@ -74,6 +77,18 @@ class GradioClient(
     suspend fun connect(): GradioApp {
         val config = fetchJson(request(base.newBuilder().addPathSegment("config").build()))
         return (config as? JsonObject)?.let { GradioApp.parse(base, it) } ?: throw ServerException.NotGradio()
+    }
+
+    /** The demo ignores a wrong token and quietly treats its owner as a guest, so ask Hugging Face itself. */
+    suspend fun checkToken() {
+        if (token == null) return
+        val request = Request.Builder().url(WHO_AM_I).header("Authorization", "Bearer $token").build()
+        val code = try {
+            http.newCall(request).await { it.code }
+        } catch (_: IOException) {
+            return // says nothing about the token
+        }
+        if (code == 401) throw ServerException.BadToken()
     }
 
     /** Uploads [file] and returns the reference to pass as the value of an image or file input. */
@@ -164,17 +179,13 @@ class GradioClient(
             if (!line.startsWith("data:")) continue
             val message = parseJson(line.removePrefix("data:")) as? JsonObject ?: continue
             when (message["msg"].text()) {
-                "estimation" -> onEvent(
-                    GradioEvent.Queued(
-                        ahead = message["rank"].int() ?: 0,
-                        etaSeconds = (message["rank_eta"] as? JsonPrimitive)?.doubleOrNull,
-                    ),
-                )
-                "process_starts" -> onEvent(GradioEvent.Started)
+                "estimation" ->
+                    onEvent(GradioEvent.Queued(ahead = message["rank"].int() ?: 0, etaSeconds = message["rank_eta"].double()))
+                "process_starts" -> onEvent(GradioEvent.Started(message["eta"].double()))
                 "progress" -> readProgress(message)?.let(onEvent)
                 // On Hugging Face's shared GPUs a job that has started may still wait for its turn.
                 "log" -> if (message["title"].text() == "ZeroGPU queue") {
-                    onEvent(if (message["level"].text() == "success") GradioEvent.Started else GradioEvent.Queued(0, null))
+                    onEvent(if (message["level"].text() == "success") GradioEvent.Started() else GradioEvent.Queued(0, null))
                 }
                 "process_completed" -> {
                     val output = message["output"] as? JsonObject ?: JsonObject(emptyMap())
@@ -192,17 +203,20 @@ class GradioClient(
     private fun readProgress(message: JsonObject): GradioEvent.Progress? {
         // Nested progress bars arrive outermost first; the innermost one is what is moving.
         val bar = (message["progress_data"] as? JsonArray)?.lastOrNull() as? JsonObject ?: return null
-        fun number(key: String) = (bar[key] as? JsonPrimitive)?.doubleOrNull
-        val length = number("length")
-        val fraction = number("progress") ?: number("index")?.let { i -> length?.takeIf { it > 0 }?.let { i / it } }
+        val length = bar["length"].double()
+        val fraction = bar["progress"].double() ?: bar["index"].double()?.let { i -> length?.takeIf { it > 0 }?.let { i / it } }
         return GradioEvent.Progress(fraction?.toFloat()?.coerceIn(0f, 1f), bar["desc"].text()?.ifBlank { null })
     }
 
     private fun request(url: HttpUrl, body: RequestBody? = null, withToken: Boolean = true) =
         Request.Builder().url(url).apply {
             if (body != null) post(body)
-            // The header Gradio's official client uses, so apps can keep Authorization for themselves.
-            if (withToken && token != null) header("x-hf-authorization", "Bearer $token")
+            if (withToken && token != null) {
+                // Hangul typed by mistake, say: no token, and nothing a header can hold.
+                if (token.any { it !in '!'..'~' }) throw ServerException.BadToken()
+                // The header Gradio's official client uses, so apps can keep Authorization for themselves.
+                header("x-hf-authorization", "Bearer $token")
+            }
         }.build()
 
     private suspend fun fetchJson(request: Request): JsonElement = http.newCall(request).await { response ->
@@ -235,6 +249,7 @@ class GradioClient(
 
     companion object {
         private val JSON_TYPE = "application/json".toMediaType()
+        private const val WHO_AM_I = "https://huggingface.co/api/whoami-v2"
     }
 }
 

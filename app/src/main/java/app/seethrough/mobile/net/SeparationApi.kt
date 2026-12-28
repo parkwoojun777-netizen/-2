@@ -9,7 +9,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.doubleOrNull
 
 /** A setting the server offers next to the picture, reduced to what the app can draw. */
 sealed interface ServerOption {
@@ -67,10 +66,10 @@ class SeparationApi private constructor(val app: GradioApp, val endpoint: Gradio
             ServerOption.Slider(
                 input.label, min, max,
                 step = input.number("step") ?: 1.0,
-                default = ((input.value as? JsonPrimitive)?.doubleOrNull ?: min).coerceIn(min, max),
+                default = (input.value.double() ?: min).coerceIn(min, max),
             ).takeIf { min < max }
         }
-        "number" -> ServerOption.Number(input.label, (input.value as? JsonPrimitive)?.doubleOrNull)
+        "number" -> ServerOption.Number(input.label, input.value.double())
         "checkbox" -> ServerOption.Toggle(input.label, (input.value as? JsonPrimitive)?.booleanOrNull ?: false)
         "radio", "dropdown" -> input.list("choices").mapNotNull(::asChoice)
             .takeIf { it.size > 1 && input.value is JsonPrimitive }

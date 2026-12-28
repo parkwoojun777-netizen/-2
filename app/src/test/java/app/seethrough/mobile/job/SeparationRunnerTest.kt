@@ -11,7 +11,10 @@ import app.seethrough.mobile.job.Problem.Kind
 import app.seethrough.mobile.net.FakeServer
 import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -99,20 +102,24 @@ class SeparationRunnerTest {
         assertEquals(Kind.NO_ADDRESS, problem(Settings(ServerKind.OWN)).kind)
         assertEquals(Kind.UNREACHABLE, problem(Settings(ServerKind.OWN, ownServer = "127.0.0.1:1")).kind)
 
-        server.job("""{"msg": "process_completed", "success": false, "output": {"error": "You have exceeded your free GPU quota (180s requested vs. 60s left)"}}""")
-        assertEquals(Problem(Kind.QUOTA, "You have exceeded your free GPU quota (180s requested vs. 60s left)"), problem())
-
-        // The wording of Hugging Face's `spaces` package 0.53.
+        // The wording of Hugging Face's `spaces` package 0.51.
         for ((title, text, kind) in listOf(
-            Triple("ZeroGPU quota exceeded", "You have exceeded your ZeroGPU runs limit", Kind.QUOTA),
-            Triple("ZeroGPU quota exceeded", "Space app has reached its GPU limit.", Kind.QUOTA),
-            Triple("ZeroGPU illegal duration", "The requested GPU duration (300s) is larger than the maximum allowed", Kind.QUOTA),
+            Triple("ZeroGPU quota exceeded", "You have exceeded your ZeroGPU runs limit", Kind.GUEST_QUOTA),
+            Triple("ZeroGPU quota exceeded", "Space app has reached its GPU limit.", Kind.GUEST_QUOTA),
+            Triple("ZeroGPU illegal duration", "The requested GPU duration (300s) is larger than the maximum allowed", Kind.GUEST_QUOTA),
             Triple("ZeroGPU queue timeout", "No GPU was available after 60s. Retry later", Kind.BUSY),
             Triple("ZeroGPU client error", "No GPU was available", Kind.BUSY),
-            Triple("ZeroGPU worker error", "GPU task aborted", Kind.TASK_FAILED),
+            Triple("ZeroGPU worker error", "GPU task aborted", Kind.CUT_OFF),
+            Triple("ZeroGPU worker error", "OutOfMemoryError", Kind.TASK_FAILED),
         )) {
             server.job("""{"msg": "process_completed", "success": false, "output": {"error": "$text", "title": "$title"}}""")
             assertEquals(Problem(kind, text), problem())
+        }
+        val account = settings.copy(hfToken = "hf_mine")
+        for ((wait, duration) in mapOf("3:20:11" to 3.hours + 20.minutes + 11.seconds, "1 day, 0:00:05" to 1.days + 5.seconds)) {
+            val text = "You have exceeded your free ZeroGPU quota (120s requested vs. 60s left). Try again in $wait. Subscribe"
+            server.job("""{"msg": "process_completed", "success": false, "output": {"error": "$text", "title": "ZeroGPU quota exceeded"}}""")
+            assertEquals(Problem(Kind.QUOTA, text, duration), problem(account))
         }
 
         server.job("""{"msg": "process_completed", "success": false, "output": {"error": "CUDA out of memory"}}""")

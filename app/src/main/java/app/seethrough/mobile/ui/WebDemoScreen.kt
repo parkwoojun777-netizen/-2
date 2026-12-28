@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,10 +46,15 @@ import app.seethrough.mobile.data.Settings
 @Composable
 fun WebDemoScreen(model: AppViewModel) {
     val receiving by model.receiving.collectAsStateWithLifecycle()
+    var web by remember { mutableStateOf<WebView?>(null) }
     var stopped by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        TopBar(stringResource(R.string.web_demo), model::back)
+        TopBar(stringResource(R.string.web_demo), model::back) {
+            TextButton({ web?.loadUrl(Settings.DEMO_LOGIN) }, enabled = !stopped) {
+                Text(stringResource(R.string.web_demo_login))
+            }
+        }
         Text(
             stringResource(if (receiving) R.string.web_demo_receiving else R.string.web_demo_note),
             Modifier.padding(start = 20.dp, end = 20.dp, bottom = 10.dp),
@@ -58,7 +64,7 @@ fun WebDemoScreen(model: AppViewModel) {
         if (stopped) {
             Stopped(onReopen = { stopped = false })
         } else {
-            Page(receiving, onDownload = model::receiveFromWeb, onStopped = { stopped = true })
+            Page(receiving, onReady = { web = it }, onDownload = model::receiveFromWeb, onStopped = { stopped = true })
         }
     }
 }
@@ -67,6 +73,7 @@ fun WebDemoScreen(model: AppViewModel) {
 @Composable
 private fun ColumnScope.Page(
     receiving: Boolean,
+    onReady: (WebView) -> Unit,
     onDownload: (url: String, userAgent: String, cookies: String?) -> Unit,
     onStopped: () -> Unit,
 ) {
@@ -130,6 +137,7 @@ private fun ColumnScope.Page(
                 }
                 loadUrl(Settings.DEMO_PAGE)
                 web = this
+                onReady(this)
             }
         },
     )

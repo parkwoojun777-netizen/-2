@@ -113,6 +113,9 @@ fun PrepareScreen(model: AppViewModel) {
                     }
                 }
                 when {
+                    settings.server == ServerKind.DEMO && settings.hfToken.isEmpty() -> NoteWithAction(
+                        stringResource(R.string.server_demo_guest_note), R.string.enter_token,
+                    ) { model.open(Screen.Settings) }
                     settings.server == ServerKind.DEMO -> Note(stringResource(R.string.server_demo_note))
                     settings.serverUrl == null -> NoteWithAction(
                         stringResource(R.string.server_own_missing), R.string.server_enter,
@@ -123,7 +126,11 @@ fun PrepareScreen(model: AppViewModel) {
                 }
                 (check as? ServerCheck.Failed)?.takeIf { it.problem.kind != Problem.Kind.NO_ADDRESS }?.let {
                     ProblemCard(it.problem, settings.server) {
-                        TextButton(model::checkServer) { Text(stringResource(R.string.retry)) }
+                        if (it.problem.kind == Problem.Kind.BAD_TOKEN) {
+                            TextButton({ model.open(Screen.Settings) }) { Text(stringResource(R.string.enter_token)) }
+                        } else {
+                            TextButton(model::checkServer) { Text(stringResource(R.string.retry)) }
+                        }
                         if (settings.server == ServerKind.DEMO && it.problem.kind != Problem.Kind.OFFLINE) {
                             TextButton({ model.open(Screen.WebDemo) }) { Text(stringResource(R.string.open_web_demo)) }
                         }
@@ -131,7 +138,7 @@ fun PrepareScreen(model: AppViewModel) {
                 }
             }
 
-            if (check !is ServerCheck.Failed) Options(check, chosen, model::choose)
+            if (check !is ServerCheck.Failed) Options(check, settings.server, chosen, model::choose)
         }
 
         PrimaryButton(
@@ -175,14 +182,19 @@ fun ProblemCard(problem: Problem, server: ServerKind, actions: @Composable () ->
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 6.dp)) {
             Text(stringResource(problem.title), style = MaterialTheme.typography.titleMedium)
-            Note(stringResource(problem.advice(server)), Modifier.padding(top = 4.dp, end = 8.dp))
+            Note(problem.advice(server), Modifier.padding(top = 4.dp, end = 8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { actions() }
         }
     }
 }
 
 @Composable
-private fun Options(check: ServerCheck, chosen: Map<String, JsonElement>, onChoose: (String, JsonElement) -> Unit) {
+private fun Options(
+    check: ServerCheck,
+    server: ServerKind,
+    chosen: Map<String, JsonElement>,
+    onChoose: (String, JsonElement) -> Unit,
+) {
     var open by rememberSaveable { mutableStateOf(false) }
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.fillMaxWidth()) {
@@ -202,7 +214,12 @@ private fun Options(check: ServerCheck, chosen: Map<String, JsonElement>, onChoo
                     when {
                         options == null -> Note(stringResource(R.string.options_loading))
                         options.isEmpty() -> Note(stringResource(R.string.options_none))
-                        else -> options.forEach { OptionControl(it, chosen[it.label]) { value -> onChoose(it.label, value) } }
+                        else -> options.forEach {
+                            OptionControl(it, chosen[it.label]) { value -> onChoose(it.label, value) }
+                            if (server == ServerKind.DEMO && isResolution(it.label)) {
+                                Note(stringResource(R.string.options_resolution_note))
+                            }
+                        }
                     }
                 }
             }

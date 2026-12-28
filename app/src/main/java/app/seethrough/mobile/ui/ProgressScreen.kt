@@ -34,7 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.seethrough.mobile.R
 import app.seethrough.mobile.data.ServerKind
 import app.seethrough.mobile.job.JobState
-import app.seethrough.mobile.job.Problem
+import app.seethrough.mobile.job.Problem.Kind
 import app.seethrough.mobile.job.Stage
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -87,6 +87,13 @@ private fun Running(job: JobState.Running, onBack: () -> Unit, onCancel: () -> U
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        job.usualSeconds?.takeIf { job.stage == Stage.SEPARATING }?.let {
+            Text(
+                stringResource(R.string.progress_usual, (it + 59) / 60),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Text(
             stringResource(R.string.progress_note),
             style = MaterialTheme.typography.bodyMedium,
@@ -118,7 +125,7 @@ private fun Failed(state: JobState.Failed, model: AppViewModel) {
     ) {
         if (!isShortWindow()) SheetStack({ 0f }, Modifier.fillMaxWidth().height(220.dp))
         Headline(stringResource(problem.title))
-        Text(stringResource(problem.advice(settings.server)), style = MaterialTheme.typography.bodyLarge)
+        Text(problem.advice(settings.server), style = MaterialTheme.typography.bodyLarge)
         problem.detail?.takeIf { it.isNotBlank() }?.let {
             SelectionContainer {
                 Text(
@@ -129,23 +136,26 @@ private fun Failed(state: JobState.Failed, model: AppViewModel) {
             }
         }
         Spacer(Modifier.height(4.dp))
-        PrimaryButton(R.string.retry, model::retry, Modifier.fillMaxWidth())
-        if (problem.kind in NEEDS_SETTINGS) {
-            SecondaryButton(R.string.open_settings, { model.open(Screen.Settings) }, Modifier.fillMaxWidth())
+        val openSettings = { model.open(Screen.Settings) }
+        if (problem.kind == Kind.BAD_TOKEN || problem.kind == Kind.GUEST_QUOTA && settings.hfToken.isEmpty()) {
+            PrimaryButton(R.string.enter_token, openSettings, Modifier.fillMaxWidth())
+            SecondaryButton(R.string.retry, model::retry, Modifier.fillMaxWidth())
+        } else {
+            PrimaryButton(R.string.retry, model::retry, Modifier.fillMaxWidth())
         }
-        if (settings.server == ServerKind.DEMO && problem.kind != Problem.Kind.OFFLINE) {
+        if (problem.kind in NEEDS_SETTINGS) {
+            SecondaryButton(R.string.open_settings, openSettings, Modifier.fillMaxWidth())
+        }
+        if (problem.kind == Kind.CUT_OFF) {
+            SecondaryButton(R.string.change_options, { model.open(Screen.Prepare) }, Modifier.fillMaxWidth())
+        }
+        if (settings.server == ServerKind.DEMO && problem.kind != Kind.OFFLINE) {
             SecondaryButton(R.string.open_web_demo, { model.open(Screen.WebDemo) }, Modifier.fillMaxWidth())
         }
     }
 }
 
-private val NEEDS_SETTINGS = setOf(
-    Problem.Kind.NO_ADDRESS,
-    Problem.Kind.UNREACHABLE,
-    Problem.Kind.ACCESS_DENIED,
-    Problem.Kind.NOT_SEE_THROUGH,
-    Problem.Kind.QUOTA,
-)
+private val NEEDS_SETTINGS = setOf(Kind.NO_ADDRESS, Kind.UNREACHABLE, Kind.ACCESS_DENIED, Kind.NOT_SEE_THROUGH)
 
 private suspend fun decodeSmall(file: File): ImageBitmap? = withContext(Dispatchers.IO) {
     val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }

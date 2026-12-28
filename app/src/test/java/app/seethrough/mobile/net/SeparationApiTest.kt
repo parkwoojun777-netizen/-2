@@ -38,6 +38,25 @@ class SeparationApiTest {
         }
     }
 
+    /** The official demo's config as it was in December 2026, less what the app never reads. */
+    @Test
+    fun understandsTheOfficialDemo() {
+        val api = SeparationApi.find(parse(Fixtures.bytes("config-demo.json").decodeToString()))!!
+        assertEquals("inference", api.endpoint.apiName)
+        assertEquals(
+            listOf(
+                ServerOption.Slider("Resolution", 768.0, 1280.0, 64.0, 768.0),
+                ServerOption.Slider("Seed", 0.0, 9999.0, 1.0, 42.0),
+                ServerOption.Toggle("Split arms, eyes and ears into left/right layers", false),
+            ),
+            api.options,
+        )
+        assertEquals(
+            listOf(picture, JsonPrimitive(768), JsonPrimitive(42), JsonPrimitive(false)),
+            api.inputs(picture, emptyMap()),
+        )
+    }
+
     @Test
     fun knowsWhereEachVersionKeepsItsApi() {
         assertEquals("http://pc:7860/", recorded(4).api.toString())

@@ -11,6 +11,7 @@ import app.seethrough.mobile.net.SeparationApi
 import app.seethrough.mobile.net.SeparationFiles
 import app.seethrough.mobile.net.ServerException
 import java.io.File
+import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -52,14 +53,14 @@ class SeparationRunner(
                 // A stuck server must not keep the phone awake for ever.
                 JobState.Done(withTimeout(60.minutes) { separate(picture, settings, chosen) })
             } catch (e: TimeoutCancellationException) {
-                JobState.Failed(picture.title, problemOf(e))
+                JobState.Failed(picture.title, problemOf(e, settings))
             } catch (e: CancellationException) {
                 _state.value = JobState.Idle
                 throw e
             } catch (e: Exception) {
-                JobState.Failed(picture.title, problemOf(e))
+                JobState.Failed(picture.title, problemOf(e, settings))
             } catch (e: OutOfMemoryError) { // a result too big for this phone
-                JobState.Failed(picture.title, problemOf(e))
+                JobState.Failed(picture.title, problemOf(e, settings))
             }
         }
     }
@@ -96,7 +97,11 @@ class SeparationRunner(
             report { running ->
                 when (event) {
                     is GradioEvent.Queued -> running.copy(stage = Stage.QUEUED, ahead = event.ahead)
-                    GradioEvent.Started -> running.copy(stage = Stage.SEPARATING, fraction = null)
+                    is GradioEvent.Started -> running.copy(
+                        stage = Stage.SEPARATING,
+                        fraction = null,
+                        usualSeconds = event.etaSeconds?.roundToInt() ?: running.usualSeconds,
+                    )
                     is GradioEvent.Progress -> running.copy(stage = Stage.SEPARATING, fraction = event.fraction)
                 }
             }
@@ -133,7 +138,9 @@ class SeparationRunner(
         val giveUpAt = System.nanoTime() + 5.minutes.inWholeNanoseconds
         while (true) {
             try {
-                return SeparationApi.find(client.connect()) ?: throw ServerException.NotGradio()
+                val api = SeparationApi.find(client.connect()) ?: throw ServerException.NotGradio()
+                client.checkToken()
+                return api
             } catch (e: ServerException.Http) {
                 if (e.code !in STARTING_UP || System.nanoTime() > giveUpAt) throw e
             }

@@ -30,7 +30,7 @@ conda activate see_through
 python seethrough_server.py
 ```
 
-처음에는 AI 모델을 내려받느라 오래 걸립니다. 준비가 끝나면 주소가 나옵니다.
+처음에는 AI 모델 약 13GB(`--mode nf4`는 약 5GB)를 내려받느라 오래 걸립니다. 준비가 끝나면 주소가 나옵니다.
 
 ```
 준비됐어요. 앱의 설정에서 ‘내 PC’를 고르고 이 주소를 입력하세요.
