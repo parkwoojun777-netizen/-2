@@ -84,6 +84,7 @@ import com.winlator.math.Mathf;
 import com.winlator.renderer.GLRenderer;
 import com.winlator.services.ForegroundService;
 import com.winlator.unity.UnityCrashHandler;
+import com.winlator.unity.UnityCrashMonitor;
 import com.winlator.unity.UnityLauncher;
 import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
@@ -173,7 +174,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     /** Nobody can use a program and close it again in this time. */
     private static final long MIN_USAGE_TIME = 10 * 1000;
     /** The crash handler of Unity normally needs one or two seconds to save the information about the error. */
-    private static final long MAX_CRASH_HANDLER_TIME = 30 * 1000;
+    private static final long MAX_CRASH_HANDLER_TIME = 20 * 1000;
     /** Longer than the programs have to save their data. */
     private static final long MAX_CLOSE_TIME = 15000;
     private static final long MAX_KILL_TIME = 5000;
@@ -182,6 +183,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private int safeLevel = SafeStart.NORMAL;
     private int maxSafeLevel = SafeStart.CAREFUL;
     private StartMonitor startMonitor;
+    private UnityCrashMonitor crashMonitor;
     private PowerManager.WakeLock startWakeLock;
     private long startTime;
     private volatile long programWindowTime;
@@ -320,6 +322,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         xServer = new XServer(this, screenInfo);
         xServer.setWinHandler(winHandler);
         singleProgram = shortcut != null || getIntent().hasExtra("exec_path");
+        if (singleProgram) crashMonitor = new UnityCrashMonitor(container.getUserDir(), getStartTimeMillis(), this::onProgramCrashed);
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUpdateWindowContent(Window window) {
@@ -359,6 +362,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 if (exiting.get()) return;
                 preloaderDialog.showOnUiThread(R.string.starting_step_windows);
                 startMonitor.start();
+                if (crashMonitor != null) crashMonitor.start();
             }
             setupXEnvironment();
             // If no window ever appears, the user can still get to the menu.
@@ -404,8 +408,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     }
 
     /**
-     * Called when the crash handler of Unity shows its window. It saves information about the error and then ends, just
-     * like the program. But it could also hang.
+     * Called when the crash handler of Unity shows its window or when the log of the program tells about a crash. The crash
+     * handler saves information about the error and then ends, just like the program. But it could also hang.
      */
     private void onProgramCrashed() {
         if (!singleProgram || programCrashed || exiting.get()) return;
@@ -417,8 +421,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     /** Called on a background thread when all programs have ended, with the exit status or another reason. */
     private void onProgramEnded(Object status) {
         if (!programsEnded.compareAndSet(false, true) || exiting.get()) return;
-        // The crash handler does not always show its window.
-        if (singleProgram && UnityCrashHandler.findDump(container.getUserDir(), getStartTimeMillis()) != null) programCrashed = true;
+        // The crash handler does not always show its window, and the program can end before the monitor has read the log.
+        if (crashMonitor != null && (crashMonitor.hasCrashed() || UnityCrashHandler.findDump(container.getUserDir(), getStartTimeMillis()) != null)) {
+            programCrashed = true;
+        }
         long usageTime = programWindowShown ? SystemClock.elapsedRealtime() - programWindowTime : 0;
         String reason = programCrashed ? "crashed" : "ended with status "+status;
 
@@ -469,13 +475,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             // In a profile like the Secure Folder of Samsung it can be the device that does not let the app start programs.
             if (programsBlocked && !DataDirPatcher.getInstance().isMainUser()) reason = StartFailedDialog.Reason.BLOCKED;
             if (programCrashed) reason = StartFailedDialog.Reason.CRASHED;
-            showFailure(reason, failedStarts > 0 ? preferences.getString("start_report", "")+"\n\n"+report : report, safeLevel);
+            showFailure(reason, report, safeLevel);
             return;
         }
 
-        String earlierReports = failedStarts > 0 ? preferences.getString("start_report", "")+"\n\n" : "";
         // The process ends soon, so this must not be written later.
-        preferences.edit().putString("start_report", earlierReports+report).commit();
+        preferences.edit().putString("start_report", report).commit();
         startAgain(nextLevel, failedStarts + 1);
     }
 
@@ -500,6 +505,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         return System.currentTimeMillis() - (SystemClock.elapsedRealtime() - startTime);
     }
 
+    /** Also contains the reports about the earlier starts, of which only the first one describes the device and the program. */
     private String createStartReport(String reason) {
         long elapsedTime = SystemClock.elapsedRealtime() - startTime;
         String session = (winHandler.isInitReceived() ? "3/3 " : "2/3 ")+reason+", "+elapsedTime / 1000+" s, away "+pauseCount+"x "+pauseTime / 1000+" s, "+
@@ -512,8 +518,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         }
         report.addGameFiles(container.getUserDir(), getStartTimeMillis());
         report.addOutput();
-        if (!programsEnded.get()) report.addState(this, xServer, usesVortek);
-        return report.toString();
+        // After a crash, some of the programs can still run.
+        if (!programsEnded.get() || !ProcessHelper.getChildProcesses().isEmpty()) report.addState(this, xServer, usesVortek);
+        return (failedStarts > 0 ? preferences.getString("start_report", "")+"\n\n" : "")+report;
     }
 
     /** Starts the same program in a new process. */
@@ -747,6 +754,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     /** Ends the programs, which can take a few seconds, and then calls the callback on the UI thread. */
     private void endSession(Runnable callback) {
         if (startMonitor != null) startMonitor.stop();
+        if (crashMonitor != null) crashMonitor.stop();
         if (startWakeLock != null) startWakeLock.release();
 
         AtomicBoolean ended = new AtomicBoolean(false);

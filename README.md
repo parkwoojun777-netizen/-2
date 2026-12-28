@@ -48,7 +48,7 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 | 시작이 끝나지 않음 | 11.3.5 이상으로 업데이트. 11.3.3 이하는 시작 중에 안드로이드가 앱을 잠깐 얼리면 영원히 기다립니다. |
 | 보안 폴더, 업무 프로필, 듀얼 앱 안에서 시작되지 않음 | 11.3.5 이상으로 업데이트. 11.3.4 이하는 기본 사용자 공간에서만 동작합니다. 그래도 안 되면 그 공간 밖에 설치하고 게임 폴더도 밖으로 옮깁니다. |
 | 폴더나 파일 이름에 한글·한자가 있는 게임이 시작되지 않음 | 11.3.5 이상으로 업데이트하거나 이름을 영문으로 바꿉니다. |
-| 불러오는 중에 멈추거나 꺼짐 | 11.3.6 이상으로 업데이트. 11.3.5 이하는 Mono를 쓰는 게임이 메모리를 정리할 때 영원히 멈출 수 있습니다. |
+| 불러오는 중에 멈추거나 꺼짐 | 11.3.7 이상으로 업데이트. 11.3.6 이하는 App UI 패키지(`AppUINativePlugin.dll`)가 든 게임이 항상 꺼지고, 11.3.5 이하는 Mono를 쓰는 게임이 메모리를 정리할 때 영원히 멈출 수 있습니다. |
 | 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
 | 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경 |
@@ -73,6 +73,7 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 
 - 앱 ID는 `com.winlator`와 같은 12글자여야 합니다. 미리 빌드된 실행 파일에 박힌 `/data/data/com.winlator/` 경로를 압축을 풀 때 같은 길이로 바꾸기 때문입니다(`DataDirPatcher`). 보안 폴더 같은 다른 사용자 공간에서는 데이터 폴더가 `/data/user/150/...`처럼 더 길어서, 그 안에 만든 `rootfs` 링크를 거치는 경로로 바꿉니다.
 - `libsigfix.so`는 Box64와 함께 glibc 환경에서 동작하므로 NDK로 빌드하지 않습니다. `app/src/main/cpp/sigfix/build.sh`로 만들어 `app/src/main/assets/box64`에 넣습니다.
+- `unirun.ui.dll`은 Windows용 라이브러리라서 MinGW로 빌드합니다. `app/src/main/cpp/uisettings/build.sh`로 만들어 `app/src/main/assets/uisettings`에 넣습니다. Wine 10.10에 비어 있는 Windows 설정 클래스(`UISettings`, `AccessibilitySettings`)를 대신합니다.
 - APK는 빌드한 컴퓨터의 디버그 키로 서명됩니다. 다른 컴퓨터에서 빌드한 APK로는 업데이트할 수 없습니다.
 
 ## 라이선스
@@ -86,6 +87,7 @@ LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/bruno
 - 보안 폴더와 다른 프로필 지원(12월 28일): `DataDirPatcher`, `RootFS`, `Container`, `AppUtils`, `TarCompressorUtils`, `ParallelFileWriter`, `ElfHelper`, `ProcessHelper`, `GuestProgramLauncherComponent`, `StartFailedDialog`, `XServerDisplayActivity`, `winlator.h`, `gpu_helper.c`, `texture_decoder.c`, `shader_inspector.c`, `debug_utils.h` 수정
 - 한글·한자 이름의 게임 실행(12월 28일): `winhandler.exe.manifest` 추가, `XServerDisplayActivity` 수정
 - 불러오는 중의 멈춤과 오류(12월 28일): `sigfix.c`(`libsigfix.so`), `UnityGraphicsAPI`, `UnityCrashHandler`, `MiniDump` 추가, `UnityPlayerLog`, `UnityLauncher`, `UnityGameScanner`, `Box64PresetManager`, `GuestProgramLauncherComponent`, `SafeStart`, `StartReport`, `StartFailedDialog`, `XServerDisplayActivity` 수정
+- App UI 패키지가 든 게임의 오류(12월 28일): `uisettings.c`(`unirun.ui.dll`, Wine 12.0-rc3의 `dlls/windows.ui`를 바탕으로 작성), `UnityCrashMonitor` 추가, `WineUtils`, `UnityPlayerLog`, `StartReport`, `XServerDisplayActivity` 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 

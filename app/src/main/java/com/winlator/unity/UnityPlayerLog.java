@@ -37,7 +37,7 @@ public abstract class UnityPlayerLog {
     /** What the scripts of the game were doing during a crash. Unlike other errors, this is not repeated. */
     private static final String MANAGED_STACK_LINE = "Managed Stacktrace:";
     private static final int MAX_MANAGED_CALLERS = 12;
-    private static final String CRASH_LINE = "Crash!!!";
+    static final String CRASH_LINE = "Crash!!!";
     private static final Pattern MODULE_PATTERN = Pattern.compile(".*:([^:\\\\/]+) \\(([0-9A-Fa-f]{8,16})\\), size: (\\d+) .*");
     private static final Pattern FRAME_PATTERN = Pattern.compile("0x([0-9A-Fa-f]{8,16}) \\((.*?)\\) (.*)");
 

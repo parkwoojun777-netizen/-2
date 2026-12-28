@@ -88,6 +88,15 @@ public abstract class WineUtils {
             // installers create are still handled, because Wine starts the program for them separately.
             registryEditor.removeValue("Software\\Microsoft\\Windows\\CurrentVersion\\RunServices", "winemenubuilder");
 
+            // Wine has many methods of these classes only as stubs that return errors, which programs do not expect.
+            FileUtils.copy(context, "uisettings", new File(rootDir, RootFS.WINEPREFIX+"/drive_c/windows"));
+            for (String software : new String[]{"Software", "Software\\Wow6432Node"}) {
+                for (String className : new String[]{"UISettings", "AccessibilitySettings"}) {
+                    registryEditor.setStringValue(software+"\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.UI.ViewManagement."+className,
+                        "DllPath", "C:\\windows\\system32\\unirun.ui.dll");
+                }
+            }
+
             File corefontsAddedFile = new File(userConfigDir, "corefonts.added");
             if (!corefontsAddedFile.isFile()) {
                 setupSystemFonts(registryEditor);

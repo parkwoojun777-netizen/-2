@@ -37,9 +37,9 @@ import java.util.Map;
  * a text that the user can read and send. Nothing is sent by the app itself.
  */
 public class StartReport {
-    private static final int MAX_LENGTH = 9000;
+    private static final int MAX_LENGTH = 12000;
     private static final int MAX_LINE_LENGTH = 200;
-    private static final int MAX_OUTPUT_LINES = 15;
+    private static final int MAX_OUTPUT_LINES = 25;
     private static final int MAX_PROCESSES = 14;
     private static final int MAX_STACK_DEPTH = 5;
     private static final ArrayDeque<String> output = new ArrayDeque<>();
