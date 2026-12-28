@@ -332,3 +332,10 @@ label.btn { display: inline-flex; align-items: center; justify-content: center; 
 .pv-bar { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .pv-bar .f { flex: 1; min-width: 180px; }
 .pv-bar .check { padding-bottom: 10px; }
+
+/* 🗺 장소 고르기 */
+.block.k-map, .picker .k-map { --kc: var(--k-flow, var(--k-scene)); }
+.map-mark { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: rgba(18, 24, 44, .85); border: 2px solid #fff; pointer-events: none; }
+.map-mark.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent), 0 0 14px var(--accent); }
+.icon-chips .chip { font-size: 18px; padding: 4px 8px; }
+.map-act { background: var(--bg, #fff); }

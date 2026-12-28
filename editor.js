@@ -164,6 +164,7 @@
     gauge:  { label: "게이지",      desc: "변수 게이지 보이기 · 숨기기" },
     wait:   { label: "잠깐 멈춤",   desc: "몇 초 쉬어요" },
     minigame: { label: "미니게임",  desc: "그림 속 오브젝트를 골라 변수 바꾸기" },
+    map:    { label: "장소 고르기", desc: "🗺 어디로 가서 무엇을 할지 골라요" },
     end:    { label: "엔딩",        desc: "게임을 끝내요" },
   };
   const SAY_RE = VN.SAY_RE;
@@ -176,6 +177,7 @@
     if (!b || typeof b !== "object") return "raw";
     if (isGroup(b)) return "group";
     if (Array.isArray(b.cgSeq)) return "cgseq";
+    if (Array.isArray(b.places)) return "map";
     if (b.sound !== undefined) return "sound";
     if (b.bgm !== undefined) return "bgm";
     if (b.signal !== undefined) return "signal";
@@ -203,6 +205,7 @@
     return "raw";
   }
 
+  const mapActs = (b) => (Array.isArray(b.places) ? b.places.flatMap((pl) => pl.actions || []) : []);
   function parseSetEntry(set) {
     const [k, v] = Object.entries(set || {})[0] || ["", 1];
     if (typeof v === "number") return { var: k, op: v < 0 ? "-" : "+", val: String(Math.abs(v)) };
@@ -224,6 +227,11 @@
   // 미니게임(그림 속 오브젝트 고르기) 편집용
   const LOOKS = { marker: "✦ 반짝이는 표시", item: "🖼 오브젝트 그림", hidden: "👻 숨김 (투명 · 찾아야 해요)" };
   const newObj = (i, x, y) => ({ name: `오브젝트 ${i}`, x, y, size: 12, look: "marker", item: "", text: "", say: "", var: "", op: "+", val: "1", goto: "", once: true });
+  // 🗺 장소 고르기 편집용
+  const MAP_THEN = { back: "지도로 돌아오기", signal: "⚡ 시그널 실행 후 지도로", goto: "장면으로 가기 (지도 끝)", next: "지도를 끝내고 다음 블록으로" };
+  const MAP_ICONS = ["📍", "🏫", "📚", "🌇", "🏠", "☕", "🌳", "🏪", "🎵", "⛩", "🌊", "🏥", "🎡", "🚉", "🛏", "🍳"];
+  const newAction = (text) => ({ text: text || "", var: "", op: "+", val: "1", say: "", line: "", then: "back", goto: "", signal: "", once: false, if: "" });
+  const newPlace = (i, x, y) => ({ name: `장소 ${i}`, icon: MAP_ICONS[i % MAP_ICONS.length], x, y, bg: "", cond: "", lock: "hide", hint: "", actions: [newAction("둘러보기")] });
   const artRef = (name) => proj.cgs[name] || proj.backgrounds[name] || proj.items[name] || "";
   // 게임 시작 때(변수 처음 값) 이 변수 그림 블록이 무엇을 보여줄지
   function startCond(expr) {
@@ -331,6 +339,10 @@
           look: o.hidden ? "hidden" : o.item ? "item" : "marker", item: o.item || "", text: o.text || "", say: o.say || "", goto: o.goto || "", once: o.once !== false,
         }, o.set ? parseSetEntry(o.set) : { var: "", op: "+", val: "1" })),
         active: 0 };
+      case "map": return {
+        title: b.title || "", hint: b.hint || "", image: b.image || "", turns: String(b.turns || 1), leave: !!b.leave, goto: b.goto || "", active: 0,
+        places: b.places.map((pl) => ({ name: pl.name || "", icon: pl.icon || "📍", x: pl.x == null ? 50 : pl.x, y: pl.y == null ? 50 : pl.y, bg: pl.bg || "", cond: pl.if || "", lock: pl.lock || "hide", hint: pl.hint || "",
+          actions: (pl.actions || []).map((a) => Object.assign(newAction(a.text), a.set ? parseSetEntry(a.set) : {}, { say: a.say || "", line: a.line || "", then: a.then || (a.goto ? "goto" : a.signal ? "signal" : "back"), goto: a.goto || "", signal: a.signal || "", once: !!a.once, if: a.if || "" })) })) };
       case "choice": return { options: b.choice.map((o) => Object.assign({ text: o.text, goto: o.goto || "" }, o.set ? parseSetEntry(o.set) : { var: "", op: "+", val: "1" }, { if: o.if || "", signal: o.signal || "" })) };
       default: return { raw: b };
     }
@@ -434,6 +446,35 @@
         if (f.score) o.score = f.score;
         return o;
       }
+      case "map": {
+        const o = { places: f.places.map((pl) => {
+          const r = { name: pl.name || "장소" };
+          if (pl.icon) r.icon = pl.icon;
+          if (f.image) { r.x = Math.round(pl.x); r.y = Math.round(pl.y); }
+          if (pl.bg) r.bg = pl.bg;
+          if (pl.cond) { r.if = pl.cond; if (pl.lock === "lock") r.lock = "lock"; }
+          if (pl.hint) r.hint = pl.hint;
+          r.actions = pl.actions.map((a) => {
+            const x = { text: a.text || "…" };
+            const st = buildSet(a); if (st) x.set = st;
+            if (a.line) { x.line = a.line; if (a.say) x.say = a.say; }
+            if (a.then !== "back") x.then = a.then;
+            if (a.then === "goto" && a.goto) x.goto = a.goto;
+            if (a.then === "signal" && a.signal) x.signal = a.signal;
+            if (a.once) x.once = true;
+            if (a.if) x.if = a.if;
+            return x;
+          });
+          return r;
+        }) };
+        if (f.title) o.title = f.title;
+        if (f.hint) o.hint = f.hint;
+        if (f.image) o.image = f.image;
+        if (+f.turns > 1) o.turns = +f.turns;
+        if (f.leave) o.leave = true;
+        if (f.goto) o.goto = f.goto;
+        return o;
+      }
       case "choice": return { choice: f.options.map((o) => { const r = { text: o.text || "…" }; if (o.goto) r.goto = o.goto; const s = buildSet(o); if (s) r.set = s; if (o.if) r.if = o.if; if (o.signal) r.signal = o.signal; return r; }) };
       default: return f.raw;
     }
@@ -478,6 +519,8 @@
       case "cgseq": { const c = Object.keys(proj.cgs)[0] || ""; return { fit: "contain", after: "hide", steps: [Object.assign(newStep(), { image: c }), newStep()] }; }
       case "gauge": return { name: Object.keys(proj.gauges)[0] || "all", show: true };
       case "choice": return { options: [{ text: "", goto: "", var: "", op: "+", val: "1", if: "" }, { text: "", goto: "", var: "", op: "+", val: "1", if: "" }] };
+      case "map": return { title: "어디로 갈까?", hint: "", image: "", turns: "2", leave: false, goto: "", active: 0,
+        places: [Object.assign(newPlace(1, 30, 45), { name: "도서관", icon: "📚", actions: [newAction("책 읽기"), newAction("샬럿 찾기")] }), Object.assign(newPlace(2, 70, 40), { name: "옥상", icon: "🌇", actions: [newAction("노을 보기")] })] };
     }
   }
 
@@ -518,6 +561,8 @@
       case "minigame": return [h("div", {}, `🎮 ${f.title || "그림 속 오브젝트 고르기"} · 🖼 ${f.image || "그림 없음"}${+f.picks ? ` · ${f.picks}개 고르기` : " · 자유롭게 고르기"}`),
         f.objects.map((o) => h("div", { class: "opt" }, `▸ ${o.look === "hidden" ? "👻 " : ""}${o.name}${o.var ? ` [${setText(buildSet(o))}]` : ""}${o.goto ? ` → ${o.goto}` : ""}`)),
         f.goto ? h("div", { class: "opt" }, `끝나면 → ${f.goto}`) : null];
+      case "map": return [h("div", {}, `🗺 ${f.title || "장소 고르기"} · 장소 ${f.places.length}곳${+f.turns > 1 ? ` · 행동 ${f.turns}번` : ""}`),
+        f.places.map((pl) => h("div", { class: "opt" }, `${pl.icon || "📍"} ${pl.name}${pl.cond ? ` (${pl.lock === "lock" ? "🔒" : "조건"} ${pl.cond})` : ""}: ${pl.actions.map((a) => a.text + (a.then === "goto" ? ` → ${a.goto}` : a.then === "signal" ? ` ⚡${a.signal}` : "")).join(" · ")}`))];
       case "choice": return f.options.map((o) => h("div", { class: "opt" }, `▸ ${o.text} → ${o.goto || "(다음 블록)"}`, o.var ? `  [${setText(buildSet(o))}]` : ""));
       default: return "직접 쓴 코드 블록";
     }
@@ -586,6 +631,19 @@
           if (f.goto && !scn(f.goto)) out.push(`${at}: 미니게임이 끝나고 갈 장면 "${f.goto}" 이 없어요.`);
           f.objects.forEach((o) => { if (o.goto && !scn(o.goto)) out.push(`${at}: 오브젝트 "${o.name}" 의 장면 "${o.goto}" 이 없어요.`); if (o.look === "item" && !proj.items[o.item]) out.push(`${at}: 오브젝트 "${o.name}" 의 그림 "${o.item}" 이 없어요.`); });
           if (!f.objects.length) out.push(`${at}: 미니게임에 오브젝트가 없어요.`);
+        }
+        if (k === "map") {
+          if (!f.places.length) out.push(`${at}: 장소 고르기에 장소가 없어요.`);
+          if (f.goto && !scn(f.goto)) out.push(`${at}: 다 하면 갈 장면 "${f.goto}" 이 없어요.`);
+          if (f.image && !artRef(f.image)) out.push(`${at}: 지도 그림 "${f.image}" 이 없어요.`);
+          f.places.forEach((pl) => {
+            if (pl.bg && !proj.backgrounds[pl.bg]) out.push(`${at}: 장소 "${pl.name}" 의 배경 "${pl.bg}" 이 없어요.`);
+            if (!pl.actions.length) out.push(`${at}: 장소 "${pl.name}" 에 할 일이 없어요.`);
+            pl.actions.forEach((a) => {
+              if (a.then === "goto" && !scn(a.goto)) out.push(`${at}: "${pl.name} · ${a.text}" 의 장면 "${a.goto || "(안 고름)"}" 이 없어요.`);
+              if (a.then === "signal" && !proj.story["⚡" + a.signal]) out.push(`${at}: "${pl.name} · ${a.text}" 의 시그널 "${a.signal || "(안 고름)"}" 이 없어요.`);
+            });
+          });
         }
         if (kindOf(b) === "raw" && b && b.minigame) out.push(`${at}: 예전 미니게임("${b.minigame}")은 더 이상 쓰지 않아요. 삭제하고 새 미니게임 블록을 넣어 주세요.`);
         if (k === "varimg" && !f.cases.length && f.else === "__keep") out.push(`${at}: 변수 그림 블록에 보여줄 그림이 없어요.`);
@@ -1326,6 +1384,7 @@
       if (!b || typeof b !== "object") return;
       if (b.signal === name) n++;
       if (b.choice) b.choice.forEach((o) => { if (o.signal === name) n++; });
+      mapActs(b).forEach((a) => { if (a.signal === name) n++; });
     });
     n += (proj.watches || []).filter((w) => w.signal === name).length;
     Object.values(proj.gauges).forEach((g) => (g.markers || []).forEach((m) => { if (m.signal === name) n++; }));
@@ -1339,6 +1398,7 @@
       if (!b || typeof b !== "object") return;
       if (b.signal === from) b.signal = to;
       if (b.choice) b.choice.forEach((o) => { if (o.signal === from) o.signal = to; });
+      mapActs(b).forEach((a) => { if (a.signal === from) a.signal = to; });
     });
     (proj.watches || []).forEach((w) => { if (w.signal === from) w.signal = to; });
     Object.values(proj.gauges).forEach((g) => (g.markers || []).forEach((m) => { if (m.signal === from) m.signal = to; }));
@@ -1521,6 +1581,7 @@
       if (k === "goto") out.push({ to: b.goto, label: "" });
       if (k === "if") { out.push({ to: b.goto, label: `${b.if}` }); if (b.else) out.push({ to: b.else, label: "아니면" }); }
       if (k === "choice") b.choice.forEach((o) => o.goto && out.push({ to: o.goto, label: `▸ ${o.text}` }));
+      if (k === "map") { if (b.goto) out.push({ to: b.goto, label: "🗺 다 하면" }); b.places.forEach((pl) => (pl.actions || []).forEach((a) => a.goto && (a.then || "goto") === "goto" && out.push({ to: a.goto, label: `🗺 ${pl.name} · ${a.text}` }))); }
       if (k === "minigame") { if (b.goto) out.push({ to: b.goto, label: "🎮 끝나면" }); (b.objects || []).forEach((o) => o.goto && out.push({ to: o.goto, label: `🎮 ${o.name}` })); }
       if (k === "end") endings.push(b.end || "THE END");
     });
@@ -1994,6 +2055,94 @@
           noVarsHint());
         return parts;
       }
+      case "map": {
+        const pl = f.places[f.active] || f.places[0];
+        if (!f.places[f.active]) f.active = 0;
+        // 지도 그림 (없으면 장소 카드 목록으로 보여줘요)
+        const artOpts = h("select", { onchange: (e) => { f.image = e.target.value; redraw(); } },
+          h("option", { value: "", selected: !f.image }, "그림 없이 — 장소 카드 목록으로 보여주기"),
+          Object.keys(proj.cgs).length ? h("optgroup", { label: "이벤트 그림" }, Object.keys(proj.cgs).map((n) => h("option", { value: n, selected: n === f.image }, n))) : null,
+          Object.keys(proj.backgrounds).length ? h("optgroup", { label: "배경" }, Object.keys(proj.backgrounds).map((n) => h("option", { value: n, selected: n === f.image }, n))) : null);
+        const upArt = imageInput({ kind: "cg", label: "🗺 지도 그림 올리기" }, (ref, file) => {
+          const n = uniqueName(proj.cgs, fileBase(file, "지도")); proj.cgs[n] = ref; f.image = n; changed({ render: false }); redraw();
+        });
+        let posBox = null;
+        if (f.image) {
+          const src = imgSrc(artRef(f.image));
+          posBox = h("div", { class: "pos-box obj-box", style: { backgroundImage: src ? `url("${src}")` : "", backgroundSize: "100% 100%" } });
+          if (src) { const im = new Image(); im.onload = () => { posBox.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`; }; im.src = src; }
+          const marks = f.places.map((x, j) => { const m = h("div", { class: "map-mark" + (j === f.active ? " on" : ""), style: { left: x.x + "%", top: x.y + "%" } }, x.icon || "📍"); posBox.append(m); return m; });
+          const setFrom = (ev) => {
+            if (!pl) return;
+            const r = posBox.getBoundingClientRect();
+            pl.x = Math.max(0, Math.min(100, ((ev.clientX - r.left) / r.width) * 100));
+            pl.y = Math.max(0, Math.min(100, ((ev.clientY - r.top) / r.height) * 100));
+            const m = marks[f.active]; m.style.left = pl.x + "%"; m.style.top = pl.y + "%"; upd();
+          };
+          posBox.addEventListener("pointerdown", (ev) => { posBox.setPointerCapture(ev.pointerId); setFrom(ev); });
+          posBox.addEventListener("pointermove", (ev) => { if (ev.buttons || ev.pointerType === "touch") setFrom(ev); });
+        }
+        const sayOpts = { "": "나레이션 (이름 없이)" };
+        Object.values(proj.characters).forEach((c) => (sayOpts[c.name] = c.name));
+        Object.keys(proj.nameColors).forEach((n) => (sayOpts[n] = n));
+        const selOf = (val, opts, on) => h("select", { onchange: (e) => on(e.target.value) }, Object.entries(opts).map(([v, t]) => h("option", { value: v, selected: v === (val || "") }, t)));
+        const parts = [
+          h("p", { class: "hint" }, "플레이어가 지도(또는 장소 목록)에서 갈 곳을 고르고, 그곳에서 할 일을 골라요. 할 일마다 변수를 바꾸고, 말을 보여주고, 장면이나 시그널로 이어갈 수 있어요."),
+          field("제목 (위쪽에 보여요)", inp("title", { placeholder: "예: 방과 후, 어디로 갈까?" })),
+          field("안내 문구 (선택)", inp("hint", { placeholder: "예: 오늘은 두 군데만 들를 수 있어요" })),
+          field("지도 그림", artOpts), upArt,
+          posBox ? h("label", { class: "f" }, `장소 위치 — 그림을 누르면 ${pl ? `「${pl.name}」` : "장소"} 이(가) 그 자리로 가요`, posBox) : null,
+          h("b", {}, "규칙"),
+          h("div", { class: "grid2" },
+            field("할 수 있는 행동 횟수", sel("turns", { 1: "1번 (한 곳만)", 2: "2번", 3: "3번", 4: "4번", 5: "5번", 6: "6번", 8: "8번", 10: "10번" })),
+            field("다 하면 갈 장면", scenesSelect(f.goto, (v) => { f.goto = v; upd(); }, "다음 블록 계속"))),
+          h("label", { class: "check" }, h("input", { type: "checkbox", checked: f.leave, onchange: (e) => { f.leave = e.target.checked; upd(); } }), "[그만하기] 버튼 보이기 (횟수가 남아도 끝낼 수 있어요)"),
+          h("b", {}, "장소"),
+          h("div", { class: "chips" },
+            f.places.map((x, j) => h("button", { class: "chip" + (j === f.active ? " on" : ""), onclick: () => { f.active = j; redraw(); } }, `${x.icon || "📍"} ${x.name || "?"}`)),
+            h("button", { class: "chip add", onclick: () => { f.places.push(newPlace(f.places.length + 1, 50, 50)); f.active = f.places.length - 1; redraw(); } }, "+ 장소")),
+        ];
+        if (pl) {
+          const acts = pl.actions.map((a, j) => h("div", { class: "opt-card map-act" },
+            h("div", { class: "row" }, h("b", { style: { flex: 1 } }, `할 일 ${j + 1}`),
+              h("button", { class: "icon-btn", "aria-label": "위로", disabled: j === 0, onclick: () => { [pl.actions[j - 1], pl.actions[j]] = [pl.actions[j], pl.actions[j - 1]]; redraw(); } }, "▲"),
+              h("button", { class: "icon-btn", "aria-label": "빼기", onclick: () => { pl.actions.splice(j, 1); redraw(); } }, "✕")),
+            h("input", { type: "text", value: a.text, placeholder: "예: 책 읽기", oninput: (e) => { a.text = e.target.value; upd(); } }),
+            h("div", { class: "grid3" },
+              field("변수 바꾸기", varsSelect(a.var, (v) => { a.var = v; upd(); }, "안 바꿈")),
+              field("어떻게", h("select", { onchange: (e) => { a.op = e.target.value; upd(); } }, ["+", "-", "="].map((x) => h("option", { value: x, selected: a.op === x }, x)))),
+              field("값", h("input", { type: "text", value: a.val, oninput: (e) => { a.val = e.target.value; upd(); } }))),
+            field("고르면 나올 말 (선택)", h("textarea", { value: a.line, placeholder: "예: 책을 읽으며 시간을 보냈다.", oninput: (e) => { a.line = e.target.value; upd(); } })),
+            a.line ? field("말하는 사람", selOf(a.say, sayOpts, (v) => { a.say = v; upd(); })) : null,
+            field("그 다음엔?", selOf(a.then, MAP_THEN, (v) => { a.then = v; redraw(); })),
+            a.then === "goto" ? field("갈 장면", scenesSelect(a.goto, (v) => { a.goto = v; upd(); }, "— 골라 주세요 —")) : null,
+            a.then === "signal" ? (sigNames().length ? field("실행할 시그널 (끝나면 지도로 돌아와요)", signalSelect(a.signal, (v) => { a.signal = v; upd(); }, "— 골라 주세요 —")) : h("p", { class: "hint", style: { color: "var(--danger)" } }, "시그널이 아직 없어요. 스토리 탭 위의 [⚡ 새 시그널]로 먼저 만들어 주세요.")) : null,
+            field("보일 조건 (선택, 예: 호감도 >= 2)", h("input", { type: "text", value: a.if, placeholder: "비워 두면 항상 보여요", oninput: (e) => { a.if = e.target.value.trim(); upd(); } })),
+            h("label", { class: "check" }, h("input", { type: "checkbox", checked: a.once, onchange: (e) => { a.once = e.target.checked; upd(); } }), "한 번만 할 수 있어요 (하고 나면 사라져요)")));
+          parts.push(h("div", { class: "opt-card" },
+            h("div", { class: "row" }, h("b", { style: { flex: "none" } }, `장소 ${f.active + 1}`),
+              h("button", { class: "btn", style: { flex: "none", marginLeft: "auto", padding: "5px 10px" }, onclick: () => { f.places.splice(f.active + 1, 0, Object.assign(clone(pl), { name: pl.name + " 2" })); f.active++; redraw(); } }, "복제"),
+              f.places.length > 1 ? h("button", { class: "btn danger", style: { flex: "none", padding: "5px 10px" }, onclick: () => { f.places.splice(f.active, 1); f.active = Math.max(0, f.active - 1); redraw(); } }, "빼기") : null),
+            h("div", { class: "grid2" },
+              field("이름", h("input", { type: "text", value: pl.name, placeholder: "예: 도서관", oninput: (e) => { pl.name = e.target.value; upd(); } })),
+              field("아이콘", h("input", { type: "text", value: pl.icon, maxlength: 4, oninput: (e) => { pl.icon = e.target.value; upd(); } }))),
+            h("div", { class: "chips icon-chips" }, MAP_ICONS.map((ic) => h("button", { class: "chip" + (ic === pl.icon ? " on" : ""), onclick: () => { pl.icon = ic; redraw(); } }, ic))),
+            field("들어가면 바꿀 배경", h("select", { onchange: (e) => { pl.bg = e.target.value; upd(); } },
+              h("option", { value: "", selected: !pl.bg }, "배경 그대로"),
+              Object.keys(proj.backgrounds).map((n) => h("option", { value: n, selected: n === pl.bg }, n)))),
+            field("들어가면 보일 안내 (선택)", h("input", { type: "text", value: pl.hint, placeholder: "비워 두면 '무엇을 할까?'", oninput: (e) => { pl.hint = e.target.value; upd(); } })),
+            h("div", { class: "grid2" },
+              field("갈 수 있는 조건 (선택)", h("input", { type: "text", value: pl.cond, placeholder: "예: 호감도 >= 2", oninput: (e) => { pl.cond = e.target.value.trim(); upd(); } })),
+              field("조건이 안 맞으면", selOf(pl.lock, { hide: "안 보여요", lock: "🔒 잠긴 채 보여요" }, (v) => { pl.lock = v; upd(); }))),
+            h("b", {}, `${pl.icon || "📍"} ${pl.name || "이 장소"}에서 할 일`),
+            acts,
+            h("button", { class: "btn dashed wide", onclick: () => { pl.actions.push(newAction("")); redraw(); } }, "+ 할 일 추가")));
+        }
+        parts.push(noVarsHint(),
+          h("p", { class: "hint" }, "💡 [지도로 돌아오기]를 고르면 행동 횟수가 하나 줄고 다시 지도가 나와요. 횟수를 다 쓰면 다음 블록(또는 '다 하면 갈 장면')으로 넘어가요."),
+          h("button", { class: "btn wide", onclick: () => previewBlock(fromForm("map", f)) }, "▶ 이 블록만 미리보기"));
+        return parts;
+      }
       case "choice": {
         const cards = f.options.map((o, j) => h("div", { class: "opt-card" },
           h("div", { class: "row" }, h("b", { style: { flex: "none" } }, `보기 ${j + 1}`),
@@ -2037,6 +2186,7 @@
       if (b.goto === from) b.goto = to;
       if (b.else === from) b.else = to;
       if (b.minigame) (b.objects || []).forEach((o) => { if (o.goto === from) o.goto = to; });
+      if (Array.isArray(b.places)) { if (b.goto === from) b.goto = to; mapActs(b).forEach((a) => { if (a.goto === from) a.goto = to; }); }
       if (b.choice) b.choice.forEach((o) => { if (o.goto === from) o.goto = to; });
     });
   }
@@ -2320,6 +2470,7 @@
       if (!isNew && v !== name) {
         delete M[name];
         eachBlock((b) => {
+          if (b && Array.isArray(b.places) && map !== "pics" && map !== "items") { if (b.image === name) b.image = v; if (key === "bg") b.places.forEach((pl) => { if (pl.bg === name) pl.bg = v; }); }
           if (b && b.minigame && map !== "pics") { if (b.image === name) b.image = v; (b.objects || []).forEach((o) => { if (map === "items" && o.item === name) o.item = v; }); }
           if (b && map === "pics" && b.varImage === "pic") { (b.cases || []).forEach((c) => { if (c.image === name) c.image = v; }); if (b.else === name) b.else = v; }
           if (b && b[key] === name) b[key] = v;
@@ -2420,6 +2571,7 @@
       if (b.choice) b.choice.forEach((o) => { if (o.set && name in o.set) n++; if (o.if && o.if.trim().split(/\s+/)[0] === name) n++; });
       if (b.cases) b.cases.forEach((c) => { if (String(c.if).trim().split(/\s+/)[0] === name) n++; });
       if (b.minigame) { if (b.score === name) n++; (b.objects || []).forEach((o) => { if (o.set && name in o.set) n++; }); }
+      if (Array.isArray(b.places)) b.places.forEach((pl) => { if (pl.if && pl.if.trim().split(/\s+/)[0] === name) n++; (pl.actions || []).forEach((a) => { if (a.set && name in a.set) n++; if (a.if && a.if.trim().split(/\s+/)[0] === name) n++; }); });
     });
     return n;
   }
@@ -2435,6 +2587,7 @@
       if (b.choice) b.choice.forEach((o) => { fixSet(o.set); if (o.if) o.if = fixIf(o.if); });
       if (b.cases) b.cases.forEach((c) => (c.if = fixIf(c.if)));
       if (b.minigame) { if (b.score === from) b.score = to; (b.objects || []).forEach((o) => fixSet(o.set)); }
+      if (Array.isArray(b.places)) b.places.forEach((pl) => { if (pl.if) pl.if = fixIf(pl.if); (pl.actions || []).forEach((a) => { fixSet(a.set); if (a.if) a.if = fixIf(a.if); }); });
       if (b.gauge === from) b.gauge = to;
     });
   }
@@ -2645,7 +2798,9 @@
         'story: {\n  "⚡깜짝 이벤트": [ { shake: true }, { sound: "띠링" }, "쿵!" ],\n  ...\n},\nwatches: [ { if: "호감도 >= 4", signal: "깜짝 이벤트", once: true } ],\n\n{ signal: "깜짝 이벤트" }                       // 보내기\n{ choice: [ { text: "만지기", signal: "깜짝 이벤트", goto: "다음" } ] }'),
       L("13. 묶음 — 블록 정리하기", "여러 블록을 group 으로 묶으면 창작기에서 접었다 펼 수 있어요. 게임에서는 blocks 안의 블록이 위에서부터 차례대로 실행돼요. 묶음 안에 묶음을 넣을 수도 있어요.",
         '{ group: "아침 인사", blocks: [\n  { bg: "classroom" },\n  "샬럿: 좋은 아침!",\n  "나: 안녕.",\n] },'),
-      L("14. 쉼표와 괄호 — 가장 흔한 실수", "목록의 항목 사이에는 꼭 쉼표(,)가 있어야 해요. 여는 괄호와 닫는 괄호의 짝도 맞아야 해요. 에러가 나면 그 줄 근처의 쉼표와 괄호부터 확인하세요.",
+      L("14. 🗺 장소 고르기 — 어디로 가서 무엇을 할까", "places 는 갈 수 있는 장소 목록이에요. 장소마다 actions(할 일)가 있고, 할 일은 set 으로 변수를 바꾸고 line 으로 말을 보여줘요. then 이 없으면 지도로 돌아오고, \"signal\" 은 시그널을 실행한 뒤 돌아오고, \"goto\" 는 장면으로 가고, \"next\" 는 지도를 끝내요. turns 는 할 수 있는 행동 횟수, if 는 갈 수 있는 조건이에요.",
+        '{ places: [\n  { name: "도서관", icon: "📚", bg: "library", actions: [\n    { text: "책 읽기", set: { 지식: +1 }, line: "책을 읽었다.", once: true },\n    { text: "샬럿 찾기", then: "signal", signal: "만남" },\n  ] },\n  { name: "옥상", icon: "🌇", if: "호감도 >= 3", lock: "lock", actions: [\n    { text: "노을 보기", then: "goto", goto: "옥상 고백" },\n  ] },\n], title: "방과 후, 어디로 갈까?", turns: 3 }'),
+      L("15. 쉼표와 괄호 — 가장 흔한 실수", "목록의 항목 사이에는 꼭 쉼표(,)가 있어야 해요. 여는 괄호와 닫는 괄호의 짝도 맞아야 해요. 에러가 나면 그 줄 근처의 쉼표와 괄호부터 확인하세요.",
         '[\n  "첫 줄",\n  "둘째 줄"   // ← 쉼표가 없으면 에러!\n  "셋째 줄",\n]'));
   }
   async function copy(t) {

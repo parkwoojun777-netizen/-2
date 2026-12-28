@@ -214,6 +214,21 @@
   .vn-pick-ttl b{display:block;font-size:15px}
   .vn-pick-end{background:var(--vn-accent);color:#0b1020;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;white-space:nowrap}
   .vn-pick-msg{z-index:3;cursor:pointer}
+  .vn-mg.vn-map-list{background:rgba(5,8,18,.55)}
+  .vn-map-art{position:absolute;background:center/100% 100% no-repeat}
+  .vn-map-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:inherit;font:inherit;touch-action:manipulation;animation:vn-pop .3s both}
+  .vn-map-pin .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(18,24,44,.88);border:2px solid var(--vn-accent);box-shadow:0 0 14px rgba(143,211,255,.55);animation:vn-pulse 1.8s ease-in-out infinite}
+  .vn-map-pin .lb{font-size:13px;font-weight:700;background:rgba(10,14,26,.85);border:1px solid var(--vn-line);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .vn-map-pin.locked{pointer-events:none}.vn-map-pin.locked .ic{border-color:#777;box-shadow:none;animation:none;filter:grayscale(1);opacity:.6}
+  .vn-map-pin.done .ic{animation:none;box-shadow:none;opacity:.55}
+  .vn-map-grid{position:absolute;left:0;right:0;top:calc(84px + env(safe-area-inset-top,0px));bottom:0;overflow:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;align-content:start}
+  .vn-map-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:16px;background:rgba(18,24,44,.92);border:1px solid var(--vn-line);color:inherit;font:inherit;font-size:15px;font-weight:700;animation:vn-pop .25s both}
+  .vn-map-card .ic{font-size:30px}.vn-map-card:active{background:var(--vn-accent);color:#0b1020}
+  .vn-map-card.locked{opacity:.45;pointer-events:none}.vn-map-card.done{opacity:.6}
+  .vn-place-head{width:min(560px,100%);text-align:center;font-size:17px;font-weight:700;padding:10px 14px;border-radius:14px;background:rgba(10,14,26,.8);border:1px solid var(--vn-line);animation:vn-pop .25s both}
+  .vn-place-head small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:2px}
+  .vn-choice.vn-back{background:rgba(10,14,26,.78);color:#f3f6ff;font-size:14px;padding:12px 18px}
+  .vn-choices.vn-place{justify-content:flex-start;overflow:auto;background:rgba(0,0,0,.35)}
   `;
 
   const HTML = `
@@ -535,7 +550,7 @@
     // ---------- 선택지 ----------
     function showChoices(list) {
       stopSkip();
-      el.choices.innerHTML = ""; el.choices.hidden = false;
+      el.choices.innerHTML = ""; el.choices.hidden = false; el.choices.classList.remove("vn-place"); el.choices.style.paddingTop = "";
       list.forEach((opt) => {
         if (opt.if && !evalCond(opt.if)) return;
         const b = document.createElement("button");
@@ -674,6 +689,7 @@
         }
         if (cmd.text !== undefined) { showLine("", cmd.text); return; }
         if (cmd.minigame) return minigame(cmd);
+        if (Array.isArray(cmd.places)) { if (placeMap(cmd)) return; continue; } // 🗺 장소 고르기
         if (cmd.varImage !== undefined) {
           applyVarImage(cmd);
           if (cmd.tapWait) { waitTap(); return; } // 그림을 보여주고 탭을 기다려요 (바로 엔딩 · 장면 이동이 덮지 않게)
@@ -1320,13 +1336,125 @@
       parent.appendChild(e); return e;
     }
 
+    // ---------- 🗺 장소 고르기: 어디로 가서 무엇을 할지 ----------
+    // { places: [{ name, icon, x, y, bg, if, lock, actions: [{ text, set, say, line, then: "back"|"next"|"goto"|"signal", goto, signal, once, if }] }],
+    //   title, hint, image, turns (행동 횟수), leave (그만하기 버튼), goto (다 하면 갈 장면) }
+    // 행동 하나를 할 때마다 횟수가 줄고, 다 쓰면 다음 블록(또는 goto)으로 넘어가요.
+    function placeMap(cmd) {
+      const mapIdx = S.lineIndex;
+      const at = S.scene + "#" + mapIdx;
+      if (!S.mapRun || S.mapRun.at !== at) S.mapRun = { at, left: Math.max(1, +cmd.turns || 1), bg0: S.bg || null };
+      S.mapDone = S.mapDone || {};
+      const run0 = S.mapRun;
+      const restoreBg = () => { if (run0.bg0 && S.bg !== run0.bg0) setBg(run0.bg0); };
+      const key = (pl, a) => `${cmd.title || ""}|${pl.name}|${a.text}`;
+      const actionsOf = (pl) => (pl.actions || []).filter((a) => a && !(a.if && !evalCond(a.if)) && !(a.once && S.mapDone[key(pl, a)]));
+      const finish = () => {
+        S.mapRun = null; restoreBg(); el.mg.hidden = true; el.mg.innerHTML = ""; el.choices.hidden = true; mgClear();
+        if (cmd.goto) { jump(cmd.goto); return true; }
+        return false;
+      };
+      if (run0.left <= 0) return finish();
+      const places = (cmd.places || []).filter((pl) => pl && !(pl.if && !evalCond(pl.if) && pl.lock !== "lock"));
+      if (!places.some((pl) => !(pl.if && !evalCond(pl.if)) && actionsOf(pl).length)) return finish(); // 갈 곳이 없으면 넘어가요
+
+      stopSkip(); auto = false; syncButtons(); clearTimeout(autoTimer);
+      waitingTap = false;
+      el.box.hidden = true; el.choices.hidden = true; el.tapHint.hidden = true;
+      restoreBg();
+      const leaveMap = () => { if (!finish()) run(); };
+
+      // 장소에 들어가서 할 일 고르기
+      function enter(pl) {
+        mgClear(); el.mg.hidden = true; el.mg.innerHTML = "";
+        if (pl.bg) setBg(pl.bg);
+        el.choices.innerHTML = ""; el.choices.hidden = false; el.box.hidden = true; el.choices.classList.add("vn-place");
+        // 위쪽 메뉴 · 게이지 아래부터 보여줘요
+        const rb = R.getBoundingClientRect();
+        const below = Math.max(0, ...[el.menu, ...R.querySelectorAll(".vn-hud")].filter((x) => x && x.offsetParent && x.childElementCount).map((x) => x.getBoundingClientRect().bottom - rb.top));
+        el.choices.style.paddingTop = Math.max(20, below + 12) + "px";
+        const head = add(el.choices, "div", `${pl.icon || "📍"} ${pl.name}`, "vn-place-head");
+        add(head, "small", pl.hint || "무엇을 할까?");
+        actionsOf(pl).forEach((a) => {
+          const b = add(el.choices, "button", a.text || "…", "vn-choice");
+          b.onclick = (e) => { e.stopPropagation(); doAction(pl, a); };
+        });
+        const back = add(el.choices, "button", "← 다른 곳으로", "vn-choice vn-back");
+        back.onclick = (e) => { e.stopPropagation(); el.choices.hidden = true; restoreBg(); showMap(); };
+      }
+      function doAction(pl, a) {
+        el.choices.hidden = true;
+        S.log.push({ name: "📍", text: `${pl.name} · ${a.text}` });
+        if (a.once) S.mapDone[key(pl, a)] = true;
+        if (a.set) applySet(a.set);
+        run0.left--;
+        const then = a.then || (a.goto ? "goto" : a.signal ? "signal" : "back");
+        const line = a.line ? () => showLine(a.say || "", a.line) : null;
+        if (then === "goto" && a.goto && STORY[a.goto]) {
+          S.mapRun = null;
+          if (!line) return jump(a.goto);
+          unlock("seen", a.goto); S.stack = []; S.scene = a.goto; S.index = 0; return line();
+        }
+        if (then === "next") {
+          S.mapRun = null; S.index = mapIdx + 1;
+          if (line) return line();
+          return run();
+        }
+        S.index = mapIdx; // 끝나면 다시 이 지도로
+        if (then === "signal" && a.signal) sendSignal(a.signal);
+        if (line) return line();
+        run();
+      }
+      // 지도 화면
+      function showMap() {
+        mgClear();
+        const M = el.mg; M.innerHTML = ""; M.hidden = false;
+        const src = cmd.image ? img(CGS[cmd.image] || BGS[cmd.image] || cmd.image) : "";
+        M.className = "vn-mg" + (src ? "" : " vn-map-list");
+        const pinOf = (pl, parent, cls) => {
+          const locked = pl.if && !evalCond(pl.if);
+          const left = actionsOf(pl).length;
+          const b = add(parent, "button", null, cls + (locked ? " locked" : !left ? " done" : ""));
+          add(b, "span", locked ? "🔒" : pl.icon || "📍", "ic");
+          add(b, "span", pl.name + (!locked && !left ? " ✔" : ""), "lb");
+          b.onclick = (e) => { e.stopPropagation(); if (!locked && left) enter(pl); };
+          return b;
+        };
+        if (src) {
+          const art = add(M, "div", null, "vn-map-art");
+          art.style.backgroundImage = `url("${src}")`;
+          let ratio = 16 / 9;
+          const fit = () => {
+            const W = M.clientWidth, H = M.clientHeight;
+            let w = W, h = W / ratio; if (h > H) { h = H; w = H * ratio; }
+            Object.assign(art.style, { width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (H - h) / 2 + "px" });
+          };
+          const im = new Image(); im.onload = () => { if (im.naturalWidth) ratio = im.naturalWidth / im.naturalHeight; fit(); }; im.src = src;
+          fit(); mgFit = fit; window.addEventListener("resize", fit);
+          if (window.ResizeObserver) { mgRO = new ResizeObserver(fit); mgRO.observe(M); }
+          places.forEach((pl) => { const b = pinOf(pl, art, "vn-map-pin"); b.style.left = (pl.x == null ? 50 : pl.x) + "%"; b.style.top = (pl.y == null ? 50 : pl.y) + "%"; });
+        } else {
+          const grid = add(M, "div", null, "vn-map-grid");
+          places.forEach((pl) => pinOf(pl, grid, "vn-map-card"));
+        }
+        const top = add(M, "div", null, "vn-pick-top");
+        const ttl = add(top, "div", null, "vn-pick-ttl");
+        add(ttl, "b", cmd.title || "어디로 갈까?");
+        const total = Math.max(1, +cmd.turns || 1);
+        add(ttl, "span", (cmd.hint ? cmd.hint + " · " : "") + (total > 1 ? `남은 행동 ${run0.left}번` : "한 곳을 골라 보세요"));
+        if (cmd.leave) { const end = add(top, "button", "그만하기", "vn-pick-end"); end.onclick = (e) => { e.stopPropagation(); M.hidden = true; leaveMap(); }; }
+      }
+      showMap();
+      return true;
+    }
+
     function minigame(cmd) {
       if (cmd.minigame !== "pick") return showError(`이 미니게임 종류("${cmd.minigame}")는 더 이상 쓰지 않아요. 창작기에서 새 미니게임 블록으로 바꿔 주세요.`);
       stopSkip(); auto = false; syncButtons(); clearTimeout(autoTimer);
       waitingTap = false;
       el.box.hidden = true; el.choices.hidden = true;
       mgClear();
-      const M = el.mg; M.innerHTML = ""; M.hidden = false;
+      const M = el.mg; M.innerHTML = ""; M.hidden = false; M.className = "vn-mg";
       const objs = (cmd.objects || []).filter(Boolean);
       const limit = Math.max(0, +cmd.picks || 0);
       let picked = 0, busy = false;
