@@ -29,6 +29,24 @@
             android:id="@+id/SScreenSize"
             android:layout_width="300dp" />
 
+        <LinearLayout
+            android:id="@+id/LLPictureMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/picture_mode" />
+
+            <Spinner
+                style="@style/ComboBox"
+                android:id="@+id/SPictureMode"
+                android:layout_width="300dp" />
+        </LinearLayout>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

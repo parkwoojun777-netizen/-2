@@ -263,7 +263,9 @@ void vt_handle_vkQueueSubmit(VkContext* context) {
         if (clientWaiting && !(clientWaiting = false)) vt_send(context->clientRing, VK_SUCCESS, NULL, 0);
     }
 
+    pthread_mutex_lock(&context->queueMutex);
     VkResult result = vulkanWrapper.vkQueueSubmit(queue, submitCount, submits, fence);
+    pthread_mutex_unlock(&context->queueMutex);
     if (result == VK_ERROR_DEVICE_LOST) context->status = result;
 
     if (clientWaiting) vt_send(context->clientRing, result, NULL, 0);
@@ -274,7 +276,9 @@ void vt_handle_vkQueueWaitIdle(VkContext* context) {
     vt_unserialize_VkQueue((VkQueue)&queueId, context->inputBuffer, &context->memoryPool);
     VkQueue queue = VkObject_fromId(queueId);
 
+    pthread_mutex_lock(&context->queueMutex);
     VkResult result = vulkanWrapper.vkQueueWaitIdle(queue);
+    pthread_mutex_unlock(&context->queueMutex);
     vt_send(context->clientRing, result, NULL, 0);
 }
 
@@ -283,7 +287,9 @@ void vt_handle_vkDeviceWaitIdle(VkContext* context) {
     vt_unserialize_VkDevice((VkDevice)&deviceId, context->inputBuffer, &context->memoryPool);
     VkDevice device = VkObject_fromId(deviceId);
 
+    pthread_mutex_lock(&context->queueMutex);
     VkResult result = vulkanWrapper.vkDeviceWaitIdle(device);
+    pthread_mutex_unlock(&context->queueMutex);
     vt_send(context->clientRing, result, NULL, 0);
 }
 
@@ -485,7 +491,9 @@ void vt_handle_vkQueueBindSparse(VkContext* context) {
     VkBindSparseInfo bindInfo[bindInfoCount];
     vt_unserialize_vkQueueBindSparse(VK_NULL_HANDLE, NULL, bindInfo, VK_NULL_HANDLE, context->inputBuffer, &context->memoryPool);
 
+    pthread_mutex_lock(&context->queueMutex);
     VkResult result = vulkanWrapper.vkQueueBindSparse(queue, bindInfoCount, bindInfo, fence);
+    pthread_mutex_unlock(&context->queueMutex);
     vt_send(context->clientRing, result, NULL, 0);
 }
 
@@ -1985,14 +1993,12 @@ void vt_handle_vkCreateSwapchainKHR(VkContext* context) {
     VkDevice device = VkObject_fromId(deviceId);
 
     VkResult result = VK_SUCCESS;
-    short windowSize[2];
-    getWindowSize(&context->jmethods, windowId, windowSize);
     createInfo.presentMode = supportedPresentModes[context->presentMode];
 
     RingBuffer_unsetStatus(context->clientRing, SWAPCHAIN_STATUS_SUBOPTIMAL);
 
     XWindowSwapchain* swapchain = NULL;
-    if (createInfo.imageExtent.width == windowSize[0] && createInfo.imageExtent.height == windowSize[1]) {
+    if (setWindowSize(&context->jmethods, windowId, createInfo.imageExtent)) {
         swapchain = XWindowSwapchain_create(device, context->graphicsQueueIndex, &createInfo, &context->jmethods, windowId);
         if (!swapchain) result = VK_ERROR_INITIALIZATION_FAILED;
     }
@@ -2930,9 +2936,18 @@ void vt_handle_vkCmdBindVertexBuffers2(VkContext* context) {
     VkDeviceSize offsets[bindingCount];
     VkDeviceSize sizes[bindingCount];
     VkDeviceSize strides[bindingCount];
+    for (int i = 0; i < bindingCount; i++) sizes[i] = strides[i] = VK_WHOLE_SIZE;
     vt_unserialize_vkCmdBindVertexBuffers2(VK_NULL_HANDLE, NULL, NULL, buffers, offsets, sizes, strides, context->inputBuffer, &context->memoryPool);
 
-    vulkanWrapper.vkCmdBindVertexBuffers2(commandBuffer, firstBinding, bindingCount, buffers, offsets, sizes, strides);
+    // The program does not have to send sizes and strides. The strides come from the pipeline then.
+    bool hasSizes = false;
+    bool hasStrides = false;
+    for (int i = 0; i < bindingCount; i++) {
+        hasSizes |= sizes[i] != VK_WHOLE_SIZE;
+        hasStrides |= strides[i] != VK_WHOLE_SIZE;
+    }
+
+    vulkanWrapper.vkCmdBindVertexBuffers2(commandBuffer, firstBinding, bindingCount, buffers, offsets, hasSizes ? sizes : NULL, hasStrides ? strides : NULL);
 }
 
 void vt_handle_vkCmdSetDepthTestEnable(VkContext* context) {
@@ -3400,7 +3415,9 @@ void vt_handle_vkQueueSubmit2(VkContext* context) {
     VkSubmitInfo2 submits[submitCount];
     vt_unserialize_vkQueueSubmit2(VK_NULL_HANDLE, NULL, submits, VK_NULL_HANDLE, context->inputBuffer, &context->memoryPool);
 
+    pthread_mutex_lock(&context->queueMutex);
     VkResult result = vulkanWrapper.vkQueueSubmit2(queue, submitCount, submits, fence);
+    pthread_mutex_unlock(&context->queueMutex);
     if (result == VK_ERROR_DEVICE_LOST) context->status = result;
 
     if (clientWaiting) vt_send(context->clientRing, result, NULL, 0);

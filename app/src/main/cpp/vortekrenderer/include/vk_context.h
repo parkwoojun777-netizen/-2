@@ -51,6 +51,9 @@ typedef struct VkContext {
     ArrayList extraDataRequests;
     pthread_mutex_t extraDataRequestsMutex;
 
+    /** The threads of the pool use the queues of the device too, but only one thread may do so at a time. */
+    pthread_mutex_t queueMutex;
+
     JMethods jmethods;
     uint8_t engineID;
     uint32_t engineVersion;

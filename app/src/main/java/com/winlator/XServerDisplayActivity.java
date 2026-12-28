@@ -43,6 +43,7 @@ import com.winlator.container.Container;
 import com.winlator.container.ContainerManager;
 import com.winlator.container.DXWrappers;
 import com.winlator.container.GraphicsDrivers;
+import com.winlator.container.PictureMode;
 import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
 import com.winlator.contentdialog.ActiveWindowsDialog;
@@ -182,6 +183,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     /** One of the levels of SafeStart. */
     private int safeLevel = SafeStart.NORMAL;
     private int maxSafeLevel = SafeStart.CAREFUL;
+    /** The way of PictureMode that the user has chosen. */
+    private int pictureMode = PictureMode.AUTOMATIC;
     private StartMonitor startMonitor;
     private UnityCrashMonitor crashMonitor;
     private PowerManager.WakeLock startWakeLock;
@@ -294,6 +297,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
             failedStarts = getIntent().getIntExtra(EXTRA_FAILED_STARTS, 0);
             safeLevel = Math.max(getIntent().getIntExtra(EXTRA_SAFE_LEVEL, SafeStart.NORMAL), SafeStart.getLevel(shortcut));
+            pictureMode = PictureMode.get(shortcut);
+            menu.findItem(R.id.menu_item_fix_picture).setVisible(shortcut != null && this.graphicsDriver[0].equals(GraphicsDrivers.TURNIP));
             changeGraphicsForSafeLevel();
         }
 
@@ -470,7 +475,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     private void handleFailedStart(String report) {
         int nextLevel = getNextSafeLevel();
-        if (nextLevel == safeLevel) {
+        if (pictureMode != PictureMode.AUTOMATIC) {
+            // The user could not get to the menu any more to choose another one.
+            PictureMode.set(shortcut, PictureMode.AUTOMATIC);
+            shortcut.saveData();
+            nextLevel = safeLevel;
+        }
+        else if (nextLevel == safeLevel) {
             StartFailedDialog.Reason reason = StartFailedDialog.Reason.NOT_STARTED;
             // In a profile like the Secure Folder of Samsung it can be the device that does not let the app start programs.
             if (programsBlocked && !DataDirPatcher.getInstance().isMainUser()) reason = StartFailedDialog.Reason.BLOCKED;
@@ -523,24 +534,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         return (failedStarts > 0 ? preferences.getString("start_report", "")+"\n\n" : "")+report;
     }
 
-    /** Starts the same program in a new process. */
+    /** Starts a program again that has failed. */
     private void startAgain(int safeLevel, int failedStarts) {
         if (!exiting.compareAndSet(false, true)) return;
         preloaderDialog.setOnCancelCallback(null);
         preloaderDialog.show(R.string.starting_again);
-
-        Runnable onEnd = () -> {
-            // Without the main activity below this one, the launcher would open the list of games instead of this one.
-            Intent mainIntent = Intent.makeRestartActivityTask(new ComponentName(this, MainActivity.class));
-            Intent intent = new Intent(this, XServerDisplayActivity.class);
-            intent.putExtras(getIntent());
-            intent.putExtra(EXTRA_SAFE_LEVEL, safeLevel);
-            intent.putExtra(EXTRA_FAILED_STARTS, failedStarts);
-            intent.putExtra(EXTRA_CRASHED, programCrashed);
-            startActivities(new Intent[]{mainIntent, intent});
-            // Unlike a normal end of the process, this does not wait for anything.
-            Process.killProcess(Process.myPid());
-        };
+        Runnable onEnd = () -> openAgain(safeLevel, failedStarts);
 
         // Whatever has stopped the start can also keep the programs from being ended here.
         (new Handler(Looper.getMainLooper())).postDelayed(onEnd, MAX_KILL_TIME);
@@ -550,6 +549,31 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             GuestProgramLauncherComponent.clearCodeCache(rootFS);
             runOnUiThread(onEnd);
         });
+    }
+
+    /** Starts a program again that works, to draw it in another way. Unlike above, it can save its data before. */
+    private void restartProgram() {
+        if (!exiting.compareAndSet(false, true)) return;
+        preloaderDialog.setOnCancelCallback(null);
+        preloaderDialog.setHint(0);
+        preloaderDialog.startTimer();
+        preloaderDialog.show(R.string.starting_again);
+        // The level above would change the graphics driver again.
+        endSession(() -> openAgain(Math.min(safeLevel, SafeStart.CAREFUL), 0));
+    }
+
+    /** Opens the same program in a new process. */
+    private void openAgain(int safeLevel, int failedStarts) {
+        // Without the main activity below this one, the launcher would open the list of games instead of this one.
+        Intent mainIntent = Intent.makeRestartActivityTask(new ComponentName(this, MainActivity.class));
+        Intent intent = new Intent(this, XServerDisplayActivity.class);
+        intent.putExtras(getIntent());
+        intent.putExtra(EXTRA_SAFE_LEVEL, safeLevel);
+        intent.putExtra(EXTRA_FAILED_STARTS, failedStarts);
+        intent.putExtra(EXTRA_CRASHED, programCrashed);
+        startActivities(new Intent[]{mainIntent, intent});
+        // Unlike a normal end of the process, this does not wait for anything.
+        Process.killProcess(Process.myPid());
     }
 
     /**
@@ -711,6 +735,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 break;
             case R.id.menu_item_screen_effect:
                 (new ScreenEffectDialog(this)).show();
+                drawerLayout.closeDrawers();
+                break;
+            case R.id.menu_item_fix_picture:
+                showPictureModeDialog();
                 drawerLayout.closeDrawers();
                 break;
             case R.id.menu_item_pip_mode:
@@ -880,6 +908,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             envVars.putAll(container.getEnvVars());
             if (shortcut != null) envVars.putAll(shortcut.getExtra("envVars"));
             if (!envVars.has("WINEESYNC")) envVars.put("WINEESYNC", "1");
+            boolean usesTurnip = graphicsDriver[0].equals(GraphicsDrivers.TURNIP);
+            if (usesTurnip) TurnipConfigDialog.addChipOptions(this, envVars, pictureMode);
 
             String box64Preset = shortcut != null ? shortcut.getExtra("box64Preset", container.getBox64Preset()) : container.getBox64Preset();
             if (safeLevel >= SafeStart.CAREFUL) {
@@ -895,7 +925,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             guestProgramLauncherComponent.setBox64Preset(box64Preset);
 
             usesVortek = graphicsDriver[0].equals(GraphicsDrivers.VORTEK);
-            settingsDescription = box64Preset+", "+graphicsDriver[0]+", "+graphicsDriver[1]+", "+container.getExtra("dxwrapper")+", "+audioDriver+", "+screenInfo;
+            settingsDescription = box64Preset+", "+graphicsDriver[0]+", "+graphicsDriver[1]+", "+container.getExtra("dxwrapper")+", "+audioDriver+", "+screenInfo+
+                (pictureMode != PictureMode.AUTOMATIC ? ", picture "+pictureMode : "")+(usesTurnip ? ", TU_DEBUG="+envVars.get("TU_DEBUG") : "");
         }
 
         environment = new XEnvironment(this, rootFS);
@@ -1108,16 +1139,41 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     /** Turnip does not know all chips, while the driver of the device itself always fits. */
     private void changeGraphicsForSafeLevel() {
+        if (pictureMode == PictureMode.DEVICE_DRIVER) replaceTurnip();
         boolean usesTurnip = graphicsDriver[0].equals(GraphicsDrivers.TURNIP);
         boolean usesNewDXVK = dxwrapper.equals(DXWrappers.DXVK) && !dxwrapperConfig[0].get("version", DefaultVersion.DXVK(graphicsDriver[0])).equals(DefaultVersion.MINOR_DXVK);
         if (usesTurnip || usesNewDXVK) maxSafeLevel = SafeStart.OTHER_GRAPHICS;
         if (safeLevel < SafeStart.OTHER_GRAPHICS) return;
 
         if (usesTurnip) {
-            graphicsDriver[0] = GraphicsDrivers.VORTEK;
-            graphicsDriverConfig[0] = new KeyValueSet();
+            replaceTurnip();
         }
         else if (usesNewDXVK) dxwrapperConfig[0].put("version", DefaultVersion.MINOR_DXVK);
+    }
+
+    private void replaceTurnip() {
+        if (!graphicsDriver[0].equals(GraphicsDrivers.TURNIP)) return;
+        graphicsDriver[0] = GraphicsDrivers.VORTEK;
+        graphicsDriverConfig[0] = new KeyValueSet();
+    }
+
+    /** Only the user can see that a driver draws something wrong. */
+    private void showPictureModeDialog() {
+        // After failed starts, the app itself can have changed to the driver of the device.
+        int mode = usesVortek ? PictureMode.DEVICE_DRIVER : pictureMode;
+        int nextMode = PictureMode.getNext(mode);
+        String[] names = getResources().getStringArray(R.array.picture_mode_entries);
+        ContentDialog dialog = new ContentDialog(this);
+        dialog.setTitle(R.string.fix_picture);
+        dialog.setIcon(R.drawable.icon_display_settings);
+        dialog.setMessage(getString(R.string.fix_picture_message, names[mode], names[nextMode]), 0);
+        dialog.setOnConfirmCallback(() -> {
+            PictureMode.set(shortcut, nextMode);
+            SafeStart.allowSameGraphics(shortcut);
+            shortcut.saveData();
+            restartProgram();
+        });
+        dialog.show();
     }
 
     private void extractGraphicsDriverFiles() {

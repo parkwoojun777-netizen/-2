@@ -322,7 +322,9 @@ void TextureDecoder_decodeAll(TextureDecoder* textureDecoder) {
         submitInfo.commandBufferCount = 1;
         submitInfo.pCommandBuffers = &textureDecoder->commandBuffer;
 
+        pthread_mutex_lock(textureDecoder->queueMutex);
         vulkanWrapper.vkQueueSubmit(textureDecoder->queue, 1, &submitInfo, textureDecoder->fence);
+        pthread_mutex_unlock(textureDecoder->queueMutex);
         vulkanWrapper.vkWaitForFences(textureDecoder->device, 1, &textureDecoder->fence, VK_TRUE, UINT64_MAX);
         vulkanWrapper.vkResetFences(textureDecoder->device, 1, &textureDecoder->fence);
 

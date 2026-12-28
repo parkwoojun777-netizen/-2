@@ -409,4 +409,10 @@
     <string name="compatibility_level">Compatibility (raise performance if it is stable)</string>
     <string name="touch_as_mouse">Touch screen as mouse</string>
     <string name="unity_arguments">Unity arguments</string>
+    <string name="picture_mode">Way to draw the picture</string>
+    <string name="picture_mode_automatic">Automatic (recommended)</string>
+    <string name="picture_mode_careful">Careful (can be slower)</string>
+    <string name="picture_mode_device_driver">With the driver of the device</string>
+    <string name="fix_picture">Fix Flickering Picture</string>
+    <string name="fix_picture_message">If the picture flickers or parts of it are missing, you can try another way to draw it. The game starts again, so save your progress first.\n\nNow: %1$s\nNext: %2$s</string>
 </resources>

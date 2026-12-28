@@ -18,6 +18,7 @@ import com.winlator.xconnector.XInputStream;
 import com.winlator.xenvironment.EnvironmentComponent;
 import com.winlator.xserver.Drawable;
 import com.winlator.xserver.Window;
+import com.winlator.xserver.XLock;
 import com.winlator.xserver.XServer;
 
 import java.io.IOException;
@@ -117,6 +118,14 @@ public class VortekRendererComponent extends EnvironmentComponent implements Con
     private short getWindowHeight(int windowId) {
         Window window = xServer.windowManager.getWindow(windowId);
         return window != null ? window.getHeight() : 0;
+    }
+
+    @Keep
+    private void setWindowSize(int windowId, short width, short height) {
+        try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER, XServer.Lockable.INPUT_DEVICE)) {
+            Window window = xServer.windowManager.getWindow(windowId);
+            if (window != null) xServer.windowManager.resizeWindow(window, width, height);
+        }
     }
 
     @Keep

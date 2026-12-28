@@ -332,4 +332,10 @@
     <string name="compatibility_level">호환성 (안정적이면 성능 쪽으로 올리세요)</string>
     <string name="touch_as_mouse">버튼 없이 터치를 마우스로 사용</string>
     <string name="unity_arguments">유니티 실행 인자</string>
+    <string name="picture_mode">화면 그리기 방식</string>
+    <string name="picture_mode_automatic">자동 (권장)</string>
+    <string name="picture_mode_careful">안전하게 그리기 (조금 느릴 수 있음)</string>
+    <string name="picture_mode_device_driver">기기 자체 드라이버로 그리기</string>
+    <string name="fix_picture">화면 깜빡임 고치기</string>
+    <string name="fix_picture_message">화면이 깜빡이거나 일부가 검게 빠지면 다른 방식으로 그려 볼 수 있습니다. 게임이 다시 시작되니 먼저 저장해 주세요.\n\n지금: %1$s\n다음: %2$s</string>
 </resources>

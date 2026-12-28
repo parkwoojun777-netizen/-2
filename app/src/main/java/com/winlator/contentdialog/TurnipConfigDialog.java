@@ -13,6 +13,7 @@ import com.winlator.core.GPUHelper;
 import com.winlator.core.GeneralComponents;
 import com.winlator.core.KeyValueSet;
 import com.winlator.core.StringUtils;
+import com.winlator.core.TurnipOptions;
 
 public class TurnipConfigDialog extends ContentDialog {
     private static final GPUHelper.VkPresentMode DEFAULT_PRESENT_MODE = GPUHelper.VkPresentMode.MAILBOX;
@@ -46,16 +47,6 @@ public class TurnipConfigDialog extends ContentDialog {
         });
     }
 
-    private static boolean isForceSYSMEM(Context context) {
-        short modelId = GPUHelper.getAdrenoModelId(context);
-        return modelId >= 700 && modelId != 710 && modelId != 720 && modelId != 732;
-    }
-
-    private static boolean isForceGMEM(Context context) {
-        short modelId = GPUHelper.getAdrenoModelId(context);
-        return modelId == 710 || modelId == 720 || modelId == 732;
-    }
-
     public static void setEnvVars(Context context, KeyValueSet config, EnvVars envVars) {
         String maxDeviceMemory = config.get("maxDeviceMemory", "0");
         if (!maxDeviceMemory.equals("0")) envVars.put("TU_OVERRIDE_HEAP_SIZE", maxDeviceMemory);
@@ -65,13 +56,14 @@ public class TurnipConfigDialog extends ContentDialog {
         String presentMode = GPUHelper.VkPresentMode.values()[presentModeIdx].value();
         envVars.put("MESA_VK_WSI_PRESENT_MODE", presentMode);
 
-        String tuDebug = envVars.get("TU_DEBUG");
-        if (isForceSYSMEM(context) && !tuDebug.contains("sysmem")) {
-            envVars.put("TU_DEBUG", (!tuDebug.isEmpty() ? tuDebug+"," : "")+"sysmem");
-        }
-        else if (isForceGMEM(context) && !tuDebug.contains("gmem")) {
-            envVars.put("TU_DEBUG", (!tuDebug.isEmpty() ? tuDebug+"," : "")+"gmem");
-        }
-        envVars.put("TU_DEBUG", (!tuDebug.isEmpty() ? tuDebug+"," : "")+"deck_emu");
+        envVars.put("TU_DEBUG", "deck_emu");
+    }
+
+    /**
+     * Adds the options that the chip needs. The environment variables of the container and of the game replace the ones
+     * from above, and every container has a TU_DEBUG, so this must come after them.
+     */
+    public static void addChipOptions(Context context, EnvVars envVars, int pictureMode) {
+        envVars.put("TU_DEBUG", TurnipOptions.get(envVars.get("TU_DEBUG"), GPUHelper.getAdrenoModelId(context), pictureMode));
     }
 }

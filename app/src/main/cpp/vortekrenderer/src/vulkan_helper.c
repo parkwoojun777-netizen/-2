@@ -148,7 +148,10 @@ void initVulkanDevice(VkContext* context, VkPhysicalDevice physicalDevice, VkDev
 
     if (!context->textureDecoder) context->textureDecoder = TextureDecoder_create(context, physicalDevice, device, &supportedFeatures);
     if (!context->shaderInspector) context->shaderInspector = ShaderInspector_create(context, physicalDevice, &supportedFeatures);
-    if (context->textureDecoder) context->textureDecoder->threadPool = context->threadPool;
+    if (context->textureDecoder) {
+        context->textureDecoder->threadPool = context->threadPool;
+        context->textureDecoder->queueMutex = &context->queueMutex;
+    }
 }
 
 uint32_t getMemoryTypeIndex(uint32_t typeBits, VkFlags properties) {

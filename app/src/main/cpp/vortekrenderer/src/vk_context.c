@@ -58,6 +58,7 @@ static void loadJMethods(JMethods* jmethods) {
     jclass cls = (*env)->GetObjectClass(env, jmethods->obj);
     jmethods->getWindowWidth = (*env)->GetMethodID(env, cls, "getWindowWidth", "(I)S");
     jmethods->getWindowHeight = (*env)->GetMethodID(env, cls, "getWindowHeight", "(I)S");
+    jmethods->setWindowSize = (*env)->GetMethodID(env, cls, "setWindowSize", "(ISS)V");
     jmethods->getWindowHardwareBuffer = (*env)->GetMethodID(env, cls, "getWindowHardwareBuffer", "(IZ)J");
     jmethods->updateWindowContent = (*env)->GetMethodID(env, cls, "updateWindowContent", "(I)V");
 }
@@ -186,6 +187,7 @@ VkContext* createVkContext(JNIEnv* env, jobject obj, int clientFd, jobject optio
     }
 
     pthread_mutex_init(&context->extraDataRequestsMutex, NULL);
+    pthread_mutex_init(&context->queueMutex, NULL);
     pthread_mutex_init(&context->asyncPipelineManager.pendingPipelinesMutex, NULL);
 
     mp_init(&context->memoryPool, MEMORY_POOL_MAX_SIZE);
@@ -249,6 +251,7 @@ void destroyVkContext(JNIEnv* env, VkContext* context) {
 
     ArrayList_free(&context->extraDataRequests, true);
     pthread_mutex_destroy(&context->extraDataRequestsMutex);
+    pthread_mutex_destroy(&context->queueMutex);
 
     AsyncPipelineManager_destroy(&context->asyncPipelineManager);
 

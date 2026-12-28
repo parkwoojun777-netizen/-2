@@ -11,7 +11,7 @@ PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입
 2. PC용 게임 **폴더 전체**를 폰의 `Download` 폴더에 복사합니다. `게임.exe`와 `게임_Data` 폴더가 함께 있어야 하고, 압축 파일은 먼저 풀어야 합니다.
 3. **유니티 게임** 화면에서 게임의 실행 버튼을 누릅니다. 목록에 없으면 **다시 찾기**를 누릅니다.
 
-게임 중 뒤로 가기를 누르거나 네 손가락으로 탭하면 메뉴(키보드, 조작 버튼, 종료)가 열립니다.
+게임 중 뒤로 가기를 누르거나 네 손가락으로 탭하면 메뉴(키보드, 조작 버튼, 화면 깜빡임 고치기, 종료)가 열립니다.
 
 ## 시작 시간
 
@@ -49,6 +49,8 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 | 보안 폴더, 업무 프로필, 듀얼 앱 안에서 시작되지 않음 | 11.3.5 이상으로 업데이트. 11.3.4 이하는 기본 사용자 공간에서만 동작합니다. 그래도 안 되면 그 공간 밖에 설치하고 게임 폴더도 밖으로 옮깁니다. |
 | 폴더나 파일 이름에 한글·한자가 있는 게임이 시작되지 않음 | 11.3.5 이상으로 업데이트하거나 이름을 영문으로 바꿉니다. |
 | 불러오는 중에 멈추거나 꺼짐 | 11.3.7 이상으로 업데이트. 11.3.6 이하는 App UI 2 이상의 패키지(`AppUINativePlugin.dll`)가 든 게임이 항상 꺼지고, 11.3.5 이하는 Mono를 쓰는 게임이 메모리를 정리할 때 영원히 멈출 수 있습니다. |
+| 화면이 깜빡이거나 일부가 검게 빠짐 | 11.3.8 이상으로 업데이트. 11.3.7 이하는 아드레노 7xx·8xx 칩에 맞춘 그리기 설정이 실제로는 적용되지 않았고, 기기 자체 드라이버(Vortek)를 쓸 때는 다 그려지지 않은 화면을 보여 줄 수 있었습니다. 그래도 깜빡이면 게임 중 메뉴의 **화면 깜빡임 고치기**로 그리기 방식을 바꿉니다(자동 → 안전하게 그리기 → 기기 자체 드라이버). 게임 설정 창의 **화면 그리기 방식**에서도 바꿀 수 있습니다. |
+| 기기 자체 드라이버(Vortek)로 하는 게임이 해상도를 키우면 멈춤 | 11.3.8 이상으로 업데이트. |
 | 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
 | 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경 |
@@ -88,6 +90,7 @@ LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/bruno
 - 한글·한자 이름의 게임 실행(12월 28일): `winhandler.exe.manifest` 추가, `XServerDisplayActivity` 수정
 - 불러오는 중의 멈춤과 오류(12월 28일): `sigfix.c`(`libsigfix.so`), `UnityGraphicsAPI`, `UnityCrashHandler`, `MiniDump` 추가, `UnityPlayerLog`, `UnityLauncher`, `UnityGameScanner`, `Box64PresetManager`, `GuestProgramLauncherComponent`, `SafeStart`, `StartReport`, `StartFailedDialog`, `XServerDisplayActivity` 수정
 - App UI 패키지가 든 게임의 오류(12월 28일): `uisettings.c`(`unirun.ui.dll`, Wine 12.0-rc3의 `dlls/windows.ui`를 바탕으로 작성), `UnityCrashMonitor` 추가, `WineUtils`, `UnityPlayerLog`, `StartReport`, `XServerDisplayActivity` 수정
+- 깜빡이는 화면(12월 28일): `TurnipOptions`, `PictureMode` 추가, `TurnipConfigDialog`, `UnityGameSettingsDialog`, `SafeStart`, `XServerDisplayActivity`, `VortekRendererComponent`, `WindowManager`, `vortekrenderer`(`xwindow_swapchain.c`, `request_handler.c`, `texture_decoder.c`, `vk_context.c`, `vulkan_helper.c`, `vortek.h`) 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 

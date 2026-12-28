@@ -1,18 +1,23 @@
 package com.winlator.contentdialog;
 
 import android.content.Context;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
 
 import com.winlator.R;
 import com.winlator.box64.Box64PresetManager;
+import com.winlator.container.GraphicsDrivers;
+import com.winlator.container.PictureMode;
 import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
 import com.winlator.inputcontrols.ControlsProfile;
 import com.winlator.inputcontrols.InputControlsManager;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /** The few options that matter for Unity games. The shortcuts screen has all of them. */
 public class UnityGameSettingsDialog extends ContentDialog {
@@ -34,6 +39,11 @@ public class UnityGameSettingsDialog extends ContentDialog {
         final Spinner sScreenSize = findViewById(R.id.SScreenSize);
         loadSpinner(sScreenSize, screenSizes, screenSizes.indexOf(selectedScreenSize));
 
+        final Spinner sPictureMode = findViewById(R.id.SPictureMode);
+        loadSpinner(sPictureMode, Arrays.asList(context.getResources().getStringArray(R.array.picture_mode_entries)), PictureMode.get(shortcut));
+        String graphicsDriver = shortcut.getExtra("graphicsDriver", shortcut.container.getGraphicsDriver());
+        if (!GraphicsDrivers.parseIdentifiers(graphicsDriver)[0].equals(GraphicsDrivers.TURNIP)) findViewById(R.id.LLPictureMode).setVisibility(View.GONE);
+
         final ArrayList<ControlsProfile> profiles = (new InputControlsManager(context)).getProfiles(true);
         final ArrayList<String> profileNames = new ArrayList<>();
         profileNames.add(context.getString(R.string.touch_as_mouse));
@@ -54,6 +64,7 @@ public class UnityGameSettingsDialog extends ContentDialog {
             int profilePosition = sControlsProfile.getSelectedItemPosition();
             shortcut.putExtra("box64Preset", Box64PresetManager.getSpinnerSelectedId(sBox64Preset));
             shortcut.putExtra("screenSize", screenSizes.get(sScreenSize.getSelectedItemPosition()));
+            PictureMode.set(shortcut, sPictureMode.getSelectedItemPosition());
             shortcut.putExtra("controlsProfile", profilePosition > 0 ? String.valueOf(profiles.get(profilePosition - 1).id) : null);
             shortcut.putExtra("execArgs", !execArgs.isEmpty() ? execArgs : null);
             SafeStart.reset(shortcut);
@@ -61,7 +72,7 @@ public class UnityGameSettingsDialog extends ContentDialog {
         });
     }
 
-    private static void loadSpinner(Spinner spinner, ArrayList<String> items, int selectedPosition) {
+    private static void loadSpinner(Spinner spinner, List<String> items, int selectedPosition) {
         spinner.setAdapter(new ArrayAdapter<>(spinner.getContext(), android.R.layout.simple_spinner_dropdown_item, items));
         spinner.setSelection(selectedPosition);
     }

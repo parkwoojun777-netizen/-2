@@ -1,6 +1,7 @@
 #ifndef VORTEK_XWINDOW_SWAPCHAIN_H
 #define VORTEK_XWINDOW_SWAPCHAIN_H
 
+#include <stdatomic.h>
 #include "vortek.h"
 
 typedef struct XWindowSwapchain_Image {
@@ -8,6 +9,7 @@ typedef struct XWindowSwapchain_Image {
     VkDeviceMemory memory;
     VkFence fence;
     bool acquired;
+    bool copied;
 } XWindowSwapchain_Image;
 
 typedef struct XWindowSwapchain {
@@ -25,9 +27,12 @@ typedef struct XWindowSwapchain {
     VkCommandPool commandPool;
     VkCommandBuffer* commandBuffers;
     uint64_t lastIdleTime;
+    bool windowImageUsed;
+    atomic_int pendingPresents;
 } XWindowSwapchain;
 
 extern void getWindowSize(JMethods* jmethods, int windowId, short* outSize);
+extern bool setWindowSize(JMethods* jmethods, int windowId, VkExtent2D size);
 extern int getMinImageCountForPresentMode(VkPresentModeKHR presentMode);
 extern int indexOfPresentMode(VkPresentModeKHR presentMode);
 extern VkSurfaceFormatKHR* getSurfaceFormats(uint32_t* formatCount);

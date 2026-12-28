@@ -2,6 +2,9 @@
 #include "vulkan_helper.h"
 #include "time_utils.h"
 
+#define MAX_COPY_TIME 1000000000ull
+#define MAX_PRESENT_TIME 3000000000ull
+
 typedef struct AcquireNextImageRequest {
     RingBuffer* responseRing;
     VkContext* context;
@@ -11,11 +14,11 @@ typedef struct AcquireNextImageRequest {
     VkFence fence;
 } AcquireNextImageRequest;
 
-typedef struct SetIdleImageRequest {
+typedef struct FinishPresentRequest {
     XWindowSwapchain* swapchain;
     uint8_t imageIndex;
     uint16_t maxFramerate;
-} SetIdleImageRequest;
+} FinishPresentRequest;
 
 const VkPresentModeKHR supportedPresentModes[4] = {
     VK_PRESENT_MODE_IMMEDIATE_KHR,
@@ -27,6 +30,23 @@ const VkPresentModeKHR supportedPresentModes[4] = {
 void getWindowSize(JMethods* jmethods, int windowId, short* outSize) {
     outSize[0] = (*jmethods->env)->CallShortMethod(jmethods->env, jmethods->obj, jmethods->getWindowWidth, windowId);
     outSize[1] = (*jmethods->env)->CallShortMethod(jmethods->env, jmethods->obj, jmethods->getWindowHeight, windowId);
+}
+
+/**
+ * A program asks the X server for the new size of its window just before it creates a swapchain of this size. But that
+ * request can still be on its way, or it waits in the program for the next one, so this does not rely on it.
+ */
+bool setWindowSize(JMethods* jmethods, int windowId, VkExtent2D size) {
+    short windowSize[2];
+    getWindowSize(jmethods, windowId, windowSize);
+
+    if (size.width != windowSize[0] || size.height != windowSize[1]) {
+        if (size.width == 0 || size.height == 0 || size.width > INT16_MAX || size.height > INT16_MAX) return false;
+        (*jmethods->env)->CallVoidMethod(jmethods->env, jmethods->obj, jmethods->setWindowSize, windowId, (jshort)size.width, (jshort)size.height);
+        getWindowSize(jmethods, windowId, windowSize);
+    }
+
+    return size.width == windowSize[0] && size.height == windowSize[1];
 }
 
 static AHardwareBuffer* getWindowHardwareBuffer(JMethods* jmethods, int windowId, jboolean useHALPixelFormatBGRA8888) {
@@ -184,25 +204,58 @@ static VkResult createCopyCommandBuffers(XWindowSwapchain* swapchain, uint32_t g
     return result;
 }
 
-static void setIdleImageThread(void* param) {
-    SetIdleImageRequest* req = param;
+static pthread_key_t attachedThreadKey;
+static pthread_once_t attachedThreadOnce = PTHREAD_ONCE_INIT;
 
-    XWindowSwapchain_Image* swapchainImage = &req->swapchain->images[req->imageIndex];
-    const uint64_t timeout = 100000000;
-    vulkanWrapper.vkWaitForFences(req->swapchain->device, 1, &swapchainImage->fence, VK_TRUE, timeout);
+static void detachThread(void* jvm) {
+    (*(JavaVM*)jvm)->DetachCurrentThread((JavaVM*)jvm);
+}
 
-    uint64_t frameTime = NSEC_PER_SEC / req->maxFramerate;
+static void createAttachedThreadKey() {
+    pthread_key_create(&attachedThreadKey, detachThread);
+}
+
+/** Returns the JNIEnv of a thread of the pool, which has to detach itself when it ends. */
+static JNIEnv* getThreadEnv(JavaVM* jvm) {
+    JNIEnv* env = NULL;
+    if ((*jvm)->GetEnv(jvm, (void**)&env, JNI_VERSION_1_6) == JNI_OK) return env;
+    if ((*jvm)->AttachCurrentThread(jvm, &env, NULL) != JNI_OK) return NULL;
+
+    pthread_once(&attachedThreadOnce, createAttachedThreadKey);
+    pthread_setspecific(attachedThreadKey, jvm);
+    return env;
+}
+
+static void waitForFrameTime(XWindowSwapchain* swapchain, uint16_t maxFramerate) {
+    uint64_t frameTime = NSEC_PER_SEC / maxFramerate;
     uint64_t now = nanoTime();
 
-    uint64_t lastIdleTime = req->swapchain->lastIdleTime > 0 ? req->swapchain->lastIdleTime : now;
+    uint64_t lastIdleTime = swapchain->lastIdleTime > 0 ? swapchain->lastIdleTime : now;
     lastIdleTime = lastIdleTime <= (now - frameTime) ? now + frameTime : lastIdleTime + frameTime;
     uint64_t delayNanos = lastIdleTime - now;
-    req->swapchain->lastIdleTime = lastIdleTime;
+    swapchain->lastIdleTime = lastIdleTime;
 
     struct timespec ts = {.tv_sec = 0, .tv_nsec = delayNanos};
     nanosleep(&ts, NULL);
+}
+
+/**
+ * Shows the picture and gives the image back to the program as soon as the chip has copied it. The request thread must
+ * not wait for this itself, because the program could not prepare the next picture in the meantime.
+ */
+static void finishPresentThread(void* param) {
+    FinishPresentRequest* req = param;
+    XWindowSwapchain* swapchain = req->swapchain;
+    XWindowSwapchain_Image* swapchainImage = &swapchain->images[req->imageIndex];
+    if (swapchainImage->copied) vulkanWrapper.vkWaitForFences(swapchain->device, 1, &swapchainImage->fence, VK_TRUE, MAX_COPY_TIME);
+
+    JNIEnv* env = getThreadEnv(swapchain->jmethods->jvm);
+    if (env) (*env)->CallVoidMethod(env, swapchain->jmethods->obj, swapchain->jmethods->updateWindowContent, swapchain->windowId);
+
+    if (swapchain->presentMode == VK_PRESENT_MODE_FIFO_KHR) waitForFrameTime(swapchain, req->maxFramerate);
 
     swapchainImage->acquired = false;
+    atomic_fetch_sub(&swapchain->pendingPresents, 1);
     free(req);
 }
 
@@ -255,6 +308,15 @@ error:
 
 void XWindowSwapchain_destroy(VkDevice device, XWindowSwapchain* swapchain) {
     if (!swapchain) return;
+
+    uint64_t endTime = nanoTime() + MAX_PRESENT_TIME;
+    uint32_t busyWaitIter = 0;
+    while (atomic_load(&swapchain->pendingPresents) > 0) {
+        // A chip that hangs does not finish them any more. Then the memory must stay for the threads that use it.
+        if (nanoTime() > endTime) return;
+        busyWaitIter = busyWait(busyWaitIter);
+    }
+
     if (swapchain->windowImage) {
         vulkanWrapper.vkDestroyImage(device, swapchain->windowImage, NULL);
         swapchain->windowImage = VK_NULL_HANDLE;
@@ -311,7 +373,7 @@ static void acquireNextImageThread(void* param) {
         for (int i = 0; i < req->swapchain->imageCount; i++) {
             XWindowSwapchain_Image* swapchainImage = &req->swapchain->images[i];
             if (!swapchainImage->acquired) {
-                if (swapchainImage->fence) {
+                if (swapchainImage->copied) {
                     VkResult status = vulkanWrapper.vkGetFenceStatus(req->swapchain->device, swapchainImage->fence);
                     if (status == VK_NOT_READY) continue;
                 }
@@ -321,12 +383,11 @@ static void acquireNextImageThread(void* param) {
             }
         }
 
-        if (RingBuffer_hasStatus(req->context->clientRing, SWAPCHAIN_STATUS_SUBOPTIMAL)) {
-            result = VK_SUBOPTIMAL_KHR;
+        if (imageIndex >= 0) {
+            // This is a success for the program, so it needs an image as well.
+            if (RingBuffer_hasStatus(req->context->clientRing, SWAPCHAIN_STATUS_SUBOPTIMAL)) result = VK_SUBOPTIMAL_KHR;
             break;
         }
-
-        if (imageIndex >= 0) break;
 
         if (req->timeout == 0) {
             result = VK_NOT_READY;
@@ -353,7 +414,9 @@ static void acquireNextImageThread(void* param) {
             submitInfo.signalSemaphoreCount = 1;
         }
 
+        pthread_mutex_lock(&req->context->queueMutex);
         vulkanWrapper.vkQueueSubmit(req->swapchain->queue, 1, &submitInfo, req->fence);
+        pthread_mutex_unlock(&req->context->queueMutex);
     }
 
     char outputBuffer[8];
@@ -382,6 +445,55 @@ void XWindowSwapchain_acquireNextImage(XWindowSwapchain* swapchain, VkContext* c
     ThreadPool_run(context->threadPool, acquireNextImageThread, acquireNextImageRequest);
 }
 
+static void addImageBarrier(VkCommandBuffer commandBuffer, VkImage image, VkImageLayout oldLayout, VkImageLayout newLayout,
+                            VkPipelineStageFlags srcStageMask, VkAccessFlags srcAccessMask, VkPipelineStageFlags dstStageMask, VkAccessFlags dstAccessMask) {
+    VkImageMemoryBarrier barrier = {0};
+    barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+    barrier.srcAccessMask = srcAccessMask;
+    barrier.dstAccessMask = dstAccessMask;
+    barrier.oldLayout = oldLayout;
+    barrier.newLayout = newLayout;
+    barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    barrier.image = image;
+    barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+    barrier.subresourceRange.levelCount = 1;
+    barrier.subresourceRange.layerCount = 1;
+    vulkanWrapper.vkCmdPipelineBarrier(commandBuffer, srcStageMask, dstStageMask, 0, 0, NULL, 0, NULL, 1, &barrier);
+}
+
+/** Copies the picture of the program to the window, but not before the program has finished it. */
+static void recordCopyCommands(XWindowSwapchain* swapchain, VkImage image, VkCommandBuffer commandBuffer) {
+    VkCommandBufferBeginInfo beginInfo = {0};
+    beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+    beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+    vulkanWrapper.vkBeginCommandBuffer(commandBuffer, &beginInfo);
+
+    addImageBarrier(commandBuffer, image, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                    VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_ACCESS_MEMORY_WRITE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_READ_BIT);
+    addImageBarrier(commandBuffer, swapchain->windowImage, swapchain->windowImageUsed ? VK_IMAGE_LAYOUT_GENERAL : VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                    VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_ACCESS_MEMORY_WRITE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT);
+
+    VkImageCopy region = {0};
+    region.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+    region.srcSubresource.layerCount = 1;
+    region.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+    region.dstSubresource.layerCount = 1;
+    region.extent.width = swapchain->imageSize[0];
+    region.extent.height = swapchain->imageSize[1];
+    region.extent.depth = 1;
+
+    vulkanWrapper.vkCmdCopyImage(commandBuffer, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, swapchain->windowImage, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+
+    addImageBarrier(commandBuffer, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+                    VK_PIPELINE_STAGE_TRANSFER_BIT, 0, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0);
+    addImageBarrier(commandBuffer, swapchain->windowImage, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL,
+                    VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_ACCESS_MEMORY_READ_BIT);
+    swapchain->windowImageUsed = true;
+
+    vulkanWrapper.vkEndCommandBuffer(commandBuffer);
+}
+
 void XWindowSwapchain_presentImage(XWindowSwapchain* swapchain, VkContext* context, uint32_t imageIndex, VkSemaphore* waitSemaphores, uint32_t waitSemaphoreCount) {
     if (swapchain->presentMode == VK_PRESENT_MODE_IMMEDIATE_KHR) {
         (*swapchain->jmethods->env)->CallVoidMethod(swapchain->jmethods->env, swapchain->jmethods->obj,
@@ -393,22 +505,9 @@ void XWindowSwapchain_presentImage(XWindowSwapchain* swapchain, VkContext* conte
     XWindowSwapchain_Image* swapchainImage = &swapchain->images[imageIndex];
     VkCommandBuffer commandBuffer = swapchain->commandBuffers[imageIndex];
 
-    VkCommandBufferBeginInfo beginInfo = {0};
-    beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
-    beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-    vulkanWrapper.vkBeginCommandBuffer(commandBuffer, &beginInfo);
-
-    VkImageCopy region = {0};
-    region.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-    region.srcSubresource.layerCount = 1;
-    region.dstSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-    region.dstSubresource.layerCount = 1;
-    region.extent.width = swapchain->imageSize[0];
-    region.extent.height = swapchain->imageSize[1];
-    region.extent.depth = 1;
-
-    vulkanWrapper.vkCmdCopyImage(commandBuffer, swapchainImage->image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, swapchain->windowImage, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
-    vulkanWrapper.vkEndCommandBuffer(commandBuffer);
+    // The last copy of the image is done, because the program would not have got the image otherwise.
+    vulkanWrapper.vkResetFences(swapchain->device, 1, &swapchainImage->fence);
+    recordCopyCommands(swapchain, swapchainImage->image, commandBuffer);
 
     VkSubmitInfo submitInfo = {0};
     submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
@@ -419,21 +518,18 @@ void XWindowSwapchain_presentImage(XWindowSwapchain* swapchain, VkContext* conte
 
     VkPipelineStageFlags waitDstStageMask[waitSemaphoreCount];
     if (waitSemaphoreCount > 0) {
-        for (int i = 0; i < waitSemaphoreCount; i++) waitDstStageMask[i] = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+        for (int i = 0; i < waitSemaphoreCount; i++) waitDstStageMask[i] = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
         submitInfo.pWaitDstStageMask = waitDstStageMask;
     }
 
-    vulkanWrapper.vkQueueSubmit(swapchain->queue, 1, &submitInfo, swapchainImage->fence);
+    pthread_mutex_lock(&context->queueMutex);
+    swapchainImage->copied = vulkanWrapper.vkQueueSubmit(swapchain->queue, 1, &submitInfo, swapchainImage->fence) == VK_SUCCESS;
+    pthread_mutex_unlock(&context->queueMutex);
 
-    (*swapchain->jmethods->env)->CallVoidMethod(swapchain->jmethods->env, swapchain->jmethods->obj,
-                                                swapchain->jmethods->updateWindowContent, swapchain->windowId);
-
-    if (swapchain->presentMode == VK_PRESENT_MODE_FIFO_KHR) {
-        SetIdleImageRequest* setIdleImageRequest = calloc(1, sizeof(SetIdleImageRequest));
-        setIdleImageRequest->swapchain = swapchain;
-        setIdleImageRequest->imageIndex = imageIndex;
-        setIdleImageRequest->maxFramerate = context->maxFramerate;
-        ThreadPool_run(context->threadPool, setIdleImageThread, setIdleImageRequest);
-    }
-    else swapchainImage->acquired = false;
+    FinishPresentRequest* finishPresentRequest = calloc(1, sizeof(FinishPresentRequest));
+    finishPresentRequest->swapchain = swapchain;
+    finishPresentRequest->imageIndex = imageIndex;
+    finishPresentRequest->maxFramerate = context->maxFramerate;
+    atomic_fetch_add(&swapchain->pendingPresents, 1);
+    ThreadPool_run(context->threadPool, finishPresentThread, finishPresentRequest);
 }

@@ -29,6 +29,7 @@ typedef struct TextureDecoder {
     ArrayDeque bufferImageCopies;
     short imageCacheSize;
     ThreadPool* threadPool;
+    pthread_mutex_t* queueMutex;
     uint32_t deviceSupportedFormats;
 
     VkDevice device;

@@ -36,6 +36,12 @@ public abstract class SafeStart {
         shortcut.saveData();
     }
 
+    /** The user wants to try the graphics driver again that has failed before. The caller saves the shortcut. */
+    public static void allowSameGraphics(Shortcut shortcut) {
+        shortcut.putExtra(EXTRA_FAILED, null);
+        if (getLevel(shortcut) >= OTHER_GRAPHICS) shortcut.putExtra(EXTRA_LEVEL, String.valueOf(CAREFUL));
+    }
+
     /** The settings have changed, so that the earlier starts do not count any more. The caller saves the shortcut. */
     public static void reset(Shortcut shortcut) {
         shortcut.putExtra(EXTRA_FAILED, null);

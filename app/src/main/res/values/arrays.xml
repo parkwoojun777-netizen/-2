@@ -21,6 +21,11 @@
         <item>ALSA</item>
         <item>PulseAudio</item>
     </string-array>
+    <string-array name="picture_mode_entries">
+        <item>@string/picture_mode_automatic</item>
+        <item>@string/picture_mode_careful</item>
+        <item>@string/picture_mode_device_driver</item>
+    </string-array>
     <string-array name="binding_type_entries">
         <item>Keyboard</item>
         <item>Mouse</item>
