@@ -41,24 +41,10 @@ public class ControlElement {
     public static final int FLAG_BOUNDING_BOX_NEEDS_UPDATE = 1<<4;
     public static final int FLAG_MOUSE_MOVE_MODE = 1<<5;
     public enum Type {
-        BUTTON, D_PAD, RANGE_BUTTON, STICK, TRACKPAD, MIDI_KEY, RADIAL_MENU;
-
-        public static String[] names() {
-            Type[] types = values();
-            String[] names = new String[types.length];
-            for (int i = 0; i < types.length; i++) names[i] = types[i].name().replace("_", "-");
-            return names;
-        }
+        BUTTON, D_PAD, RANGE_BUTTON, STICK, TRACKPAD, MIDI_KEY, RADIAL_MENU
     }
     public enum Shape {
-        CIRCLE, RECT, ROUND_RECT, SQUARE;
-
-        public static String[] names() {
-            Shape[] shapes = values();
-            String[] names = new String[shapes.length];
-            for (int i = 0; i < shapes.length; i++) names[i] = shapes[i].name().replace("_", " ");
-            return names;
-        }
+        CIRCLE, RECT, ROUND_RECT, SQUARE
     }
     public enum Range {
         FROM_A_TO_Z(26), FROM_0_TO_9(10), FROM_F1_TO_F12(12), FROM_NP0_TO_NP9(10);
@@ -66,13 +52,6 @@ public class ControlElement {
 
         Range(int max) {
             this.max = (byte)max;
-        }
-
-        public static String[] names() {
-            Range[] ranges = values();
-            String[] names = new String[ranges.length];
-            for (int i = 0; i < ranges.length; i++) names[i] = ranges[i].name().replace("_", " ");
-            return names;
         }
     }
     private final InputControlsView inputControlsView;
@@ -357,12 +336,14 @@ public class ControlElement {
 
     private String getBindingTextAt(int index) {
         Binding binding = getBindingAt(index);
-        String text = binding.toString().replace("NUMPAD ", "NP").replace("BUTTON ", "");
+        String text = binding.getLabel(inputControlsView.getContext());
+        if (binding.isMouse()) return text;
+        text = text.replace("NUMPAD ", "NP").replace("BUTTON ", "");
         if (text.length() > 7) {
             String[] parts = text.split(" ");
             StringBuilder sb = new StringBuilder();
             for (String part : parts) sb.append(part.charAt(0));
-            return (binding.isMouse() ? "M" : "")+sb;
+            return sb.toString();
         }
         else return text;
     }
@@ -466,7 +447,8 @@ public class ControlElement {
                 }
                 else {
                     String text = getDisplayText();
-                    paint.setTextSize(Math.min(getTextSizeForWidth(paint, text, boundingBox.width() - strokeWidth * 2), snappingSize * 2 * scale));
+                    float textMargin = strokeWidth * (shape == Shape.CIRCLE ? 3 : 1);
+                    paint.setTextSize(Math.min(getTextSizeForWidth(paint, text, boundingBox.width() - textMargin * 2), snappingSize * 2 * scale));
                     paint.setTextAlign(Paint.Align.CENTER);
                     paint.setStyle(Paint.Style.FILL);
                     paint.setColor(propertyFlags.isSet(FLAG_PRESSED) ? getDarkColor() : lightColor);
@@ -1088,6 +1070,7 @@ public class ControlElement {
     }
 
     public int getHighlightColor() {
+        if (inputControlsView.isEditMode()) return 0xff29b6f6;
         return Color.argb((int)(inputControlsView.getOverlayOpacity() * 255), 2, 119, 189);
     }
 }

@@ -343,6 +343,7 @@ public abstract class WindowRequests {
             client.xServer.pointer.setX(localPoint[0]);
             client.xServer.pointer.setY(localPoint[1]);
         }
+        client.xServer.onWarpPointer();
     }
 
     public static void setInputFocus(XClient client, XInputStream inputStream, XOutputStream outputStream) throws XRequestError {

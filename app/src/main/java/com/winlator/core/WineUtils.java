@@ -104,6 +104,12 @@ public abstract class WineUtils {
             }
         }
 
+        // The input of new Unity versions gets the mouse only through functions which user32.dll of this Wine does not have.
+        for (String dir : new String[]{"system32", "syswow64"}) {
+            FileUtils.copy(context, "mouseinput/"+dir, new File(rootDir, RootFS.WINEPREFIX+"/drive_c/windows/"+dir));
+        }
+        DllPatcher.apply(context, "mouseinput/user32.json", new File(rootDir, "opt/wine/lib/wine"));
+
         final String[] direct3dLibs = {"d3d8", "d3d9", "d3d10", "d3d10_1", "d3d10core", "d3d11", "d3d12", "d3d12core", "ddraw", "dxgi", "wined3d"};
         final String dllOverridesKey = "Software\\Wine\\DllOverrides";
 

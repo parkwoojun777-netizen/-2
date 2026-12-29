@@ -35,18 +35,23 @@ public abstract class GrabRequests {
         if (window == null) throw new BadWindow(windowId);
 
         Bitmask eventMask = new Bitmask(inputStream.readShort());
-        inputStream.skip(14);
+        inputStream.skip(2);
+        int confineWindowId = inputStream.readInt();
+        inputStream.skip(8);
+
+        Window confineWindow = confineWindowId != 0 ? client.xServer.windowManager.getWindow(confineWindowId) : null;
+        if (confineWindowId != 0 && confineWindow == null) throw new BadWindow(confineWindowId);
 
         Status status;
         if (client.xServer.grabManager.getWindow() != null && client.xServer.grabManager.getClient() != client) {
             status = Status.ALREADY_GRABBED;
         }
-        else if (window.getMapState() != Window.MapState.VIEWABLE) {
+        else if (window.getMapState() != Window.MapState.VIEWABLE || (confineWindow != null && confineWindow.getMapState() != Window.MapState.VIEWABLE)) {
             status = Status.NOT_VIEWABLE;
         }
         else {
             status = Status.SUCCESS;
-            client.xServer.grabManager.activatePointerGrab(window, ownerEvents, eventMask, client);
+            client.xServer.grabManager.activatePointerGrab(window, confineWindow, ownerEvents, eventMask, client);
         }
 
         try (XStreamLock lock = outputStream.lock()) {

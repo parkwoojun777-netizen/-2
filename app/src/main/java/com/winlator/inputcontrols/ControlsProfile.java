@@ -28,6 +28,7 @@ public class ControlsProfile implements Comparable<ControlsProfile>, GamepadSlot
     private final List<ControlElement> immutableElements = Collections.unmodifiableList(elements);
     private boolean elementsLoaded = false;
     private boolean controllersLoaded = false;
+    private boolean changed = false;
     private boolean virtualGamepad = false;
     private final Context context;
     private GamepadState gamepadState;
@@ -140,7 +141,19 @@ public class ControlsProfile implements Comparable<ControlsProfile>, GamepadSlot
         return elementsLoaded;
     }
 
+    /** True if it has been saved again since it was loaded. */
+    public boolean isChanged() {
+        return changed;
+    }
+
+    /** True if it has neither buttons nor settings of a game controller. */
+    public boolean isEmpty() {
+        if (!controllersLoaded) loadControllers();
+        return elementsLoaded && elements.isEmpty() && controllers.isEmpty();
+    }
+
     public void save() {
+        changed = true;
         File file = getProfileFile(context, id);
 
         try {
@@ -255,8 +268,8 @@ public class ControlsProfile implements Comparable<ControlsProfile>, GamepadSlot
                     element.setType(ControlElement.Type.valueOf(elementJSONObject.getString("type")));
                     element.setShape(ControlElement.Shape.valueOf(elementJSONObject.getString("shape")));
                     element.setToggleSwitch(elementJSONObject.getBoolean("toggleSwitch"));
-                    element.setX((int)(elementJSONObject.getDouble("x") * inputControlsView.getMaxWidth()));
-                    element.setY((int)(elementJSONObject.getDouble("y") * inputControlsView.getMaxHeight()));
+                    element.setX((int)Math.round(elementJSONObject.getDouble("x") * inputControlsView.getMaxWidth()));
+                    element.setY((int)Math.round(elementJSONObject.getDouble("y") * inputControlsView.getMaxHeight()));
                     element.setScale((float)elementJSONObject.getDouble("scale"));
                     element.setText(elementJSONObject.getString("text"));
                     element.setIconId(elementJSONObject.getInt("iconId"));

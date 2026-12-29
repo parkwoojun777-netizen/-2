@@ -68,6 +68,14 @@ public class Pointer {
         y = (short)Mathf.clamp(y, -maxDistance, (xServer.screenInfo.height - 1) + maxDistance);
     }
 
+    /** Moves the pointer to the nearest place inside the window. */
+    public void confineTo(Window window) {
+        short left = window.getRootX();
+        short top = window.getRootY();
+        x = (short)Mathf.clamp(x, left, left + window.getWidth() - 1);
+        y = (short)Mathf.clamp(y, top, top + window.getHeight() - 1);
+    }
+
     public void setPosition(int x, int y) {
         setX(x);
         setY(y);

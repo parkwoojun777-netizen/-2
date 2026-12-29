@@ -21,15 +21,40 @@
         <item>ALSA</item>
         <item>PulseAudio</item>
     </string-array>
+    <string-array name="touch_mode_entries">
+        <item>@string/touch_mode_direct</item>
+        <item>@string/touch_mode_touchpad</item>
+    </string-array>
     <string-array name="picture_mode_entries">
         <item>@string/picture_mode_automatic</item>
         <item>@string/picture_mode_careful</item>
         <item>@string/picture_mode_device_driver</item>
     </string-array>
     <string-array name="binding_type_entries">
-        <item>Keyboard</item>
-        <item>Mouse</item>
-        <item>Gamepad</item>
+        <item>@string/keyboard</item>
+        <item>@string/mouse</item>
+        <item>@string/gamepad</item>
+    </string-array>
+    <string-array name="control_type_entries">
+        <item>@string/control_type_button</item>
+        <item>@string/control_type_d_pad</item>
+        <item>@string/control_type_range_button</item>
+        <item>@string/control_type_stick</item>
+        <item>@string/control_type_trackpad</item>
+        <item>@string/control_type_midi_key</item>
+        <item>@string/control_type_radial_menu</item>
+    </string-array>
+    <string-array name="control_shape_entries">
+        <item>@string/control_shape_circle</item>
+        <item>@string/control_shape_rect</item>
+        <item>@string/control_shape_round_rect</item>
+        <item>@string/control_shape_square</item>
+    </string-array>
+    <string-array name="control_range_entries">
+        <item>A – Z</item>
+        <item>0 – 9</item>
+        <item>F1 – F12</item>
+        <item>NP0 – NP9</item>
     </string-array>
     <string-array name="max_device_memory_entries">
         <item>@string/zero_no_limit</item>

@@ -11,9 +11,12 @@ import android.graphics.Point;
 import android.graphics.PointF;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.media.AudioManager;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.PointerIcon;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -24,6 +27,7 @@ import com.winlator.inputcontrols.ControlsProfile;
 import com.winlator.inputcontrols.ExternalController;
 import com.winlator.inputcontrols.ExternalControllerBinding;
 import com.winlator.inputcontrols.GamepadState;
+import com.winlator.inputcontrols.InputSender;
 import com.winlator.math.Mathf;
 import com.winlator.winhandler.WinHandler;
 import com.winlator.xserver.Pointer;
@@ -32,13 +36,15 @@ import com.winlator.xserver.XServer;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
 public class InputControlsView extends View {
     public static final float DEFAULT_OVERLAY_OPACITY = 0.4f;
+    private static final float MIN_EDIT_MODE_OPACITY = 0.6f;
     private boolean editMode = false;
+    private int gridBackgroundColor = Color.BLACK;
+    private Runnable onSelectionChangeListener;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private ColorFilter lightColorFilter;
     private ColorFilter darkColorFilter;
@@ -72,10 +78,21 @@ public class InputControlsView extends View {
 
     public void setEditMode(boolean editMode) {
         this.editMode = editMode;
+        deselectAllElements();
+        invalidate();
     }
 
     public boolean isEditMode() {
         return editMode;
+    }
+
+    /** What is behind the buttons while they are edited, for example the darkened picture of a game. */
+    public void setGridBackgroundColor(int gridBackgroundColor) {
+        this.gridBackgroundColor = gridBackgroundColor;
+    }
+
+    public void setOnSelectionChangeListener(Runnable onSelectionChangeListener) {
+        this.onSelectionChangeListener = onSelectionChangeListener;
     }
 
     public void setOverlayOpacity(float overlayOpacity) {
@@ -83,7 +100,7 @@ public class InputControlsView extends View {
     }
 
     public float getOverlayOpacity() {
-        return overlayOpacity;
+        return editMode ? Math.max(overlayOpacity, MIN_EDIT_MODE_OPACITY) : overlayOpacity;
     }
 
     public int getSnappingSize() {
@@ -104,15 +121,14 @@ public class InputControlsView extends View {
         readyToDraw = true;
 
         if (editMode) {
+            if (cursor.x == 0 && cursor.y == 0) cursor.set((int)Mathf.roundTo(width * 0.5f, snappingSize), (int)Mathf.roundTo(height * 0.5f, snappingSize));
             drawGrid(canvas);
             drawCursor(canvas);
         }
 
         if (profile != null) {
             if (!profile.isElementsLoaded()) profile.loadElements(this);
-            List<ControlElement> elements = profile.getElements();
-            if (touchpadView != null && elements.isEmpty()) touchpadView.setPointerButtonRightEnabled(true);
-            if (showTouchscreenControls) for (ControlElement element : elements) element.draw(canvas);
+            if (editMode || showTouchscreenControls) for (ControlElement element : profile.getElements()) element.draw(canvas);
         }
 
         super.onDraw(canvas);
@@ -121,11 +137,12 @@ public class InputControlsView extends View {
     private void drawGrid(Canvas canvas) {
         paint.setStyle(Paint.Style.FILL);
         paint.setStrokeWidth(snappingSize * 0.0625f);
-        paint.setColor(0xff000000);
-        canvas.drawColor(Color.BLACK);
+        canvas.drawColor(gridBackgroundColor);
 
+        // Lines over the picture of a game have to be visible on all colors, but must not hide it.
+        boolean opaque = Color.alpha(gridBackgroundColor) == 0xff;
         paint.setAntiAlias(false);
-        paint.setColor(0xff303030);
+        paint.setColor(opaque ? 0xff303030 : 0x18ffffff);
 
         int width = getMaxWidth();
         int height = getMaxHeight();
@@ -137,7 +154,7 @@ public class InputControlsView extends View {
 
         float cx = Mathf.roundTo(width * 0.5f, snappingSize);
         float cy = Mathf.roundTo(height * 0.5f, snappingSize);
-        paint.setColor(0xff424242);
+        paint.setColor(opaque ? 0xff424242 : 0x30ffffff);
 
         for (int i = 0; i < width; i += snappingSize * 2) {
             canvas.drawLine(cx, i, cx, i + snappingSize, paint);
@@ -159,11 +176,15 @@ public class InputControlsView extends View {
         paint.setAntiAlias(true);
     }
 
-    public synchronized boolean addElement() {
-        if (editMode && profile != null) {
-            ControlElement element = new ControlElement(this);
-            element.setX(cursor.x);
-            element.setY(cursor.y);
+    public boolean addElement() {
+        return addElement(new ControlElement(this));
+    }
+
+    /** Places it where the user has touched the screen last, or as near as possible if another button is already there. */
+    public synchronized boolean addElement(ControlElement element) {
+        if (editMode && readyToDraw && profile != null) {
+            if (!profile.isElementsLoaded()) profile.loadElements(this);
+            moveToFreePlace(element);
             profile.addElement(element);
             profile.save();
             selectElement(element);
@@ -172,12 +193,46 @@ public class InputControlsView extends View {
         else return false;
     }
 
+    private void moveToFreePlace(ControlElement element) {
+        Rect box = element.getBoundingBox();
+        int minX = box.width() / 2;
+        int minY = box.height() / 2;
+        int maxX = Math.max(getMaxWidth() - minX, minX);
+        int maxY = Math.max(getMaxHeight() - minY, minY);
+        int bestX = Mathf.clamp(cursor.x, minX, maxX);
+        int bestY = Mathf.clamp(cursor.y, minY, maxY);
+
+        if (!isFree(element, bestX, bestY)) {
+            int startX = bestX;
+            int startY = bestY;
+            float bestDistance = Float.MAX_VALUE;
+            for (int y = minY; y <= maxY; y += snappingSize) {
+                for (int x = minX; x <= maxX; x += snappingSize) {
+                    float distance = Mathf.distance(startX, startY, x, y);
+                    if (distance >= bestDistance || !isFree(element, x, y)) continue;
+                    bestDistance = distance;
+                    bestX = x;
+                    bestY = y;
+                }
+            }
+        }
+
+        element.setX(bestX);
+        element.setY(bestY);
+    }
+
+    private boolean isFree(ControlElement element, int x, int y) {
+        Rect box = new Rect(element.getBoundingBox());
+        box.offsetTo(x - box.width() / 2, y - box.height() / 2);
+        for (ControlElement other : profile.getElements()) if (Rect.intersects(box, other.getBoundingBox())) return false;
+        return true;
+    }
+
     public synchronized boolean removeElement() {
         if (editMode && selectedElement != null && profile != null) {
             profile.removeElement(selectedElement);
-            selectedElement = null;
             profile.save();
-            invalidate();
+            selectElement(null);
             return true;
         }
         else return false;
@@ -200,6 +255,7 @@ public class InputControlsView extends View {
             selectedElement = element;
             selectedElement.setSelected(true);
         }
+        if (onSelectionChangeListener != null) onSelectionChangeListener.run();
         invalidate();
     }
 
@@ -244,6 +300,11 @@ public class InputControlsView extends View {
     public ColorFilter getDarkColorFilter() {
         if (darkColorFilter == null) darkColorFilter = new PorterDuffColorFilter(0xff000000, PorterDuff.Mode.SRC_IN);
         return darkColorFilter;
+    }
+
+    @Override
+    public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) {
+        return touchpadView != null && !editMode ? touchpadView.getPointerIcon() : super.onResolvePointerIcon(event, pointerIndex);
     }
 
     public TouchpadView getTouchpadView() {
@@ -326,96 +387,108 @@ public class InputControlsView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (editMode && readyToDraw) {
-            switch (event.getAction()) {
-                case MotionEvent.ACTION_DOWN: {
-                    startX = event.getX();
-                    startY = event.getY();
-
-                    ControlElement element = intersectElement(startX, startY);
-                    moveCursor = true;
-                    moveElement = false;
-                    if (element != null) {
-                        offsetX = startX - element.getX();
-                        offsetY = startY - element.getY();
-                        moveCursor = false;
-                    }
-
-                    selectElement(element);
-                    break;
-                }
-                case MotionEvent.ACTION_MOVE: {
-                    if (selectedElement != null) {
-                        float dx = Math.abs(event.getX() - startX);
-                        float dy = Math.abs(event.getY() - startY);
-
-                        if (dx >= TouchpadView.MAX_TAP_TRAVEL_DISTANCE || dy >= TouchpadView.MAX_TAP_TRAVEL_DISTANCE) moveElement = true;
-
-                        if (moveElement) {
-                            selectedElement.setX((int)Mathf.roundTo(event.getX() - offsetX, snappingSize));
-                            selectedElement.setY((int)Mathf.roundTo(event.getY() - offsetY, snappingSize));
-                            invalidate();
-                        }
-                    }
-                    break;
-                }
-                case MotionEvent.ACTION_UP: {
-                    if (selectedElement != null && profile != null && moveElement) profile.save();
-                    if (moveCursor) cursor.set((int)Mathf.roundTo(event.getX(), snappingSize), (int)Mathf.roundTo(event.getY(), snappingSize));
-                    invalidate();
-                    break;
-                }
-            }
+        if (editMode) {
+            if (readyToDraw) handleEditorTouch(event);
         }
-
-        if (!editMode && profile != null) {
-            int actionIndex = event.getActionIndex();
-            int pointerId = event.getPointerId(actionIndex);
-            int actionMasked = event.getActionMasked();
-            boolean handled = false;
-
-            switch (actionMasked) {
-                case MotionEvent.ACTION_DOWN:
-                case MotionEvent.ACTION_POINTER_DOWN: {
-                    float x = event.getX(actionIndex);
-                    float y = event.getY(actionIndex);
-
-                    touchpadView.setPointerButtonLeftEnabled(true);
-                    for (ControlElement element : profile.getElements()) {
-                        if (element.handleTouchDown(pointerId, x, y)) handled = true;
-                        if (element.getBindingAt(0) == Binding.MOUSE_LEFT_BUTTON && element.getLastBindingIndex() == 0) {
-                            touchpadView.setPointerButtonLeftEnabled(false);
-                        }
-                    }
-                    if (!handled) touchpadView.onTouchEvent(event);
-                    break;
-                }
-                case MotionEvent.ACTION_MOVE: {
-                    for (byte i = 0, count = (byte)event.getPointerCount(); i < count; i++) {
-                        float x = event.getX(i);
-                        float y = event.getY(i);
-                        int movePointerId = event.getPointerId(i);
-
-                        handled = false;
-                        for (ControlElement element : profile.getElements()) {
-                            if (element.handleTouchMove(movePointerId, x, y)) handled = true;
-                        }
-                        if (!handled) touchpadView.onTouchEvent(event);
-                    }
-                    break;
-                }
-                case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_POINTER_UP:
-                case MotionEvent.ACTION_CANCEL: {
-                    float x = event.getX(actionIndex);
-                    float y = event.getY(actionIndex);
-                    for (ControlElement element : profile.getElements()) if (element.handleTouchUp(pointerId, x, y)) handled = true;
-                    if (!handled) touchpadView.onTouchEvent(event);
-                    break;
-                }
-            }
+        else if (profile != null) {
+            handleControlsTouch(event);
         }
         return true;
+    }
+
+    private void handleEditorTouch(MotionEvent event) {
+        switch (TouchpadView.getTouchAction(event)) {
+            case MotionEvent.ACTION_DOWN: {
+                startX = event.getX();
+                startY = event.getY();
+
+                ControlElement element = intersectElement(startX, startY);
+                moveCursor = true;
+                moveElement = false;
+                if (element != null) {
+                    offsetX = startX - element.getX();
+                    offsetY = startY - element.getY();
+                    moveCursor = false;
+                }
+
+                selectElement(element);
+                break;
+            }
+            case MotionEvent.ACTION_MOVE: {
+                if (selectedElement != null) {
+                    float dx = Math.abs(event.getX() - startX);
+                    float dy = Math.abs(event.getY() - startY);
+
+                    if (dx >= TouchpadView.MAX_TAP_TRAVEL_DISTANCE || dy >= TouchpadView.MAX_TAP_TRAVEL_DISTANCE) moveElement = true;
+
+                    if (moveElement) {
+                        selectedElement.setX((int)Mathf.roundTo(Mathf.clamp(event.getX() - offsetX, 0, getMaxWidth()), snappingSize));
+                        selectedElement.setY((int)Mathf.roundTo(Mathf.clamp(event.getY() - offsetY, 0, getMaxHeight()), snappingSize));
+                        invalidate();
+                    }
+                }
+                break;
+            }
+            case MotionEvent.ACTION_UP: {
+                if (selectedElement != null && profile != null && moveElement) profile.save();
+                if (moveCursor) cursor.set((int)Mathf.roundTo(event.getX(), snappingSize), (int)Mathf.roundTo(event.getY(), snappingSize));
+                invalidate();
+                break;
+            }
+        }
+    }
+
+    private void handleControlsTouch(MotionEvent event) {
+        // With a mouse, the user means the button of the game that is under the cursor.
+        if (event.isFromSource(InputDevice.SOURCE_MOUSE)) {
+            touchpadView.onTouchEvent(event);
+            return;
+        }
+
+        int actionIndex = event.getActionIndex();
+        int pointerId = event.getPointerId(actionIndex);
+        boolean handled = false;
+
+        switch (TouchpadView.getTouchAction(event)) {
+            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_POINTER_DOWN: {
+                // A hidden button must not catch the touches that are meant for the game.
+                if (showTouchscreenControls) {
+                    for (ControlElement element : profile.getElements()) {
+                        if (element.handleTouchDown(pointerId, event.getX(actionIndex), event.getY(actionIndex))) handled = true;
+                    }
+                }
+                break;
+            }
+            case MotionEvent.ACTION_MOVE: {
+                byte handledCount = 0;
+                for (byte i = 0; i < event.getPointerCount(); i++) {
+                    boolean handledPointer = false;
+                    for (ControlElement element : profile.getElements()) {
+                        if (element.handleTouchMove(event.getPointerId(i), event.getX(i), event.getY(i))) handledPointer = true;
+                    }
+                    if (handledPointer) handledCount++;
+                }
+                handled = handledCount == event.getPointerCount();
+                break;
+            }
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_POINTER_UP: {
+                for (ControlElement element : profile.getElements()) {
+                    if (element.handleTouchUp(pointerId, event.getX(actionIndex), event.getY(actionIndex))) handled = true;
+                }
+                break;
+            }
+            case MotionEvent.ACTION_CANCEL: {
+                // Android has taken all fingers for itself, for example for a gesture of the system.
+                for (byte i = 0; i < event.getPointerCount(); i++) {
+                    for (ControlElement element : profile.getElements()) element.handleTouchUp(event.getPointerId(i), event.getX(i), event.getY(i));
+                }
+                break;
+            }
+        }
+
+        if (!handled) touchpadView.onTouchEvent(event);
     }
 
     public boolean onKeyEvent(KeyEvent event) {
@@ -490,18 +563,19 @@ public class InputControlsView extends View {
                 if (!isActionDown) handleCommandKeyEvent(binding);
             }
             else {
+                InputSender inputSender = touchpadView.getInputSender();
                 Pointer.Button pointerButton = binding.getPointerButton();
                 if (isActionDown) {
                     if (pointerButton != null) {
-                        xServer.injectPointerButtonPress(pointerButton);
+                        inputSender.press(pointerButton);
                     }
-                    else xServer.injectKeyPress(binding.keycode);
+                    else inputSender.press(binding.keycode);
                 }
                 else {
                     if (pointerButton != null) {
-                        xServer.injectPointerButtonRelease(pointerButton);
+                        inputSender.release(pointerButton);
                     }
-                    else xServer.injectKeyRelease(binding.keycode);
+                    else inputSender.release(binding.keycode);
                 }
             }
         }

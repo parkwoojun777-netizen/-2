@@ -1,0 +1,82 @@
+[
+  {
+    "file": "x86_64-windows/user32.dll",
+    "size": 1679360,
+    "sha256": "f9060e16a1ca43373511bb30e70c5a05b16ea4582a8460255aeed899fde9c2d2",
+    "patchedSha256": "9a3ec085d3dc00bfeba14cc4ceb37b5f27d482aab27991588b78fc944d2119aa",
+    "changes": [
+      {
+        "offset": 268,
+        "bytes": "a0610000"
+      },
+      {
+        "offset": 720,
+        "bytes": "a0610000"
+      },
+      {
+        "offset": 844640,
+        "bytes": "40510d00"
+      },
+      {
+        "offset": 845260,
+        "bytes": "61510d00"
+      },
+      {
+        "offset": 845680,
+        "bytes": "7c510d00"
+      },
+      {
+        "offset": 868672,
+        "bytes": "756e6972756e696e7075742e456e61626c654d6f757365496e506f696e74657200"
+      },
+      {
+        "offset": 868705,
+        "bytes": "756e6972756e696e7075742e476574506f696e746572496e666f00"
+      },
+      {
+        "offset": 868732,
+        "bytes": "756e6972756e696e7075742e49734d6f757365496e506f696e746572456e61626c656400"
+      }
+    ]
+  },
+  {
+    "file": "i386-windows/user32.dll",
+    "size": 1753088,
+    "sha256": "e906a040934ae2d616d1b70ffdcd3aa09742a0194af2bdadacb97c209520e3fb",
+    "patchedSha256": "3745c79b9b8d6a0d502cf3c7976591bbcd9bc49c3379e09fb0eb4d557c83dfef",
+    "changes": [
+      {
+        "offset": 252,
+        "bytes": "e4600000"
+      },
+      {
+        "offset": 624,
+        "bytes": "e4600000"
+      },
+      {
+        "offset": 897888,
+        "bytes": "84200e00"
+      },
+      {
+        "offset": 898500,
+        "bytes": "a5200e00"
+      },
+      {
+        "offset": 898912,
+        "bytes": "c0200e00"
+      },
+      {
+        "offset": 921732,
+        "bytes": "756e6972756e696e7075742e456e61626c654d6f757365496e506f696e74657200"
+      },
+      {
+        "offset": 921765,
+        "bytes": "756e6972756e696e7075742e476574506f696e746572496e666f00"
+      },
+      {
+        "offset": 921792,
+        "bytes": "756e6972756e696e7075742e49734d6f757365496e506f696e746572456e61626c656400"
+      }
+    ]
+  }
+]

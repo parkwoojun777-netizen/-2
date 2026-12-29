@@ -11,7 +11,27 @@ PC(Windows)용 유니티 게임을 안드로이드 폰에서 실행하는 앱입
 2. PC용 게임 **폴더 전체**를 폰의 `Download` 폴더에 복사합니다. `게임.exe`와 `게임_Data` 폴더가 함께 있어야 하고, 압축 파일은 먼저 풀어야 합니다.
 3. **유니티 게임** 화면에서 게임의 실행 버튼을 누릅니다. 목록에 없으면 **다시 찾기**를 누릅니다.
 
-게임 중 뒤로 가기를 누르거나 네 손가락으로 탭하면 메뉴(키보드, 조작 버튼, 화면 깜빡임 고치기, 종료)가 열립니다.
+게임 중 뒤로 가기를 누르거나 네 손가락으로 탭하면 메뉴(키보드, 조작 버튼, 버튼 추가·편집, 화면 깜빡임 고치기, 종료)가 열립니다.
+
+## 조작
+
+| 손동작 | 게임에서 |
+| --- | --- |
+| 누르기, 누른 채 움직이기 | 그 자리를 왼쪽 클릭, 끌기 |
+| 두 손가락으로 동시에 짧게 누르기 | 오른쪽 클릭 |
+| 두 손가락으로 밀기, 벌리기, 오므리기 | 마우스 휠 |
+| 네 손가락으로 짧게 누르기 | 메뉴 |
+
+- 마우스로 시점을 돌리는 게임이 커서를 붙잡고 있는 동안에는 저절로 터치패드처럼 동작합니다. 화면을 밀면 시점이 돌아가고, 짧게 누르면 클릭됩니다.
+- 항상 터치패드처럼 쓰려면 메뉴의 **조작 버튼**에서 **터치 방식**을 바꿉니다. 게임마다 저장됩니다. 모든 게임의 기본값은 앱 설정에 있습니다.
+- S펜은 손가락과 같고, 펜의 버튼을 누른 채 누르면 오른쪽 클릭입니다. 연결한 마우스는 그대로 씁니다.
+
+### 내 버튼 만들기
+
+1. 게임 중 메뉴에서 **버튼 추가·편집**을 누릅니다.
+2. **버튼 추가**를 누르고 키나 마우스 버튼을 고릅니다. 이동 스틱(WASD), 방향키 패드, 마우스 이동 패드도 있습니다.
+3. 버튼을 끌어 자리를 옮깁니다. 버튼을 누른 다음 **변경**에서 모양, 크기, 투명도, 글자를 바꾸고 **삭제**로 지웁니다.
+4. **완료**를 누릅니다. 이 게임을 다음에 실행해도 그대로입니다. 다른 게임의 버튼은 바뀌지 않습니다.
 
 ## 시작 시간
 
@@ -53,7 +73,8 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 | 기기 자체 드라이버(Vortek)로 하는 게임이 해상도를 키우면 멈춤 | 11.3.8 이상으로 업데이트. |
 | 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
-| 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경 |
+| 클릭이 안 됨 | 11.3.9 이상으로 업데이트. 11.3.8 이하는 새 입력 방식을 쓰는 Unity 6 게임에 마우스가 전혀 전달되지 않았고, 화면에 왼쪽 클릭 버튼이 있으면 화면을 눌러도 클릭되지 않았습니다. |
+| 조작이 안 됨 | 조작 버튼을 `FPS`(키보드+마우스), `Virtual Gamepad`, 터치 마우스 중에서 변경하거나 **버튼 추가·편집**으로 필요한 키를 추가 |
 
 그 밖의 모든 옵션은 **바로가기** 화면의 게임 설정과 **컨테이너** 화면에 있습니다.
 
@@ -76,11 +97,12 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 - 앱 ID는 `com.winlator`와 같은 12글자여야 합니다. 미리 빌드된 실행 파일에 박힌 `/data/data/com.winlator/` 경로를 압축을 풀 때 같은 길이로 바꾸기 때문입니다(`DataDirPatcher`). 보안 폴더 같은 다른 사용자 공간에서는 데이터 폴더가 `/data/user/150/...`처럼 더 길어서, 그 안에 만든 `rootfs` 링크를 거치는 경로로 바꿉니다.
 - `libsigfix.so`는 Box64와 함께 glibc 환경에서 동작하므로 NDK로 빌드하지 않습니다. `app/src/main/cpp/sigfix/build.sh`로 만들어 `app/src/main/assets/box64`에 넣습니다.
 - `unirun.ui.dll`은 Windows용 라이브러리라서 MinGW로 빌드합니다. `app/src/main/cpp/uisettings/build.sh`로 만들어 `app/src/main/assets/uisettings`에 넣습니다. Wine 10.10에 비어 있는 Windows 설정 클래스(`UISettings`, `AccessibilitySettings`)를 대신합니다.
+- `uniruninput.dll`도 MinGW로 빌드합니다. `app/src/main/cpp/mouseinput/build.sh`로 만들어 `app/src/main/assets/mouseinput`에 넣습니다. Wine 10.10에 비어 있는 마우스 포인터 함수(`EnableMouseInPointer`, `GetPointerInfo`, `IsMouseInPointerEnabled`)를 대신합니다. `user32.dll`이 이 함수들을 넘기도록 앱이 몇 바이트를 바꾸는데(`DllPatcher`), 바꿀 곳을 적은 `user32.json`은 같은 폴더의 `user32.py`로 만듭니다. `rootfs.tzst`의 Wine을 바꾸면 다시 만들어야 합니다.
 - APK는 빌드한 컴퓨터의 디버그 키로 서명됩니다. 다른 컴퓨터에서 빌드한 APK로는 업데이트할 수 없습니다.
 
 ## 라이선스
 
-LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 28일까지 다음을 변경했습니다.
+LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 29일까지 다음을 변경했습니다.
 
 - 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, `DataDirPatcher`, 관련 화면과 테스트, 한국어 번역
 - 수정: `MainActivity`, `LocaleHelper`, `TarCompressorUtils`, 메인 메뉴, 언어 목록, 앱 ID, 앱 이름과 로고
@@ -91,6 +113,7 @@ LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/bruno
 - 불러오는 중의 멈춤과 오류(12월 28일): `sigfix.c`(`libsigfix.so`), `UnityGraphicsAPI`, `UnityCrashHandler`, `MiniDump` 추가, `UnityPlayerLog`, `UnityLauncher`, `UnityGameScanner`, `Box64PresetManager`, `GuestProgramLauncherComponent`, `SafeStart`, `StartReport`, `StartFailedDialog`, `XServerDisplayActivity` 수정
 - App UI 패키지가 든 게임의 오류(12월 28일): `uisettings.c`(`unirun.ui.dll`, Wine 12.0-rc3의 `dlls/windows.ui`를 바탕으로 작성), `UnityCrashMonitor` 추가, `WineUtils`, `UnityPlayerLog`, `StartReport`, `XServerDisplayActivity` 수정
 - 깜빡이는 화면(12월 28일): `TurnipOptions`, `PictureMode` 추가, `TurnipConfigDialog`, `UnityGameSettingsDialog`, `SafeStart`, `XServerDisplayActivity`, `VortekRendererComponent`, `WindowManager`, `vortekrenderer`(`xwindow_swapchain.c`, `request_handler.c`, `texture_decoder.c`, `vk_context.c`, `vulkan_helper.c`, `vortek.h`) 수정
+- 클릭과 내 버튼(12월 29일): `mouseinput.c`(`uniruninput.dll`, Wine 12.0-rc3의 `dlls/win32u`를 바탕으로 작성), `DllPatcher`, `InputSender`, `ControlElementSettings`, `ControlsEditorToolbar`, `KeyPickerDialog` 추가, `TouchpadView`를 다시 작성, `InputControlsView`, `ControlElement`, `Binding`, `ControlsProfile`, `InputControlsManager`, `ControlsEditorActivity`, `ExternalControllerBindingsActivity`, `XServerDisplayActivity`, `SettingsFragment`, `AppUtils`, `WineUtils`, `GLRenderer`, X 서버(`XServer`, `Pointer`, `GrabManager`, `InputDeviceManager`, `GrabRequests`, `WindowRequests`) 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
 

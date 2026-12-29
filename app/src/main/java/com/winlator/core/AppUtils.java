@@ -8,6 +8,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.PointF;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Environment;
@@ -16,6 +17,7 @@ import android.text.Html;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -36,6 +38,7 @@ import androidx.preference.PreferenceManager;
 import com.google.android.material.tabs.TabLayout;
 import com.winlator.R;
 import com.winlator.SettingsFragment;
+import com.winlator.math.Mathf;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -203,6 +206,23 @@ public abstract class AppUtils {
         popupWindow.setFocusable(true);
         popupWindow.update();
         return popupWindow;
+    }
+
+    /** Lets the user move a view inside its parent by dragging its handle. */
+    public static void makeMovable(final View view, View handle) {
+        final PointF startPoint = new PointF();
+        handle.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                startPoint.set(event.getX(), event.getY());
+            }
+            else if (event.getActionMasked() == MotionEvent.ACTION_MOVE) {
+                final int padding = (int)UnitUtils.dpToPx(8);
+                View parent = (View)view.getParent();
+                view.setX(Mathf.clamp(view.getX() + event.getX() - startPoint.x, padding, parent.getWidth() - padding - view.getWidth()));
+                view.setY(Mathf.clamp(view.getY() + event.getY() - startPoint.y, padding, parent.getHeight() - padding - view.getHeight()));
+            }
+            return true;
+        });
     }
 
     public static void showHelpBox(Context context, View anchor, int textResId) {

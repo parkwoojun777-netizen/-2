@@ -82,7 +82,7 @@
     <string name="touchpad_help_mouse_left_click_title">Clique-Esquerdo do Mouse</string>
     <string name="touchpad_help_mouse_left_click_description">Toque curto com um dedo</string>
     <string name="touchpad_help_mouse_right_click_title">Clique-Direito do Mouse</string>
-    <string name="touchpad_help_mouse_right_click_description">Toque com um dedo e toque curto com outro dedo</string>
+    <string name="touchpad_help_mouse_right_click_description">Toque curto com dois dedos ao mesmo tempo</string>
     <string name="touchpad_help_mouse_scroll_wheel_title">Roda de Rolagem do Mouse</string>
     <string name="touchpad_help_mouse_scroll_wheel_description">Toque com dois dedos e mova</string>
     <string name="touchpad_help_main_menu_title">Menu Principal</string>
@@ -188,7 +188,7 @@
     <string name="removing_files">Removendo Arquivos...</string>
     <string name="disable_mouse_input">Desativar Entrada do Mouse</string>
     <string name="hide_mouse_cursor">Ocultar cursor do mouse</string>
-    <string name="move_cursor_to_touchpoint">Mover o cursor para o ponto de toque</string>
+    <string name="direct_touch">Clicar onde o dedo toca a tela</string>
     <string name="dpi_font_size">DPI (Tamanho da Fonte)</string>
     <string name="gamepad_model">Modelo do Gamepad</string>
     <string name="file_manager">Gerenciador de Arquivos</string>
@@ -303,4 +303,16 @@
     <string name="present_mode">Modo de Apresentação</string>
     <string name="async_pipeline_creation">Criação de pipeline assíncrono</string>
     <string name="file_location">Local do Arquivo</string>
+    <string name="binding_mouse_move">Cursor</string>
+    <string name="control_type_button">Botão</string>
+    <string name="control_type_d_pad">Direcional</string>
+    <string name="control_type_range_button">Fileira de teclas</string>
+    <string name="control_type_stick">Analógico</string>
+    <string name="control_type_trackpad">Trackpad</string>
+    <string name="control_type_midi_key">Tecla MIDI</string>
+    <string name="control_type_radial_menu">Menu radial</string>
+    <string name="control_shape_circle">Círculo</string>
+    <string name="control_shape_rect">Retângulo</string>
+    <string name="control_shape_round_rect">Retângulo arredondado</string>
+    <string name="control_shape_square">Quadrado</string>
 </resources>

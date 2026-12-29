@@ -13,7 +13,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -202,24 +201,18 @@ public class ExternalControllerBindingsActivity extends AppCompatActivity {
         }
 
         private void loadBindingSpinner(ViewHolder holder, final ExternalControllerBinding item) {
-            final Context $this = ExternalControllerBindingsActivity.this;
-
             Runnable update = () -> {
-                String[] bindingEntries = null;
                 switch (holder.bindingType.getSelectedItemPosition()) {
                     case 0:
-                        bindingEntries = Binding.keyboardBindingLabels();
+                        Binding.loadSpinner(holder.binding, Binding.keyboardBindingValues(), item.getBinding());
                         break;
                     case 1:
-                        bindingEntries = Binding.mouseBindingLabels();
+                        Binding.loadSpinner(holder.binding, Binding.mouseBindingValues(), item.getBinding());
                         break;
                     case 2:
-                        bindingEntries = Binding.gamepadBindingLabels();
+                        Binding.loadSpinner(holder.binding, Binding.gamepadBindingValues(), item.getBinding());
                         break;
                 }
-
-                holder.binding.setAdapter(new ArrayAdapter<>($this, android.R.layout.simple_spinner_dropdown_item, bindingEntries));
-                AppUtils.setSpinnerSelectionFromValue(holder.binding, item.getBinding().toString());
             };
 
             holder.bindingType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {

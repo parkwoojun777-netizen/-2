@@ -87,6 +87,7 @@ import com.winlator.services.ForegroundService;
 import com.winlator.unity.UnityCrashHandler;
 import com.winlator.unity.UnityCrashMonitor;
 import com.winlator.unity.UnityLauncher;
+import com.winlator.widget.ControlsEditorToolbar;
 import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
 import com.winlator.widget.MagnifierView;
@@ -152,6 +153,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private final WinHandler winHandler = new WinHandler(this);
     private float globalCursorSpeed = 1.0f;
     private boolean capturePointerOnExternalMouse = true;
+    private ControlsEditorToolbar controlsEditorToolbar;
+    private ControlsProfile originalControlsProfile;
     private MagnifierView magnifierView;
     private DebugDialog debugDialog;
     public int frameRatingWindowId = -1;
@@ -622,11 +625,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         super.onWindowFocusChanged(hasFocus);
 
         if (hasFocus) {
-            if (capturePointerOnExternalMouse) {
-                // Captured events are delivered to the focused view.
-                View captureView = inputControlsView.getVisibility() == View.VISIBLE ? inputControlsView : touchpadView;
-                if (captureView.requestFocus()) captureView.requestPointerCapture();
-            }
+            captureExternalMouse();
 
             if (winHandler != null && clipboardManager != null && clipboardManager.hasPrimaryClip()) {
                 ClipData primaryClip = clipboardManager.getPrimaryClip();
@@ -635,6 +634,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 }
             }
         }
+    }
+
+    private void captureExternalMouse() {
+        if (!capturePointerOnExternalMouse || touchpadView == null || !touchpadView.isPointerCaptureUseful() || inputControlsView.isEditMode()) return;
+        // Captured events are delivered to the focused view.
+        View captureView = inputControlsView.getVisibility() == View.VISIBLE ? inputControlsView : touchpadView;
+        if (captureView.requestFocus()) captureView.requestPointerCapture();
     }
 
     @Override
@@ -684,7 +690,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     @Override
     public void onBackPressed() {
-        if (environment != null) {
+        if (controlsEditorToolbar != null) {
+            stopEditingControls();
+        }
+        else if (environment != null) {
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 drawerLayout.openDrawer(GravityCompat.START);
             }
@@ -702,6 +711,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 break;
             case R.id.menu_item_input_controls:
                 showInputControlsDialog();
+                drawerLayout.closeDrawers();
+                break;
+            case R.id.menu_item_edit_buttons:
+                startEditingControls();
                 drawerLayout.closeDrawers();
                 break;
             case R.id.menu_item_toggle_fullscreen:
@@ -1013,7 +1026,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         touchpadView.setSensitivity(globalCursorSpeed);
         touchpadView.setMouseAcceleration(preferences.getBoolean("mouse_acceleration", false));
         touchpadView.setMouseAccelerationAmount(preferences.getFloat("mouse_acceleration_amount", 1.5f));
-        touchpadView.setMoveCursorToTouchpoint(preferences.getBoolean("move_cursor_to_touchpoint", false));
+        touchpadView.setDirectTouch(isDirectTouch());
         touchpadView.setFourFingersTapCallback(() -> {
             if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
         });
@@ -1049,11 +1062,66 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
     }
 
+    private boolean isDirectTouch() {
+        boolean directTouch = preferences.getBoolean("direct_touch", true);
+        return shortcut != null ? shortcut.getExtra("directTouch", directTouch ? "1" : "0").equals("1") : directTouch;
+    }
+
+    /** Applies the choices of the user, also when this game starts the next time. */
+    private void changeInputControls(ControlsProfile profile, boolean directTouch) {
+        if (profile != null) {
+            showInputControls(profile);
+        }
+        else hideInputControls();
+        touchpadView.setDirectTouch(directTouch);
+
+        if (shortcut == null) return;
+        shortcut.putExtra("controlsProfile", profile != null ? String.valueOf(profile.id) : null);
+        boolean isDefault = directTouch == preferences.getBoolean("direct_touch", true);
+        shortcut.putExtra("directTouch", isDefault ? null : (directTouch ? "1" : "0"));
+        shortcut.saveData();
+    }
+
+    /** The user changes the buttons over the picture of the running game. */
+    private void startEditingControls() {
+        if (controlsEditorToolbar != null) return;
+        originalControlsProfile = inputControlsView.getProfile();
+        String name = shortcut != null ? shortcut.name : getString(R.string.my_buttons);
+        changeInputControls(inputControlsManager.getEditableProfile(originalControlsProfile, name), touchpadView.isDirectTouch());
+
+        inputControlsView.setGridBackgroundColor(0x80000000);
+        inputControlsView.setShowTouchscreenControls(true);
+        inputControlsView.setEditMode(true);
+        inputControlsView.releasePointerCapture();
+        controlsEditorToolbar = new ControlsEditorToolbar(this, inputControlsView, this::stopEditingControls);
+        ((FrameLayout)findViewById(R.id.FLXServerDisplay)).addView(controlsEditorToolbar);
+    }
+
+    private void stopEditingControls() {
+        ((FrameLayout)findViewById(R.id.FLXServerDisplay)).removeView(controlsEditorToolbar);
+        controlsEditorToolbar = null;
+        inputControlsView.setOnSelectionChangeListener(null);
+        inputControlsView.setEditMode(false);
+
+        ControlsProfile editedProfile = inputControlsView.getProfile();
+        ControlsProfile profile = editedProfile;
+        if (editedProfile.isEmpty()) {
+            profile = null;
+        }
+        else if (!editedProfile.isChanged()) profile = originalControlsProfile;
+
+        if (editedProfile != profile && editedProfile != originalControlsProfile) inputControlsManager.removeProfile(editedProfile);
+        originalControlsProfile = null;
+        changeInputControls(profile, touchpadView.isDirectTouch());
+        captureExternalMouse();
+    }
+
     private void showInputControlsDialog() {
         final ContentDialog dialog = new ContentDialog(this, R.layout.input_controls_dialog);
         dialog.setTitle(R.string.input_controls);
         dialog.setIcon(R.drawable.icon_input_controls);
 
+        final int[] selectedProfileId = {inputControlsView.getProfile() != null ? inputControlsView.getProfile().id : 0};
         final Spinner sProfile = dialog.findViewById(R.id.SProfile);
         Runnable loadProfileSpinner = () -> {
             ArrayList<ControlsProfile> profiles = inputControlsManager.getProfiles(true);
@@ -1062,7 +1130,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             profileItems.add("-- "+getString(R.string.disabled)+" --");
             for (int i = 0; i < profiles.size(); i++) {
                 ControlsProfile profile = profiles.get(i);
-                if (profile == inputControlsView.getProfile()) selectedPosition = i + 1;
+                if (profile.id == selectedProfileId[0]) selectedPosition = i + 1;
                 profileItems.add(profile.getName());
             }
 
@@ -1070,6 +1138,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             sProfile.setSelection(selectedPosition);
         };
         loadProfileSpinner.run();
+
+        final Spinner sTouchMode = dialog.findViewById(R.id.STouchMode);
+        sTouchMode.setSelection(touchpadView.isDirectTouch() ? 0 : 1);
 
         final CheckBox cbRelativeMouseMovement = dialog.findViewById(R.id.CBRelativeMouseMovement);
         cbRelativeMouseMovement.setChecked(xServer.isRelativeMouseMovement());
@@ -1079,12 +1150,18 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
         dialog.findViewById(R.id.BTSettings).setOnClickListener((v) -> {
             int position = sProfile.getSelectedItemPosition();
+            selectedProfileId[0] = position > 0 ? inputControlsManager.getProfiles().get(position - 1).id : 0;
             Intent intent = new Intent(this, MainActivity.class);
             intent.putExtra("edit_input_controls", true);
-            intent.putExtra("selected_profile_id", position > 0 ? inputControlsManager.getProfiles().get(position - 1).id : 0);
+            intent.putExtra("selected_profile_id", selectedProfileId[0]);
             editInputControlsCallback = () -> {
-                hideInputControls();
+                ControlsProfile oldProfile = inputControlsView.getProfile();
                 inputControlsManager.loadProfiles(true);
+                ControlsProfile newProfile = oldProfile != null ? inputControlsManager.getProfile(oldProfile.id) : null;
+                if (newProfile != null) {
+                    showInputControls(newProfile);
+                }
+                else hideInputControls();
                 loadProfileSpinner.run();
             };
             startActivityForResult(intent, MainActivity.EDIT_INPUT_CONTROLS_REQUEST_CODE);
@@ -1094,23 +1171,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             xServer.setRelativeMouseMovement(cbRelativeMouseMovement.isChecked());
             inputControlsView.setShowTouchscreenControls(cbShowTouchscreenControls.isChecked());
             int position = sProfile.getSelectedItemPosition();
-            if (position > 0) {
-                showInputControls(inputControlsManager.getProfiles().get(position - 1));
-            }
-            else hideInputControls();
+            changeInputControls(position > 0 ? inputControlsManager.getProfiles().get(position - 1) : null, sTouchMode.getSelectedItemPosition() == 0);
         });
 
         dialog.show();
     }
 
     private void showInputControls(ControlsProfile profile) {
+        touchpadView.getInputSender().releaseAll();
         inputControlsView.setVisibility(View.VISIBLE);
         inputControlsView.requestFocus();
         inputControlsView.setProfile(profile);
 
         touchpadView.setSensitivity(profile.getCursorSpeed() * globalCursorSpeed);
-        touchpadView.setPointerButtonRightEnabled(false);
-
         touchpadView.setEnabled(!profile.isDisableMouseInput());
         updateCursorVisibility();
 
@@ -1118,13 +1191,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     }
 
     private void hideInputControls() {
+        touchpadView.getInputSender().releaseAll();
         inputControlsView.setShowTouchscreenControls(true);
         inputControlsView.setVisibility(View.GONE);
         inputControlsView.setProfile(null);
 
         touchpadView.setSensitivity(globalCursorSpeed);
-        touchpadView.setPointerButtonLeftEnabled(true);
-        touchpadView.setPointerButtonRightEnabled(true);
 
         touchpadView.setEnabled(true);
         updateCursorVisibility();
@@ -1249,6 +1321,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (controlsEditorToolbar != null) return super.dispatchGenericMotionEvent(event);
         return !winHandler.onGenericMotionEvent(event) && !touchpadView.onExternalMouseEvent(event) && super.dispatchGenericMotionEvent(event);
     }
 

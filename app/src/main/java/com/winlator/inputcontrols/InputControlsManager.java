@@ -1,15 +1,11 @@
 package com.winlator.inputcontrols;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.media.MediaScannerConnection;
 import android.os.Environment;
 import android.util.JsonReader;
 
-import androidx.preference.PreferenceManager;
-
-import com.winlator.core.AppUtils;
 import com.winlator.core.FileUtils;
 
 import org.json.JSONException;
@@ -51,44 +47,32 @@ public class InputControlsManager {
     }
 
     private void copyAssetProfilesIfNeeded() {
+        // An update of the app must not replace these files, because the user can have changed them.
         File profilesDir = InputControlsManager.getProfilesDir(context);
-        if (FileUtils.isEmpty(profilesDir)) {
-            FileUtils.copy(context, "inputcontrols/profiles", profilesDir);
-            return;
-        }
+        if (FileUtils.isEmpty(profilesDir)) FileUtils.copy(context, "inputcontrols/profiles", profilesDir);
+    }
 
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
-
-        int newVersion = AppUtils.getVersionCode(context);
-        int oldVersion = preferences.getInt("inputcontrols_app_version", 0);
-        if (oldVersion == newVersion) return;
-        preferences.edit().putInt("inputcontrols_app_version", newVersion).apply();
-
-        File[] files = profilesDir.listFiles();
-        if (files == null) return;
-
+    /** True for the profiles that come with the app. */
+    private boolean isAssetProfile(ControlsProfile profile) {
         try {
             AssetManager assetManager = context.getAssets();
-            String[] assetFiles = assetManager.list("inputcontrols/profiles");
-            for (String assetFile : assetFiles) {
-                String assetPath = "inputcontrols/profiles/"+assetFile;
-                ControlsProfile originProfile = loadProfile(context, assetManager.open(assetPath));
-
-                File targetFile = null;
-                for (File file : files) {
-                    ControlsProfile targetProfile = loadProfile(context, file);
-                    if (originProfile.id == targetProfile.id && originProfile.getName().equals(targetProfile.getName())) {
-                        targetFile = file;
-                        break;
-                    }
-                }
-
-                if (targetFile != null) {
-                    FileUtils.copy(context, assetPath, targetFile);
-                }
+            for (String assetFile : assetManager.list("inputcontrols/profiles")) {
+                ControlsProfile assetProfile = loadProfile(context, assetManager.open("inputcontrols/profiles/"+assetFile));
+                if (assetProfile.id == profile.id && assetProfile.getName().equals(profile.getName())) return true;
             }
         }
         catch (IOException e) {}
+        return false;
+    }
+
+    /**
+     * Finds the profile in which the user can change the buttons of one game: new games all use the same profile of the
+     * app, so the game gets an own copy of it.
+     */
+    public ControlsProfile getEditableProfile(ControlsProfile profile, String name) {
+        getProfiles();
+        if (profile == null) return createProfile(getUnusedName(name));
+        return isAssetProfile(profile) ? duplicateProfile(profile, getUnusedName(name)) : profile;
     }
 
     public void loadProfiles(boolean ignoreTemplates) {
@@ -118,20 +102,22 @@ public class InputControlsManager {
         return profile;
     }
 
-    public ControlsProfile duplicateProfile(ControlsProfile source) {
-        String newName;
-        for (int i = 1;;i++) {
-            newName = source.getName() + " ("+i+")";
-            boolean found = false;
-            for (ControlsProfile profile : profiles) {
-                if (profile.getName().equals(newName)) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) break;
-        }
+    private boolean isNameUsed(String name) {
+        for (ControlsProfile profile : profiles) if (profile.getName().equals(name)) return true;
+        return false;
+    }
 
+    private String getUnusedName(String name) {
+        String newName = name;
+        for (int i = 1; isNameUsed(newName); i++) newName = name + " ("+i+")";
+        return newName;
+    }
+
+    public ControlsProfile duplicateProfile(ControlsProfile source) {
+        return duplicateProfile(source, getUnusedName(source.getName()));
+    }
+
+    private ControlsProfile duplicateProfile(ControlsProfile source, String newName) {
         int newId = ++maxProfileId;
         File newFile = ControlsProfile.getProfileFile(context, newId);
 

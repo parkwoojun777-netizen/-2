@@ -52,7 +52,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
     private final Drawable rootCursorDrawable;
     private final ArrayList<RenderableWindow> renderableWindows = new ArrayList<>();
     private boolean forceWindowsFullscreen;
-    private boolean fullscreen = false;
+    private volatile boolean fullscreen = false;
     private boolean toggleFullscreen = false;
     protected boolean viewportNeedsUpdate = true;
     private boolean cursorVisible = true;
@@ -61,6 +61,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
     private int cursorForeColor = 0x000000;
     private boolean screenOffsetYRelativeToCursor = false;
     private float magnifierZoom = 1.0f;
+    private final float[] viewOffset = new float[3];
     protected short surfaceWidth;
     protected short surfaceHeight;
     public final EffectComposer effectComposer = new EffectComposer(this);
@@ -131,6 +132,15 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
 
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
 
+        getViewOffset(viewOffset);
+        XForm.makeTransform(tmpXForm2, -viewOffset[0], -viewOffset[1], viewOffset[2], viewOffset[2], 0);
+
+        renderWindows();
+        if (cursorVisible) renderCursor();
+    }
+
+    /** How far the picture is moved to the left and to the top, and how much it is enlarged, to keep the cursor visible. */
+    public void getViewOffset(float[] result) {
         float pointerX = 0;
         float pointerY = 0;
         float magnifierZoom = !screenOffsetYRelativeToCursor ? this.magnifierZoom : 1.0f;
@@ -145,10 +155,9 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
             pointerY = Mathf.clamp(xServer.pointer.getY() * magnifierZoom - offsetY, 0, xServer.screenInfo.height * scaleY);
         }
 
-        XForm.makeTransform(tmpXForm2, -pointerX, -pointerY, magnifierZoom, magnifierZoom, 0);
-
-        renderWindows();
-        if (cursorVisible) renderCursor();
+        result[0] = pointerX;
+        result[1] = pointerY;
+        result[2] = magnifierZoom;
     }
 
     @Override

@@ -68,6 +68,12 @@ public class InputDeviceManager implements Pointer.OnPointerMotionListener, Keyb
         return pointWindow;
     }
 
+    /** False if the program has hidden the cursor, for example to draw an own one or to turn the view with the mouse. */
+    public boolean isCursorVisible() {
+        Cursor cursor = pointWindow.attributes.getCursor();
+        return cursor == null || cursor.isVisible();
+    }
+
     private void sendEvent(Window window, int eventId, Event event) {
         Window grabWindow = xServer.grabManager.getWindow();
         if (grabWindow != null && grabWindow.attributes.isEnabled()) {

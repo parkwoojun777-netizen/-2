@@ -6,6 +6,7 @@ import com.winlator.xserver.events.PointerWindowEvent;
 
 public class GrabManager implements WindowManager.OnWindowModificationListener {
     private Window window;
+    private Window confineWindow;
     private boolean ownerEvents;
     private boolean releaseWithButtons;
     private EventListener eventListener;
@@ -17,14 +18,22 @@ public class GrabManager implements WindowManager.OnWindowModificationListener {
     }
 
     @Override
-    public void onUnmapWindow(Window window) {
-        if (window != null && window.getMapState() != Window.MapState.VIEWABLE) {
-            deactivatePointerGrab();
-        }
+    public void onUnmapWindow(Window unmappedWindow) {
+        // It can also be another window, for example a tooltip, which has nothing to do with the grab.
+        if (isHidden(window) || isHidden(confineWindow)) deactivatePointerGrab();
+    }
+
+    private static boolean isHidden(Window window) {
+        return window != null && window.getMapState() != Window.MapState.VIEWABLE;
     }
 
     public Window getWindow() {
         return window;
+    }
+
+    /** The pointer cannot leave this window during the grab. Programs lock the pointer with a window of a single pixel. */
+    public Window getConfineWindow() {
+        return confineWindow;
     }
 
     public boolean isOwnerEvents() {
@@ -48,10 +57,14 @@ public class GrabManager implements WindowManager.OnWindowModificationListener {
             xServer.inputDeviceManager.sendEnterLeaveNotify(window, xServer.inputDeviceManager.getPointWindow(), PointerWindowEvent.Mode.UNGRAB);
             window = null;
             eventListener = null;
+            if (confineWindow != null) xServer.resetWarpCount();
+            confineWindow = null;
         }
     }
 
-    private void activatePointerGrab(Window window, EventListener eventListener, boolean ownerEvents, boolean releaseWithButtons) {
+    private void activatePointerGrab(Window window, Window confineWindow, EventListener eventListener, boolean ownerEvents, boolean releaseWithButtons) {
+        this.confineWindow = confineWindow;
+        if (confineWindow != null) xServer.pointer.confineTo(confineWindow);
         if (this.window == null) {
             xServer.inputDeviceManager.sendEnterLeaveNotify(xServer.inputDeviceManager.getPointWindow(), window, PointerWindowEvent.Mode.GRAB);
         }
@@ -61,12 +74,12 @@ public class GrabManager implements WindowManager.OnWindowModificationListener {
         this.eventListener = eventListener;
     }
 
-    public void activatePointerGrab(Window window, boolean ownerEvents, Bitmask eventMask, XClient client) {
-        activatePointerGrab(window, new EventListener(client, eventMask), ownerEvents, false);
+    public void activatePointerGrab(Window window, Window confineWindow, boolean ownerEvents, Bitmask eventMask, XClient client) {
+        activatePointerGrab(window, confineWindow, new EventListener(client, eventMask), ownerEvents, false);
     }
 
     public void activatePointerGrab(Window window) {
         EventListener eventListener = window.getButtonPressListener();
-        activatePointerGrab(window, eventListener, eventListener.isInterestedIn(Event.OWNER_GRAB_BUTTON), true);
+        activatePointerGrab(window, null, eventListener, eventListener.isInterestedIn(Event.OWNER_GRAB_BUTTON), true);
     }
 }

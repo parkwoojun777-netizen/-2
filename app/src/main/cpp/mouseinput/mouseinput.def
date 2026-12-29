@@ -1,0 +1,5 @@
+LIBRARY uniruninput.dll
+EXPORTS
+EnableMouseInPointer
+GetPointerInfo
+IsMouseInPointerEnabled

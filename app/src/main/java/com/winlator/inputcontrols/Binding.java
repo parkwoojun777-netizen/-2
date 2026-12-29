@@ -1,7 +1,12 @@
 package com.winlator.inputcontrols;
 
+import android.content.Context;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+
 import androidx.annotation.NonNull;
 
+import com.winlator.R;
 import com.winlator.xserver.Pointer;
 import com.winlator.xserver.XKeycode;
 
@@ -81,6 +86,70 @@ public enum Binding {
         }
     }
 
+    /** A short name like the one that is printed on keyboards. */
+    public String getLabel(Context context) {
+        switch (this) {
+            case NONE:
+                return context.getString(R.string.none);
+            case KEY_UP:
+                return "↑";
+            case KEY_RIGHT:
+                return "→";
+            case KEY_DOWN:
+                return "↓";
+            case KEY_LEFT:
+                return "←";
+            case KEY_SHIFT_L:
+                return "Shift";
+            case KEY_CTRL_L:
+                return "Ctrl";
+            case KEY_ALT_L:
+                return "Alt";
+            case KEY_SPACE:
+                return "Space";
+            case KEY_ENTER:
+                return "Enter";
+            case KEY_ESC:
+                return "Esc";
+            case KEY_TAB:
+                return "Tab";
+            case KEY_BKSP:
+                return "Bksp";
+            case KEY_DEL:
+                return "Del";
+            case KEY_HOME:
+                return "Home";
+            case KEY_END:
+                return "End";
+            case KEY_PG_UP:
+                return "PgUp";
+            case KEY_PG_DOWN:
+                return "PgDn";
+            case KEY_CAPS_LOCK:
+                return "Caps";
+            case MOUSE_LEFT_BUTTON:
+                return context.getString(R.string.binding_mouse_left);
+            case MOUSE_RIGHT_BUTTON:
+                return context.getString(R.string.binding_mouse_right);
+            case MOUSE_MIDDLE_BUTTON:
+                return context.getString(R.string.binding_mouse_middle);
+            case MOUSE_SCROLL_UP:
+                return context.getString(R.string.binding_mouse_scroll_up);
+            case MOUSE_SCROLL_DOWN:
+                return context.getString(R.string.binding_mouse_scroll_down);
+            case MOUSE_MOVE_UP:
+                return context.getString(R.string.binding_mouse_move)+" ↑";
+            case MOUSE_MOVE_RIGHT:
+                return context.getString(R.string.binding_mouse_move)+" →";
+            case MOUSE_MOVE_DOWN:
+                return context.getString(R.string.binding_mouse_move)+" ↓";
+            case MOUSE_MOVE_LEFT:
+                return context.getString(R.string.binding_mouse_move)+" ←";
+            default:
+                return toString();
+        }
+    }
+
     public static Binding fromString(String name) {
         switch (name) {
             case "KEY_CTRL":
@@ -127,22 +196,17 @@ public enum Binding {
         return this == MOUSE_MOVE_UP || this == MOUSE_MOVE_RIGHT || this == MOUSE_MOVE_DOWN || this == MOUSE_MOVE_LEFT;
     }
 
-    public static String[] mouseBindingLabels() {
-        ArrayList<String> names = new ArrayList<>();
-        for (Binding binding : values()) if (binding.isMouse()) names.add(binding.toString());
-        return names.toArray(new String[0]);
-    }
-
-    public static String[] keyboardBindingLabels() {
-        ArrayList<String> labels = new ArrayList<>();
-        for (Binding binding : values()) if (binding.isKeyboard()) labels.add(binding.toString());
-        return labels.toArray(new String[0]);
-    }
-
-    public static String[] gamepadBindingLabels() {
-        ArrayList<String> names = new ArrayList<>();
-        for (Binding binding : values()) if (binding.isGamepad()) names.add(binding.toString());
-        return names.toArray(new String[0]);
+    /** Shows the bindings in a list from which the user can choose. */
+    public static void loadSpinner(Spinner spinner, Binding[] bindings, Binding selectedBinding) {
+        Context context = spinner.getContext();
+        String[] labels = new String[bindings.length];
+        int selectedPosition = 0;
+        for (int i = 0; i < bindings.length; i++) {
+            labels[i] = bindings[i].getLabel(context);
+            if (bindings[i] == selectedBinding) selectedPosition = i;
+        }
+        spinner.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, labels));
+        spinner.setSelection(selectedPosition, false);
     }
 
     public static Binding[] mouseBindingValues() {

@@ -25,6 +25,10 @@ import java.util.concurrent.locks.ReentrantLock;
 public class XServer {
     public enum Lockable {WINDOW_MANAGER, PIXMAP_MANAGER, DRAWABLE_MANAGER, GRAPHIC_CONTEXT_MANAGER, INPUT_DEVICE, CURSOR_MANAGER, SHMSEGMENT_MANAGER}
     private static final boolean ENABLE_CURSOR_LOCKER = false;
+    /** The windows that programs confine the pointer to are of the size of the game or of a single pixel. */
+    private static final byte MAX_LOCK_SIZE = 8;
+    private static final byte MIN_WARPS_FOR_LOCK = 3;
+    private static final short MAX_WARP_DELAY_MILLISECONDS = 500;
     public static final short VERSION = 11;
     public static final String VENDOR_NAME = "Elbrus Technologies, LLC";
     public static final Charset LATIN1_CHARSET = Charset.forName("latin1");
@@ -48,6 +52,10 @@ public class XServer {
     private WinHandler winHandler;
     private final EnumMap<Lockable, ReentrantLock> locks = new EnumMap<>(Lockable.class);
     private boolean relativeMouseMovement = false;
+    /** How often in a row a program has moved the hidden pointer back after the user had moved it. */
+    private byte warpCount = 0;
+    /** The time of the first movement by the user that the program has not answered yet. */
+    private long pendingMoveTime = 0;
     private volatile short lastRequest;
     private volatile long lastRequestTime;
     private volatile int requestCount = 0;
@@ -163,15 +171,60 @@ public class XServer {
         return null;
     }
 
+    /**
+     * True while a game holds the pointer in one place to turn the view with the mouse: then only the distance of a
+     * movement counts, and not where on the screen it ends.
+     */
+    public boolean isPointerLocked() {
+        try (XLock lock = lock(Lockable.WINDOW_MANAGER, Lockable.INPUT_DEVICE)) {
+            Window confineWindow = grabManager.getConfineWindow();
+            if (confineWindow != null && confineWindow.getWidth() <= MAX_LOCK_SIZE && confineWindow.getHeight() <= MAX_LOCK_SIZE) return true;
+            // Other games hide the cursor and move it back to the middle after each movement.
+            boolean movedFreely = pendingMoveTime != 0 && SystemClock.uptimeMillis() - pendingMoveTime > MAX_WARP_DELAY_MILLISECONDS;
+            if (movedFreely || inputDeviceManager.isCursorVisible()) resetWarpCount();
+            return warpCount >= MIN_WARPS_FOR_LOCK;
+        }
+    }
+
+    public void resetWarpCount() {
+        warpCount = 0;
+        pendingMoveTime = 0;
+    }
+
+    /** Called when a program moves the pointer by itself. */
+    public void onWarpPointer() {
+        Window confineWindow = grabManager.getConfineWindow();
+        if (confineWindow != null) pointer.confineTo(confineWindow);
+        if (inputDeviceManager.isCursorVisible()) {
+            warpCount = 0;
+        }
+        else if (warpCount < MIN_WARPS_FOR_LOCK) warpCount++;
+        pendingMoveTime = 0;
+    }
+
+    private void movePointer(int x, int y) {
+        if (pendingMoveTime == 0) pendingMoveTime = SystemClock.uptimeMillis();
+        Window confineWindow = grabManager.getConfineWindow();
+        if (confineWindow != null) {
+            short oldX = pointer.getX();
+            short oldY = pointer.getY();
+            pointer.setX(x);
+            pointer.setY(y);
+            pointer.confineTo(confineWindow);
+            if (pointer.getX() != oldX || pointer.getY() != oldY) pointer.setPosition(pointer.getX(), pointer.getY());
+        }
+        else pointer.setPosition(x, y);
+    }
+
     public void injectPointerMove(int x, int y) {
         try (XLock lock = lock(Lockable.WINDOW_MANAGER, Lockable.INPUT_DEVICE)) {
-            pointer.setPosition(x, y);
+            movePointer(x, y);
         }
     }
 
     public void injectPointerMoveDelta(int dx, int dy) {
         try (XLock lock = lock(Lockable.WINDOW_MANAGER, Lockable.INPUT_DEVICE)) {
-            pointer.setPosition(pointer.getX() + dx, pointer.getY() + dy);
+            movePointer(pointer.getX() + dx, pointer.getY() + dy);
             if (cursorLocker == null) pointer.clampPosition();
 
             XInputExtension xInputExtension = getExtension(XInputExtension.class);
