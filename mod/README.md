@@ -12,6 +12,8 @@
     # 그 DLL을 넣은 게임 전체 압축
     mod/package.py <원본 게임.zip> <출력 폴더>/Unity.AI.Navigation.dll <OFL.txt> <출력.zip>
 
+게임을 이미 가진 사람에게는 이 DLL 하나만 주면 된다. `丰穣_Data/Managed`에 덮어쓰는 것으로 설치가 끝난다(전체 압축은 1.35GB).
+
 ## 켜지는 순서
 
 1. 게임이 첫 씬 전에 `NavMeshLink.ClearTrackedList`를 부르면, 거기 심은 코드가 DLL 안의 `YuhanMod.Core.dll`을 메모리에 올리고 `Boot.Init`을 부른다.
