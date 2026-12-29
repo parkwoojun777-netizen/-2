@@ -265,9 +265,11 @@ namespace YuhanMod
                 _uiFont = new Font(Korean.FontPath);
                 _style = new GUIStyle { font = _uiFont, alignment = TextAnchor.MiddleCenter, richText = false };
             }
+            // 캐릭터의 동작을 가리지 않게 오른쪽 아래 장 그림의 왼쪽에 둔다.
+            // 펼친 스킬 칸보다 위이고 피해 숫자가 뜨는 자리보다 아래라 서로 겹치지 않는다
             float u = Screen.height / 1080f;
-            float w = 300f * u, h = 18f * u;
-            float x = (Screen.width - w) * 0.5f, y = Screen.height * 0.74f;
+            float w = 190f * u, h = 16f * u;
+            float x = Screen.width - 275f * u - w, y = Screen.height * 0.815f;
 
             Fill(new Rect(x - 3f * u, y - 3f * u, w + 6f * u, h + 6f * u), new Color(0.16f, 0.1f, 0.12f, 0.75f));
             Color bar = Exhausted ? new Color(0.5f, 0.5f, 0.5f) : Color.Lerp(new Color(0.95f, 0.35f, 0.35f), new Color(1f, 0.72f, 0.8f), Stamina / 60f);
