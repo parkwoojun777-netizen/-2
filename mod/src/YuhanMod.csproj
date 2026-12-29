@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>YuhanMod</AssemblyName>
+    <RootNamespace>YuhanMod</RootNamespace>
+    <LangVersion>9</LangVersion>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 게임 폴더의 Managed 경로와 0Harmony.dll 경로는 build.sh가 넘겨 준다 -->
+    <Reference Include="$(GameManaged)/netstandard.dll" Private="false" />
+    <Reference Include="$(GameManaged)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(GameManaged)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(GameManaged)/UnityEngine*.dll" Private="false" />
+    <Reference Include="$(HarmonyDll)" Private="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,367 @@
+# 한국어 번역. 게임의 영어(en.csv) 자리를 덮어쓴다. 쉼표 뒤의 번역만 고칠 것.
+ui
+ui.pause.resume,계속하기
+ui.pause.quit,게임 종료
+ui.pause.language,언어
+ui.pause.reserved,예비
+ui.lang.chinese,中文
+ui.lang.english,한국어
+ui.lang.japanese,日本語
+ui.type.consumable,소모품
+ui.type.food,음식
+ui.type.item,아이템
+ui.stat.phys_atk,물리 공격
+ui.stat.mag_atk,마법 공격
+ui.stat.phys_def,물리 방어
+ui.stat.mag_def,마법 방어
+ui.stat.hp,HP
+ui.stat.backpack_bonus,가방 확장
+ui.rarity.common,일반
+ui.rarity.uncommon,고급
+ui.rarity.rare,희귀
+ui.rarity.epic,에픽
+ui.rarity.legendary,전설
+ui.rarity.mythic,신화
+ui.equip.helmet,투구
+ui.equip.armor,갑옷
+ui.equip.gloves,장갑
+ui.equip.boots,신발
+ui.equip.accessory,장신구
+ui.equip.main_hand,주무기
+ui.equip.off_hand,보조무기
+ui.equip.underwear,속옷
+craft.select_blueprint,도면을 선택하세요
+craft.portion_line,부피: {0}%  ·  {1}입
+craft.great_success,대성공: {0}%
+craft.volume_percent,부피 {0}%
+craft.bites_line,{0}번 먹을 수 있음
+craft.requirements_not_met,재료 조건 부족
+craft.requirements_shortage,· {0} {1}/{2}
+craft.mixing_violation,· {0} 섞기 {1}/{2}
+craft.random_spice_header,무작위 능력치 (향신료)
+craft.rejected_spices,사용할 수 없는 향신료: {0}
+craft.spice_prefix,"향신료 "
+craft.failed_requirements,제작 실패: 도면의 재료 조건을 만족하지 못했습니다.
+craft.failed_inventory,제작 실패: 가방과 창고에 빈자리가 없습니다.
+craft.consumed_no_output,재료는 사용했지만 완성품을 넣을 자리가 없습니다.
+craft.success_added,완성품을 가방에 넣었습니다 (가득 차면 창고).
+craft.blueprint_req_header,필요 재료
+craft.blueprint_req_line,· {0} ×{1}
+craft.blueprint_spice_line,· 향신료 {0} ×{1}
+craft.blueprint_spice_optional,· 향신료 (선택)
+craft.blueprint_no_req,(분류 조건 없음)
+craft.blueprint_steps_header,제작 순서
+craft.blueprint_step_line,{0}. {1}
+craft.blueprint_no_steps,(제작 순서 없음)
+craft.step.cut,재료 썰기
+craft.step.heat,불 조절
+craft.step.plate,담기
+food.desc.volume_bites,부피 {0}%   {1}입
+food.desc.bites_left,먹던 음식   {0} / {1}입 남음
+food.desc.effects,효과
+food.desc.spice,향신료 효과
+food.desc.spice_duration,지속 시간 +{0}초
+food.desc.tier_great,[대성공]
+food.desc.tier_super,[초대성공]
+food.desc.tampered,무결성 검사 실패
+food.debuff.bloat,더부룩함 완화
+food.debuff.nausea,메스꺼움 완화
+food.debuff.weak,허약 완화
+food.debuff.badstomach,배탈 완화
+food.buff.fart_atk,방귀 공격
+food.buff.stench_endurance,악취 내성
+food.buff.strength,힘
+food.buff.gas,가스
+food.buff.urge,변의
+food.buff.stench,악취
+food.buff.fart_lingering,방귀 지속
+food.buff.defense,방어
+food.buff.hp_regen,HP 재생
+food.buff.mp_regen,MP 재생
+food.buff.max_hp,최대 HP
+food.buff.max_gas,최대 가스
+food.buff.move_speed,이동 속도
+food.buff.vulnerability,받는 피해 증가
+food.buff.malignant_bloat,악성 팽만 확률
+field.panel_title,밭 정보
+field.level_format,밭 레벨: Lv.{0}
+field.tier_progress_hint,이 밭에 비료나 거름을 주면 경험치를 얻습니다
+field.fertility_label,비옥도
+field.fertility_value,비옥도:{0}
+field.fertility_hint,현재 비옥도. 작물의 성장을 빠르게 합니다
+field.current_bonus,[현재 레벨 보너스]
+field.next_level,[다음 레벨]
+field.max_tier,최고 레벨 달성
+field.label_fertilizer,비료 배율
+field.label_excrement,거름 배율
+field.label_harvest_exp,수확 경험치 보너스
+field.label_shiny,반짝이 확률
+field.open_prompt,[F] 밭 정보
+field.interact_open,밭 정보 열기
+field.interact_close,밭 정보 닫기
+field.slot_plant,[E] 심기
+field.slot_harvest,[E] 수확
+field.planting_hint,빈칸 근처에서 E를 눌러 심기
+field.planting_cancel,×를 눌러 들고 있기 취소
+field.plantable_slot,[E] 심기 가능: {0}
+cut.grade.bad,실패
+cut.grade.good,좋음
+cut.grade.great,훌륭함
+cut.grade.perfect,완벽
+interaction.folder.interact.label,상호작용
+interaction.folder.interact.desc,"쓰다듬기, 옷"
+interaction.folder.train.label,단련
+interaction.folder.train.desc,방귀와 악취 내성을 단련합니다. 2인 단련은 고른 뒤 상대를 선택하세요.
+interaction.pet.label,쓰다듬기
+interaction.pet.desc,고양이를 쓰다듬습니다
+interaction.undress.label,옷 벗기
+interaction.undress.desc,정식판 전용 기능
+interaction.defecate.label,볼일 보기
+interaction.defecate.desc,변의와 쌓인 가스를 비웁니다
+interaction.cancel.button,취소
+interaction.cancel.label,「{0}」 중
+interaction.cancel.count,{0}회째
+combat.execute_prompt,처형
+ui.market.hide_polluted,오염된 음식 숨기기
+ui.loot.pickup.verb,줍기
+ui.loot.pickup.ownerless,땅에 떨어짐
+ui.loot.pickup.searching,줍는 중…
+ui.loot.pickup.takeall,줍기
+ui.loot.pickup.alltaken,주웠습니다.
+ui.loot.pickup.empty,아무것도 없습니다.
+ui.itemuse.hint.discard_equipped,버리면 장착이 해제되고 발밑에 떨어집니다. 가까이 가서 E를 누르면 다시 주울 수 있습니다.
+ui.settings.volume.master,전체 음량
+ui.settings.volume.ambient,환경음
+ui.shop.close,닫기
+ui.shop.tab.buy,구매
+ui.shop.empty_buy,진열대가 비어 있습니다.
+ui.shop.tab.sell,판매
+ui.shop.empty_sell,이 가게가 사들이는 물건이 가방에 없습니다.
+ui.fartaudio.drop,wav / ogg / mp3를 여기에 놓으세요
+ui.fartaudio.drop_editor,에디터: 파일 선택을 이용하세요
+ui.fartaudio.pick,파일 선택
+ui.fartaudio.folder,폴더 열기
+
+name
+{4afe2aa1599b8514fb03ef969ce99d26},보스
+{37632a8d6e93f6242a73da1c9ae2606e},돌검
+{98ae17a1720daf34da2ae52c5b79979c},미니 빨간 칼
+{0d7bfa89b5a768843a24bc6d8b594902},돌검
+{8de2e8322284aff44a8c1b8b3046e5d5},소형 회복 물약
+{4b9a707e3baa01548b53e5d334199003},테스트
+{239af8b06a0d62147b43e3d356e30e20},감자
+{8e89659d3f1e957409b64ea8e275961a},으깬 감자
+{76536a6310230394f888d335e7c5bb42},으깬 감자
+{8413562204ae6e24e961b2124f914b86},방귀
+{82537606dfb34404f96cfb5d2a2e747c},짓밟기
+
+desc
+{4afe2aa1599b8514fb03ef969ce99d26},보스
+{37632a8d6e93f6242a73da1c9ae2606e},돌로 만든 검.
+{98ae17a1720daf34da2ae52c5b79979c},시험용 칼
+{0d7bfa89b5a768843a24bc6d8b594902},철검
+{8de2e8322284aff44a8c1b8b3046e5d5},HP를 10 회복합니다.
+{8413562204ae6e24e961b2124f914b86},뱃속에 쌓인 가스를 방출해 적에게 피해를 줍니다.
+
+vname
+vname.format,{g} {f}
+vname.family.00,밀러
+vname.family.01,베이커
+vname.family.02,쿠퍼
+vname.family.03,플레처
+vname.family.04,대처
+vname.family.05,메이슨
+vname.family.06,태너
+vname.family.07,카터
+vname.family.08,피셔
+vname.family.09,위버
+vname.family.10,포터
+vname.family.11,터너
+vname.family.12,워커
+vname.family.13,헌터
+vname.family.14,아처
+vname.family.15,브루어
+vname.family.16,챈들러
+vname.family.17,다이어
+vname.family.18,파머
+vname.family.19,가드너
+vname.family.20,하퍼
+vname.family.21,헤이워드
+vname.family.22,레저
+vname.family.23,마시
+vname.family.24,파커
+vname.family.25,리브
+vname.family.26,소여
+vname.family.27,셰퍼드
+vname.family.28,슬레이터
+vname.family.29,손
+vname.family.30,웹
+vname.family.31,라이트
+vname.given.00,에이다
+vname.given.01,올던
+vname.given.02,브램
+vname.given.03,베스
+vname.given.04,코라
+vname.given.05,콜린
+vname.given.06,다라
+vname.given.07,델
+vname.given.08,에다
+vname.given.09,유언
+vname.given.10,펀
+vname.given.11,핀
+vname.given.12,게일
+vname.given.13,글렌
+vname.given.14,헤일
+vname.given.15,헤스터
+vname.given.16,아이다
+vname.given.17,이보
+vname.given.18,조리
+vname.given.19,준
+vname.given.20,킷
+vname.given.21,라크
+vname.given.22,레나
+vname.given.23,라일
+vname.given.24,메이블
+vname.given.25,마일로
+vname.given.26,넬
+vname.given.27,네드
+vname.given.28,오도
+vname.given.29,오팔
+vname.given.30,퍼시
+vname.given.31,핍
+vname.given.32,퀼
+vname.given.33,리아
+vname.given.34,룩
+vname.given.35,로즈
+vname.given.36,세이지
+vname.given.37,사일러스
+vname.given.38,탬
+vname.given.39,테사
+vname.given.40,울라
+vname.given.41,밴스
+vname.given.42,베라
+vname.given.43,웨이드
+vname.given.44,렌
+vname.given.45,야라
+vname.given.46,이브
+vname.given.47,조라
+vname.given.48,아벨
+vname.given.49,브라이어
+vname.given.50,클렘
+vname.given.51,델라
+vname.given.52,엠리
+vname.given.53,플린트
+vname.given.54,그리어
+vname.given.55,홀트
+vname.given.56,아이리스
+vname.given.57,조나스
+vname.given.58,켈
+vname.given.59,린
+vname.given.60,모스
+vname.given.61,노라
+vname.given.62,오린
+vname.given.63,포지
+
+story
+新手教程2.name,튜토리얼
+新手教程2.n7c2cee.a8dd73a8.speaker,???
+新手教程2.n7c2cee.a8dd73a8.text,"저기, 일어나! 일어나라니까!"
+新手教程2.n7c2cee.55d965e8.speaker,유한
+新手教程2.n7c2cee.55d965e8.text,쿠울…… 물고기야……
+新手教程2.n7c2cee.003bc096.speaker,유한
+新手教程2.n7c2cee.003bc096.text,"물고기야, 도망가지 마…… 에헤헤……"
+新手教程2.n7c2cee.edaeb6e9.speaker,???
+新手教程2.n7c2cee.edaeb6e9.text,일! 어! 나!!!
+新手教程2.n7c2cee.2be81ee6.speaker,유한
+新手教程2.n7c2cee.2be81ee6.text,냐앗!?
+新手教程2.n7c2cee.c8c46d6b.speaker,유한
+新手教程2.n7c2cee.c8c46d6b.text,"앗! 너, 혹시…… 나한테 밥 주러 온 사람이냥?"
+新手教程2.n7c2cee.fa85665c.speaker,당신
+新手教程2.n7c2cee.fa85665c.text,나는 ［玩家名］.
+新手教程2.n7c2cee.9b512d22.speaker,유한
+新手教程2.n7c2cee.9b512d22.text,"냐 oAo…… 그, 그러니까, 그 말은…… 내가 선택받은 자가 됐다는 거다냥!"
+新手教程2.n7c2cee.a0276f94.text,꼬르르륵——
+新手教程2.n7c2cee.8c40d5e8.speaker,유한
+新手教程2.n7c2cee.8c40d5e8.text,에헤헤…… 저기 있잖아……
+新手教程2.n7c2cee.59a8dbcf.speaker,유한
+新手教程2.n7c2cee.59a8dbcf.text,나 배고파졌어…… 냥
+新手教程2.n7c2cee.e44c20bd.title,이름이 뭐예요?
+新手教程2.n7c2cee.e44c20bd.placeholder,이름 입력
+新手教程2.n7d8b81.speaker,유한
+新手教程2.n7d8b81.mutter.b5bd24,"밭은 바로 밖이고 감자도 얼마 안 남았으니까, 먼저 몇 개 심으러 가자."
+新手教程2.n7d8b81.mutter.519e1f,콕콕…… 흙이 폭신폭신하다냥.
+新手教程2.n7d8b81.mutter.5a7e21,"심자, 심자. 돌아올 때쯤이면 다 자라 있을 거다냥."
+新手教程2.n1d38fb.prompt,{键} 키로 심기
+新手教程2.n148b96.speaker,유한
+新手教程2.n148b96.mutter.19f0d1,"헤헤, 일단 으깬 감자부터 만들어 먹자냥~"
+新手教程2.n148b96.mutter.6ceb73,음…… 감자가 얼마 안 남은 것 같네.
+新手教程2.n0552b0.prompt,{键} 키로 요리 시작
+新手教程2.n937cac.pointer,"순서대로: 먼저 썰고, 그다음 끓이기"
+新手教程2.nb7b760.speaker,유한
+新手教程2.nb7b760.mutter.7b235e,"냄새 좋다, 냄새 좋다…… 냥."
+新手教程2.nb7b760.mutter.3091d5,빨리 안 먹으면 식는다냥……
+新手教程2.nb7b760.mutter.abbff6,꼬르륵~
+新手教程2.n7b348d.prompt,{键} 키로 가방 열기
+新手教程2.nf17789.pointer,여기로 끌기
+新手教程2.nf17789.prompt,"으깬 감자를 장비 창으로 끌거나, 우클릭해서 「사용」을 골라 한입 먹기"
+新手教程2.na68301.pointer,여기로 끌기
+新手教程2.na68301.prompt,"{键} 키로 가방을 열고, 감자를 자신에게 끌어다 놓기"
+新手教程2.n3caf41.speaker,유한
+新手教程2.n3caf41.mutter.ba3f2a,후우…… 배부르다냥.
+新手教程2.n708412.speaker,유한
+新手教程2.n8ccdec.prompt,"{键} 키로 이동, 마우스로 시점 돌리기"
+新手教程2.n9fe183.speaker,유한
+新手教程2.n9fe183.mutter.23c158,"어라, 저기 뭔가 있는 것 같은데."
+新手教程2.nd3c798.prompt,{键} 키로 줍기
+新手教程2.ne0775a.speaker,유한
+新手教程2.ne0775a.mutter.ca240b,"응응, 이거 챙겨 가야지."
+新手教程2.n1d8594.speaker,유한
+新手教程2.n1d8594.mutter.9d6767,모퉁이 몇 번만 더 돌면 도착이다냥~
+新手教程2.n1d8594.mutter.28068b,으음~ 몰래 한 입만 더 먹을까?
+新手教程2.n1d8594.mutter.97330b,내일은 뭐 먹을까냥
+新手教程2.n1d8594.mutter.322a40,마을 사람들은 분명 이 앞에 있을 거다냥~
+新手教程2.n9a02e1.135b94d8.speaker,마을 사람
+新手教程2.n9a02e1.135b94d8.text,"이 냄새나는 고양이, 나랑 놀아 주지 않으면 마을에 못 들어간다."
+新手教程2.n9a02e1.5d047eea.speaker,카사사
+新手教程2.n9a02e1.5d047eea.text,언니!!!
+新手教程2.n369238.prompt,"방향키 + {键}, 또는 {键} 키만 눌러 회피"
+新手教程2.ne4b32f.prompt,{键} 키로 공격
+新手教程2.n54a75b.prompt,{键} 키로 패링
+新手教程2.nca6ed5.speaker,유한
+新手教程2.nca6ed5.mutter.9a3f21,으으…… 이제 그 기술을 쓸 수밖에 없는 건가!
+新手教程2.nb2b5c0.speaker,유한
+新手教程2.nb2b5c0.mutter.88ef50,받아라! 고양이님의 오곡윤회의 기!!
+新手教程2.ned68bc.prompt,{键} 키로 방귀 뀌기
+新手教程2.nb31a76.prompt,{键} 키로 마무리
+新手教程2.nb65de5.1f9fae15.speaker,유한
+新手教程2.nb65de5.1f9fae15.text,괜찮아?
+新手教程2.nb65de5.9e4d0388.speaker,카사사
+新手教程2.nb65de5.9e4d0388.text,……응.
+新手教程2.nb65de5.7265693b.speaker,유한
+新手教程2.nb65de5.7265693b.text,"자, 점심밥."
+新手教程2.n22b233.prompt,남은 으깬 감자를 카사사에게 주기: 카사사의 장비 창이나 초상화로 끌어다 놓으세요
+新手教程2.n22b233.pointer,여기로 끌기
+新手教程2.n5611d1.speaker,유한
+新手教程2.n5611d1.mutter.9853ea,어? 다쳤잖아냥.
+新手教程2.ncee6c1.speaker,유한
+新手教程2.ncee6c1.mutter.e51619,마을 잡화점에 들러 보자냥.
+新手教程2.ne3f507.prompt,{键} 키로 상점 열기
+新手教程2.nf69f8c.prompt,3골드로 약초 구매하기
+新手教程2.nd465cd.pointer,약초를 여기로 끌기
+新手教程2.nd465cd.prompt,카사사에게 약초 사용하기
+新手教程2.n8bb07a.d25510fc.speaker,유한
+新手教程2.n8bb07a.d25510fc.text,집에 가자.
+新手教程2.n8bb07a.cb07c4ef.speaker,카사사
+新手教程2.n8bb07a.cb07c4ef.text,응.
+新手教程2.nc6bdd4.speaker,유한
+新手教程2.nc6bdd4.mutter.6814a2,마을에 슝 하고 이동할 수 있는 반짝이는 게 생겼다던데냥. 찾아보자.
+新手教程2.n488ae8.prompt,{键} 키로 전송진 활성화
+新手教程2.nebfd78.speaker,유한
+新手教程2.nda5171.speaker,유한
+新手教程2.nda5171.mutter.2820af,으으…… 배가 빵빵하다냥…… 밭으로 가자.
+新手教程2.nda5171.mutter.b74d85,으응…… 더는 못 참겠다냥……
+新手教程2.nda5171.mutter.4dd104,"흐흥, 이것도 밭의 거름이 된다고!"
+新手教程2.nda5171.mutter.f21fac,"빨리, 빨리냥~"
+新手教程2.n4bc440.prompt,"{键} 키를 길게 눌러 휠을 열고, 밭 옆에서 볼일 보기"
+新手教程2.n8dc534.speaker,유한
+新手教程2.n8dc534.mutter.1dd67b,"후우…… 시원하다냥. 밭도 기름져지고, 에헤헤."
