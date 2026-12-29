@@ -25,7 +25,7 @@ namespace YuhanMod
         private float _drain = 5f, _recover = 12f, _recoverDelay = 1.5f, _startMin = 15f;
         private float _resistCost = 25f, _maxPower = 60f, _powerRate = 8f, _keep = 6f;
         private float _slow = 25f, _exhaust = 5f;
-        private bool _hud = true;
+        private bool _hud = true, _pose = true;
 
         public static HoldGas Instance { get; private set; }
 
@@ -36,6 +36,9 @@ namespace YuhanMod
         public float Power { get; private set; }
         public bool Holding { get; private set; }
         public bool Exhausted => Time.time < _exhaustedUntil;
+
+        /// <summary>새려는 순간을 막거나 한계가 올 때마다 1씩 는다. HoldPose 가 움찔하는 때를 안다.</summary>
+        public int JoltCount { get; private set; }
 
         private PlayerGutSystem _gut;
         private PlayerGasResource _gas;
@@ -54,18 +57,17 @@ namespace YuhanMod
             GameObject go = new GameObject("YuhanMod.HoldGas");
             DontDestroyOnLoad(go);
             Instance = go.AddComponent<HoldGas>();
+            if (Instance._pose) HoldPose.Install(h, go);
         }
 
         private void Awake()
         {
             Dictionary<string, string> c = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            string path = Path.Combine(Path.Combine(Entry.Root, "YuhanMod"), "HoldGas.ini");
-            if (File.Exists(path))
-                foreach (string line in File.ReadAllLines(path))
-                {
-                    int eq = line.IndexOf('=');
-                    if (eq > 0 && line[0] != '#') c[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
-                }
+            foreach (string line in File.ReadAllLines(Files.Extract("HoldGas.ini")))
+            {
+                int eq = line.IndexOf('=');
+                if (eq > 0 && line[0] != '#') c[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+            }
             ReadKey(c, "Key", ref _key);
             ReadKey(c, "Key2", ref _key2);
             Read(c, "DrainPerSecond", ref _drain);
@@ -80,6 +82,7 @@ namespace YuhanMod
             Read(c, "ExhaustSeconds", ref _exhaust);
             string hud;
             if (c.TryGetValue("ShowHud", out hud)) _hud = hud != "0";
+            if (c.TryGetValue("ShowPose", out hud)) _pose = hud != "0";
         }
 
         private static void Read(Dictionary<string, string> c, string k, ref float v)
@@ -110,6 +113,7 @@ namespace YuhanMod
                 }
                 me.Stamina -= me._resistCost;
                 me._resistUntil = Time.time + 3f;
+                me.JoltCount++;
                 me.Toast("꾹 참았다!");
                 me.Emote(EmoteKind.Shiver);
             }
@@ -202,6 +206,7 @@ namespace YuhanMod
             Holding = false;
             _exhaustedUntil = Time.time + _exhaust;
             _recoverAt = _exhaustedUntil;
+            JoltCount++;
             Toast("더는 못 참아!");
             Emote(EmoteKind.Panic);
             _forcing = true;

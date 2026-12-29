@@ -13,7 +13,8 @@ namespace YuhanMod
     /// <summary>게임의 "영어" 자리를 한국어로 바꾼다. 언어를 중국어/일본어로 바꾸면 원문이 그대로 나온다.</summary>
     public static class Korean
     {
-        private const string FirstRunKey = "yuhanmod.korean.firstrun";
+        // 예전 판은 중국어 이름 폴더에서 켜지지 못하고 "처음 실행" 표시만 남겼으므로, 새 이름으로 한 번 더 한국어를 고른다
+        private const string FirstRunKey = "yuhanmod.korean.firstrun2";
 
         private static readonly Dictionary<string, string> Exact = new Dictionary<string, string>();
         private static readonly List<KeyValuePair<Regex, string>> Patterns = new List<KeyValuePair<Regex, string>>();
@@ -23,15 +24,17 @@ namespace YuhanMod
         private static TMP_FontAsset _osFont;
         private static bool _osTried;
 
-        public static string FontPath => Path.Combine(Path.Combine(Entry.Root, "YuhanMod"), "Jua-Regular.ttf");
+        private static string _fontPath;
+
+        public static string FontPath => _fontPath ?? (_fontPath = Files.Extract("Jua-Regular.ttf"));
 
         private static bool Active => LocalizationManager.Current == GameLanguage.English;
 
         public static void Install(Harmony h)
         {
-            string dir = Path.Combine(Entry.Root, "YuhanMod");
-            Load(Path.Combine(dir, "ko_text.tsv"), (a, b) => Exact[a] = b);
-            Load(Path.Combine(dir, "ko_pattern.tsv"), (a, b) =>
+            Load(Files.Text("ko_text.tsv"), (a, b) => Exact[a] = b);
+            Load(Files.UserText("ko_text.tsv"), (a, b) => Exact[a] = b);
+            Load(Files.Text("ko_pattern.tsv"), (a, b) =>
                 Patterns.Add(new KeyValuePair<Regex, string>(new Regex(a, RegexOptions.CultureInvariant), b)));
 
             if (PlayerPrefs.GetInt(FirstRunKey, 0) == 0)
@@ -41,6 +44,9 @@ namespace YuhanMod
                 PlayerPrefs.Save();
             }
 
+            h.Patch(AccessTools.Method(typeof(LocLangDatabase), "Reload"),
+                prefix: new HarmonyMethod(typeof(Korean), nameof(ReloadPrefix)),
+                postfix: new HarmonyMethod(typeof(Korean), nameof(ReloadPostfix)));
             h.Patch(AccessTools.Method(typeof(LocalizationManager), "Pick"),
                 postfix: new HarmonyMethod(typeof(Korean), nameof(PickPostfix)));
             h.Patch(AccessTools.Method(typeof(LocalizedString), "Resolve"),
@@ -53,15 +59,18 @@ namespace YuhanMod
                 prefix: new HarmonyMethod(typeof(Korean), nameof(TmpEnable)));
             h.Patch(AccessTools.DeclaredMethod(typeof(Text), "OnEnable"),
                 prefix: new HarmonyMethod(typeof(Korean), nameof(UiTextEnable)));
+            h.Patch(AccessTools.Method(typeof(TMP_MaterialManager), "GetFallbackMaterial", new[] { typeof(Material), typeof(Material) }),
+                prefix: new HarmonyMethod(typeof(Korean), nameof(FallbackMaterialPrefix)));
 
             SceneManager.sceneLoaded += (s, m) => PatchFonts();
             PatchFonts();
         }
 
-        private static void Load(string path, Action<string, string> add)
+        private static void Load(string tsv, Action<string, string> add)
         {
-            foreach (string line in File.ReadAllLines(path))
+            foreach (string row in tsv.Split('\n'))
             {
+                string line = row.TrimEnd('\r');
                 if (line.Length == 0 || line[0] == '#') continue;
                 int tab = line.IndexOf('\t');
                 if (tab > 0) add(line.Substring(0, tab).Replace("\\n", "\n"), line.Substring(tab + 1).Replace("\\n", "\n"));
@@ -125,6 +134,17 @@ namespace YuhanMod
                 && f.material.GetTexture(ShaderUtilities.ID_MainTex) != null;
         }
 
+        /// <summary>
+        /// 보조 글꼴의 텍스처가 사라져 있으면 원본은 예외를 던지고, 그게 로딩 도중이면 로딩이 멈춘다.
+        /// 그때는 원래 글꼴의 재질을 그대로 써서 글자만 안 보이고 게임은 계속되게 한다.
+        /// </summary>
+        private static bool FallbackMaterialPrefix(Material sourceMaterial, Material targetMaterial, ref Material __result)
+        {
+            if (targetMaterial != null && targetMaterial.GetTexture(ShaderUtilities.ID_MainTex) != null) return true;
+            __result = sourceMaterial;
+            return false;
+        }
+
         // ── 번역 ──────────────────────────────────────────────
         private static bool HasCjk(string s)
         {
@@ -162,6 +182,23 @@ namespace YuhanMod
             if (Cache.Count > 4000) Cache.Clear();
             Cache[s] = hit;
             return hit;
+        }
+
+        private static void ReloadPrefix(GameLanguage lang, LocLangFile ____merged, GameLanguage ____loaded, out bool __state)
+        {
+            __state = lang == GameLanguage.English && (____loaded != lang || ____merged.Sections.Count == 0);
+        }
+
+        /// <summary>게임이 읽은 영어 위에 한국어를 덮는다. 사용자가 Mods\Localization\en.csv 로 고친 글은 다시 맨 위에 올린다.</summary>
+        private static void ReloadPostfix(LocLangFile ____merged, bool __state)
+        {
+            if (!__state) return;
+            ____merged.MergeFrom(LocLangFile.Parse(Files.Text("en.csv")));
+            IEnumerable<string> paths = (IEnumerable<string>)AccessTools.Method(typeof(LocLangDatabase), "GetLoadPaths")
+                .Invoke(null, new object[] { LocLangPaths.FileName(GameLanguage.English) });
+            foreach (string path in paths)
+                if (!path.StartsWith(Application.streamingAssetsPath, StringComparison.Ordinal) && File.Exists(path))
+                    ____merged.MergeFrom(LocLangFile.Parse(File.ReadAllText(path)));
         }
 
         private static void PickPostfix(string zh, ref string __result)

@@ -1,27 +1,35 @@
 丰穣喵(무료판) 한글 패치 + 가스 참기 모드
 ========================================
 
-[설치]
-1. 게임을 끈다.
-2. 이 압축의 내용물을 전부 게임 폴더(丰穣.exe 가 있는 곳)에 푼다.
-3. install.bat 을 실행한다. "[OK] Installed" 가 나오면 끝.
-   게임 버전이 다르면 아무것도 바꾸지 않고 멈춘다.
-
-[제거] uninstall.bat 실행.
+[실행]
+압축을 풀고 丰穣.exe 를 실행하면 끝. 따로 설치할 것이 없다.
+모드는 丰穣_Data\Managed\Unity.AI.Navigation.dll 파일 하나에 들어 있고, 나머지 게임 파일은 원본 그대로다.
 
 [한글 패치]
 - 게임의 "영어" 자리를 한국어로 바꾼다. 처음 한 번 자동으로 선택된다.
 - 설정 > 언어에서 중국어/일본어로 돌릴 수 있다. 다시 한국어로 오려면 "한국어"를 고른다.
-- 번역 수정: Mods\Localization\en.csv, Mods\YuhanMod\ko_text.tsv (UTF-8로 저장)
 
 [가스 참기]  H 키 또는 마우스 옆 버튼을 누르고 있기
+- 누르는 동안 캐릭터가 배를 감싸고 몸을 떨며 참는다. 걷거나 뛰면서도 된다.
 - 누르는 동안 인내심을 쓴다. 가스와 변의가 많을수록 빨리 준다. 이동 속도 -25%.
-- 새려는 순간이 오면 인내심 25를 쓰고 막아 낸다.
+- 새려는 순간이 오면 인내심 25를 쓰고 움찔하며 막아 낸다.
 - 참을수록 "압축"이 쌓여 방귀 피해가 최대 +60% 오른다.
   손을 떼도 6초 유지되며, 방귀를 쓰면 소모된다.
-- 인내심이 0이 되면 강제로 새고, 압축을 잃고, 5초 동안 다시 참을 수 없다.
-- 키와 수치: Mods\YuhanMod\HoldGas.ini
+- 인내심이 0이 되면 강제로 새고, 압축을 잃고, 5초 동안 무릎을 짚고 헐떡인다.
+
+[바꾸고 싶을 때]  (게임을 한 번 켜면 Mods\YuhanMod 폴더가 생긴다)
+- 키와 수치, 몸짓 끄기: Mods\YuhanMod\HoldGas.ini
+- 번역 고치기: 고칠 줄만 적은 파일을 만들면 된다. UTF-8로 저장한다.
+    Mods\YuhanMod\ko_text.tsv      중국어 원문<탭>한국어
+    Mods\Localization\en.csv       게임의 StreamingAssets\Localization\en.csv 와 같은 형식
+
+[모드 빼기]
+원본 게임의 Unity.AI.Navigation.dll 을 같은 자리에 덮어쓴다.
+
+[알아 둘 것]
+- 게임이 업데이트되면 새 버전에서 안 맞을 수 있다.
+- 게임 파일이 들어 있으므로 다른 곳에 올리거나 나눠 주지 않는다.
 
 [포함된 다른 저작물]
 - Harmony (MIT) https://github.com/pardeike/Harmony
-- Jua 글꼴 (SIL OFL 1.1, Mods\YuhanMod\OFL.txt)
+- Jua 글꼴 (SIL Open Font License 1.1) https://fonts.google.com/specimen/Jua

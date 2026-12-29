@@ -1,21 +1,25 @@
 using System;
-using System.IO;
+using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
 namespace YuhanMod
 {
-    /// <summary>게임의 RuntimeInitializeOnLoads.json 에 등록되어 첫 씬 로드 전에 호출된다.</summary>
+    /// <summary>첫 씬이 뜨기 전에 한 번 불려 기능을 켠다.</summary>
     public static class Entry
     {
-        public static string Root;
         private static bool _done;
 
         public static void Init()
         {
             if (_done) return;
             _done = true;
-            Root = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Mods");
+            // 따로 설치하던 예전 모드(YuhanMod.dll)가 남아 있으면 그쪽은 시작하지 않게 한다
+            // (GetName()은 게임 폴더 이름에 윈도우 언어로 못 적는 글자가 있으면 예외를 내므로 쓰지 않는다)
+            foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+                if (a.FullName.StartsWith("YuhanMod,", StringComparison.Ordinal))
+                    a.GetType("YuhanMod.Entry").GetField("_done", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, true);
+
             Harmony harmony = new Harmony("yuhan.korean.holdgas");
             // 한쪽이 실패해도 다른 기능과 게임은 계속 돌아가게 분리한다.
             Try("한글 패치", () => Korean.Install(harmony));
