@@ -23,6 +23,7 @@
     <EmbeddedResource Include="../lang/ko_text.tsv" LogicalName="ko_text.tsv" />
     <EmbeddedResource Include="../lang/ko_pattern.tsv" LogicalName="ko_pattern.tsv" />
     <EmbeddedResource Include="../HoldUrge.ini" LogicalName="HoldUrge.ini" />
+    <EmbeddedResource Include="../Farm.ini" LogicalName="Farm.ini" />
     <EmbeddedResource Include="../package/Harmony-LICENSE.txt" LogicalName="Harmony-LICENSE.txt" />
     <EmbeddedResource Include="$(FontDir)/OFL.txt" LogicalName="Jua-OFL.txt" />
   </ItemGroup>

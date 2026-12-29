@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
 using System.Linq;
 using Combat;
 using Combat.FSM;
@@ -55,10 +53,8 @@ namespace YuhanMod
         private FartSkillCaster _caster;
         private BellyRubFartConfigSO _smallLeak;
         private FootPhase _swing;
-        private float _leak, _leakGoal = 1f, _burstAt, _nextTry, _nextEmote, _nextFill, _toastUntil;
+        private float _leak, _leakGoal = 1f, _burstAt, _nextTry, _nextEmote, _nextFill;
         private bool _warned;
-        private string _toast = "";
-        private GUIStyle _style;
 
         private static AccessTools.FieldRef<PlayerDefecation, bool> _forceNext;
 
@@ -79,30 +75,19 @@ namespace YuhanMod
 
         private void Awake()
         {
-            Dictionary<string, string> c = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string line in File.ReadAllLines(Files.Extract("HoldUrge.ini")))
-            {
-                int eq = line.IndexOf('=');
-                if (eq > 0 && line[0] != '#') c[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
-            }
-            Read(c, "StartPercent", ref _start, 95f);
-            Read(c, "SlowPercent", ref _slow, 70f);
-            Read(c, "LeakStartPercent", ref _leakFrom, 99f);
-            Read(c, "LeakSecondsFirst", ref _leakFirst);
-            Read(c, "LeakSecondsFull", ref _leakFull);
-            Read(c, "LeakGas", ref _leakGas);
-            Read(c, "LeakVolume", ref _leakVolume, 100f);
-            Read(c, "ForcePercent", ref _force, 100f);
+            Ini ini = new Ini("HoldUrge.ini");
+            ini.Read("StartPercent", ref _start, 95f);
+            ini.Read("SlowPercent", ref _slow, 70f);
+            ini.Read("LeakStartPercent", ref _leakFrom, 99f);
+            ini.Read("LeakSecondsFirst", ref _leakFirst);
+            ini.Read("LeakSecondsFull", ref _leakFull);
+            ini.Read("LeakGas", ref _leakGas);
+            ini.Read("LeakVolume", ref _leakVolume, 100f);
+            ini.Read("ForcePercent", ref _force, 100f);
             if (_force > 0f) _force = Mathf.Max(_force, 15f); // 배설이 끝나도 게이지가 조금 남으므로, 너무 낮으면 끝없이 되풀이된다
-            Read(c, "UrgePerMinute", ref _perMinute);
-            Read(c, "ShowPose", ref _showPose);
-            Read(c, "ShowMessage", ref _showMessage);
-        }
-
-        private static void Read(Dictionary<string, string> c, string k, ref float v, float max = 600f)
-        {
-            string s; float f;
-            if (c.TryGetValue(k, out s) && float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out f) && f >= 0f) v = Mathf.Min(f, max);
+            ini.Read("UrgePerMinute", ref _perMinute);
+            ini.Read("ShowPose", ref _showPose);
+            ini.Read("ShowMessage", ref _showMessage);
         }
 
         private void Bind(PlayerGutSystem gut)
@@ -220,7 +205,7 @@ namespace YuhanMod
             {
                 // 게임이 전투 중 배설을 막으므로 끝날 때까지 버틴다
                 _burstAt = 0f;
-                if (!_warned) { _warned = true; Toast("지금은 안 돼…!"); Jolt(1f); }
+                if (!_warned) { _warned = true; Say("지금은 안 돼…!"); Jolt(1f); }
                 return;
             }
             _warned = false;
@@ -232,7 +217,7 @@ namespace YuhanMod
             else if (Time.time >= _nextTry && CanForce())
             {
                 _burstAt = Time.time + BurstSeconds;
-                Toast("더는 못 참아!");
+                Say("더는 못 참아!");
                 Emote(EmoteKind.Panic);
                 Jolt(1f);
             }
@@ -277,29 +262,9 @@ namespace YuhanMod
             if (player != null) player.Play(kind);
         }
 
-        private void Toast(string s)
+        private void Say(string s)
         {
-            if (_showMessage == 0f) return;
-            _toast = s;
-            _toastUntil = Time.time + 1.8f;
-        }
-
-        /// <summary>캐릭터 머리 위에 띄우는 짧은 글.</summary>
-        private void OnGUI()
-        {
-            if (Time.time >= _toastUntil || Event.current.type != EventType.Repaint || Gut == null || PlayerInputGate.Hard) return;
-            Camera cam = Camera.main;
-            if (cam == null) return;
-            Vector3 p = cam.WorldToScreenPoint(Gut.transform.position + Vector3.up * 1.42f);
-            if (p.z <= 0f) return;
-            if (_style == null) _style = new GUIStyle { font = new Font(Korean.FontPath), alignment = TextAnchor.LowerCenter, richText = false };
-            float u = Screen.height / 1080f;
-            _style.fontSize = Mathf.Max(10, Mathf.RoundToInt(36f * u));
-            Rect r = new Rect(p.x - 300f * u, Mathf.Max(0f, Screen.height - p.y - 60f * u), 600f * u, 60f * u);
-            _style.normal.textColor = new Color(0f, 0f, 0f, 0.8f);
-            GUI.Label(new Rect(r.x + 2f, r.y + 2f, r.width, r.height), _toast, _style);
-            _style.normal.textColor = new Color(1f, 0.85f, 0.5f);
-            GUI.Label(r, _toast, _style);
+            if (_showMessage != 0f) HeadText.Show(s);
         }
     }
 }

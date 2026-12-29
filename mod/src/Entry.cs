@@ -24,6 +24,7 @@ namespace YuhanMod
             // 한쪽이 실패해도 다른 기능과 게임은 계속 돌아가게 분리한다.
             Try("한글 패치", () => Korean.Install(harmony));
             Try("참기", () => HoldUrge.Install(harmony));
+            Try("농사", () => Farm.Install(harmony));
         }
 
         private static void Try(string name, Action a)

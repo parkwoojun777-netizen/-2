@@ -99,8 +99,8 @@ field.label_shiny,반짝이 확률
 field.open_prompt,[F] 밭 정보
 field.interact_open,밭 정보 열기
 field.interact_close,밭 정보 닫기
-field.slot_plant,[E] 심기
-field.slot_harvest,[E] 수확
+field.slot_plant,심기
+field.slot_harvest,수확
 field.planting_hint,빈칸 근처에서 E를 눌러 심기
 field.planting_cancel,×를 눌러 들고 있기 취소
 field.plantable_slot,[E] 심기 가능: {0}

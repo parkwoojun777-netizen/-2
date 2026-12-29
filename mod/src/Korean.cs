@@ -51,6 +51,8 @@ namespace YuhanMod
                 postfix: new HarmonyMethod(typeof(Korean), nameof(PickPostfix)));
             h.Patch(AccessTools.Method(typeof(LocalizedString), "Resolve"),
                 postfix: new HarmonyMethod(typeof(Korean), nameof(ResolvePostfix)));
+            h.Patch(AccessTools.Method(typeof(LocalizationManager), "GetLocOrFallback"),
+                postfix: new HarmonyMethod(typeof(Korean), nameof(FallbackPostfix)));
             h.Patch(AccessTools.PropertySetter(typeof(TMP_Text), "text"),
                 prefix: new HarmonyMethod(typeof(Korean), nameof(TextPrefix)));
             h.Patch(AccessTools.PropertySetter(typeof(Text), "text"),
@@ -210,6 +212,13 @@ namespace YuhanMod
         {
             if ((lang ?? LocalizationManager.Current) == GameLanguage.English)
                 __result = Lookup(__instance.zh) ?? __result;
+        }
+
+        /// <summary>밭과 요리 화면의 글은 언어 파일을 거치지 않고 코드에 든 영어를 쓴다. 언어 파일의 한국어로 바꾼다.</summary>
+        private static void FallbackPostfix(string key, ref LocalizedString __result)
+        {
+            string ko;
+            if (Active && LocLangDatabase.TryGetUi(key, out ko)) __result.en = ko;
         }
 
         private static void TextPrefix(ref string value)
