@@ -6,16 +6,14 @@ using HarmonyLib;
 using Locomotion;
 using Narrative;
 using Petting;
-using PlayerV2;
-using SkillNotes;
 using Undress;
 using UnityEngine;
 
 namespace YuhanMod
 {
     /// <summary>
-    /// 참는 동안의 몸짓과 표정. 새 애니메이션 파일 없이, 게임이 그 프레임에 만든 자세 위에 뼈 각도를 덧씌운다.
-    /// 그래서 서 있을 때, 걸을 때, 뛸 때 모두 원래 동작과 자연스럽게 이어진다.
+    /// 참는 몸짓과 표정. 새 애니메이션 파일 없이, 게임이 그 프레임에 만든 자세 위에 뼈 각도를 덧씌운다.
+    /// 그래서 서 있을 때, 걸을 때, 뛸 때 모두 원래 동작과 자연스럽게 이어지고, 게이지에 따라 정도가 달라진다.
     /// 매 프레임 Update 에서 덧씌운 만큼을 되돌리고 LateUpdate 에서 다시 얹으므로 자세가 누적되지 않는다.
     /// </summary>
     [DefaultExecutionOrder(970)] // 이동 애니메이션(960) 다음, 귀·꼬리(1000) 이전
@@ -46,24 +44,25 @@ namespace YuhanMod
 
         public static HoldPose Instance { get; private set; }
 
-        /// <summary>지금 화면에 드러나는 정도(0~1). 자동 테스트에서도 쓴다.</summary>
+        /// <summary>지금 화면에 드러나는 정도(0~1).</summary>
         public float Weight { get; private set; }
         public bool Active { get; private set; }
 
         private PlayerGutSystem _gut;
         private Animator _anim;
-        private V2Actor _v2;
         private PettableC _pet;
         private UndressBodyRig _rig;
         private CatEarMotionController[] _ears = new CatEarMotionController[0];
         private TailSwingController[] _tails = new TailSwingController[0];
         private WeaponGripC[] _grips = new WeaponGripC[0];
         private readonly List<Bone> _bones = new List<Bone>();
-        private readonly Transform[] _shoulder = new Transform[2];
+        private readonly Transform[] _shoulder = new Transform[2], _toe = new Transform[2];
         private readonly Transform[,] _finger = new Transform[2, 3];
 
-        private float _hold, _holdVel, _tired, _tiredVel, _allow = 1f, _strain, _joltAge = 9f, _still = 1f, _ground = 1f;
-        private readonly float[] _arm = { 1f, 1f };
+        private float _hold, _holdVel, _allow = 1f, _strain, _joltAge = 9f, _joltSize, _still = 1f, _ground = 1f, _walk, _slope;
+        private readonly float[] _arm = new float[2];
+        private Vector3 _lastRoot;
+        private Vector2 _dir = Vector2.up; // 몸 기준 이동 방향 (오른쪽, 앞)
         private float _nextMood;
         private int _seenJolt;
 
@@ -87,20 +86,16 @@ namespace YuhanMod
                 prefix: new HarmonyMethod(typeof(HoldPose), nameof(IdleVariantPrefix)));
         }
 
-        // ── 기지개 같은 랜덤 대기 동작은 참는 동안 멈춘다 ──────────
-        private static bool Mine(LocomotionV2State s)
-        {
-            HoldPose me = Instance;
-            return me != null && me.Active && me._v2 != null && me._v2.Actions != null && me._v2.Actions.Locomotion == s;
-        }
+        // ── 기지개 같은 랜덤 대기 동작은 급할 때는 하지 않는다 ─────────
+        private static bool TooUrgent(LocomotionV2State s) => Instance != null && Instance.Weight > 0.35f && HoldUrge.Instance.Loco == s;
 
-        private static bool IdleVariantsPrefix(LocomotionV2State __instance) => !Mine(__instance);
+        private static bool IdleVariantsPrefix(LocomotionV2State __instance) => !TooUrgent(__instance);
 
         private static void IdleVariantPrefix(LocomotionV2State __instance)
         {
-            if (!Mine(__instance) || __instance.CurrentPhase != LocomotionV2State.Phase.IdleVariant) return;
+            if (!TooUrgent(__instance) || __instance.CurrentPhase != LocomotionV2State.Phase.IdleVariant) return;
             _stopTable.Invoke(__instance, null);
-            _enterIdle.Invoke(__instance, new object[] { 0.25f, "가스 참기", false });
+            _enterIdle.Invoke(__instance, new object[] { 0.25f, "참기", false });
         }
 
         // ── 플레이어 뼈대 연결 ─────────────────────────────────
@@ -112,22 +107,22 @@ namespace YuhanMod
             _rig = null;
             _anim = null;
             _bones.Clear();
-            _hold = _tired = 0f;
             if (gut == null) return;
             _anim = gut.GetComponentsInChildren<Animator>(true).FirstOrDefault(a => a.isHuman && a.gameObject == gut.gameObject)
                 ?? gut.GetComponentsInChildren<Animator>(true).FirstOrDefault(a => a.isHuman && a.isActiveAndEnabled);
             UndressBodyRig rig = UndressBodyRig.Build(_anim);
             if (!rig.Valid) return;
-            _v2 = gut.GetComponentInChildren<V2Actor>(true);
-            _pet = gut.GetComponentInChildren<PettableC>(true);
+            _pet = HoldUrge.Instance.Pet;
             _ears = gut.GetComponentsInChildren<CatEarMotionController>(true);
             _tails = gut.GetComponentsInChildren<TailSwingController>(true);
-            _shoulder[0] = _anim.GetBoneTransform(HumanBodyBones.LeftShoulder);
-            _shoulder[1] = _anim.GetBoneTransform(HumanBodyBones.RightShoulder);
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 2; i++)
             {
-                _finger[0, i] = _anim.GetBoneTransform(new[] { HumanBodyBones.LeftIndexProximal, HumanBodyBones.LeftMiddleProximal, HumanBodyBones.LeftLittleProximal }[i]);
-                _finger[1, i] = _anim.GetBoneTransform(new[] { HumanBodyBones.RightIndexProximal, HumanBodyBones.RightMiddleProximal, HumanBodyBones.RightLittleProximal }[i]);
+                bool left = i == 0;
+                _shoulder[i] = _anim.GetBoneTransform(left ? HumanBodyBones.LeftShoulder : HumanBodyBones.RightShoulder);
+                _toe[i] = _anim.GetBoneTransform(left ? HumanBodyBones.LeftToes : HumanBodyBones.RightToes);
+                _finger[i, 0] = _anim.GetBoneTransform(left ? HumanBodyBones.LeftIndexProximal : HumanBodyBones.RightIndexProximal);
+                _finger[i, 1] = _anim.GetBoneTransform(left ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal);
+                _finger[i, 2] = _anim.GetBoneTransform(left ? HumanBodyBones.LeftLittleProximal : HumanBodyBones.RightLittleProximal);
             }
             Add(rig.hips); Add(rig.spine); Add(rig.chest); Add(rig.neck); Add(rig.head);
             for (int i = 0; i < 2; i++)
@@ -136,6 +131,37 @@ namespace YuhanMod
                 Add(rig.upperLeg[i]); Add(rig.lowerLeg[i]); Add(rig.foot[i]);
             }
             _rig = rig;
+            _lastRoot = rig.root.position;
+            MendHair(gut, rig.hips);
+        }
+
+        /// <summary>
+        /// 앞옆머리 두 가닥은 꼭짓점 몇십 개가 머리가 아니라 골반뼈에 붙어 있다. 똑바로 서 있으면 티가 안 나지만
+        /// 몸을 숙이면 그 자리에 남아 머리 뒤로 가시처럼 늘어나므로, 바로 옆 꼭짓점과 같은 뼈에 붙인다.
+        /// </summary>
+        private static void MendHair(PlayerGutSystem gut, Transform hips)
+        {
+            foreach (SkinnedMeshRenderer r in gut.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                Mesh m = r.sharedMesh;
+                if (m == null || !r.name.StartsWith("前侧", StringComparison.Ordinal) || !m.isReadable) continue;
+                BoneWeight[] w = m.boneWeights;
+                int hip = Array.IndexOf(r.bones, hips);
+                int[] good = Enumerable.Range(0, w.Length).Where(i => w[i].boneIndex0 != hip).ToArray();
+                if (good.Length == w.Length || good.Length < w.Length * 3 / 4) continue;
+                Vector3[] v = m.vertices;
+                for (int i = 0; i < w.Length; i++)
+                {
+                    if (w[i].boneIndex0 != hip) continue;
+                    int near = good[0];
+                    foreach (int g in good) if ((v[g] - v[i]).sqrMagnitude < (v[near] - v[i]).sqrMagnitude) near = g;
+                    w[i] = w[near];
+                }
+                Mesh fixedMesh = Instantiate(m);
+                fixedMesh.name = m.name;
+                fixedMesh.boneWeights = w;
+                r.sharedMesh = fixedMesh;
+            }
         }
 
         private void Add(Transform t)
@@ -152,36 +178,38 @@ namespace YuhanMod
 
         private void LateUpdate()
         {
-            HoldGas h = HoldGas.Instance;
-            if (h == null) return;
-            Bind(PlayerGutSystem.Player);
+            HoldUrge h = HoldUrge.Instance;
+            Bind(h.Gut);
             if (_rig == null) return;
 
-            float dt = Time.deltaTime;
-            bool holding = h.Holding, tired = h.Exhausted && !holding;
-            if (h.JoltCount != _seenJolt) { _seenJolt = h.JoltCount; _joltAge = 0f; }
-            if (!holding && !tired && !Active) { _joltAge = 9f; return; }
-
-            bool free = _anim.isActiveAndEnabled && CanPose();
-            _allow = Mathf.MoveTowards(_allow, free ? 1f : 0f, dt / (free ? 0.3f : 0.12f));
-            Spring(ref _hold, ref _holdVel, holding ? 1f : 0f, holding ? 2.8f : 1.7f, holding ? 0.6f : 1f, dt);
-            Spring(ref _tired, ref _tiredVel, tired ? 1f : 0f, 1.5f, 1f, dt);
-            _joltAge += dt;
-            if (holding)
-                _strain = Mathf.Lerp(_strain, Mathf.Clamp01((1f - h.Stamina / 100f) * 0.85f + _gut.UrgeNormalized * 0.3f), 1f - Mathf.Exp(-4f * dt));
-            SenseMotion(dt);
-
-            float hold = Mathf.Clamp(_hold, 0f, 1.2f) * _allow, rest = Mathf.Clamp01(_tired) * _allow, jolt = Smooth(0f, 0.08f, _joltAge) * (1f - Smooth(0.12f, 0.6f, _joltAge)) * _allow;
-            Weight = Mathf.Clamp01(hold + rest);
-            Active = holding || tired || _hold > 0.004f || _tired > 0.004f;
+            float dt = Time.deltaTime, level = h.Level;
+            if (h.JoltCount != _seenJolt) { _seenJolt = h.JoltCount; _joltAge = 0f; _joltSize = h.JoltSize; }
+            Active = level > 0f || _hold > 0.004f;
             if (!Active) { Finish(); return; }
 
-            Face(hold, rest, jolt);
-            Mood(holding, tired);
-            if (Weight < 0.002f) return;
-            for (int i = 0; i < _bones.Count; i++) _bones[i].Begin();
-            Body(hold, rest, jolt, dt);
-            for (int i = 0; i < _bones.Count; i++) _bones[i].End();
+            bool free = _anim.isActiveAndEnabled && h.Free;
+            _allow = Mathf.MoveTowards(_allow, free ? 1f : 0f, dt / (free ? 0.3f : 0.12f));
+            // 몸짓은 게이지보다 조금 앞서 커지고, 떨림과 표정은 막바지에 몰려온다
+            Spring(ref _hold, ref _holdVel, Mathf.Pow(level, 0.8f), 1.5f, 1f, dt);
+            _strain = Mathf.Lerp(_strain, h.Bursting ? 1f : Smooth(0.35f, 1f, level), 1f - Mathf.Exp(-4f * dt));
+            _joltAge += dt;
+            Sense(h, level, dt);
+
+            float hold = Mathf.Clamp01(_hold) * _allow;
+            float jolt = _joltSize * Smooth(0f, 0.08f, _joltAge) * (1f - Smooth(0.12f, 0.6f, _joltAge)) * _allow;
+            Weight = hold;
+            Face(level, jolt);
+            Mood(level);
+            if (hold > 0.001f)
+            {
+                for (int i = 0; i < _bones.Count; i++) _bones[i].Begin();
+                Body(hold, jolt, h.Bursting);
+                for (int i = 0; i < _bones.Count; i++) _bones[i].End();
+            }
+            // 다음 프레임의 보폭. 뛸 때는 발이 이미 잦으므로 덜 줄인다
+            float gait = h.Actor != null && h.Actor.driver != null ? h.Actor.driver.GaitValue : 1f;
+            float cut = gait < 2f ? Mathf.Lerp(0.5f, 0.3f, gait - 1f) : Mathf.Lerp(0.3f, 0.22f, gait - 2f);
+            HoldGait.Stride = HoldGait.Works ? 1f - cut * hold * Smooth(0f, 1f, _walk) : 1f;
         }
 
         private void OnDisable()
@@ -192,142 +220,148 @@ namespace YuhanMod
 
         private void Finish()
         {
-            if (_faceOn)
-            {
-                _faceOn = false;
-                _face?.Restore();
-                _face = null;
-                if (_charRig != null) { _charRig.ReleaseBlink(this); _charRig.ResetFace(); }
-                _exclusiveOn = _lidShapeOn = null;
-            }
-            if (Active)
-            {
-                foreach (CatEarMotionController e in _ears) if (e != null) e.ClearMood();
-                foreach (TailSwingController t in _tails) if (t != null) t.ClearMood();
-            }
+            ReleaseFace();
+            foreach (CatEarMotionController e in _ears) if (e != null && _nextMood > 0f) e.ClearMood();
+            foreach (TailSwingController t in _tails) if (t != null && _nextMood > 0f) t.ClearMood();
             Active = false;
-            Weight = _hold = _holdVel = _tired = _tiredVel = _strain = 0f;
+            Weight = _hold = _holdVel = _strain = _nextMood = _walk = _arm[0] = _arm[1] = 0f;
             _joltAge = 9f;
-            _nextMood = 0f;
+            HoldGait.Stride = 1f;
         }
 
-        /// <summary>공격, 구르기, 피격, 쓰러짐, 대화 장면 등에서는 원래 동작에 양보한다.</summary>
-        private bool CanPose()
+        /// <summary>서 있는지, 걷는지, 어느 쪽으로 가는지, 땅이 기울었는지, 손이 비었는지.</summary>
+        private void Sense(HoldUrge h, float level, float dt)
         {
-            StatusC st = _gut.status;
-            if (st != null && (st.dead || st.IsLyingDown || st.isBeingExecuted || st.isInHitStun)) return false;
-            if (_v2 != null && _v2.IsActive)
-            {
-                if (_v2.Runner.Current != _v2.Actions.Locomotion) return false;
-                LocomotionAnimDriver d = _v2.driver;
-                if (d != null)
-                    for (int i = 1; i <= 3; i++)
-                    {
-                        LocomotionLayerPlayer l = d.Layer(i);
-                        if (l != null && l.Playing) return false;
-                    }
-            }
-            if (_pet != null && _pet.IsBeingPetted) return false;
-            if (SkillNoteCasting.IsCasting(_gut.gameObject)) return false;
-            return !(StoryCinePlayer.Exists && StoryCinePlayer.Instance.InSession);
-        }
-
-        private void SenseMotion(float dt)
-        {
-            bool still = true, ground = true;
-            LocomotionV2State loco = _v2 != null && _v2.Actions != null ? _v2.Actions.Locomotion : null;
+            bool still = true, ground = true, walk = false;
+            LocomotionV2State loco = h.Loco;
             if (loco != null)
             {
                 LocomotionV2State.Phase p = loco.CurrentPhase;
                 still = p == LocomotionV2State.Phase.Idle || p == LocomotionV2State.Phase.IdleVariant;
                 ground = !loco.IsAirborne && p != LocomotionV2State.Phase.JumpStart;
+                walk = ground && p == LocomotionV2State.Phase.Loop;
             }
             _still = Mathf.MoveTowards(_still, still ? 1f : 0f, dt / 0.25f);
             _ground = Mathf.MoveTowards(_ground, ground ? 1f : 0f, dt / 0.12f);
-            // 손에 무기를 꺼내 들고 있으면 그 손은 원래 자세를 지킨다.
+            _walk = Mathf.MoveTowards(_walk, walk ? 1f : 0f, dt / 0.25f);
+
+            Vector3 step = _rig.root.position - _lastRoot;
+            _lastRoot = _rig.root.position;
+            float along = new Vector2(step.x, step.z).magnitude, ease = 1f - Mathf.Exp(-8f * dt);
+            bool moved = walk && along > 0.2f * dt && along < 0.5f;
+            _slope = Mathf.Lerp(_slope, moved ? Mathf.Clamp(step.y / along, -0.8f, 0.8f) : 0f, ease);
+            if (moved) _dir = Vector2.Lerp(_dir, new Vector2(Vector3.Dot(step, _rig.root.right), Vector3.Dot(step, _rig.root.forward)) / along, ease);
+
+            // 손에 무기를 꺼내 들고 있으면 그 손은 원래 자세를 지킨다
             if (Time.frameCount % 15 == 0) _grips = _gut.GetComponentsInChildren<WeaponGripC>(false);
             bool right = false, both = false;
             foreach (WeaponGripC g in _grips)
                 if (g != null && g.isActiveAndEnabled) { right = true; both |= g.isTwoHanded; }
-            _arm[0] = Mathf.MoveTowards(_arm[0], both ? 0f : 1f, dt / 0.25f);
-            _arm[1] = Mathf.MoveTowards(_arm[1], right ? 0f : 1f, dt / 0.25f);
+            // 급할수록 배를 감싸는 시간이 길어진다. 왼손이 먼저 가고 막바지에는 두 손이 다 붙는다. 샐 때는 두 손으로 움켜쥔다
+            bool clutch = _joltAge < 1.2f && _joltSize > 0.5f;
+            float t = Time.time / 9f;
+            bool l = clutch || Mathf.Repeat(t, 1f) < Smooth(0.08f, 0.42f, level), r = clutch || Mathf.Repeat(t + 0.4f, 1f) < Smooth(0.45f, 0.8f, level);
+            _arm[0] = Mathf.MoveTowards(_arm[0], l && !both ? 1f : 0f, dt / 0.4f);
+            _arm[1] = Mathf.MoveTowards(_arm[1], r && !right ? 1f : 0f, dt / 0.4f);
         }
 
         // ── 몸 ───────────────────────────────────────────────
-        private readonly Vector3[] _footPos = new Vector3[2], _knee = new Vector3[2];
+        private readonly Vector3[] _footPos = new Vector3[2], _knee = new Vector3[2], _hip = new Vector3[2], _step = new Vector3[2];
         private readonly Quaternion[] _footRot = new Quaternion[2];
+        private readonly float[] _toePitch = new float[2];
+        private readonly Quaternion[,] _armBase = new Quaternion[2, 3];
 
-        private void Body(float hold, float rest, float jolt, float dt)
+        private void Body(float hold, float jolt, bool burst)
         {
             Transform root = _rig.root;
             Vector3 f = root.forward, r = root.right, u = root.up;
-            float now = Time.time, leg = _rig.legLength, s = _strain;
-            float w = Mathf.Clamp01(hold), still = _still, stand = still * _ground;
+            float now = Time.time, leg = _rig.legLength, s = _strain, w = hold, still = _still, stand = still * _ground;
             for (int i = 0; i < 2; i++)
             {
                 _footPos[i] = _rig.foot[i].position;
                 _footRot[i] = _rig.foot[i].rotation;
                 _knee[i] = _rig.lowerLeg[i].position;
+                _hip[i] = _rig.upperLeg[i].position;
+                // 평평하게 디뎠을 때 발목에서 본 발끝은 28도 아래에 있다. 거기서 얼마나 벗어났는지
+                _toePitch[i] = _toe[i] == null ? 0f : 28f + Mathf.Asin(Mathf.Clamp(Vector3.Dot((_toe[i].position - _footPos[i]).normalized, u), -1f, 1f)) * Mathf.Rad2Deg;
             }
 
-            float shake = (0.3f + 0.7f * s) * w + 0.8f * jolt;                       // 부들부들
+            float shake = (0.1f + 0.9f * s) * w + 0.8f * jolt + (burst ? 0.5f : 0f);         // 부들부들
             float tremble = Mathf.Sin(now * Tau * 13.7f) * shake, tremble2 = Mathf.Sin(now * Tau * 16.3f + 1.3f) * shake;
             float stomp = Mathf.Sin(now * Tau * 2.3f), stompW = Smooth(0.4f, 0.75f, s) * w * stand; // 발 동동
             float sway = Mathf.Sin(now * Tau * 0.8f) * w * still * (0.5f + 0.5f * s) * (1f - stompW); // 비비 꼬기
-            float breath = Mathf.Sin(now * Tau * 1.15f) * rest;                        // 헉헉
 
-            // 골반: 낮추고 뒤로 빼되 발은 아래에서 원래 자리에 다시 붙인다
-            float drop = (hold * (0.04f + 0.05f * s) + rest * 0.10f * still - 0.03f * jolt) * leg * _ground;
-            float back = (hold * (0.03f + 0.03f * s) + rest * 0.13f * still) * leg;
+            // 골반: 낮추고 뒤로 빼되 발은 아래에서 다시 땅에 붙인다
+            float drop = (hold * (0.04f + 0.05f * s) - 0.03f * jolt) * leg * _ground;
+            float back = hold * (0.03f + 0.03f * s) * leg;
             _rig.hips.position += -u * drop - f * back + r * (sway * 0.016f + stomp * stompW * 0.014f + tremble * 0.0025f);
-            Rot(_rig.hips, hold * 4f + rest * 8f * still, r);
+            Rot(_rig.hips, hold * 4f, r);
 
-            // 상체: 배를 감싸듯 웅크린다. 새려는 순간엔 등이 번쩍 펴졌다가 다시 숙여진다.
+            // 상체: 배를 감싸듯 웅크린다. 새는 순간엔 등이 번쩍 펴졌다가 다시 숙여진다.
             // 달릴 때처럼 원래 동작이 이미 숙이고 있으면 그만큼 덜 숙인다
             Vector3 torso = _rig.chest.position - _rig.hips.position;
             float lean = Mathf.Atan2(Vector3.Dot(torso, f), Vector3.Dot(torso, u)) * Mathf.Rad2Deg;
             float bend = 1f - Smooth(12f, 38f, lean) * 0.85f;
             hold *= bend;
-            Rot(_rig.spine, hold * (10f + 10f * s) + rest * (6f + 18f * still) - 11f * jolt, r);
+            Rot(_rig.spine, hold * (10f + 10f * s) - 11f * jolt, r);
             Rot(_rig.spine, sway * 4f + tremble2 * 0.9f, f);
-            Rot(_rig.chest, hold * (8f + 6f * s) + rest * (4f + 10f * still) + breath * 2.5f - 6f * jolt + tremble * 0.9f, r);
+            Rot(_rig.chest, hold * (8f + 6f * s) - 6f * jolt + tremble * 0.9f, r);
             Rot(_rig.chest, sway * 4f + stomp * stompW * 2.5f, u);
-            if (_rig.neck != null) Rot(_rig.neck, hold * 2f + rest * 3f, r);
-            Rot(_rig.head, hold * (-17f + 7f * s) - (1f - bend) * w * 12f - rest * (4f + 18f * still) - breath * 2.5f - 6f * jolt + tremble2 * 0.9f, r);
+            if (_rig.neck != null) Rot(_rig.neck, hold * 2f, r);
+            Rot(_rig.head, hold * (-17f + 7f * s) - (1f - bend) * w * 12f - 6f * jolt + tremble2 * 0.9f, r);
             Rot(_rig.head, Mathf.Sin(now * Tau * 3.1f) * 4f * Smooth(0.6f, 0.95f, s) * w - sway * 3f, u);
             for (int i = 0; i < 2; i++)
             {
                 if (_shoulder[i] == null) continue;
                 float side = i == 0 ? -1f : 1f;
-                Rot(_shoulder[i], side * (hold * (7f + 5f * s) + rest * 4f + breath * 4f + 10f * jolt), f); // 으쓱
-                Rot(_shoulder[i], -side * hold * 8f, u);                                                       // 앞으로 모으기
+                Rot(_shoulder[i], side * (hold * (7f + 5f * s) + 10f * jolt), f); // 으쓱
+                Rot(_shoulder[i], -side * hold * 8f, u);                         // 앞으로 모으기
             }
 
-            Legs(w, rest, s, stomp, stompW, stand, f, r, u, leg);
-            Arms(w, rest * still, s, f, r, u);
+            Legs(w, s, stomp, stompW, stand, f, r, u, leg);
+            Arms(s, f, r, u);
         }
 
-        private void Legs(float w, float rest, float s, float stomp, float stompW, float stand, Vector3 f, Vector3 r, Vector3 u, float leg)
+        private void Legs(float w, float s, float stomp, float stompW, float stand, Vector3 f, Vector3 r, Vector3 u, float leg)
         {
-            float on = Mathf.Clamp01(w + rest) * _ground;
-            if (on < 0.001f) return;
+            if (_ground < 0.001f) return;
+            // 종종걸음: 고관절 아래를 중심으로 이동 방향의 보폭을 줄인다. 그만큼 빨리 재생되므로 땅을 딛는 속도는 그대로다
+            float cut = (1f - HoldGait.Stride) * 2f; // 0 = 원래 보폭, 1 = 절반
+            float kx = 1f - 0.5f * cut * Mathf.Abs(_dir.x), kz = 1f - 0.5f * cut * Mathf.Abs(_dir.y), low = float.MaxValue;
+            Vector3 o = _rig.root.position;
             for (int i = 0; i < 2; i++)
             {
-                float side = i == 0 ? -1f : 1f;
+                Vector3 p = _footPos[i] - o, h = _hip[i] - o;
+                float x = Vector3.Dot(p, r), z = Vector3.Dot(p, f), hx = Vector3.Dot(h, r), hz = Vector3.Dot(h, f);
+                float rise = Vector3.Dot(p, u) - Slope(x, z);
+                low = Mathf.Min(low, rise);
+                _step[i] = new Vector3(hx + (x - hx) * kx, rise, hz + (z - hz) * kz);
+            }
+            // 보폭이 줄면 두 발이 나란한 시간이 길어지므로 서로 겹치지 않게 살짝 벌린다
+            float near = 1f - Smooth(0.2f, 0.4f, Mathf.Abs(_step[0].z - _step[1].z) / leg);
+            float spread = Mathf.Max(0f, 0.14f * leg * near - (_step[1].x - _step[0].x)) * 0.5f * cut;
+            for (int i = 0; i < 2; i++)
+            {
+                float side = i == 0 ? -1f : 1f, x = _step[i].x + side * spread, z = _step[i].z;
+                float y = low + (_step[i].y - low) * (1f - 0.5f * cut) + Slope(x, z);
                 float lift = Mathf.Max(0f, -side * stomp) * stompW;
-                // 무릎을 안쪽으로 모은다(걷는 중에는 조금만)
-                float inward = w * (0.018f + 0.016f * s) * (0.35f + 0.65f * stand) - rest * 0.05f * stand;
-                Vector3 hint = _knee[i] + (f * 0.06f * on - r * side * inward) * (leg / 0.6f);
-                UndressBodyRig.Reach(_rig.upperLeg[i], _rig.lowerLeg[i], _rig.foot[i], _footPos[i] + u * (lift * 0.075f * leg), hint);
-                _rig.foot[i].rotation = Quaternion.AngleAxis(-side * 9f * w * stand, u) * Quaternion.AngleAxis(lift * 24f, r) * _footRot[i];
+                // 무릎을 안쪽으로 모은다
+                float inward = w * (0.018f + 0.016f * s) * (0.35f + 0.65f * stand + 0.45f * _walk);
+                Vector3 hip = _rig.upperLeg[i].position, foot = o + r * x + f * z + u * (y + lift * 0.075f * leg);
+                // 무릎이 굽는 쪽은 원래 다리 선에서 본 그대로 옮긴다. 원래 무릎 위치를 그냥 쓰면 뒤로 쭉 뻗은 다리에서 무릎이 거꾸로 접힌다
+                Vector3 hint = hip + Quaternion.FromToRotation(_footPos[i] - _hip[i], foot - hip) * (_knee[i] - _hip[i]) + (f * 0.06f * w * _ground - r * side * inward) * (leg / 0.6f);
+                UndressBodyRig.Reach(_rig.upperLeg[i], _rig.lowerLeg[i], _rig.foot[i], foot, hint);
+                // 보폭이 짧으면 발끝으로 크게 밀지 않으므로 발목도 덜 꺾는다
+                float pitch = _toePitch[i] * 0.55f * cut;
+                _rig.foot[i].rotation = Quaternion.AngleAxis(-side * w * (9f * stand + 7f * _walk), u) * Quaternion.AngleAxis(lift * 24f + pitch, r) * _footRot[i];
             }
         }
 
-        private void Arms(float w, float rest, float s, Vector3 f, Vector3 r, Vector3 u)
+        /// <summary>비탈에서 몸 기준 (오른쪽 x, 앞 z) 자리의 땅 높이.</summary>
+        private float Slope(float x, float z) => _slope * (x * _dir.x + z * _dir.y);
+
+        private void Arms(float s, Vector3 f, Vector3 r, Vector3 u)
         {
-            float on = Mathf.Clamp01(w + rest);
-            if (on < 0.001f) return;
-            float toKnee = rest / (w + rest);
             // 배의 위·앞 방향은 몸통이 기운 만큼 같이 기운다. 배 앞면은 옷까지 잰 값(골반뼈에서 8cm, 옆으로 완만하게 휨)을 쓴다.
             // 게임의 충돌체는 가운데가 비어 있어 손이 그 위를 지날 때 방향이 뒤집힌다.
             Vector3 torso = _rig.chest.position - _rig.hips.position, bu = torso.normalized, bf = Vector3.Cross(r, bu).normalized;
@@ -335,35 +369,30 @@ namespace YuhanMod
             float squeeze = Mathf.Sin(Time.time * Tau * 0.7f) * (1f - s);  // 여유 있을 땐 배를 문지르고, 급해지면 꽉 움켜쥔다
             for (int i = 0; i < 2; i++)
             {
-                float side = i == 0 ? -1f : 1f, k = on * _arm[i];
-                if (k < 0.001f) continue;
+                float side = i == 0 ? -1f : 1f, k = _arm[i] * _allow;
                 Transform upper = _rig.upperArm[i], lower = _rig.lowerArm[i], hand = _rig.hand[i];
                 Quaternion upper0 = upper.localRotation, lower0 = lower.localRotation, hand0 = hand.localRotation;
+                // 걸으며 흔들리는 팔에서 계산을 시작하면 팔뚝의 비틀림이 함께 튄다. 흔들림을 걸러 낸 팔에서 시작한다
+                float follow = k < 0.001f ? 1f : 1f - Mathf.Exp(-1.2f * Time.deltaTime);
+                _armBase[i, 0] = Quaternion.Slerp(_armBase[i, 0], upper0, follow);
+                _armBase[i, 1] = Quaternion.Slerp(_armBase[i, 1], lower0, follow);
+                _armBase[i, 2] = Quaternion.Slerp(_armBase[i, 2], hand0, follow);
+                if (k < 0.001f) continue;
+                upper.localRotation = _armBase[i, 0];
+                lower.localRotation = _armBase[i, 1];
+                hand.localRotation = _armBase[i, 2];
 
-                // 배: 배꼽 높이. 왼손이 안쪽, 오른손이 그 위에 겹친다
+                // 배꼽 높이. 왼손이 안쪽, 오른손이 그 위에 겹친다
                 float x = side * 0.022f + squeeze * 0.010f, y = (i == 0 ? 0.115f : 0.140f) + squeeze * 0.008f;
                 Vector3 normal = (bf + r * (x * 5.5f)).normalized;
                 Vector3 point = _rig.hips.position + (bu * y + r * x + bf * (0.081f - x * x * 2.8f)) * size;
                 Vector3 finger = Vector3.ProjectOnPlane(-r * side * 0.9f - bu * 0.3f, normal).normalized;
                 Vector3 wrist = point + normal * (i == 0 ? 0.012f : 0.026f) - finger * 0.045f;
-                Vector3 palm = -normal;
                 Vector3 elbow = upper.position + (r * side * 0.5f + f * 0.1f - u * 0.75f) * _rig.armReach;
 
-                if (toKnee > 0.001f)
-                {
-                    // 지침: 허벅지 아래를 짚고 헐떡인다
-                    Vector3 knee = _rig.lowerLeg[i].position, thigh = (_rig.upperLeg[i].position - knee).normalized;
-                    Vector3 kn = Vector3.ProjectOnPlane(f + u * 0.6f, thigh).normalized;
-                    Vector3 kf = (-thigh * 0.9f - r * side * 0.25f).normalized;
-                    float e = Smooth(0f, 1f, toKnee);
-                    wrist = Vector3.Lerp(wrist, knee + thigh * 0.125f + kn * 0.072f - kf * 0.03f + r * side * 0.012f, e) + r * side * (0.09f * Mathf.Sin(e * Mathf.PI)); // 가운데를 가로지르지 않게 벌려서 내린다
-                    finger = Vector3.Slerp(finger, kf, e);
-                    palm = Vector3.Slerp(palm, -kn, e);
-                    elbow = Vector3.Lerp(elbow, upper.position + (r * side * 0.7f - f * 0.35f - u * 0.6f) * _rig.armReach, e);
-                }
                 // 다 뻗은 팔에서 목표 위치를 조금씩 옮기면 팔꿈치가 홱 돈다. 완성 자세를 먼저 구하고 관절별로 섞는다
                 UndressBodyRig.Reach(upper, lower, hand, Soft(upper.position, wrist, _rig.armReach), elbow);
-                OrientHand(i, finger, palm);
+                OrientHand(i, finger, -normal);
                 float ease = Smooth(0f, 1f, k);
                 upper.localRotation = Quaternion.Slerp(upper0, upper.localRotation, ease);
                 lower.localRotation = Quaternion.Slerp(lower0, lower.localRotation, ease);
@@ -393,8 +422,11 @@ namespace YuhanMod
         }
 
         // ── 표정, 귀, 꼬리 ─────────────────────────────────────
-        private void Face(float hold, float rest, float jolt)
+        private void Face(float level, float jolt)
         {
+            // 급하지 않을 때는 원래 표정과 눈 깜빡임을 그대로 둔다. 대화 중에는 이야기 쪽 표정에 양보한다
+            float w = Smooth(0.3f, 0.55f, level) * _allow;
+            if (Mathf.Max(w, jolt) < 0.001f || NarrativeDirector.IsBusy) { ReleaseFace(); return; }
             if (!_faceOn)
             {
                 if (_pet == null || _pet.faceSet == null) return;
@@ -403,28 +435,35 @@ namespace YuhanMod
                 _face = new PettingFaceDriver(_gut.transform, _pet.faceSet);
                 _faceOn = true;
             }
-            float w = Mathf.Clamp01(hold), hard = Smooth(0.45f, 0.7f, _strain), t = Time.time;
+            float hard = Smooth(0.45f, 0.7f, _strain), sweat = Smooth(0.3f, 0.7f, _strain);
             _controls.Clear();
             // 여유: 볼을 부풀리고 버틴다 → 한계: > < 눈에 물결 입, 식은땀
-            float easy = w * (1f - hard);
-            Put("cheekPuff", 0.85f * easy); Put("eyeBlinkLeft", 0.45f * easy); Put("eyeBlinkRight", 0.45f * easy);
+            float easy = w * (1f - hard), blink = Mathf.Sin(Mathf.Clamp01(Mathf.Repeat(Time.time, 3.7f) / 0.16f) * Mathf.PI) * w;
+            Put("cheekPuff", 0.85f * easy); Put("eyeBlinkLeft", Mathf.Max(0.45f * easy, blink)); Put("eyeBlinkRight", Mathf.Max(0.45f * easy, blink));
             Put("browDownLeft", 0.5f * easy); Put("browDownRight", 0.5f * easy);
-            float tight = Mathf.Max(w * hard, jolt * w);
+            float tight = Mathf.Max(w * hard, jolt);
             Put("squeezeEyes", tight); Put("browDownLeft", 0.8f * tight); Put("browDownRight", 0.8f * tight);
             Put("biteWavy", 0.9f * tight);
-            Put("blush", 0.35f * w + 0.3f * tight); Put("sweat", Smooth(0.3f, 0.7f, _strain) * w);
-            // 지침: 풀린 눈, 헉헉거리는 입
-            Put("relaxEyes", 0.7f * rest); Put("browInnerUp", 0.45f * rest); Put("blush", 0.45f * rest); Put("sweat", 0.7f * rest);
-            Put("openZeroSmall", rest * (0.35f + 0.35f * Mathf.Sin(t * Tau * 1.15f)));
+            Put("blush", 0.35f * w + 0.3f * tight); Put("sweat", sweat * w);
             // 가장 센 표정 하나를 고르는 규칙이 다른 표정을 1로 올리므로, 옅어지는 중에는 규칙을 거친 뒤 비율을 다시 곱한다
             FaceExclusiveRule.Resolve(_controls, ref _exclusiveOn, ref _lidShapeOn, _scratch);
             if (_exclusiveOn != null)
             {
-                _controls["biteWavy"] = 0.9f; _controls["blush"] = 0.65f; _controls["sweat"] = Smooth(0.3f, 0.7f, _strain);
+                _controls["biteWavy"] = 0.9f; _controls["blush"] = 0.65f; _controls["sweat"] = sweat;
                 _controls["browDownLeft"] = _controls["browDownRight"] = 0.8f;
-                foreach (string k in _controls.Keys.ToArray()) _controls[k] *= _allow * Mathf.Clamp01(_hold * 1.5f);
+                foreach (string k in _controls.Keys.ToArray()) _controls[k] *= Mathf.Clamp01(Mathf.Max(w, jolt * 1.5f));
             }
             _face.Apply(_controls);
+        }
+
+        private void ReleaseFace()
+        {
+            if (!_faceOn) return;
+            _faceOn = false;
+            _face?.Restore();
+            _face = null;
+            if (_charRig != null) { _charRig.ReleaseBlink(this); _charRig.ResetFace(); }
+            _exclusiveOn = _lidShapeOn = null;
         }
 
         private void Put(string control, float v)
@@ -434,14 +473,12 @@ namespace YuhanMod
             if (v > old) _controls[control] = Mathf.Min(1f, v);
         }
 
-        private void Mood(bool holding, bool tired)
+        private void Mood(float level)
         {
-            if (Time.time < _nextMood || !(holding || tired)) return;
+            if (level < 0.5f || _allow < 0.5f || Time.time < _nextMood) return;
             _nextMood = Time.time + 2f;
-            foreach (CatEarMotionController e in _ears)
-                if (e != null) e.SetMood(tired ? CatEarMotionController.EarMood.Sleepy : CatEarMotionController.EarMood.Scared, 2.6f);
-            foreach (TailSwingController t in _tails)
-                if (t != null) t.SetMood(tired ? TailSwingController.TailMood.Sleepy : TailSwingController.TailMood.Scared, 2.6f);
+            foreach (CatEarMotionController e in _ears) if (e != null) e.SetMood(CatEarMotionController.EarMood.Scared, 2.6f);
+            foreach (TailSwingController t in _tails) if (t != null) t.SetMood(TailSwingController.TailMood.Scared, 2.6f);
         }
 
         // ── 계산 도우미 ───────────────────────────────────────
