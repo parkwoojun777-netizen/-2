@@ -88,11 +88,11 @@ namespace YuhanMod
             return t;
         }
 
-        /// <summary>한 줄에 세 칸씩 그린 그림(mod/art/icons.js)에서 i번째 칸.</summary>
-        public static Sprite Icon(Texture2D sheet, int i)
+        /// <summary>한 줄에 across칸씩 그린 그림(mod/art/icons.js)에서 i번째 칸.</summary>
+        public static Sprite Icon(Texture2D sheet, int i, int across = 3)
         {
-            int cell = sheet.width / 3;
-            Sprite s = Sprite.Create(sheet, new Rect(i % 3 * cell, sheet.height - (i / 3 + 1) * cell, cell, cell), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            int cell = sheet.width / across;
+            Sprite s = Sprite.Create(sheet, new Rect(i % across * cell, sheet.height - (i / across + 1) * cell, cell, cell), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
             s.hideFlags = HideFlags.HideAndDontSave;
             return s;
         }

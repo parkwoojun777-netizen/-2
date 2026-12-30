@@ -30,6 +30,8 @@ namespace YuhanMod
             if (Extras.RawEat != 0f) Try("생으로 먹기", () => Eat.Install(harmony));
             if (Extras.Toilet != 0f) Try("화장실", Privy.Install);
             if (Extras.Monsters != 0f) Try("몬스터", () => Monsters.Install(harmony));
+            Try("실수의 벌칙", () => Accident.Install(harmony));
+            if (Extras.ShopManners != 0f) Try("가게 예절", () => Keepers.Install(harmony));
             if (Extras.Lines != 0f) Try("대사", () => Lines.Install(harmony));
         }
 

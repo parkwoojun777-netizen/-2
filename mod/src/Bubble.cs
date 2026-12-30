@@ -2,54 +2,67 @@ using UnityEngine;
 
 namespace YuhanMod
 {
-    /// <summary>캐릭터 머리 위의 말풍선. 톡 튀어나와서 한 글자씩 적히고, 읽을 만큼 있다가 사라진다.</summary>
+    /// <summary>머리 위의 말풍선. 톡 튀어나와서 한 글자씩 적히고, 읽을 만큼 있다가 사라진다. 주인공과 상대가 하나씩 쓴다.</summary>
     internal sealed class Bubble : MonoBehaviour
     {
         private static readonly Color Paper = new Color(1f, 0.99f, 0.95f, 0.97f), Line = new Color(0.38f, 0.28f, 0.23f, 1f);
-        private static Bubble _me;
+        private static Bubble _me, _other;
 
+        private Transform _who; // null이면 주인공
         private string _text = "";
         private float _from, _until, _size;
         private GUIStyle _box, _letters;
         private Texture2D _tail;
 
-        /// <summary>지금 말풍선이 떠 있는지.</summary>
-        public static bool Showing => _me != null && _me.enabled && Time.time < _me._until;
+        /// <summary>지금 주인공의 말풍선이 떠 있는지.</summary>
+        public static bool Showing => Up(_me);
+        /// <summary>지금 상대의 말풍선이 떠 있는지.</summary>
+        public static bool Answering => Up(_other);
 
-        public static void Say(string text)
+        public static void Say(string text) => Pop(ref _me, text, null);
+        public static void Answer(string text, Transform who) => Pop(ref _other, text, who);
+        public static void Stop() => Close(_me);
+        public static void Hush() => Close(_other);
+
+        private static bool Up(Bubble b) => b != null && b.enabled && Time.time < b._until;
+
+        private static void Close(Bubble b)
         {
-            if (_me == null)
+            if (b != null) b.enabled = false;
+        }
+
+        private static void Pop(ref Bubble b, string text, Transform who)
+        {
+            if (b == null)
             {
                 GameObject go = new GameObject("YuhanMod.Bubble");
                 DontDestroyOnLoad(go);
-                _me = go.AddComponent<Bubble>();
+                b = go.AddComponent<Bubble>();
             }
-            _me._text = text = text.Replace("…", "..."); // 글꼴에 말줄임표가 없다
-            _me._from = Time.time;
-            _me._until = Time.time + Mathf.Clamp(1.4f + text.Length * 0.11f, 2.2f, 5f);
-            _me.enabled = true; // 말하지 않는 동안에는 OnGUI가 불리지 않게 꺼 둔다
-        }
-
-        public static void Stop()
-        {
-            if (_me != null) _me.enabled = false;
+            b._who = who;
+            b._text = text = text.Replace("…", "..."); // 글꼴에 말줄임표가 없다
+            b._from = Time.time;
+            b._until = Time.time + Mathf.Clamp(1.4f + text.Length * 0.11f, 2.2f, 5f);
+            b.enabled = true; // 말하지 않는 동안에는 OnGUI가 불리지 않게 꺼 둔다
         }
 
         private void OnGUI()
         {
-            if (Time.time >= _until) { enabled = false; return; }
+            if (Time.time >= _until || (this == _other && _who == null)) { enabled = false; return; }
             PlayerGutSystem player = PlayerGutSystem.Player;
             Camera cam = Camera.main;
             if (Event.current.type != EventType.Repaint || player == null || cam == null) return;
-            Vector3 p = cam.WorldToScreenPoint(player.transform.position + Vector3.up * 1.33f);
+            Vector3 p = cam.WorldToScreenPoint(this == _me ? player.transform.position + Vector3.up * 1.33f : _who.position + Vector3.up * 1.75f);
             if (p.z <= 0f) return;
 
             float u = Screen.height / 1080f, age = Time.time - _from;
             if (_size != u) Build(u);
             GUIContent all = new GUIContent(_text);
             float w = Mathf.Min(_letters.CalcSize(all).x + 1f, 440f * u), h = _letters.CalcHeight(all, w);
-            Vector2 tip = new Vector2(p.x, Screen.height - p.y - (HeadText.Showing ? 62f * u : 0f)); // 머리 위에 다른 글이 떠 있으면 그 위로 비킨다
+            Vector2 tip = new Vector2(p.x, Screen.height - p.y);
             float bw = w + 44f * u, bh = h + 26f * u;
+            Rect text = HeadText.Place; // 머리 위에 다른 글이 떠 있으면 그 위로 비킨다
+            if (text.width > 0f && new Rect(tip.x - bw * 0.5f, tip.y - _tail.height - bh, bw, _tail.height + bh).Overlaps(text)) tip.y = text.yMin;
             tip.x = Mathf.Clamp(tip.x, bw * 0.5f + 8f, Screen.width - bw * 0.5f - 8f);
             tip.y = Mathf.Clamp(tip.y, bh + _tail.height + 8f, Screen.height - 8f);
             Rect box = new Rect(tip.x - bw * 0.5f, tip.y - _tail.height - bh + 4f * u, bw, bh);

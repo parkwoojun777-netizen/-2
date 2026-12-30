@@ -1,4 +1,4 @@
-// 가방에 보이는 작물과 요리의 아이콘을 수채화풍으로 그려 icons.png와 dishes.png로 저장한다.
+// 가방에 보이는 작물과 요리의 아이콘을 수채화풍으로 그려 icons.png와 dishes.png로, 상태 표시줄의 "찝찝함" 아이콘을 status.png로 저장한다.
 // 사용법: node icons.js <출력 폴더>   (playwright 필요. 만든 그림을 저장소에 함께 두므로 모드를 빌드할 때는 필요 없다)
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -277,6 +277,20 @@ const dishes = {
   },
 };
 
+// 상태 표시줄의 아이콘은 게임의 칼, 깃털, 방패 아이콘처럼 크림색 면에 굵은 적갈색 테두리다
+const dirty = () => {
+  const ink = '#5b1e22', wave = (x, y) => `<path d="M${x} ${y} C${x - 32} ${y - 26} ${x + 32} ${y - 50} ${x} ${y - 78} C${x - 20} ${y - 96} ${x + 6} ${y - 112} ${x + 4} ${y - 122}" fill="none" stroke-linecap="round" `;
+  let s = [[178, 158], [256, 146], [334, 158]].map(([x, y]) => wave(x, y) + `stroke="${ink}" stroke-width="36"/>` + wave(x, y) + `stroke="#d9c27c" stroke-width="15"/>`).join('');
+  // 고양이 얼굴. 귀가 양옆으로 처져 있다
+  s += `<path d="M92 300 C66 252 34 196 38 150 C40 130 58 128 74 138 C112 160 142 188 160 212 C190 200 222 194 256 194 C290 194 322 200 352 212 C370 188 400 160 438 138 C454 128 472 130 474 150 C478 196 446 252 420 300 C436 330 442 352 440 372 C434 446 350 488 256 488 C162 488 78 446 72 372 C70 352 76 330 92 300Z" fill="#f4e4bd" stroke="${ink}" stroke-width="17" stroke-linejoin="round"/>`;
+  s += `<path d="M82 388 C98 444 176 477 256 477 C336 477 414 444 430 388 C402 424 330 446 256 446 C182 446 110 424 82 388Z" fill="#dcc391"/>`;
+  s += `<path d="M64 166 C68 202 84 240 100 266 C108 248 120 234 134 222 C116 200 92 180 64 166Z M448 166 C444 202 428 240 412 266 C404 248 392 234 378 222 C396 200 420 180 448 166Z" fill="#e0a08f"/>`;
+  s += `<path d="M136 314 L202 338 L138 364 M376 314 L310 338 L374 364" fill="none" stroke="${ink}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>`; // 질끈 감은 눈
+  s += `<path d="M186 418 C200 398 214 398 228 415 C242 432 256 432 270 415 C284 398 298 398 312 418" fill="none" stroke="${ink}" stroke-width="16" stroke-linecap="round"/>`;
+  s += `<path d="M238 362 L274 362 L256 383Z" fill="#c8685f" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/>`;
+  return s + `<path d="M424 250 C450 288 462 308 462 328 C462 350 444 366 424 366 C404 366 386 350 386 328 C386 308 398 288 424 250Z" fill="#a9cfd8" stroke="${ink}" stroke-width="15" stroke-linejoin="round"/><path d="M404 326 C404 338 412 347 422 349" fill="none" stroke="#eefafc" stroke-width="10" stroke-linecap="round"/>`; // 식은땀
+};
+
 // 한 장에 가로 3개. 순서는 Crops.cs의 작물, Dishes.cs의 요리 순서와 같다
 const SHEETS = {
   'icons.png': ['carrot', 'tomato', 'strawberry', 'corn', 'pumpkin', 'cabbage'].map(n => icons[n]),
@@ -301,5 +315,8 @@ const SHEETS = {
     fs.writeFileSync(path.join(process.argv[2], file), await p.screenshot({ omitBackground: true }));
     await p.close();
   }
+  const p = await b.newPage({ viewport: { width: CELL, height: CELL } });
+  await p.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="${CELL}" height="${CELL}" viewBox="0 -4 512 512">${dirty()}</svg>`);
+  fs.writeFileSync(path.join(process.argv[2], 'status.png'), await p.screenshot({ omitBackground: true }));
   await b.close();
 })();

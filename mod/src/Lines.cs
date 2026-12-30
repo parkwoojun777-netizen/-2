@@ -13,7 +13,7 @@ using UnityEngine;
 namespace YuhanMod
 {
     /// <summary>
-    /// 상황에 맞는 혼잣말. 할 말은 Mods\YuhanMod\Lines.txt에 있고, 여기서는 언제 말할지를 정한다.
+    /// 상황에 맞는 혼잣말. 할 말은 Mods\YuhanMod\Lines.txt에 있고, 여기서는 언제 말할지를 정한다. 가게 주인의 말도 여기서 고른다(Keepers).
     /// 대화, 메뉴, 연출 중에는 말하지 않고, 같은 상황이 이어져도 한동안은 되풀이하지 않는다.
     /// </summary>
     internal sealed class Lines : MonoBehaviour
@@ -50,10 +50,7 @@ namespace YuhanMod
 
         public static void Install(Harmony h)
         {
-            // 처음 대사를 깔고, 사용자의 파일에 있는 상황은 그 내용으로 바꾼다
-            Read(Files.Text("Lines.txt"));
-            Read(File.ReadAllText(Files.Extract("Lines.txt")));
-
+            Load();
             World.Opened += () => new GameObject("YuhanMod.Lines").AddComponent<Lines>();
             GamePlayEventBus.OnGameplayEvent += Hear;
             CombatEventBus.DamageResolved += e =>
@@ -80,10 +77,21 @@ namespace YuhanMod
             };
             Farm.Shiny += () => Say("반짝이는 작물을 거둘 때", Urgent, 0f, null, 4f, EmoteKind.StarEyes);
             SeedBox.Taken += () => Say("씨앗을 받을 때", Now, 0f);
-            Privy.Left += cured => Say(cured ? "배탈이 나았을 때" : "화장실에 다녀왔을 때", Now, 0f, null, 6f, cured ? EmoteKind.HappyEyes : (EmoteKind?)null);
+            Privy.Left += (cured, washed) => Say(cured ? "배탈이 나았을 때" : washed ? "씻고 나왔을 때" : "화장실에 다녀왔을 때", Now, 0f, null, 6f, cured || washed ? EmoteKind.HappyEyes : (EmoteKind?)null);
+            Accident.Happened += () => Say("실수했을 때", Now, 0f, null, 15f, EmoteKind.Gloom);
+            // 볼일을 다 볼 때까지 기다렸다가, 주인의 말이 끝나면 사과한다
+            Keepers.Upset += mess => Say(mess ? "가게에서 볼일을 봤을 때" : "가게에서 방귀를 뀌었을 때", mess ? Urgent : Now, mess ? 0f : 12f, null, mess ? 60f : 9f, EmoteKind.Flustered);
             Monsters.Seen += k => Say("몬스터를 만났을 때", Now, 20f, k.Name, 2f, EmoteKind.Surprise);
             Monsters.Beaten += k => Say("몬스터를 물리쳤을 때", k == Monsters.King ? Urgent : Now, k == Monsters.King ? 0f : 12f, k.Name, 2f, k == Monsters.King ? EmoteKind.Victory : (EmoteKind?)null);
             Monsters.Calm += () => Say("싸움이 끝났을 때", Usual, 30f);
+        }
+
+        /// <summary>처음 대사를 깔고, 사용자의 파일에 있는 상황은 그 내용으로 바꾼다. 혼잣말을 꺼 두어도 가게 주인은 말하므로 필요할 때 읽는다.</summary>
+        private static void Load()
+        {
+            if (Book.Count > 0) return;
+            Read(Files.Text("Lines.txt"));
+            Read(File.ReadAllText(Files.Extract("Lines.txt")));
         }
 
         private static void Read(string text)
@@ -137,8 +145,9 @@ namespace YuhanMod
         }
 
         /// <summary>한 상황의 말을 모두 한 번씩 하기 전에는 같은 말을 되풀이하지 않는다.</summary>
-        private static string Pick(string when, string who)
+        internal static string Pick(string when, string who = null)
         {
+            Load();
             string key = Key(when), own = Key(when + ":" + who), last;
             List<string> lines, left;
             if (Book.TryGetValue(own, out lines) && lines.Count > 0) key = own; // 그 작물이나 몬스터에 맞춘 말이 먼저다
@@ -181,8 +190,8 @@ namespace YuhanMod
             else if (!_hello) { _hello = true; Say("게임을 시작할 때", Now, 0f); } // 처음으로 움직일 수 있게 된 순간
             if (_wish != null && Time.time > _wish.Until) _wish = null;
             if (_wish == null) return;
-            // 급한 말은 하던 말을 끊고, 보통 말은 끝나기를 기다리고, 잡담은 한참 조용할 때만 한다
-            if (quiet || (Bubble.Showing && _wish.Rank <= Mathf.Max(_rank, Usual)) || (_wish.Rank <= Usual && Time.time < _free)) return;
+            // 급한 말은 하던 말을 끊고, 보통 말은 끝나기를 기다리고, 잡담은 한참 조용할 때만 한다. 남의 말은 끊지 않는다
+            if (quiet || Bubble.Answering || (Bubble.Showing && _wish.Rank <= Mathf.Max(_rank, Usual)) || (_wish.Rank <= Usual && Time.time < _free)) return;
             Wish w = _wish;
             _wish = null;
             string text = Pick(w.When, w.Who);
@@ -238,6 +247,7 @@ namespace YuhanMod
             }
             if (Time.time < _since + 5f) return; // 집이나 마을에 왔다는 말이 먼저다
             if (Privy.Ill(gut)) Say("배가 아플 때", Usual, 40f, null, 1f, Sore[UnityEngine.Random.Range(0, Sore.Length)]);
+            if (Accident.Dirty) Say("찝찝할 때", Usual, 45f, null, 1f, EmoteKind.Sigh);
             if (!ContentPreferences.ExcretionEnabled) return;
             if (gut.UrgeNormalized >= 0.8f) Say("화장실이 급할 때", Usual, 60f, null, 1f);
             else if (gut.UrgeNormalized >= 0.5f) Say("화장실에 가고 싶을 때", Usual, 170f, null, 1f);

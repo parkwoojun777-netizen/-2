@@ -11,7 +11,8 @@ namespace YuhanMod
         private float _until;
         private GUIStyle _style;
 
-        public static bool Showing => _me != null && _me.enabled && Time.time < _me._until;
+        /// <summary>떠 있는 글이 화면에서 차지하는 자리. 없으면 넓이가 0이다. 말풍선이 여기를 비켜 뜬다.</summary>
+        public static Rect Place { get; private set; }
 
         public static void Show(string text, float seconds = 1.8f)
         {
@@ -26,12 +27,16 @@ namespace YuhanMod
             _me.enabled = true; // 띄울 글이 없는 동안에는 OnGUI가 불리지 않게 꺼 둔다
         }
 
+        private void OnDisable() => Place = default;
+
         private void OnGUI()
         {
             if (Time.time >= _until) { enabled = false; return; }
             PlayerGutSystem player = PlayerGutSystem.Player;
             Camera cam = Camera.main;
-            if (Event.current.type != EventType.Repaint || player == null || cam == null || PlayerInputGate.Hard) return;
+            if (Event.current.type != EventType.Repaint) return;
+            Place = default;
+            if (player == null || cam == null || PlayerInputGate.Hard) return;
             Vector3 p = cam.WorldToScreenPoint(player.transform.position + Vector3.up * 1.42f);
             if (p.z <= 0f) return;
             if (_style == null) _style = new GUIStyle { font = new Font(Korean.FontPath), alignment = TextAnchor.LowerCenter, richText = false };
@@ -42,6 +47,8 @@ namespace YuhanMod
             GUI.Label(new Rect(r.x + 2f, r.y + 2f, r.width, r.height), _text, _style);
             _style.normal.textColor = new Color(1f, 0.85f, 0.5f);
             GUI.Label(r, _text, _style);
+            Vector2 size = _style.CalcSize(new GUIContent(_text));
+            Place = new Rect(p.x - size.x * 0.5f, r.yMax - size.y, size.x, size.y);
         }
     }
 }

@@ -237,6 +237,9 @@ namespace YuhanMod
                 && !(Loco != null && Loco.IsAirborne) && !_poop.OtherIsDefecating(out who);
         }
 
+        /// <summary>일부러 뀐 방귀가 아니라 참다가 새어 나온 것인지.</summary>
+        internal static bool IsLeak(FartSkillAsset a) => Instance != null && Instance._smallLeak != null && Instance._smallLeak.小屁技能 == a;
+
         /// <summary>튜토리얼은 정해진 곳에서 볼일을 보는 것까지 기다리므로 끼어들지 않는다.</summary>
         internal static bool InTutorial => NarrativeDirector.Runs.Any(r => r != null && r.graph != null && r.graph.resumable);
 

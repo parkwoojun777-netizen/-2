@@ -11,7 +11,11 @@ namespace YuhanMod
     internal static class Files
     {
         /// <summary>예전 판이 써 둔 처음 파일의 SHA-1. 사용자가 고치지 않은 파일이므로 새 판의 것으로 바꿔도 된다.</summary>
-        private static readonly string[] Old = { "61910d68e2348bad39fae18d169137ac93bda334", "006b80f08501741c1b99f74473af79cd17aabb85" };
+        private static readonly string[] Old =
+        {
+            "006b80f08501741c1b99f74473af79cd17aabb85", "67ce14327d2ccc2b0da4b0212e2f5bcb67dd9317", // Extras.ini
+            "61910d68e2348bad39fae18d169137ac93bda334", "39b4dc6139df139a4f98d03c564c81b15e455cef"  // Lines.txt
+        };
 
         /// <summary>사용자가 고칠 수 있는 파일을 두는 곳: 게임 폴더의 Mods\YuhanMod</summary>
         private static string Dir => Path.Combine(Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Mods"), "YuhanMod");

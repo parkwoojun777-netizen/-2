@@ -11,7 +11,7 @@ namespace YuhanMod
 {
     /// <summary>
     /// 밭 옆의 오두막 화장실. E를 누르면 걸어 들어가고, 문이 닫힌 동안에는 안이 보이지 않는다.
-    /// 나오면 배설 게이지와 배탈이 비워져 있고 거름을 얻는다.
+    /// 나오면 배설 게이지와 배탈이 비워져 있고 거름을 얻는다. 실수한 뒤에는 씻으러 갈 수도 있다.
     /// </summary>
     internal sealed class Privy : MonoBehaviour
     {
@@ -20,7 +20,7 @@ namespace YuhanMod
 
         /// <summary>화장실에 들어가고 나오는 동안. 참기와 몬스터가 기다려 준다.</summary>
         public static bool Busy => _me != null && _me._busy;
-        public static event Action<bool> Left; // 배탈이 나았으면 true
+        public static event Action<bool, bool> Left; // 배탈이 나았으면, 씻었으면 true
 
         private static Privy _me;
         private static readonly Action<bool> SetAutoWalk = (Action<bool>)Delegate.CreateDelegate(typeof(Action<bool>), AccessTools.PropertySetter(typeof(StoryAutoWalk), "Active"));
@@ -91,7 +91,7 @@ namespace YuhanMod
             if (Time.time >= _nextCheck)
             {
                 _nextCheck = Time.time + 0.3f;
-                _use.Label = PlayerCombatStateC.isInCombat || HoldUrge.InTutorial ? null : "화장실 가기";
+                _use.Label = PlayerCombatStateC.isInCombat || HoldUrge.InTutorial ? null : Accident.Dirty && !Need(PlayerGutSystem.Player) ? "씻기" : "화장실 가기";
             }
             // 안에 있을 때 저장했다가 불러오면 갇히므로, 안에 누가 있으면 문이 저절로 열린다
             Vector3 p = transform.InverseTransformPoint(player.transform.position);
@@ -113,11 +113,14 @@ namespace YuhanMod
             return sick != null && sick.Layers > 0;
         }
 
+        /// <summary>볼일을 볼 만큼 급하거나 배가 아픈지.</summary>
+        private static bool Need(PlayerGutSystem gut) => gut != null && (gut.UrgeNormalized * 100f >= Least || Ill(gut));
+
         private void Use()
         {
             PlayerGutSystem gut = PlayerGutSystem.Player;
             if (gut == null || _busy) return;
-            if (gut.UrgeNormalized * 100f < Least && !Ill(gut)) { HeadText.Show("지금은 안 가도 괜찮아."); return; }
+            if (!Need(gut) && !Accident.Dirty) { HeadText.Show("지금은 안 가도 괜찮아."); return; }
             StartCoroutine(Visit(gut));
         }
 
@@ -125,7 +128,7 @@ namespace YuhanMod
         {
             Begin(gut);
             float need = gut.UrgeNormalized;
-            bool ill = Ill(gut);
+            bool ill = Ill(gut), went = Need(gut), washed = Accident.Dirty;
             Look(Camera(), 0.6f);
             yield return Walk(Front, 3f);
             Sound.Play("문 열기", _door.position, 0.8f);
@@ -138,6 +141,7 @@ namespace YuhanMod
             Place(Inside);
             gut.ClearUrge();
             if (ill) gut.GetComponent<BadStomachC>().ClearAll("화장실");
+            Accident.Wash();
             yield return new WaitForSeconds(Mathf.Lerp(1f, 2f, need));
             Sound.Play("물 내리기", transform.position + Vector3.up, 0.8f);
             yield return new WaitForSeconds(1.5f);
@@ -155,12 +159,13 @@ namespace YuhanMod
             End();
             int n = Mathf.RoundToInt(Extras.ToiletFertilizer);
             PlayerDefecation own = gut.GetComponent<PlayerDefecation>();
-            if (n > 0 && own != null && own.fertilizerItem != null)
+            if (!went) HeadText.Show("깨끗하게 씻었다!", 2.5f);
+            else if (n > 0 && own != null && own.fertilizerItem != null)
             {
                 World.Give(own.fertilizerItem, n, gut.transform.position);
                 HeadText.Show(own.fertilizerItem.GetLocalizedName() + " " + n + "개를 얻었다!", 2.5f);
             }
-            if (Left != null) Left(ill);
+            if (Left != null) Left(ill, washed);
         }
 
         /// <summary>게임이 이야기 중에 캐릭터를 저절로 걷게 할 때와 같은 방법으로 걷게 하고, 그동안 다른 조작은 받지 않는다.</summary>
