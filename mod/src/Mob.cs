@@ -91,7 +91,7 @@ namespace YuhanMod
         private Material Skin()
         {
             Material m;
-            if (!Skins.TryGetValue(Kind.Color, out m) || m == null) Skins[Kind.Color] = m = Kind.Attack == Move.Butt || Kind.Attack == Move.Roll ? Art.Plain(Kind.Color) : Art.Jelly(Kind.Color, 0.64f);
+            if (!Skins.TryGetValue(Kind.Color, out m) || m == null) Skins[Kind.Color] = m = Kind.Attack == Move.Butt || Kind.Attack == Move.Roll ? Art.Plain(Kind.Color) : Art.Jelly(Kind.Color);
             return m;
         }
 
@@ -116,10 +116,6 @@ namespace YuhanMod
                     break;
                 default:
                     string shape = Kind.Attack == Move.Spit ? "slime_drop" : "slime";
-                    // 뱃속에 든 작물이 비쳐 보인다. 물리치면 그것을 떨어뜨린다
-                    Transform food = Art.Make("item_" + (_loot != null ? _loot.Model : "potato"), Art.Leaf, _body, new Vector3(0f, 0.27f, -0.05f), Random.Range(-40f, 40f)).transform;
-                    food.localScale = Vector3.one * (Kind.Size > 2f ? 0.42f : 0.34f);
-                    food.localRotation *= Quaternion.Euler(0f, 0f, 65f);
                     Art.Make(shape, Skin(), _body);
                     Art.Make(shape + "_face", Art.Solid, _body);
                     if (Kind == Monsters.Green) Art.Make("slime_leaf", Art.Leaf, _body);

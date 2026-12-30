@@ -19,7 +19,7 @@ namespace YuhanMod
         public Color Color;
         public int Health, Hit, Exp, Cash;
         public float Size, See, Speed; // See = 먼저 알아채고 덤비는 거리. 0이면 맞기 전에는 덤비지 않는다
-        public string[] Carry;         // 뱃속이나 몸에 지니고 다니다가 떨어뜨리는 작물
+        public string[] Carry;         // 지니고 다니다가 떨어뜨리는 작물
     }
 
     /// <summary>

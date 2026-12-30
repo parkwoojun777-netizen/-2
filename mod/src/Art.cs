@@ -15,10 +15,10 @@ namespace YuhanMod
         private static Texture2D _atlas;
 
         /// <summary>게임의 재질 가운데 무늬가 없는 것을 베낀다. 게임에 들어 있는 셰이더 조합만 쓸 수 있어서 키워드가 같아야 한다.</summary>
-        private static Material Copy(string name, bool clear, bool twoSided)
+        private static Material Copy(string name, bool twoSided)
         {
             Material from = Resources.FindObjectsOfTypeAll<Material>().First(m => m.shader.name == "HDRP/Lit"
-                && m.IsKeywordEnabled("_SURFACE_TYPE_TRANSPARENT") == clear && m.IsKeywordEnabled("_DOUBLESIDED_ON") == twoSided
+                && !m.IsKeywordEnabled("_SURFACE_TYPE_TRANSPARENT") && m.IsKeywordEnabled("_DOUBLESIDED_ON") == twoSided
                 && !m.IsKeywordEnabled("_NORMALMAP") && !m.IsKeywordEnabled("_MASKMAP") && !m.IsKeywordEnabled("_ALPHATEST_ON") && !m.IsKeywordEnabled("_EMISSIVE_COLOR_MAP"));
             Material to = new Material(from) { name = name, hideFlags = HideFlags.HideAndDontSave };
             Paint(to, Atlas, Color.white, 0.2f);
@@ -47,25 +47,25 @@ namespace YuhanMod
         }
 
         private static Texture2D Atlas => _atlas != null ? _atlas : _atlas = Picture("atlas.png", true);
-        public static Material Solid => _solid != null ? _solid : _solid = Copy("YuhanMod 단단한 것", false, false);
-        public static Material Leaf => _leaf != null ? _leaf : _leaf = Copy("YuhanMod 잎", false, true);
+        public static Material Solid => _solid != null ? _solid : _solid = Copy("YuhanMod 단단한 것", false);
+        public static Material Leaf => _leaf != null ? _leaf : _leaf = Copy("YuhanMod 잎", true);
 
-        /// <summary>슬라임 몸처럼 속이 비치는 재질. 아래는 밝고 위로 갈수록 진하다.</summary>
-        public static Material Jelly(Color color, float alpha)
+        /// <summary>반들반들한 슬라임 몸. 빛이 속까지 드는 것처럼 아래는 밝고 위로 갈수록 진하다.</summary>
+        public static Material Jelly(Color color)
         {
             Texture2D shade = new Texture2D(1, 32, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
             for (int y = 0; y < 32; y++)
                 shade.SetPixel(0, y, y < 14 ? Color.Lerp(Color.Lerp(color, Color.white, 0.35f), color, y / 14f) : Color.Lerp(color, Color.Lerp(color, Color.black, 0.2f), (y - 14) / 17f));
             shade.Apply();
-            Material m = Copy("YuhanMod 젤리", true, false);
-            Paint(m, shade, new Color(1f, 1f, 1f, alpha), 0.9f);
+            Material m = Copy("YuhanMod 젤리", false);
+            Paint(m, shade, Color.white, 0.85f);
             return m;
         }
 
         /// <summary>무늬 없는 한 가지 색.</summary>
         public static Material Plain(Color color)
         {
-            Material m = Copy("YuhanMod 단색", false, false);
+            Material m = Copy("YuhanMod 단색", false);
             Paint(m, Texture2D.whiteTexture, color, 0.2f);
             return m;
         }
