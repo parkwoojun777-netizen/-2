@@ -23,6 +23,9 @@ namespace YuhanMod
         private static bool _stored, _full;
         private static readonly Dictionary<string, int> Got = new Dictionary<string, int>();
 
+        /// <summary>반짝이는 작물을 거뒀다.</summary>
+        internal static event Action Shiny;
+
         public static void Install(Harmony h)
         {
             Ini ini = new Ini("Farm.ini");
@@ -110,6 +113,7 @@ namespace YuhanMod
             int had;
             Got.TryGetValue(name, out had);
             Got[name] = had + n;
+            if (__instance.IsShiny) Shiny?.Invoke();
             return true;
         }
 

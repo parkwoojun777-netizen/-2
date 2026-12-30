@@ -2,6 +2,7 @@ using System;
 using AntiCheat;
 using Cooking.Farming;
 using Narrative;
+using Shopping;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -59,8 +60,11 @@ namespace YuhanMod
             }
         }
 
-        /// <summary>지금 플레이어가 자유롭게 움직이고 단추를 쓸 수 있는지. 대화, 메뉴, 연출 중이면 아니다.</summary>
-        public static bool PlayerFree => PlayerRuntimeHub.Player != null && PlayerInputGate.KeyboardFree && !StoryGate.CinematicActive && !StoryGate.DialogueOpen
+        /// <summary>메뉴나 가게, 대화, 연출이 화면을 차지하고 있는지.</summary>
+        public static bool ScreenBusy => PlayerInputGate.Hard || PlayerInputGate.UiModal || ShopInputBlock.Open || StoryGate.CinematicActive || StoryGate.DialogueOpen;
+
+        /// <summary>지금 플레이어가 자유롭게 움직이고 단추를 쓸 수 있는지.</summary>
+        public static bool PlayerFree => PlayerRuntimeHub.Player != null && PlayerInputGate.KeyboardFree && !ScreenBusy
             && !PlayerInputGate.Frozen(PlayerRuntimeHub.Status) && !PlayerRuntimeHub.Status.dead && PlayerRuntimeHub.Status.canControl;
     }
 
@@ -95,6 +99,8 @@ namespace YuhanMod
         private static Usable _box;
         private static GameObject _fill;
         private static int _day;
+
+        public static event Action Taken;
 
         public static void Install()
         {
@@ -131,6 +137,7 @@ namespace YuhanMod
             int n = Mathf.RoundToInt(Extras.SeedBox);
             foreach (Crops.Crop c in Crops.All) World.Give(c.Item, n, _box.transform.position);
             HeadText.Show("새 작물을 " + n + "개씩 받았다!", 2.5f);
+            Taken?.Invoke();
         }
     }
 }

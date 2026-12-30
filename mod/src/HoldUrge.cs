@@ -34,6 +34,10 @@ namespace YuhanMod
         /// <summary>참는 정도. 0 = 평소, 1 = 한계.</summary>
         public float Level { get; private set; }
 
+        /// <summary>쓰다듬기, 볼일, 배설 직전 같은 특별한 동작 중이 아닌지. 혼잣말을 해도 되는 때다.</summary>
+        internal static bool Calm => Instance == null || Instance.Gut == null
+            || !((Instance._poop != null && Instance._poop.IsDefecating) || Instance.Bursting || (Instance.Pet != null && Instance.Pet.IsBeingPetted));
+
         /// <summary>한계에 닿아 배설 시퀀스가 시작되기 직전.</summary>
         public bool Bursting => _burstAt > 0f;
 

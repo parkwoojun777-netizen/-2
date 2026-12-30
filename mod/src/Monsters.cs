@@ -55,8 +55,8 @@ namespace YuhanMod
             }
         }
 
-        /// <summary>플레이어를 처음 알아챔 / 물리침 / 플레이어가 맞음 / 싸움이 끝남.</summary>
-        public static event Action<Kind> Seen, Beaten, Stung;
+        /// <summary>덤비기 시작함 / 물리침 / 싸움이 끝남.</summary>
+        public static event Action<Kind> Seen, Beaten;
         public static event Action Calm;
 
         private static Monsters _me;
@@ -140,16 +140,13 @@ namespace YuhanMod
         }
 
         // ── 싸움의 약속 ─────────────────────────────────────────
-        /// <summary>대화, 메뉴, 이야기 장면 중에는 몬스터도 멈춰 있는다.</summary>
-        public static bool Paused => PlayerInputGate.Hard || PlayerInputGate.UiModal || StoryGate.CinematicActive || StoryGate.DialogueOpen;
-
-        /// <summary>지금 덤벼도 되는 플레이어. 쓰러졌거나 약해졌거나 집, 화장실에 있으면 없는 것으로 친다.</summary>
+        /// <summary>지금 덤벼도 되는 플레이어. 쓰러졌거나 약해졌거나 볼일 중이거나 집, 화장실에 있으면 없는 것으로 친다.</summary>
         public static Transform Target
         {
             get
             {
                 StatusC s = PlayerRuntimeHub.Status;
-                if (s == null || s.dead || s.IsLyingDown || s.IsInFinalKnockdownPhase || Privy.Busy || s.health <= Keep(s)) return null;
+                if (s == null || s.dead || s.IsLyingDown || s.IsInFinalKnockdownPhase || Privy.Busy || !HoldUrge.Calm || s.health <= Keep(s)) return null;
                 Vector3 p = s.transform.position;
                 return Home(p) ? null : s.transform;
             }
@@ -169,16 +166,14 @@ namespace YuhanMod
         public static bool Hit(Kind kind, GameObject by)
         {
             StatusC s = PlayerRuntimeHub.Status;
-            if (Paused || Target == null || Time.time < _mercy) return false;
+            if (World.ScreenBusy || Target == null || Time.time < _mercy) return false;
             _mercy = Time.time + 1.1f; // 여럿이 덤벼도 연달아 맞지는 않는다
             Fight();
             if (Extras.MonsterDamage <= 0f) return true;
             int story = s.storyMinHealth; // 게임이 이야기 싸움에서 쓰는 "이 아래로는 안 깎임"을 빌린다
             s.storyMinHealth = Mathf.Max(story, Keep(s));
-            DamageResult r;
-            try { r = s.OnDamage(Mathf.Max(1, Mathf.RoundToInt(kind.Hit * Extras.MonsterDamage)), 0, by, false, DamageIncomingAttackKind.OpponentMelee); }
+            try { s.OnDamage(Mathf.Max(1, Mathf.RoundToInt(kind.Hit * Extras.MonsterDamage)), 0, by, false, DamageIncomingAttackKind.OpponentMelee); }
             finally { s.storyMinHealth = story; }
-            if (r.isHit && Stung != null) Stung(kind);
             return true;
         }
 

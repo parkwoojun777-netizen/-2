@@ -11,6 +11,8 @@ namespace YuhanMod
         private float _until;
         private GUIStyle _style;
 
+        public static bool Showing => _me != null && _me.enabled && Time.time < _me._until;
+
         public static void Show(string text, float seconds = 1.8f)
         {
             if (_me == null)
@@ -19,7 +21,7 @@ namespace YuhanMod
                 DontDestroyOnLoad(go);
                 _me = go.AddComponent<HeadText>();
             }
-            _me._text = text;
+            _me._text = text.Replace("…", "..."); // 글꼴에 말줄임표가 없다
             _me._until = Time.time + seconds;
             _me.enabled = true; // 띄울 글이 없는 동안에는 OnGUI가 불리지 않게 꺼 둔다
         }

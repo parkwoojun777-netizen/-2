@@ -157,7 +157,7 @@ namespace YuhanMod
         {
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
-            bool held = Monsters.Paused;
+            bool held = World.ScreenBusy;
             if (!held || _state == State.Dead) _time += dt;
             _age += dt;
             if (_state == State.Dead) { Vanish(); return; }
@@ -563,7 +563,7 @@ namespace YuhanMod
 
         private void Update()
         {
-            if (Monsters.Paused) return;
+            if (World.ScreenBusy) return;
             float dt = Time.deltaTime;
             Vector3 was = transform.position, now = was + _speed * dt;
             _speed += Vector3.down * Pull * dt;

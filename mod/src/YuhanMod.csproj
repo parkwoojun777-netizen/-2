@@ -27,6 +27,7 @@
     <EmbeddedResource Include="../HoldUrge.ini" LogicalName="HoldUrge.ini" />
     <EmbeddedResource Include="../Farm.ini" LogicalName="Farm.ini" />
     <EmbeddedResource Include="../Extras.ini" LogicalName="Extras.ini" />
+    <EmbeddedResource Include="../Lines.txt" LogicalName="Lines.txt" />
     <!-- mod/art의 도구로 만든 모형과 그림 -->
     <EmbeddedResource Include="../art/out/atlas.png" LogicalName="atlas.png" />
     <EmbeddedResource Include="../art/out/icons.png" LogicalName="icons.png" />
