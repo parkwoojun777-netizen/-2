@@ -125,15 +125,16 @@ namespace YuhanMod
             CalmDown();
         }
 
-        /// <summary>자리 근처에서 바위나 나무에 걸리지 않는 땅을 고른다.</summary>
+        /// <summary>자리 근처에서 바위나 나무, 다른 몬스터와 겹치지 않는 땅을 고른다.</summary>
         internal static bool Free(float x, float z, float room, out Vector3 at)
         {
             for (int i = 0; i < 10; i++)
             {
                 Vector2 r = UnityEngine.Random.insideUnitCircle * 6f;
-                at = World.Ground(x + r.x, z + r.y);
+                Vector3 p = at = World.Ground(x + r.x, z + r.y);
                 if (!Physics.CheckSphere(at + Vector3.up * (room + 0.35f), room, ~(1 << 6), QueryTriggerInteraction.Ignore)
-                    && Mathf.Abs(World.Ground(at.x + 1f, at.z).y - at.y) < 0.6f && Mathf.Abs(World.Ground(at.x, at.z + 1f).y - at.y) < 0.6f) return true;
+                    && Mathf.Abs(World.Ground(at.x + 1f, at.z).y - at.y) < 0.6f && Mathf.Abs(World.Ground(at.x, at.z + 1f).y - at.y) < 0.6f
+                    && !Mob.All.Exists(m => (m.transform.position - p).sqrMagnitude < 4f)) return true;
             }
             at = Vector3.zero;
             return false;
