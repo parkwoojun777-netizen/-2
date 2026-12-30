@@ -1,7 +1,8 @@
-// 가방에 보이는 작물 아이콘을 수채화풍으로 그려 PNG로 저장한다.
-// 사용법: node icons.js <출력.png>   (playwright 필요. 만든 그림을 저장소에 함께 두므로 모드를 빌드할 때는 필요 없다)
+// 가방에 보이는 작물과 요리의 아이콘을 수채화풍으로 그려 icons.png와 dishes.png로 저장한다.
+// 사용법: node icons.js <출력 폴더>   (playwright 필요. 만든 그림을 저장소에 함께 두므로 모드를 빌드할 때는 필요 없다)
 const { chromium } = require('playwright');
 const fs = require('fs');
+const path = require('path');
 
 // 정해진 순서로 나오는 난수: 다시 만들어도 같은 그림이 나온다
 let seed = 1;
@@ -40,7 +41,21 @@ const defs = `
 <linearGradient id="cob" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9ae2e"/><stop offset=".4" stop-color="#ffdf73"/><stop offset="1" stop-color="#d9932a"/></linearGradient>
 <radialGradient id="cab" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#eef7c4"/><stop offset=".55" stop-color="#c2e08a"/><stop offset="1" stop-color="#8cbf5f"/></radialGradient>
 <radialGradient id="cab2" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#a9d07a"/><stop offset=".6" stop-color="#6fa550"/><stop offset="1" stop-color="#3f7a3b"/></radialGradient>
-<linearGradient id="stm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9b566"/><stop offset="1" stop-color="#5f7a35"/></linearGradient>`;
+<linearGradient id="stm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9b566"/><stop offset="1" stop-color="#5f7a35"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5815a"/><stop offset=".5" stop-color="#8f5a38"/><stop offset="1" stop-color="#6b3e25"/></linearGradient>
+<linearGradient id="woodrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c79a74"/><stop offset=".5" stop-color="#a87450"/><stop offset="1" stop-color="#b98a64"/></linearGradient>
+<linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6a5a"/><stop offset=".5" stop-color="#5f4238"/><stop offset="1" stop-color="#3e2a25"/></linearGradient>
+<linearGradient id="clayrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a5806d"/><stop offset=".5" stop-color="#7c5a4b"/><stop offset="1" stop-color="#96715f"/></linearGradient>
+<radialGradient id="dishw" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f1e8d8"/><stop offset="1" stop-color="#d9c9b2"/></radialGradient>
+<radialGradient id="redsoup" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#f0744a"/><stop offset=".7" stop-color="#d5492c"/><stop offset="1" stop-color="#a82f1b"/></radialGradient>
+<radialGradient id="cornsoup" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#fff0b0"/><stop offset=".7" stop-color="#f8d977"/><stop offset="1" stop-color="#dfae4a"/></radialGradient>
+<radialGradient id="pumsoup" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#ffc765"/><stop offset=".7" stop-color="#f3a138"/><stop offset="1" stop-color="#cc7522"/></radialGradient>
+<radialGradient id="broth" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#eebc74"/><stop offset=".7" stop-color="#d99550"/><stop offset="1" stop-color="#a9662f"/></radialGradient>
+<radialGradient id="pot" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fbe7a8"/><stop offset=".7" stop-color="#ecc974"/><stop offset="1" stop-color="#c99b48"/></radialGradient>
+<radialGradient id="ball" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f6efe2"/><stop offset="1" stop-color="#dccdb6"/></radialGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc083"/><stop offset=".6" stop-color="#d39a56"/><stop offset="1" stop-color="#a96f35"/></linearGradient>
+<linearGradient id="sponge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dd9a55"/><stop offset="1" stop-color="#b96f33"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#f1e2c4"/></linearGradient>`;
 
 const P = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
 const line = (d, c, w, o = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
@@ -134,21 +149,157 @@ const icons = {
   },
 };
 
-// 한 장에 가로 3개, 세로 2개. 순서는 Crops.cs의 작물 순서와 같다
-const ORDER = ['carrot', 'tomato', 'strawberry', 'corn', 'pumpkin', 'cabbage'], CELL = 256, EDGE = 5;
+// ── 요리 ─────────────────────────────────────────────
+// 게임의 으깬 감자처럼 비스듬히 내려다본 그릇에 담는다. body는 그릇 속, top은 그릇 밖으로 솟은 것
+function bowl(body, top = '', c = 'wood') {
+  let s = P('M34 206 C38 340 128 452 256 454 C384 452 474 340 478 206Z', `url(#${c})`);
+  s += line('M70 262 C92 344 142 404 206 430', '#fff', 10, .12) + line('M440 268 C420 344 372 402 312 428', '#2a120a', 26, .12);
+  s += `<ellipse cx="256" cy="206" rx="222" ry="88" fill="url(#${c}rim)"/><ellipse cx="256" cy="210" rx="198" ry="70" fill="#4d2c1c"/>`;
+  s += `<clipPath id="in"><ellipse cx="256" cy="212" rx="196" ry="68"/></clipPath><g clip-path="url(#in)">${body}</g>`;
+  return s + `<ellipse cx="256" cy="206" rx="210" ry="79" fill="none" stroke="#fff" stroke-width="5" opacity=".18"/>` + top;
+}
+const soup = g => `<ellipse cx="256" cy="222" rx="190" ry="60" fill="url(#${g})"/><ellipse cx="256" cy="222" rx="176" ry="51" fill="none" stroke="#fff6e0" stroke-width="5" opacity=".28"/>`;
+const plate = (y = 372) => `<ellipse cx="256" cy="${y + 8}" rx="236" ry="86" fill="#b9a68c"/><ellipse cx="256" cy="${y}" rx="236" ry="84" fill="url(#dishw)"/><ellipse cx="256" cy="${y - 2}" rx="184" ry="60" fill="none" stroke="#b9a68c" stroke-width="5" opacity=".6"/>`;
+
+
+// 동그랗게 썬 당근: 옆에서 본 두께가 있다
+const coin = (x, y, r, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse cy="${f(r * .22)}" rx="${r}" ry="${f(r * .62)}" fill="#b9560f"/><ellipse rx="${r}" ry="${f(r * .62)}" fill="url(#car)"/><ellipse rx="${f(r * .5)}" ry="${f(r * .3)}" fill="#ffc77a" opacity=".85"/></g>`;
+// 네모나게 썬 덩어리
+const cube = (x, y, r, g, side) => P(`M${f(x - r)} ${f(y)} L${f(x)} ${f(y - r * .55)} L${f(x + r)} ${f(y)} L${f(x)} ${f(y + r * .55)}Z`, g) + P(`M${f(x - r)} ${f(y)} L${f(x)} ${f(y + r * .55)} L${f(x)} ${f(y + r * 1.15)} L${f(x - r)} ${f(y + r * .6)}Z`, g, 'opacity=".92"') + P(`M${f(x + r)} ${f(y)} L${f(x)} ${f(y + r * .55)} L${f(x)} ${f(y + r * 1.15)} L${f(x + r)} ${f(y + r * .6)}Z`, side);
+const kernel = (x, y, r = 11, a = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><path d="M0 ${-r} C${r} ${-r} ${r * 1.1} ${r * .4} 0 ${r} C${-r * 1.1} ${r * .4} ${-r} ${-r} 0 ${-r}Z" fill="#fbcf45" stroke="#b97a1c" stroke-width="2.5" stroke-opacity=".6"/><ellipse cx="${-r * .3}" cy="${-r * .3}" rx="${r * .3}" ry="${r * .35}" fill="#fff8d2" opacity=".9"/></g>`;
+const herb = (x, y, a, k = 1) => [-42, 0, 42].map(d => blade(x, y, a + d, 40 * k, 11 * k, d ? 'url(#lf2)' : 'url(#lf)')).join('');
+const parsley = (n, x0, x1, y0, y1) => { let s = ''; for (let i = 0; i < n; i++) s += `<ellipse cx="${f(rnd(x0, x1))}" cy="${f(rnd(y0, y1))}" rx="${f(rnd(4, 8))}" ry="${f(rnd(3, 5))}" transform="rotate(${f(rnd(-40, 40))} 256 222)" fill="#5f9a3b"/>`; return s; };
+// 반으로 자른 딸기
+const berry = (x, y, a, k = 1) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${k})">` + P('M0 -46 C34 -54 50 -22 38 10 C28 36 10 50 0 54 C-10 50 -28 36 -38 10 C-50 -22 -34 -54 0 -46Z', 'url(#str)') + P('M0 -28 C16 -32 24 -14 18 6 C14 20 6 30 0 34 C-6 30 -14 20 -18 6 C-24 -14 -16 -32 0 -28Z', '#ffc9bd', 'opacity=".85"') + [[-29, -18], [-25, 8], [29, -18], [25, 8], [-14, 30], [14, 30]].map(([u, v]) => `<ellipse cx="${u}" cy="${v}" rx="3.6" ry="5.4" fill="#f6d27a"/>`).join('') + '</g>';
+// 껍질을 벗긴 옥수수(끝이 위, 밑동이 아래). burnt는 노릇하게 그을린 알의 비율
+function cob(len, burnt) {
+  const wide = t => 70 * Math.pow(Math.sin(Math.PI * Math.min(.5, .07 + t * .62)), .75) * (t > .82 ? Math.sqrt(Math.max(0, 1 - ((t - .82) / .24) ** 2)) : 1);
+  let l = '', r = '';
+  for (let i = 0; i <= 12; i++) { const y = len * i / 12, w = wide(i / 12); l += `L${f(-w)} ${f(y)} `; r = `L${f(w)} ${f(y)} ` + r; }
+  let s = P(`M0 -8 ${l}${r}Z`, 'url(#cob)');
+  const rows = Math.floor((len - 14) / 17);
+  for (let i = 0; i <= rows; i++) for (let k = -3; k <= 3; k++) {
+    const y = 7 + i * 17, half = wide(y / len), q = (k + (i % 2 ? .5 : 0)) / 3.6;
+    if (Math.abs(q) > .93) continue;
+    const x = Math.sin(q * 1.35) / Math.sin(1.35) * half * .96, w = Math.cos(q * 1.35) * half * .29 + 1.5, dark = burnt && rnd() < burnt;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="8.8" fill="${dark ? (rnd() < .5 ? '#8a4a16' : '#b86c1f') : rnd() < .3 ? '#ffe68c' : '#fbc944'}" stroke="#9c5f16" stroke-width="2" stroke-opacity=".6"/><ellipse cx="${f(x - w * .25)}" cy="${f(y - 2.6)}" rx="${f(w * .4)}" ry="2.8" fill="#fffbe2" opacity="${dark ? .25 : .75}"/>`;
+  }
+  return s;
+}
+
+const dishes = {
+  grilledcorn() {
+    let s = plate(330) + `<ellipse cx="250" cy="352" rx="190" ry="44" fill="#a48f74" opacity=".5"/>`;
+    // 막대에 꽂은 옥수수 두 개를 나란히 눕힌다
+    const one = (x, y, a, k) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">` + P('M-10 318 L10 318 L8 420 C4 428 -4 428 -8 420Z', 'url(#crust)') + cob(336, .3) + '</g>';
+    s += one(66, 214, -78, .98) + one(62, 312, -86, 1.06);
+    s += '<g transform="translate(262 262) rotate(4)">' + P('M-36 -10 L18 -26 L46 -6 L-8 14Z', '#fff2a8') + P('M-36 -10 L-8 14 L-8 34 L-36 8Z', '#f3d873') + P('M46 -6 L-8 14 L-8 34 L46 12Z', '#e5c25a') + '</g>';
+    s += line('M250 298 C254 320 246 328 252 350 M286 288 C294 306 288 318 294 336', '#ffe98f', 12, .9);
+    return s + shine(180, 280, 60, 9, -4, .5) + herb(396, 236, -40, 1.5);
+  },
+  carrotcake() {
+    let s = plate(396);
+    // 옆면: 빵 세 겹 사이에 크림
+    const side = (y, h, g) => P(`M70 ${y} L330 ${y + 64} L330 ${y + 64 + h} L70 ${y + h}Z`, g) + P(`M330 ${y + 64} L446 ${y - 34} L446 ${y - 34 + h} L330 ${y + 64 + h}Z`, g) + P(`M330 ${y + 64} L446 ${y - 34} L446 ${y - 34 + h} L330 ${y + 64 + h}Z`, '#5a2c10', 'opacity=".16"');
+    for (let i = 0; i < 3; i++) s += side(204 + i * 54, 44, 'url(#sponge)') + side(248 + i * 54, i < 2 ? 12 : 0, 'url(#cream)');
+    for (let i = 0; i < 40; i++) { const q = rnd(.02, .98), l = Math.floor(rnd(0, 3)), x = 70 + 260 * q, y = 204 + l * 54 + 64 * q + rnd(8, 38); s += `<rect x="${f(x)}" y="${f(y)}" width="${f(rnd(8, 15))}" height="5" rx="2" transform="rotate(${f(rnd(-50, 50))} ${f(x)} ${f(y)})" fill="${rnd() < .7 ? '#f07d24' : '#7a451d'}" opacity=".85"/>`; }
+    // 윗면의 크림
+    s += P('M70 190 C150 150 300 128 446 154 L446 176 L330 270 L70 208Z', 'url(#cream)') + P('M70 190 L330 252 L330 276 C318 292 306 270 292 268 C278 266 270 280 256 262 C240 250 226 266 210 250 C192 236 180 254 164 238 C146 226 134 240 118 226 C100 214 86 224 70 208Z', '#fff8e6') + P('M330 252 L446 154 L446 178 C436 196 426 180 414 200 C404 216 392 206 382 226 C372 244 360 232 350 254 C344 268 336 270 330 276Z', '#eadbbd');
+    // 위에 올린 작은 당근
+    s += `<g transform="translate(236 188) rotate(26)">` + [-28, 0, 28].map(d => blade(46, -6, d - 10, 64, 13, d ? 'url(#lf2)' : 'url(#lf)')).join('') + P('M56 -8 C64 6 50 24 34 26 C-4 30 -50 26 -78 20 C-84 16 -82 8 -76 6 C-40 -10 24 -28 56 -8Z', 'url(#car)') + line('M20 -14 L24 0 M-10 -8 L-6 6 M-36 2 L-33 13', '#a8480f', 4, .6) + '</g>';
+    return s + shine(150, 196, 60, 9, 12, .5);
+  },
+  tart() {
+    let s = `<ellipse cx="256" cy="330" rx="226" ry="118" fill="#8f5a2a"/>`;
+    for (let i = 0; i < 30; i++) { const a = i / 30 * 2 * Math.PI, x = 256 + 212 * Math.cos(a), y = 290 + 116 * Math.sin(a); s += `<ellipse cx="${f(x)}" cy="${f(y + (Math.sin(a) > 0 ? 18 : 0))}" rx="27" ry="${Math.sin(a) > 0 ? 38 : 26}" fill="url(#crust)" stroke="#9a6028" stroke-width="3.5" stroke-opacity=".5"/>`; }
+    s += `<ellipse cx="256" cy="284" rx="196" ry="100" fill="#e7b46d"/><ellipse cx="256" cy="288" rx="184" ry="91" fill="#fbdf8d"/>`;
+    const ring = (n, rx, ry, k, a0) => { const v = []; for (let i = 0; i < n; i++) { const a = a0 + i / n * 2 * Math.PI; v.push([256 + rx * Math.cos(a), 276 + ry * Math.sin(a), a, k]); } return v; };
+    const all = [...ring(11, 144, 68, .92, .2), ...ring(6, 74, 34, .95, .5)].sort((p, q) => p[1] - q[1]);
+    for (const [x, y, a, k] of all) s += berry(x, y, Math.cos(a) * 62 + (Math.sin(a) > 0 ? 0 : 180 - Math.cos(a) * 124), k);
+    s += berry(256, 262, 0, 1.12) + herb(262, 232, -92, 1.5);
+    return s + shine(150, 262, 26, 10, -24, .5) + shine(330, 330, 30, 8, -10, .4);
+  },
+  stew() {
+    let b = soup('redsoup');
+    const bits = [[118, 216, 0], [168, 196, 1], [214, 228, 2], [268, 198, 0], [322, 224, 1], [372, 204, 2], [402, 226, 0], [150, 246, 2], [254, 256, 1], [318, 256, 0]];
+    for (const [x, y, k] of bits.sort((p, q) => p[1] - q[1])) b += k === 0 ? cube(x, y, 32, 'url(#pot)', '#cf9f4e') : k === 1 ? coin(x, y, 32, rnd(-14, 14)) : P(`M${x - 34} ${y + 6} C${x - 30} ${y - 26} ${x + 28} ${y - 28} ${x + 34} ${y + 4} C${x + 14} ${y + 20} ${x - 16} ${y + 20} ${x - 34} ${y + 6}Z`, 'url(#tom)') + line(`M${x - 20} ${y - 4} C${x - 6} ${y - 16} ${x + 10} ${y - 16} ${x + 22} ${y - 4}`, '#ffb59a', 5, .7);
+    b += parsley(12, 90, 420, 196, 256);
+    return bowl(b, herb(238, 206, -78, 1.7));
+  },
+  cornsoup() {
+    let b = soup('cornsoup') + line('M120 226 C170 196 236 200 252 224 C264 244 320 246 344 226 C364 208 396 214 402 224', '#fffbe8', 12, .85);
+    const at = [[196, 214], [222, 200], [246, 212], [214, 230], [240, 232], [268, 222], [266, 200], [290, 210], [284, 236], [178, 236], [312, 226], [230, 184], [256, 188]];
+    for (const [x, y] of at.sort((p, q) => p[1] - q[1])) b += kernel(x + rnd(-3, 3), y + 6, 16, rnd(-40, 40));
+    b += parsley(16, 96, 416, 196, 256);
+    return bowl(b, herb(300, 208, -60, 1.4));
+  },
+  porridge() {
+    let b = soup('pumsoup') + line('M110 218 C150 190 220 196 214 220 C208 240 160 236 168 220', '#ffe2a0', 10, .6);
+    for (const [x, y, r] of [[196, 214, 27], [254, 198, 25], [306, 224, 28], [246, 242, 26], [352, 204, 23], [150, 238, 22]].sort((p, q) => p[1] - q[1])) b += `<ellipse cx="${x}" cy="${y + 9}" rx="${r + 3}" ry="${f(r * .62)}" fill="#b9661b" opacity=".45"/><circle cx="${x}" cy="${y - 4}" r="${r}" fill="url(#ball)"/>`;
+    for (const [x, y, a] of [[212, 254, 24], [286, 252, -30], [322, 190, 12], [226, 178, -20], [392, 226, 40], [118, 214, -34]]) b += `<ellipse cx="${x}" cy="${y}" rx="15" ry="7" transform="rotate(${a} ${x} ${y})" fill="#7f9f4a" stroke="#4f6d2b" stroke-width="2.5"/>`;
+    return bowl(b);
+  },
+  cabbageroll() {
+    let s = plate(376) + P('M84 384 C96 334 200 322 262 330 C340 322 430 344 432 388 C424 424 330 440 256 436 C170 440 92 424 84 384Z', 'url(#redsoup)');
+    const roll = (x, y, a, k) => {
+      let v = `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">` + P('M-138 8 C-142 -50 -96 -64 -40 -62 C30 -68 108 -66 132 -34 C148 -6 140 48 110 58 C50 72 -60 72 -112 58 C-132 50 -138 30 -138 8Z', 'url(#cab)', 'stroke="#6f9f52" stroke-width="4" stroke-opacity=".7"');
+      v += line('M-126 14 C-60 -10 40 -14 134 0', '#f6fae2', 10, .95);
+      for (const [x0, d] of [[-90, 1], [-44, 1], [4, 1], [52, 1], [96, 1], [-70, -1], [-20, -1], [30, -1], [76, -1]]) v += line(`M${x0} ${d > 0 ? 4 : -2} C${x0 + 12} ${d * 20} ${x0 + 22} ${d * 34} ${x0 + 36} ${d * 46}`, '#f6fae2', 5, .75);
+      v += P('M-138 8 C-142 -40 -112 -60 -84 -62 C-108 -36 -112 20 -92 60 C-122 58 -136 34 -138 8Z', '#7fb257', 'opacity=".6"');
+      return v + '</g>';
+    };
+    s += roll(176, 268, -14, .84) + roll(334, 262, 12, .84) + roll(256, 340, -3, .98);
+    s += P('M196 306 C222 286 292 286 318 304 C330 322 318 352 304 346 C292 334 286 366 270 362 C256 352 248 372 234 356 C224 346 212 354 202 338 C196 326 190 316 196 306Z', 'url(#redsoup)') + herb(256, 316, -84, 1.5);
+    return s + shine(150, 236, 34, 9, -18, .5) + shine(352, 232, 34, 9, 10, .45);
+  },
+  salad() {
+    const leaf = (x, y, a, k, g = 'url(#cab)') => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">` + P('M0 30 C-34 22 -78 0 -76 -44 C-80 -72 -56 -74 -50 -94 C-36 -114 -18 -98 -4 -112 C16 -118 28 -98 44 -96 C66 -84 58 -64 72 -48 C78 -10 36 26 0 30Z', g, 'stroke="#5f8f43" stroke-width="3.5" stroke-opacity=".55"') + line('M0 24 C-2 -20 -2 -60 2 -98 M-1 0 C-18 -12 -34 -28 -44 -50 M1 0 C18 -12 34 -28 44 -52', '#f4f9df', 6, .9) + '</g>';
+    let top = leaf(134, 192, -52, 1.02, 'url(#cab2)') + leaf(378, 190, 50, 1.02, 'url(#cab2)') + leaf(200, 160, -20, 1.06) + leaf(310, 158, 20, 1.06) + leaf(256, 148, 0, 1.02, 'url(#lf2)') + leaf(164, 216, -34, .86) + leaf(350, 216, 34, .86);
+    const wedge = (x, y, a, k = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">` + P('M-54 0 C-44 40 44 40 54 0 C30 -14 -30 -14 -54 0Z', 'url(#tom)') + P('M-42 2 C-30 -8 30 -8 42 2 C28 22 -28 22 -42 2Z', '#ffb08f') + [-20, 0, 20].map(u => `<ellipse cx="${u}" cy="6" rx="6" ry="4" fill="#ffe9a8"/>`).join('') + '</g>';
+    top += wedge(176, 190, -16, 1.05) + wedge(336, 186, 18, 1.05) + wedge(262, 236, 4, 1.12);
+    for (const [x, y, a, l] of [[222, 152, 28, 84], [250, 178, -16, 92], [204, 214, 14, 78], [290, 206, -34, 84], [300, 142, 48, 74], [340, 230, 10, 66], [136, 222, -22, 60]]) top += `<g transform="translate(${x} ${y}) rotate(${a})">` + P(`M${-l / 2} -7 C${-l / 4} -15 ${l / 4} 1 ${l / 2} -7 L${l / 2} 6 C${l / 4} 14 ${-l / 4} -2 ${-l / 2} 6Z`, 'url(#car)', 'stroke="#b9560f" stroke-width="2" stroke-opacity=".5"') + '</g>';
+    for (const [x, y] of [[230, 200], [312, 178], [186, 246], [356, 206], [268, 158], [150, 176]]) top += kernel(x, y, 11, rnd(-40, 40));
+    return bowl(`<ellipse cx="256" cy="222" rx="196" ry="60" fill="#5f8f43"/>`, top + P('M58 222 C96 292 180 296 256 296 C332 296 416 292 454 222 C430 262 350 276 256 276 C162 276 82 262 58 222Z', 'url(#woodrim)'));
+  },
+  hotpot() {
+    let b = soup('broth');
+    const leaf = (x, y, a, k) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">` + P('M0 30 C-34 22 -78 0 -76 -44 C-80 -72 -56 -74 -50 -94 C-36 -114 -18 -98 -4 -112 C16 -118 28 -98 44 -96 C66 -84 58 -64 72 -48 C78 -10 36 26 0 30Z', 'url(#cab)', 'stroke="#5f8f43" stroke-width="3.5" stroke-opacity=".55"') + line('M0 24 C-2 -20 -2 -60 2 -98 M-1 0 C-18 -12 -34 -28 -44 -50 M1 0 C18 -12 34 -28 44 -52', '#f4f9df', 6, .9) + '</g>';
+    let top = leaf(142, 200, -44, .98) + leaf(196, 176, -16, .98) + leaf(250, 172, 8, .86);
+    top += `<g transform="translate(330 118) rotate(24) scale(.62)">${cob(150, 0)}</g><g transform="translate(392 146) rotate(40) scale(.58)">${cob(140, 0)}</g>`;
+    // 호박 조각
+    const slice = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">` + P('M-62 0 C-48 -46 48 -46 62 0 C44 -16 -44 -16 -62 0Z', '#4f7a38') + P('M-62 0 C-44 -34 44 -34 62 0 C52 38 -52 38 -62 0Z', 'url(#pum)') + P('M-34 4 C-20 -10 20 -10 34 4 C22 20 -22 20 -34 4Z', '#ffd88c', 'opacity=".8"') + '</g>';
+    top += slice(272, 204, -6) + slice(214, 232, 8);
+    top += cube(330, 214, 34, 'url(#pot)', '#cf9f4e') + cube(384, 212, 30, 'url(#pot)', '#cf9f4e');
+    top += P('M112 224 C110 188 168 176 190 206 C196 236 126 250 112 224Z', 'url(#tom)') + line('M150 186 C148 206 150 222 154 236', '#ffb59a', 5, .6) + herb(150, 194, -90, .7);
+    top += coin(284, 256, 34, 4) + coin(338, 258, 30, -10) + coin(172, 258, 30, 8) + parsley(7, 200, 330, 206, 246);
+    top += P('M46 214 C60 276 150 292 256 292 C362 292 452 276 466 214 C446 262 350 282 256 282 C162 282 66 262 46 214Z', 'url(#clayrim)') + `<ellipse cx="20" cy="246" rx="26" ry="19" fill="url(#clay)"/><ellipse cx="492" cy="246" rx="26" ry="19" fill="url(#clay)"/>`;
+    return bowl(b, top, 'clay');
+  },
+};
+
+// 한 장에 가로 3개. 순서는 Crops.cs의 작물, Dishes.cs의 요리 순서와 같다
+const SHEETS = {
+  'icons.png': ['carrot', 'tomato', 'strawberry', 'corn', 'pumpkin', 'cabbage'].map(n => icons[n]),
+  'dishes.png': ['grilledcorn', 'carrotcake', 'tart', 'stew', 'cornsoup', 'porridge', 'cabbageroll', 'salad', 'hotpot'].map(n => dishes[n]),
+}, CELL = 256, EDGE = 5;
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: CELL * 3, height: CELL * 2 } });
-  const cells = ORDER.map((name, i) => { seed = 7; return `<svg x="${i % 3 * CELL}" y="${Math.floor(i / 3) * CELL}" width="${CELL}" height="${CELL}" viewBox="0 0 512 512"><g class="i" filter="url(#wc)">${icons[name]()}</g></svg>`; });
-  await p.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="${CELL * 3}" height="${CELL * 2}"><defs>${defs}</defs>${cells.join('')}</svg>`);
-  // 그림이 칸을 꽉 채우게 맞춘다. 번지는 만큼(9)은 남긴다
-  await p.evaluate(([cell, edge]) => {
-    for (const g of document.querySelectorAll('.i')) {
-      const r = g.getBBox(), side = (Math.max(r.width, r.height) + 18) * cell / (cell - 2 * edge);
-      g.parentNode.setAttribute('viewBox', `${r.x + r.width / 2 - side / 2} ${r.y + r.height / 2 - side / 2} ${side} ${side}`);
-    }
-  }, [CELL, EDGE]);
-  fs.writeFileSync(process.argv[2], await p.screenshot({ omitBackground: true }));
+  for (const [file, draw] of Object.entries(SHEETS)) {
+    const w = CELL * 3, h = CELL * Math.ceil(draw.length / 3);
+    const p = await b.newPage({ viewport: { width: w, height: h } });
+    // 그림마다 자르기 틀의 이름이 겹치지 않게 번호를 붙인다
+    const cells = draw.map((d, i) => { seed = 7; return `<svg x="${i % 3 * CELL}" y="${Math.floor(i / 3) * CELL}" width="${CELL}" height="${CELL}" viewBox="0 0 512 512"><g class="i" filter="url(#wc)">${d().replace(/id="in"/g, `id="in${i}"`).replace(/#in\)/g, `#in${i})`)}</g></svg>`; });
+    await p.setContent(`<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>${defs}</defs>${cells.join('')}</svg>`);
+    // 그림이 칸을 꽉 채우게 맞춘다. 번지는 만큼(9)은 남긴다
+    await p.evaluate(([cell, edge]) => {
+      for (const g of document.querySelectorAll('.i')) {
+        const r = g.getBBox(), side = (Math.max(r.width, r.height) + 18) * cell / (cell - 2 * edge);
+        g.parentNode.setAttribute('viewBox', `${r.x + r.width / 2 - side / 2} ${r.y + r.height / 2 - side / 2} ${side} ${side}`);
+      }
+    }, [CELL, EDGE]);
+    fs.writeFileSync(path.join(process.argv[2], file), await p.screenshot({ omitBackground: true }));
+    await p.close();
+  }
   await b.close();
 })();

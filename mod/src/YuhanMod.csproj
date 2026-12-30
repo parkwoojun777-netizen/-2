@@ -31,6 +31,7 @@
     <!-- mod/art의 도구로 만든 모형과 그림 -->
     <EmbeddedResource Include="../art/out/atlas.png" LogicalName="atlas.png" />
     <EmbeddedResource Include="../art/out/icons.png" LogicalName="icons.png" />
+    <EmbeddedResource Include="../art/out/dishes.png" LogicalName="dishes.png" />
     <EmbeddedResource Include="../art/out/models.bin" LogicalName="models.bin" />
     <EmbeddedResource Include="../package/Harmony-LICENSE.txt" LogicalName="Harmony-LICENSE.txt" />
     <EmbeddedResource Include="$(FontDir)/OFL.txt" LogicalName="Jua-OFL.txt" />

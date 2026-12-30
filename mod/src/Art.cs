@@ -88,6 +88,15 @@ namespace YuhanMod
             return t;
         }
 
+        /// <summary>한 줄에 세 칸씩 그린 그림(mod/art/icons.js)에서 i번째 칸.</summary>
+        public static Sprite Icon(Texture2D sheet, int i)
+        {
+            int cell = sheet.width / 3;
+            Sprite s = Sprite.Create(sheet, new Rect(i % 3 * cell, sheet.height - (i / 3 + 1) * cell, cell, cell), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            s.hideFlags = HideFlags.HideAndDontSave;
+            return s;
+        }
+
         /// <summary>models.bin 안의 모형 하나. 이름은 mod/art/models.py에 있다.</summary>
         public static Mesh Shape(string name)
         {

@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Cooking;
 using Cooking.Farming;
+using FR;
+using HarmonyLib;
 using MangaEmote;
 using Narrative;
 using UnityEngine;
@@ -25,9 +28,12 @@ namespace YuhanMod
 
         private const int Chat = 0, Usual = 1, Now = 2, Urgent = 3; // 얼마나 급한 말인지
 
+        private static readonly EmoteKind[] Sore = { EmoteKind.BellyGrowl, EmoteKind.Gloom, EmoteKind.Sigh, EmoteKind.SquintEyes };
+
         private static readonly Dictionary<string, List<string>> Book = new Dictionary<string, List<string>>();
-        private static readonly Dictionary<string, float> Ready = new Dictionary<string, float>();
+        private static readonly Dictionary<string, List<string>> Left = new Dictionary<string, List<string>>(); // 상황마다 아직 하지 않은 말
         private static readonly Dictionary<string, string> Last = new Dictionary<string, string>();
+        private static readonly Dictionary<string, float> Ready = new Dictionary<string, float>();
         private static Wish _wish;
         private static int _rank;
         private static float _free;  // 덜 급한 말을 다시 꺼내도 되는 시각
@@ -42,16 +48,11 @@ namespace YuhanMod
         private bool _dead, _ripe, _dry, _full, _ate;
         private float _upAt;
 
-        public static void Install()
+        public static void Install(Harmony h)
         {
-            string kind = null;
-            foreach (string raw in File.ReadAllLines(Files.Extract("Lines.txt")))
-            {
-                string s = raw.Trim();
-                if (s.Length == 0 || s[0] == '#') continue;
-                if (s[0] == '[' && s[s.Length - 1] == ']') { kind = Key(s.Substring(1, s.Length - 2)); if (!Book.ContainsKey(kind)) Book[kind] = new List<string>(); }
-                else if (kind != null) Book[kind].Add(s);
-            }
+            // 처음 대사를 깔고, 사용자의 파일에 있는 상황은 그 내용으로 바꾼다
+            Read(Files.Text("Lines.txt"));
+            Read(File.ReadAllText(Files.Extract("Lines.txt")));
 
             World.Opened += () => new GameObject("YuhanMod.Lines").AddComponent<Lines>();
             GamePlayEventBus.OnGameplayEvent += Hear;
@@ -62,17 +63,50 @@ namespace YuhanMod
             WorldClock.OnPhaseChanged += phase =>
                 Say(phase == DayPhase.黎明 ? "새벽" : phase == DayPhase.白天 ? "아침" : phase == DayPhase.黄昏 ? "저녁" : "밤", Usual, 60f, null, 25f);
             WorldClock.OnSkipped += (from, to) => { if (to - from > 3600) Say("자고 일어났을 때", Now, 30f, null, 20f); };
-            Eat.Eaten += item =>
+            h.Patch(AccessTools.Method(typeof(ItemDefinitionSO), "UseFood"), postfix: new HarmonyMethod(typeof(Lines), nameof(AtePostfix)));
+            Eat.Eaten += item => // 생으로 먹었으면 바로 앞의 "요리를 먹을 때" 대신 이 말을 한다
             {
                 Crops.Crop c = Array.Find(Crops.All, x => x.Item == item);
                 Say("먹을 때", Now, 5f, c != null ? c.Name : "감자", 12f, EmoteKind.HappyEyes);
             };
+            CookingCraftController.Crafted += (item, food) => Say("요리를 마쳤을 때", Now, 5f,
+                food == null ? null : CookingFormula.HeatMishap(food.quality) != CookingFormula.火候失手.无 ? "실패" : food.successTier != CookSuccessTier.普通 ? "대성공" : item.GetLocalizedName(), 30f);
+            BadStomachC.Changed += (sick, layers, why) =>
+            {
+                // why는 까닭이다. 음식 때문이면 그 음식의 이름이고, "读档"은 저장한 때로 돌아간 것이다
+                if (layers != 1 || why == "读档" || PlayerGutSystem.Player == null || sick.gameObject != PlayerGutSystem.Player.gameObject) return;
+                Say("배탈이 났을 때", Urgent, 0f, why, 20f, EmoteKind.BellyGrowl);
+                Ready["배가 아플 때"] = Time.time + 25f;
+            };
             Farm.Shiny += () => Say("반짝이는 작물을 거둘 때", Urgent, 0f, null, 4f, EmoteKind.StarEyes);
             SeedBox.Taken += () => Say("씨앗을 받을 때", Now, 0f);
-            Privy.Left += () => Say("화장실에 다녀왔을 때", Now, 0f, null, 6f);
+            Privy.Left += cured => Say(cured ? "배탈이 나았을 때" : "화장실에 다녀왔을 때", Now, 0f, null, 6f, cured ? EmoteKind.HappyEyes : (EmoteKind?)null);
             Monsters.Seen += k => Say("몬스터를 만났을 때", Now, 20f, k.Name, 2f, EmoteKind.Surprise);
             Monsters.Beaten += k => Say("몬스터를 물리쳤을 때", k == Monsters.King ? Urgent : Now, k == Monsters.King ? 0f : 12f, k.Name, 2f, k == Monsters.King ? EmoteKind.Victory : (EmoteKind?)null);
             Monsters.Calm += () => Say("싸움이 끝났을 때", Usual, 30f);
+        }
+
+        private static void Read(string text)
+        {
+            HashSet<string> here = new HashSet<string>();
+            List<string> lines = null;
+            foreach (string raw in text.Split('\n'))
+            {
+                string s = raw.Trim();
+                if (s.Length == 0 || s[0] == '#') continue;
+                if (s[0] != '[' || s[s.Length - 1] != ']') { if (lines != null) lines.Add(s); continue; }
+                string key = Key(s.Substring(1, s.Length - 2));
+                if (here.Add(key)) Book[key] = new List<string>();
+                lines = Book[key];
+            }
+        }
+
+        /// <summary>주인공이 음식을 한입 먹었을 때. 동료에게 먹인 것은 뺀다.</summary>
+        private static void AtePostfix(ItemDefinitionSO __instance, GameObject user, GameObject target)
+        {
+            if ((target != null ? target : user) != PlayerRuntimeHub.Player) return;
+            if (_me != null) _me._ate = true;
+            Say("요리를 먹을 때", Now, 5f, __instance.GetLocalizedName(), 12f, __instance.eatBadStomachLayers > 0 ? EmoteKind.SquintEyes : EmoteKind.HappyEyes);
         }
 
         /// <summary>게임이 스스로 알려 주는 일들.</summary>
@@ -80,11 +114,6 @@ namespace YuhanMod
         {
             switch (what)
             {
-                case "food.eaten": // 생으로 먹었으면 바로 뒤에 Eat.Eaten이 더 어울리는 말로 바꾼다
-                    if (_me != null) _me._ate = true;
-                    Say("요리를 먹을 때", Now, 5f, null, 12f, EmoteKind.HappyEyes);
-                    break;
-                case "cooking.completed": Say("요리를 마쳤을 때", Now, 5f, null, 12f); break;
                 case "crop.planted": Say("작물을 심을 때", Usual, 30f); break;
                 case "crop.harvested": Say("작물을 거둘 때", Now, 12f); break;
                 case "shop.purchased": Say("물건을 샀을 때", Usual, 20f, null, 60f); break; // 가게를 닫은 뒤에
@@ -107,17 +136,23 @@ namespace YuhanMod
             _wish = new Wish { When = when, Who = who, Rank = rank, Rest = rest / Extras.Lines, Until = Time.time + wait, Face = face };
         }
 
+        /// <summary>한 상황의 말을 모두 한 번씩 하기 전에는 같은 말을 되풀이하지 않는다.</summary>
         private static string Pick(string when, string who)
         {
-            List<string> lines, own = null;
-            Book.TryGetValue(Key(when), out lines);
-            if (who != null) Book.TryGetValue(Key(when + ":" + who), out own);
-            if (own != null && own.Count > 0) lines = own; // 그 작물이나 몬스터에 맞춘 말이 먼저다
-            if (lines == null || lines.Count == 0) return null;
-            string last;
-            Last.TryGetValue(when, out last);
-            string[] fresh = lines.Where(l => l != last).ToArray(); // 같은 말을 잇달아 하지 않는다
-            return Last[when] = fresh.Length > 0 ? fresh[UnityEngine.Random.Range(0, fresh.Length)] : lines[0];
+            string key = Key(when), own = Key(when + ":" + who), last;
+            List<string> lines, left;
+            if (Book.TryGetValue(own, out lines) && lines.Count > 0) key = own; // 그 작물이나 몬스터에 맞춘 말이 먼저다
+            else if (!Book.TryGetValue(key, out lines) || lines.Count == 0) return null;
+            if (!Left.TryGetValue(key, out left) || left.Count == 0)
+            {
+                Last.TryGetValue(key, out last);
+                Left[key] = left = lines.Where(l => l != last).ToList(); // 방금 한 말로 다시 시작하지도 않는다
+                if (left.Count == 0) left.Add(lines[0]);
+            }
+            int i = UnityEngine.Random.Range(0, left.Count);
+            Last[key] = last = left[i];
+            left.RemoveAt(i);
+            return last;
         }
 
         /// <summary>대화, 메뉴, 이야기, 화장실, 쓰러짐처럼 혼잣말이 어울리지 않는 때.</summary>
@@ -201,11 +236,11 @@ namespace YuhanMod
                 else if (food.Normalized < 0.15f) Say("배고플 때", Usual, 170f, null, 1f, EmoteKind.BellyGrowl);
                 _ate = false;
             }
-            if (ContentPreferences.ExcretionEnabled && Time.time >= _since + 5f)
-            {
-                if (gut.UrgeNormalized >= 0.8f) Say("화장실이 급할 때", Usual, 60f, null, 1f);
-                else if (gut.UrgeNormalized >= 0.5f) Say("화장실에 가고 싶을 때", Usual, 170f, null, 1f);
-            }
+            if (Time.time < _since + 5f) return; // 집이나 마을에 왔다는 말이 먼저다
+            if (Privy.Ill(gut)) Say("배가 아플 때", Usual, 40f, null, 1f, Sore[UnityEngine.Random.Range(0, Sore.Length)]);
+            if (!ContentPreferences.ExcretionEnabled) return;
+            if (gut.UrgeNormalized >= 0.8f) Say("화장실이 급할 때", Usual, 60f, null, 1f);
+            else if (gut.UrgeNormalized >= 0.5f) Say("화장실에 가고 싶을 때", Usual, 170f, null, 1f);
         }
 
         /// <summary>집, 마을, 들판을 드나들 때와 한참 서 있거나 걸을 때.</summary>

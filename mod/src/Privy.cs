@@ -20,7 +20,7 @@ namespace YuhanMod
 
         /// <summary>화장실에 들어가고 나오는 동안. 참기와 몬스터가 기다려 준다.</summary>
         public static bool Busy => _me != null && _me._busy;
-        public static event Action Entered, Left;
+        public static event Action<bool> Left; // 배탈이 나았으면 true
 
         private static Privy _me;
         private static readonly Action<bool> SetAutoWalk = (Action<bool>)Delegate.CreateDelegate(typeof(Action<bool>), AccessTools.PropertySetter(typeof(StoryAutoWalk), "Active"));
@@ -107,11 +107,17 @@ namespace YuhanMod
             _doorWall.enabled = angle < 1f; // 열리는 문이 사람을 밀어내지 않게 한다
         }
 
+        public static bool Ill(PlayerGutSystem gut)
+        {
+            BadStomachC sick = gut.GetComponent<BadStomachC>();
+            return sick != null && sick.Layers > 0;
+        }
+
         private void Use()
         {
             PlayerGutSystem gut = PlayerGutSystem.Player;
             if (gut == null || _busy) return;
-            if (gut.UrgeNormalized * 100f < Least) { HeadText.Show("지금은 안 가도 괜찮아."); return; }
+            if (gut.UrgeNormalized * 100f < Least && !Ill(gut)) { HeadText.Show("지금은 안 가도 괜찮아."); return; }
             StartCoroutine(Visit(gut));
         }
 
@@ -119,7 +125,7 @@ namespace YuhanMod
         {
             Begin(gut);
             float need = gut.UrgeNormalized;
-            if (Entered != null) Entered();
+            bool ill = Ill(gut);
             Look(Camera(), 0.6f);
             yield return Walk(Front, 3f);
             Sound.Play("문 열기", _door.position, 0.8f);
@@ -131,8 +137,7 @@ namespace YuhanMod
             Hide(true);
             Place(Inside);
             gut.ClearUrge();
-            BadStomachC sick = gut.GetComponent<BadStomachC>();
-            if (sick != null) sick.ClearAll("화장실");
+            if (ill) gut.GetComponent<BadStomachC>().ClearAll("화장실");
             yield return new WaitForSeconds(Mathf.Lerp(1f, 2f, need));
             Sound.Play("물 내리기", transform.position + Vector3.up, 0.8f);
             yield return new WaitForSeconds(1.5f);
@@ -155,7 +160,7 @@ namespace YuhanMod
                 World.Give(own.fertilizerItem, n, gut.transform.position);
                 HeadText.Show(own.fertilizerItem.GetLocalizedName() + " " + n + "개를 얻었다!", 2.5f);
             }
-            if (Left != null) Left();
+            if (Left != null) Left(ill);
         }
 
         /// <summary>게임이 이야기 중에 캐릭터를 저절로 걷게 할 때와 같은 방법으로 걷게 하고, 그동안 다른 조작은 받지 않는다.</summary>

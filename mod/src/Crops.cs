@@ -17,27 +17,28 @@ namespace YuhanMod
     {
         internal sealed class Crop
         {
-            public string Name, Model, About, Category;
+            public string Name, Model, About;
             public int Price, Stack = 8, Size = 1, Min, Max;
             public float Grow;                 // 다 자라는 시간(초). Farm.ini의 GrowSpeed로 더 빨라진다
             public float Full, Gas, Urge;      // 생으로 먹을 때 포만감, 가스, 배설 욕구
-            public IngredientBuffType Buff;    // 생으로 먹을 때 붙는 효과
+            public IngredientBuffType Buff;    // 먹으면 붙는 효과
             public BuffValueMode Mode;
-            public float Value, Seconds;
+            public float Value, Seconds;       // 생으로 먹을 때의 세기와 시간
+            public float Cooked;               // 요리에 넣을 때의 세기. 여러 재료를 섞으면 게임이 평균을 낸다
             public ItemDefinitionSO Item, Seed;
         }
 
         internal static readonly Crop[] All =
         {
-            new Crop { Name = "당근", Model = "carrot", Category = "根菜", Price = 4, Grow = 480, Min = 4, Max = 6, Full = 8, Gas = 4, Urge = 3, Buff = IngredientBuffType.移动速度, Mode = BuffValueMode.百分比, Value = 8, Seconds = 60, About = "아삭아삭하고 달콤하다. 그냥 먹으면 한동안 발걸음이 가벼워진다." },
-            new Crop { Name = "토마토", Model = "tomato", Category = "果菜", Price = 4, Grow = 720, Min = 5, Max = 8, Full = 7, Gas = 2, Urge = 4, Buff = IngredientBuffType.生命回复, Value = 1, Seconds = 20, About = "햇볕을 듬뿍 받아 새빨갛다. 그냥 먹으면 체력이 조금씩 차오른다." },
-            new Crop { Name = "딸기", Model = "strawberry", Category = "果菜", Price = 3, Grow = 540, Min = 6, Max = 9, Full = 5, Gas = 1, Urge = 2, Buff = IngredientBuffType.魔力回复, Value = 1, Seconds = 20, About = "한입에 쏙 들어가는 새콤달콤한 딸기. 그냥 먹으면 마력이 조금씩 차오른다." },
-            new Crop { Name = "옥수수", Model = "corn", Category = "谷物", Price = 8, Grow = 900, Min = 3, Max = 5, Full = 14, Gas = 12, Urge = 6, Buff = IngredientBuffType.力量, Value = 2, Seconds = 60, About = "알이 꽉 찬 옥수수. 그냥 먹으면 든든해서 한동안 힘이 세진다." },
-            new Crop { Name = "호박", Model = "pumpkin", Category = "果菜", Price = 20, Stack = 4, Size = 2, Grow = 1200, Min = 2, Max = 3, Full = 30, Gas = 10, Urge = 8, Buff = IngredientBuffType.防御力, Value = 3, Seconds = 60, About = "묵직하고 큼직한 호박. 그냥 먹으면 배가 아주 부르고 한동안 몸이 튼튼해진다." },
-            new Crop { Name = "양배추", Model = "cabbage", Category = "叶菜", Price = 7, Grow = 600, Min = 3, Max = 4, Full = 9, Gas = 40, Urge = 10, About = "겹겹이 꽉 찬 양배추. 먹으면 뱃속에 가스가 금방 찬다." },
+            new Crop { Name = "당근", Model = "carrot", Price = 4, Grow = 480, Min = 4, Max = 6, Full = 8, Gas = 4, Urge = 3, Buff = IngredientBuffType.移动速度, Mode = BuffValueMode.百分比, Value = 8, Seconds = 60, Cooked = 15, About = "아삭아삭하고 달콤하다. 먹으면 한동안 발걸음이 가벼워진다. 요리에 넣으면 더 좋다." },
+            new Crop { Name = "토마토", Model = "tomato", Price = 4, Grow = 720, Min = 5, Max = 8, Full = 7, Gas = 2, Urge = 4, Buff = IngredientBuffType.生命回复, Value = 1, Seconds = 20, Cooked = 3, About = "햇볕을 듬뿍 받아 새빨갛다. 먹으면 체력이 조금씩 차오른다. 요리에 넣으면 더 좋다." },
+            new Crop { Name = "딸기", Model = "strawberry", Price = 3, Grow = 540, Min = 6, Max = 9, Full = 5, Gas = 1, Urge = 2, Buff = IngredientBuffType.魔力回复, Value = 1, Seconds = 20, Cooked = 3, About = "한입에 쏙 들어가는 새콤달콤한 딸기. 먹으면 마력이 조금씩 차오른다. 요리에 넣으면 더 좋다." },
+            new Crop { Name = "옥수수", Model = "corn", Price = 8, Grow = 900, Min = 3, Max = 5, Full = 14, Gas = 12, Urge = 6, Buff = IngredientBuffType.力量, Value = 2, Seconds = 60, Cooked = 6, About = "알이 꽉 찬 옥수수. 먹으면 든든해서 한동안 힘이 세진다. 요리에 넣으면 더 좋다." },
+            new Crop { Name = "호박", Model = "pumpkin", Price = 20, Stack = 4, Size = 2, Grow = 1200, Min = 2, Max = 3, Full = 30, Gas = 10, Urge = 8, Buff = IngredientBuffType.防御力, Value = 3, Seconds = 60, Cooked = 6, About = "묵직하고 큼직한 호박. 먹으면 배가 아주 부르고 한동안 몸이 튼튼해진다. 요리에 넣으면 더 좋다." },
+            new Crop { Name = "양배추", Model = "cabbage", Price = 7, Grow = 600, Min = 3, Max = 4, Full = 9, Gas = 40, Urge = 10, Buff = IngredientBuffType.最大生命, Cooked = 30, About = "겹겹이 꽉 찬 양배추. 그냥 먹으면 뱃속에 가스가 금방 찬다. 요리에 넣으면 한동안 최대 체력이 늘어난다." },
         };
 
-        private const string Store = "杂货铺"; // 마을 잡화점
+        private const string Store = "杂货铺", Tavern = "tavern"; // 마을 잡화점, 요리를 사 주는 술집
 
         private static ItemDefinitionSO _potato;
         public static ItemDefinitionSO Potato => _potato != null ? _potato : _potato = Array.Find(Resources.FindObjectsOfTypeAll<ItemDefinitionSO>(), i => i.name == "马铃薯");
@@ -56,14 +57,21 @@ namespace YuhanMod
             try
             {
                 Create();
-                ShopDefinitionSO shop = Array.Find(__instance.shops, s => s != null && s.shopId == Store);
-                if (shop == null) return;
-                shop.entries = shop.entries.Concat(All.Where(c => shop.FindEntry(c.Item) == null).Select(c => new ShopItemEntry
+                Trade(__instance, Store, All.Select(c => new ShopItemEntry
                 {
                     item = c.Item, requiresIntroduction = false, quotaMode = ShopStockQuotaMode.自定量上限, customPoolPerRestock = 10, customVisibleCap = 10
-                })).ToArray();
+                }));
+                Dishes.Create();
+                // 술집은 으깬 감자처럼 사 주기만 한다
+                Trade(__instance, Tavern, Dishes.All.Select(d => new ShopItemEntry { item = d.Item, playerCanBuy = false, requiresIntroduction = false, sellToGhostRatio = 0f }));
             }
-            catch (Exception e) { Debug.LogError("[YuhanMod] 새 작물을 만들지 못함: " + e); }
+            catch (Exception e) { Debug.LogError("[YuhanMod] 새 작물과 요리를 만들지 못함: " + e); }
+        }
+
+        private static void Trade(ShopRuntime shops, string id, IEnumerable<ShopItemEntry> more)
+        {
+            ShopDefinitionSO shop = Array.Find(shops.shops, s => s != null && s.shopId == id);
+            if (shop != null) shop.entries = shop.entries.Concat(more.Where(e => shop.FindEntry(e.item) == null)).ToArray();
         }
 
         /// <summary>가게는 게임 시간으로 한 시간마다 물건을 채운다. 처음부터 살 수 있게 몇 개 놓아 둔다.</summary>
@@ -72,13 +80,12 @@ namespace YuhanMod
             foreach (Crop c in All) if (c.Item != null) __instance.StockAtLeast(Store, c.Item, 6);
         }
 
-        private static void Create()
+        internal static void Create()
         {
             if (All[0].Item != null) return;
             ItemDefinitionSO seed = (ItemDefinitionSO)Potato.plantCrop;
 
             Texture2D sheet = Art.Picture("icons.png", false);
-            const int cell = 256;
             Transform shelf = new GameObject("YuhanMod.Crops").transform; // 밭에 찍어 낼 원본을 두는 곳. 꺼 두어 보이지 않는다
             UnityEngine.Object.DontDestroyOnLoad(shelf.gameObject);
             shelf.gameObject.SetActive(false);
@@ -86,17 +93,16 @@ namespace YuhanMod
             for (int i = 0; i < All.Length; i++)
             {
                 Crop c = All[i];
-                Sprite icon = Sprite.Create(sheet, new Rect(i % 3 * cell, (1 - i / 3) * cell, cell, cell), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
-                icon.hideFlags = HideFlags.HideAndDontSave;
+                Sprite icon = Art.Icon(sheet, i);
 
                 c.Item = Clone(Potato, "YuhanMod_" + c.Model, c.Name, c.About, icon);
                 c.Item.price = c.Price;
                 c.Item.maxStack = c.Stack;
                 c.Item.gridWidth = c.Item.gridHeight = c.Size;
                 c.Item.cutSpriteHorizontal = icon;
-                c.Item.ingredientCategoryId = c.Category;
+                c.Item.ingredientCategoryId = c.Name; // 요리법이 "뿌리채소"가 아니라 "당근"을 찾게 한다. 게임의 재료 갈래에 없는 이름은 그대로 화면에 나온다
                 c.Item.satietyValue = c.Full * 2f; // 감자도 익히면 생으로 먹을 때의 두 배다
-                c.Item.ingredientBuffs = new List<CookBuffValue> { new CookBuffValue(IngredientBuffType.胀气值, BuffValueMode.固定值, c.Gas) };
+                c.Item.ingredientBuffs = new List<CookBuffValue> { new CookBuffValue(IngredientBuffType.胀气值, BuffValueMode.固定值, c.Gas), new CookBuffValue(c.Buff, c.Mode, c.Cooked) };
 
                 c.Seed = Clone(seed, c.Item.name + "_seed", c.Name, c.About, icon);
                 c.Seed.price = c.Price;
