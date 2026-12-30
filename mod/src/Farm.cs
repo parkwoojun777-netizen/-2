@@ -127,7 +127,7 @@ namespace YuhanMod
         }
 
         /// <summary>이 물건이 몇 개 더 들어가는지.</summary>
-        private static int Room(GridInventoryBehaviour grid, ItemSO item, bool shiny)
+        internal static int Room(GridInventoryBehaviour grid, ItemSO item, bool shiny)
         {
             if (grid == null) return 0;
             int stack = item.isStackable ? item.maxStack : 1, room = 0, places = 0;

@@ -8,6 +8,8 @@
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- 게임이 쓰는 mscorlib 등에 맞춰 컴파일한다. net472의 것에는 유니티 함수가 쓰는 Span이 없다 -->
+    <FrameworkPathOverride>$(GameManaged)</FrameworkPathOverride>
   </PropertyGroup>
   <ItemGroup>
     <!-- 게임의 Managed 폴더, 0Harmony.dll, 글꼴 폴더의 경로는 build.sh가 넘겨 준다 -->
@@ -24,6 +26,11 @@
     <EmbeddedResource Include="../lang/ko_pattern.tsv" LogicalName="ko_pattern.tsv" />
     <EmbeddedResource Include="../HoldUrge.ini" LogicalName="HoldUrge.ini" />
     <EmbeddedResource Include="../Farm.ini" LogicalName="Farm.ini" />
+    <EmbeddedResource Include="../Extras.ini" LogicalName="Extras.ini" />
+    <!-- mod/art의 도구로 만든 모형과 그림 -->
+    <EmbeddedResource Include="../art/out/atlas.png" LogicalName="atlas.png" />
+    <EmbeddedResource Include="../art/out/icons.png" LogicalName="icons.png" />
+    <EmbeddedResource Include="../art/out/models.bin" LogicalName="models.bin" />
     <EmbeddedResource Include="../package/Harmony-LICENSE.txt" LogicalName="Harmony-LICENSE.txt" />
     <EmbeddedResource Include="$(FontDir)/OFL.txt" LogicalName="Jua-OFL.txt" />
   </ItemGroup>

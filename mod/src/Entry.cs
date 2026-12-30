@@ -25,6 +25,11 @@ namespace YuhanMod
             Try("한글 패치", () => Korean.Install(harmony));
             Try("참기", () => HoldUrge.Install(harmony));
             Try("농사", () => Farm.Install(harmony));
+            Try("추가 기능 준비", () => { Extras.Load(); World.Install(); });
+            if (Extras.NewCrops != 0f) Try("새 작물", () => { Crops.Install(harmony); SeedBox.Install(); });
+            if (Extras.RawEat != 0f) Try("생으로 먹기", () => Eat.Install(harmony));
+            if (Extras.Toilet != 0f) Try("화장실", Privy.Install);
+            if (Extras.Monsters != 0f) Try("몬스터", () => Monsters.Install(harmony));
         }
 
         private static void Try(string name, Action a)

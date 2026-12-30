@@ -118,6 +118,7 @@ namespace YuhanMod
             if (!on || dt <= 0f) { _burstAt = 0f; return; }
 
             Fill();
+            if (Privy.Busy) { _burstAt = _leak = 0f; return; } // 화장실에 들어가는 중에는 기다려 준다
             Leak(urge, dt);
             Force(urge);
             if (Level > 0.5f && Free && Time.time >= _nextEmote)
@@ -233,7 +234,7 @@ namespace YuhanMod
         }
 
         /// <summary>튜토리얼은 정해진 곳에서 볼일을 보는 것까지 기다리므로 끼어들지 않는다.</summary>
-        private static bool InTutorial => NarrativeDirector.Runs.Any(r => r != null && r.graph != null && r.graph.resumable);
+        internal static bool InTutorial => NarrativeDirector.Runs.Any(r => r != null && r.graph != null && r.graph.resumable);
 
         /// <summary>게임이 "배탈"로 강제 배설을 시작할 때와 같은 순서를 밟는다.</summary>
         private void Begin()
