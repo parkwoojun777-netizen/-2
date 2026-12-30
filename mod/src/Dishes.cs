@@ -43,59 +43,69 @@ namespace YuhanMod
 
         public static void Install(Harmony h)
         {
-            h.Patch(AccessTools.Method(typeof(FoodCraftGuiModule), "Awake"), postfix: new HarmonyMethod(typeof(Dishes), nameof(KitchenPostfix)));
+            HarmonyMethod fill = new HarmonyMethod(typeof(Dishes), nameof(Fill));
+            h.Patch(AccessTools.Method(typeof(FoodCraftGuiModule), "Awake"), postfix: fill);
+            h.Patch(AccessTools.Method(typeof(FoodCraftGuiModule), nameof(FoodCraftGuiModule.Open)), prefix: fill);
         }
 
-        /// <summary>요리 화면이 준비될 때마다 요리법 목록의 으깬 감자 뒤에 새 요리법을 잇는다.</summary>
-        private static void KitchenPostfix(FoodCraftGuiModule __instance)
+        /// <summary>요리 화면이 준비될 때와 열릴 때마다, 요리법 목록의 으깬 감자 뒤에 빠진 요리법을 잇는다.</summary>
+        private static void Fill(FoodCraftGuiModule __instance)
         {
             try
             {
                 Crops.Create();
                 Create();
-                __instance.blueprintCatalog.AddRange(All.Select(d => d.Recipe).Where(r => !__instance.blueprintCatalog.Contains(r)));
+                __instance.blueprintCatalog.AddRange(All.Select(d => d.Recipe).Where(r => r != null && !__instance.blueprintCatalog.Contains(r)));
             }
             catch (Exception e) { Debug.LogError("[YuhanMod] 새 요리법을 넣지 못함: " + e); }
         }
 
+        /// <summary>아직 없는 요리를 만든다. 하나가 잘못되어도 나머지는 만들고, 못 만든 것은 다음에 부를 때 다시 해 본다.</summary>
         internal static void Create()
         {
-            if (All[0].Item != null) return;
+            if (All.All(d => d.Recipe != null)) return;
             ItemDefinitionSO mash = Array.Find(Resources.FindObjectsOfTypeAll<ItemDefinitionSO>(), i => i.name == "土豆泥");
             Texture2D sheet = Art.Picture("dishes.png", false);
             for (int i = 0; i < All.Length; i++)
             {
-                Dish d = All[i];
-                Sprite icon = Art.Icon(sheet, i);
-                List<CookIngredientStack> usual = d.Need.Select(n => CookItemAccess.ToCookStack(n.Key == "감자" ? Crops.Potato : Crops.Named(n.Key).Item, n.Value)).ToList();
-
-                FoodBlueprintSO r = d.Recipe = UnityEngine.Object.Instantiate(mash.sourceBlueprint);
-                r.name = "YuhanMod_" + d.Id + "_recipe";
-                r.hideFlags = HideFlags.HideAndDontSave;
-                Guid.SetValue(r, "");
-                r.blueprintNameLoc = Crops.Text(d.Name);
-                r.blueprintDescLoc = Crops.Text(d.About);
-                r.icon = icon;
-                r.parameters.baseBites = d.Bites;
-                r.parameters.greatSuccessThreshold = d.Luck;
-                r.parameters.categoryReqs = usual.Select(s => new CookCategoryReq { categoryId = s.category, requiredPortions = s.count, maxDistinctTypes = 2 }).ToList(); // 보통 것과 반짝이는 것
-                r.buffDurationSeconds = d.Seconds;
-                r.priceIntegral = d.Worth;
-                // 베낀 순서는 썰기, 불 조절이다
-                if (d.Cold) r.craftSteps.RemoveAt(1);
-                if (d.Cuts == 0) r.craftSteps.RemoveAt(0);
-                else r.craftSteps[0].baseCount = d.Cuts;
-
-                // 만들어 먹을 때는 넣은 재료로 셈하고, 물건 자체에는 딱 맞게 넣은 보통 결과를 적어 둔다
-                CookResult plain = CookingService.Preview(r, usual, null).result;
-                ItemDefinitionSO it = d.Item = Crops.Clone(mash, "YuhanMod_" + d.Id, d.Name, d.About, icon);
-                it.price = Mathf.RoundToInt(r.UnitPriceFor(CookingService.IngredientCost(r.parameters, usual)));
-                it.foodBaseBuffs = plain.buffs.Select(b => new CookBuffValue(b.buffType, b.mode, b.baseValue)).ToList();
-                it.fallbackSatietyPerBite = CookingFormula.SatietyPerBite(plain.totalSatiety, plain.bites);
-                it.sourceBlueprint = r;
-                r.output = it;
-                ItemKeyRegistry.Register(it);
+                if (All[i].Recipe != null) continue;
+                try { Make(All[i], mash, Art.Icon(sheet, i)); }
+                catch (Exception e) { Debug.LogError("[YuhanMod] " + All[i].Name + "을(를) 만들지 못함: " + e); }
             }
+        }
+
+        private static void Make(Dish d, ItemDefinitionSO mash, Sprite icon)
+        {
+            List<CookIngredientStack> usual = d.Need.Select(n => CookItemAccess.ToCookStack(n.Key == "감자" ? Crops.Potato : Crops.Named(n.Key).Item, n.Value)).ToList();
+
+            FoodBlueprintSO r = UnityEngine.Object.Instantiate(mash.sourceBlueprint);
+            r.name = "YuhanMod_" + d.Id + "_recipe";
+            r.hideFlags = HideFlags.HideAndDontSave;
+            Guid.SetValue(r, "");
+            r.blueprintNameLoc = Crops.Text(d.Name);
+            r.blueprintDescLoc = Crops.Text(d.About);
+            r.icon = icon;
+            r.parameters.baseBites = d.Bites;
+            r.parameters.greatSuccessThreshold = d.Luck;
+            r.parameters.categoryReqs = usual.Select(s => new CookCategoryReq { categoryId = s.category, requiredPortions = s.count, maxDistinctTypes = 2 }).ToList(); // 보통 것과 반짝이는 것
+            r.buffDurationSeconds = d.Seconds;
+            r.priceIntegral = d.Worth;
+            // 베낀 순서는 썰기, 불 조절이다
+            if (d.Cold) r.craftSteps.RemoveAt(1);
+            if (d.Cuts == 0) r.craftSteps.RemoveAt(0);
+            else r.craftSteps[0].baseCount = d.Cuts;
+
+            // 만들어 먹을 때는 넣은 재료로 셈하고, 물건 자체에는 딱 맞게 넣은 보통 결과를 적어 둔다
+            CookResult plain = CookingService.Preview(r, usual, null).result;
+            ItemDefinitionSO it = Crops.Clone(mash, "YuhanMod_" + d.Id, d.Name, d.About, icon);
+            it.price = Mathf.RoundToInt(r.UnitPriceFor(CookingService.IngredientCost(r.parameters, usual)));
+            it.foodBaseBuffs = plain.buffs.Select(b => new CookBuffValue(b.buffType, b.mode, b.baseValue)).ToList();
+            it.fallbackSatietyPerBite = CookingFormula.SatietyPerBite(plain.totalSatiety, plain.bites);
+            it.sourceBlueprint = r;
+            r.output = it;
+            ItemKeyRegistry.Register(it);
+            d.Item = it;
+            d.Recipe = r;
         }
     }
 }

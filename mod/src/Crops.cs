@@ -63,7 +63,7 @@ namespace YuhanMod
                 }));
                 Dishes.Create();
                 // 술집은 으깬 감자처럼 사 주기만 한다
-                Trade(__instance, Tavern, Dishes.All.Select(d => new ShopItemEntry { item = d.Item, playerCanBuy = false, requiresIntroduction = false, sellToGhostRatio = 0f }));
+                Trade(__instance, Tavern, Dishes.All.Where(d => d.Item != null).Select(d => new ShopItemEntry { item = d.Item, playerCanBuy = false, requiresIntroduction = false, sellToGhostRatio = 0f }));
             }
             catch (Exception e) { Debug.LogError("[YuhanMod] 새 작물과 요리를 만들지 못함: " + e); }
         }
