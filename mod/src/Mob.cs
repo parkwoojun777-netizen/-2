@@ -45,6 +45,7 @@ namespace YuhanMod
             cc.skinWidth = 0.03f;
             cc.stepOffset = Mathf.Min(0.3f, cc.height * 0.6f);
             cc.slopeLimit = 55f;
+            cc.excludeLayers = 1 << go.layer; // 몬스터끼리 부딪히면 서로의 머리 위로 올라타므로, 부딪히는 대신 Aside로 비켜난다
 
             StatusC st = go.AddComponent<StatusC>();
             st.characterRole = CharacterRole.Enemy;
@@ -468,7 +469,7 @@ namespace YuhanMod
             _knock = Vector3.MoveTowards(_knock, Vector3.zero, dt * 14f);
             _fall = _cc.isGrounded ? -2f : _fall - 14f * dt;
             Vector3 was = transform.position;
-            CollisionFlags hit = _cc.Move((v + _knock + Vector3.up * _fall) * dt);
+            CollisionFlags hit = _cc.Move((v + _knock + Aside() + Vector3.up * _fall) * dt);
             if ((hit & CollisionFlags.Sides) != 0 && v.sqrMagnitude > 0.01f && Flat(transform.position - was).magnitude < v.magnitude * dt * 0.3f && _state != State.Chase) _blocked = true;
 
             float moved = Flat(transform.position - was).magnitude;
@@ -483,6 +484,23 @@ namespace YuhanMod
                 else _ball.localRotation = Quaternion.RotateTowards(_ball.localRotation, Quaternion.identity, 420f * dt); // 멈추면 얼굴이 앞으로 온다
             }
             else if (_footL != null) _step += moved * 9f / Kind.Size;
+        }
+
+        /// <summary>다른 몬스터와 겹친 만큼 옆으로 비켜난다. 덩치가 클수록 덜 밀리고, 덤벼드는 동안에는 노린 길을 벗어나지 않는다.</summary>
+        private Vector3 Aside()
+        {
+            Vector3 push = Vector3.zero;
+            if (_state == State.Strike) return push;
+            foreach (Mob m in All)
+            {
+                if (m == this || !m._cc.enabled) continue;
+                Vector3 way = Flat(transform.position - m.transform.position);
+                float over = _cc.radius + m._cc.radius + 0.1f - way.magnitude;
+                if (over <= 0f) continue;
+                if (way.sqrMagnitude < 0.0001f) way = Quaternion.Euler(0f, All.IndexOf(this) * 97f, 0f) * Vector3.forward; // 똑같은 자리에 있으면 아무 쪽으로나
+                push += way.normalized * over * m.Kind.Size / (Kind.Size + m.Kind.Size);
+            }
+            return Vector3.ClampMagnitude(push * 20f, 5f);
         }
 
         private void Pose(float dt)
