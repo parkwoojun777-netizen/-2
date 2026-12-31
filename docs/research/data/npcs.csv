@@ -1,0 +1,242 @@
+﻿분류,내부이름,표시이름,소스 체력(기본),소스 체력(리벤전스),소스 체력(보스러시),접촉피해,방어력,피해감소,약점,저항,드롭 코인,보스,소스경로
+가라앉은 바다,BabyGhostBell,Baby Ghost Bell,5,,,0,0,,,,,,NPCs/SunkenSea/BabyGhostBell.cs
+가라앉은 바다,BlindedAngler,Blinded Angler,750,,,150,30,,질병·전기,열·물,40실버,,NPCs/SunkenSea/BlindedAngler.cs
+가라앉은 바다,Clam,Clam,150 (하드모드 300),,,30 (하드모드 60),9999,,질병·전기,열·물,5실버,,NPCs/SunkenSea/Clam.cs
+가라앉은 바다,EutrophicRay,Eutrophic Ray,200 (하드모드 500),,,20 (하드모드 50),5 (하드모드 15),,질병·전기,열·물,1실버,,NPCs/SunkenSea/EutrophicRay.cs
+가라앉은 바다,GhostBell,Ghost Bell,120 (하드모드 400),,,25 (하드모드 75),0 (하드모드 10),,질병,열·전기·물,1실버,,NPCs/SunkenSea/GhostBell.cs
+가라앉은 바다,GiantClam,Giant Clam,1250 (하드모드 7500),,,50 (하드모드 100),10 (하드모드 35),,질병·전기,열·물,5골드 1골드,,NPCs/SunkenSea/GiantClam.cs
+가라앉은 바다,PrismBack,Prism-Back,500 (하드모드 1000),,,20 (하드모드 40),15 (하드모드 25),,질병·전기,열·물,2실버,,NPCs/SunkenSea/PrismBack.cs
+가라앉은 바다,SeaFloaty,Sea Floaty,50,,,5,0,,,,50코퍼,,NPCs/SunkenSea/SeaFloaty.cs
+가라앉은 바다,SeaMinnow,Sea Minnow,5,,,0,0,,,,,,NPCs/SunkenSea/SeaMinnow.cs
+가라앉은 바다,SeaSerpent1,Sea Serpent,3000,,,50,10,,질병·전기,열·물,20실버,,NPCs/SunkenSea/SeaSerpent1.cs
+기타,CalamitasEnchantDemon,Demon,100000,,,270,0,,냉기·물,열,,,NPCs/Other/CalamitasEnchantDemon.cs
+기타,DemonPortal,Mysterious Portal,25000,,,0,0,,냉기·물,열,,,NPCs/Other/DemonPortal.cs
+기타,ExhumedHeart,Exhumed Brimstone Heart,50000,,,0,0,,냉기·물,열,,,NPCs/Other/ExhumedHeart.cs
+기타,LecherousOrb,Lecherous Orb,180000,,,0,0,,냉기·물,열,,,NPCs/Other/LecherousOrb.cs
+기타,THELORDE,THE LORDE,2500000,,,69,100,,,,100플래티넘,Y,NPCs/Other/THELORDE.cs
+기타,VolatileSlime,Volatile Slime,75,,,0,0,,열,질병,,,NPCs/Other/VolatileSlime.cs
+드레이돈 연구소,Androomba,Androomba,80,,,0,,,,,,,NPCs/DraedonLabThings/Androomba.cs
+드레이돈 연구소,Nanodroid,Nanodroid,,,,,,,,,,,NPCs/DraedonLabThings/Nanodroid.cs
+드레이돈 연구소,RepairUnitCritter,Repair Unit,80,,,0,,,,,,,NPCs/DraedonLabThings/RepairUnitCritter.cs
+마을 NPC,AndroombaFriendly,Androomba Pal,80,,,0,,,전기,질병,,,NPCs/TownNPCs/AndroombaFriendly.cs
+마을 NPC,Archmage,Archmage,20000,,,10,15,,열·질병,냉기,,,NPCs/TownNPCs/Archmage.cs
+마을 NPC,Bandit,Bandit,250,,,10,15,,열·냉기·질병,,,,NPCs/TownNPCs/Bandit.cs
+마을 NPC,BrimstoneWitch,Brimstone Witch,960000,,,10,120,,냉기·질병,열,,,NPCs/TownNPCs/BrimstoneWitch.cs
+마을 NPC,SeaKing,Sea King,7500,,,10,25,,질병·전기,열·물,,,NPCs/TownNPCs/SeaKing.cs
+마을 NPC,ShadySalesman,Shady Salesman,250,,,10,15,,열·냉기·질병,,,,NPCs/TownNPCs/ShadySalesman.cs
+마을 NPC,TownPiggy,Town Piggy,250,,,0,0,,열·냉기·질병,,,,NPCs/TownNPCs/TownPiggy.cs
+바닐라 보스 개편용,BrainIllusion,Brain Illusion,1,,,20,,,,,,Y,NPCs/VanillaNPCAIOverrides/Bosses/BrainOfCthulhu/BrainIllusion.cs
+바닐라 보스 개편용,FalseBrain,False Brain,1,,,0,,,,,,Y,NPCs/VanillaNPCAIOverrides/Bosses/BrainOfCthulhu/FalseBrain.cs
+별 감염 지대,Aries,Aries,300,,,50,22,,열,질병,3실버,,NPCs/Astral/Aries.cs
+별 감염 지대,Astraglomerate,Astraglomerate,600,,,0,30,,열,질병,8실버,,NPCs/Astral/Astraglomerate.cs
+별 감염 지대,AstralProbe,Astral Probe,120,,,0,20,,열,질병,1실버,,NPCs/Astral/AstralProbe.cs
+별 감염 지대,AstralSlime,Astral Slime,240,,,40,18,,열,질병,2실버,,NPCs/Astral/AstralSlime.cs
+별 감염 지대,AstralachneaGround,Astralachnea,500,,,55,30,,열,질병,8실버,,NPCs/Astral/AstralachneaGround.cs
+별 감염 지대,Atlas,Atlas,1200,,,70,40,,열,질병,50실버,,NPCs/Astral/Atlas.cs
+별 감염 지대,FusionFeeder,Fusion Feeder,500,,,45,28,,열,질병,8실버,,NPCs/Astral/FusionFeeder.cs
+별 감염 지대,Glomerling,Glomerling,160,,,30,0,,열,질병,,,NPCs/Astral/Glomerling.cs
+별 감염 지대,Hadarian,Hadarian,360,,,50,18,,열,질병,8실버,,NPCs/Astral/Hadarian.cs
+별 감염 지대,Mantis,Mantis,400,,,55,22,,열,질병,5실버,,NPCs/Astral/Mantis.cs
+별 감염 지대,Nova,Nova,300,,,45,26,,열,질병,5실버,,NPCs/Astral/Nova.cs
+별 감염 지대,SightseerCollider,Sightseer Collider,320,,,38,28,,열,질병,5실버,,NPCs/Astral/SightseerCollider.cs
+별 감염 지대,SightseerSpitter,Sightseer Spitter,500,,,50,35,,열,질병,8실버,,NPCs/Astral/SightseerSpitter.cs
+별 감염 지대,StellarCulex,Stellar Culex,280,,,55,26,,열,질병,5실버,,NPCs/Astral/StellarCulex.cs
+별 감염 지대,Twinkler,Twinkler,,,,,,,,,,,NPCs/Astral/Twinkler.cs
+보스: Aquatic Scourge,AquaticScourgeHead,Aquatic Scourge,80000,96000,1000000,85,10,0.05,전기,열·질병·물,12골드,,NPCs/AquaticScourge/AquaticScourgeHead.cs
+보스: Astrum Aureus,AstrumAureus,Astrum Aureus,75000,120000,740000,80,40,0.1,열,질병,15골드,Y,NPCs/AstrumAureus/AstrumAureus.cs
+보스: Astrum Aureus,AureusSpawn,Aureus Spawn,5000,,,60,10,,열,질병,,,NPCs/AstrumAureus/AureusSpawn.cs
+보스: Astrum Deus,AstrumDeusHead,Astrum Deus,150000,240000,650000,120,20,0.1,열,질병,50골드,Y,NPCs/AstrumDeus/AstrumDeusHead.cs
+보스: Brimstone Elemental,Brimling,Brimling,1000,,,0,0,0.15,냉기·물,열,,,NPCs/BrimstoneElemental/Brimling.cs
+보스: Brimstone Elemental,BrimstoneElemental,Brimstone Elemental,30000,49200,500000,56,15,0.2,냉기·물,열,12골드,Y,NPCs/BrimstoneElemental/BrimstoneElemental.cs
+보스: Calamitas Clone,CalamitasClone,Calamitas Clone,30000,46875,520000,70,25,,냉기·물,열,15골드,Y,NPCs/CalClone/CalamitasClone.cs
+보스: Calamitas Clone,Cataclysm,Cataclysmic Construct,7000,10000,80000,54,10,,냉기·물,열,,,NPCs/CalClone/Cataclysm.cs
+보스: Calamitas Clone,Catastrophe,Catastrophic Construct,7000,10000,80000,54,10,,냉기·물,열,,,NPCs/CalClone/Catastrophe.cs
+보스: Calamitas Clone,SoulSeeker,Soul Seeker,2500 (데스 1500),,,0,10,,냉기·물,열,,,NPCs/CalClone/SoulSeeker.cs
+보스: Ceaseless Void,CeaselessVoid,Ceaseless Void,50000,78000,72000,180,80,,,질병,50골드,Y,NPCs/CeaselessVoid/CeaselessVoid.cs
+보스: Ceaseless Void,DarkEnergy,Dark Energy,12000 (보스 러시 20000),,,120,50,,,질병,,,NPCs/CeaselessVoid/DarkEnergy.cs
+보스: Crabulon,CrabShroom,Crab Shroom,15,,,18,,,열·냉기·질병,,,,NPCs/Crabulon/CrabShroom.cs
+보스: Crabulon,Crabulon,Crabulon,3500,4400,500000,40,8,,열·냉기·질병,,5골드,Y,NPCs/Crabulon/Crabulon.cs
+보스: Cryogen,Cryogen,Cryogen,25000,48000,300000,69,15,0.3,열·물,냉기·질병,6골드,Y,NPCs/Cryogen/Cryogen.cs
+보스: Cryogen,CryogenShield,Cryogen's Shield,2500,3000,30000,60,,0.25,열·물,냉기·질병,,,NPCs/Cryogen/CryogenShield.cs
+보스: Desert Scourge,DesertNuisanceHead,Desert Nuisance,1500,1800,40000,25,3,,냉기·질병·물,,,,NPCs/DesertScourge/DesertNuisanceHead.cs
+보스: Desert Scourge,DesertNuisanceHeadYoung,Desert Nuisance,1300,1560,35000,25,2,,냉기·질병·물,,,,NPCs/DesertScourge/DesertNuisanceHeadYoung.cs
+보스: Desert Scourge,DesertScourgeHead,Desert Scourge,4000,5000,1150000,40,4,,냉기·질병·물,,1골드,Y,NPCs/DesertScourge/DesertScourgeHead.cs
+보스: Devourer of Gods,DevourerofGodsHead,The Devourer of Gods,750000,900000,1500000,235,50,,전기,질병,1플래티넘 50골드,Y,NPCs/DevourerofGods/DevourerofGodsHead.cs
+보스: Dragonfolly,DraconicSwarmer,Draconic Swarmer,9375,11250,5000,96,20,,열·냉기·질병,,,,NPCs/Bumblebirb/DraconicSwarmer.cs
+보스: Dragonfolly,Dragonfolly,Dragonfolly,150000,225000,300000,80,40,0.1,열·냉기·질병,전기,50골드,Y,NPCs/Bumblebirb/Dragonfolly.cs
+보스: Exo Mechs,Apollo,XS-03 Apollo,1000000,1495000,650000,240,100,0.25,전기,질병,1플래티넘,Y,NPCs/ExoMechs/Apollo/Apollo.cs
+보스: Exo Mechs,AresBody,XF-09 Ares,1000000,1495000,650000,0,100,0.35,전기,질병,1플래티넘,Y,NPCs/ExoMechs/Ares/AresBody.cs
+보스: Exo Mechs,AresGaussNuke,XF-09 Ares Gauss Nuke,1000000,1495000,650000,0,100,0.35,전기,질병,,Y,NPCs/ExoMechs/Ares/AresGaussNuke.cs
+보스: Exo Mechs,AresLaserCannon,XF-09 Ares Laser Cannon,1000000,1495000,650000,0,100,0.35,전기,질병,,Y,NPCs/ExoMechs/Ares/AresLaserCannon.cs
+보스: Exo Mechs,AresPlasmaFlamethrower,XF-09 Ares Plasma Cannon,1000000,1495000,650000,0,100,0.35,전기,질병,,Y,NPCs/ExoMechs/Ares/AresPlasmaFlamethrower.cs
+보스: Exo Mechs,AresTeslaCannon,XF-09 Ares Tesla Cannon,1000000,1495000,650000,0,100,0.35,전기,질병,,Y,NPCs/ExoMechs/Ares/AresTeslaCannon.cs
+보스: Exo Mechs,Artemis,XS-01 Artemis,1000000,1495000,650000,190,100,0.25,전기,질병,,Y,NPCs/ExoMechs/Artemis/Artemis.cs
+보스: Exo Mechs,Draedon,Draedon,16000,,,0,100,,,,,,NPCs/ExoMechs/Draedon.cs
+보스: Exo Mechs,ThanatosHead,XM-05 Thanatos,800000,1150000,600000,240,100,0.9999,전기,질병,1플래티넘,Y,NPCs/ExoMechs/Thanatos/ThanatosHead.cs
+보스: Great Sand Shark,GreatSandShark,Great Sand Shark,9200,11000,,100,40,,열·냉기·질병·물,,5골드,,NPCs/GreatSandShark/GreatSandShark.cs
+보스: Hive Mind,DankCreeper,Dank Creeper,120,,,24,6,,열·냉기·질병,,,,NPCs/HiveMind/DankCreeper.cs
+보스: Hive Mind,DarkHeart,Dark Heart,75,,,0,2,,열·냉기·질병,,,,NPCs/HiveMind/DarkHeart.cs
+보스: Hive Mind,HiveBlob,Hive Blob,50,,,0,,,열·냉기·질병,,,,NPCs/HiveMind/HiveBlob.cs
+보스: Hive Mind,HiveMind,The Hive Mind,5000,7000,350000,40,8,,열·냉기·질병,,5골드,Y,NPCs/HiveMind/HiveMind.cs
+보스: Hive Mind,HiveTumor,Hive Tumor,1000 (제니스 시드 10),,,0,0,,열·냉기·질병,,,,NPCs/HiveMind/HiveTumor.cs
+보스: Leviathan,Anahita,Anahita,25000,42000,260000,50,20,,질병·전기,열·물,7골드 50실버,Y,NPCs/Leviathan/Anahita.cs
+보스: Leviathan,AnahitasIceShield,Ice Shield,750 (보스 러시 2000),,,50,10,0.25,열,냉기·질병,,,NPCs/Leviathan/AnahitasIceShield.cs
+보스: Leviathan,AquaticAberration,Aquatic Aberration,600 (보스 러시 10000),,,50,14,,질병·전기,열·물,,,NPCs/Leviathan/AquaticAberration.cs
+보스: Leviathan,Leviathan,The Leviathan,50000,67500,600000,100,40,0.1,질병·전기,열·물,7골드 50실버,Y,NPCs/Leviathan/Leviathan.cs
+보스: Leviathan,LeviathanStart,???,1000,,,0,0,,질병·전기,열·물,,,NPCs/Leviathan/LeviathanStart.cs
+보스: Old Duke,OldDuke,The Old Duke,400000,600000,400000,140,90,0.5,전기,열·질병·물,1플래티넘 50골드,Y,NPCs/OldDuke/OldDuke.cs
+보스: Old Duke,OldDukeToothBall,Tooth Ball,8000,,,120,0,,전기,열·질병·물,,,NPCs/OldDuke/OldDukeToothBall.cs
+보스: Old Duke,SulphurousSharkron,Sulphurous Sharkron,6000,,,120,100,,전기,열·질병·물,,,NPCs/OldDuke/SulphurousSharkron.cs
+보스: Perforator,PerforatorCyst,Perforator Cyst,1000,,,0,0,,열·냉기·질병,,,,NPCs/Perforator/PerforatorCyst.cs
+보스: Perforator,PerforatorHeadLarge,The Perforator,2000,2600,80000,40,4,,열·냉기·질병,,,,NPCs/Perforator/PerforatorHeadLarge.cs
+보스: Perforator,PerforatorHeadMedium,The Perforator,120,150,7000,24,2,,열·냉기·질병,,,,NPCs/Perforator/PerforatorHeadMedium.cs
+보스: Perforator,PerforatorHeadSmall,The Perforator,900,1150,50000,22,,,열·냉기·질병,,,,NPCs/Perforator/PerforatorHeadSmall.cs
+보스: Perforator,PerforatorHive,The Perforator Hive,4000,5750,270000,30,4,,열·냉기·질병,,5골드,Y,NPCs/Perforator/PerforatorHive.cs
+보스: Plaguebringer Goliath,PlagueHomingMissile,Plague Homing Missile,500 (보스 러시 5000),,,60,20,,전기,질병,,,NPCs/PlaguebringerGoliath/PlagueHomingMissile.cs
+보스: Plaguebringer Goliath,PlagueMine,Plague Mine,1000 (보스 러시 10000),,,70,20,,전기,질병,,,NPCs/PlaguebringerGoliath/PlagueMine.cs
+보스: Plaguebringer Goliath,PlaguebringerGoliath,The Plaguebringer Goliath,70000,105000,370000,75,50,0.3,전기,질병,25골드,Y,NPCs/PlaguebringerGoliath/PlaguebringerGoliath.cs
+보스: Polterghast,PhantomFuckYou,Phantom,20000,,,0,45,,,질병,,,NPCs/Polterghast/PhantomFuckYou.cs
+보스: Polterghast,PolterPhantom,Polterghast,62500,75000,60000,180,45,0.1,,질병,,,NPCs/Polterghast/PolterPhantom.cs
+보스: Polterghast,Polterghast,Polterghast,280000,420000,325000,120,90,0.2,,,1플래티넘,Y,NPCs/Polterghast/Polterghast.cs
+보스: Polterghast,PolterghastHook,Polterghast Hook,50000,,,0,,,,,,,NPCs/Polterghast/PolterghastHook.cs
+보스: Primordial Wyrm,PrimordialWyrmHead,Primordial Wyrm,2500000,3000000,,300,999,0.9,질병·전기,열·물,5플래티넘,Y,NPCs/PrimordialWyrm/PrimordialWyrmHead.cs
+보스: Profaned Guardians,ProfanedGuardianCommander,Guardian Commander,80000,120000,200000,120,40,0.3,냉기·물,열·질병,50골드,Y,NPCs/ProfanedGuardians/ProfanedGuardianCommander.cs
+보스: Profaned Guardians,ProfanedGuardianDefender,Guardian Defender,32000,48000,35000,108,50,0.4,냉기·물,열·질병,,,NPCs/ProfanedGuardians/ProfanedGuardianDefender.cs
+보스: Profaned Guardians,ProfanedGuardianHealer,Guardian Healer,48000,72000,50000,0,30,0.2,냉기·물,열·질병,,,NPCs/ProfanedGuardians/ProfanedGuardianHealer.cs
+보스: Profaned Guardians,ProfanedRocks,Profaned Rocks,8000 (보스 러시 20000),,,100,100,,냉기·물,열·질병,,,NPCs/ProfanedGuardians/ProfanedRocks.cs
+보스: Providence,ProvSpawnDefense,Providence Defender,18750,,,0,50,0.4,냉기·물,열·질병,,,NPCs/Providence/ProvSpawnDefense.cs
+보스: Providence,ProvSpawnHealer,Providence Healer,15000,,,0,30,0.2,냉기·물,열·질병,,,NPCs/Providence/ProvSpawnHealer.cs
+보스: Providence,ProvSpawnOffense,Providence Offense,31875,,,0,40,0.3,냉기·물,열·질병,,,NPCs/Providence/ProvSpawnOffense.cs
+보스: Providence,Providence,"Providence, the Profaned Goddess",250000,375000,1250000,0,50,0.3,냉기·물,열·질병,1플래티넘 50골드,Y,NPCs/Providence/Providence.cs
+보스: Ravager,FlamePillar,Flame Pillar,1250,,,75,,,물,질병,,,NPCs/Ravager/FlamePillar.cs
+보스: Ravager,RavagerBody,Ravager,30000,54000,460000,90,55,0.35,물,질병,25골드,Y,NPCs/Ravager/RavagerBody.cs
+보스: Ravager,RockPillar,Rock Pillar,1800,,,90,50,0.3,물,질병,,,NPCs/Ravager/RockPillar.cs
+보스: Signus,CosmicLantern,Cosmic Lantern,3,,,"120 (전문가 240, 마스터 360)",50,,,질병,,,NPCs/Signus/CosmicLantern.cs
+보스: Signus,CosmicMine,Cosmic Mine,4800,,,140,,,,질병,,,NPCs/Signus/CosmicMine.cs
+보스: Signus,Signus,Signus,250000,375000,380000,160,60,,,질병,50골드,Y,NPCs/Signus/Signus.cs
+보스: Slime God,CorruptSlimeSpawn,Corrupt Slime Spawn,180 (보스 러시 10000),,,28,6,,열,질병,,,NPCs/SlimeGod/CorruptSlimeSpawn.cs
+보스: Slime God,CrimsonSlimeSpawn,Crimson Slime Spawn,110 (보스 러시 10000),,,20,4,,열,질병,,,NPCs/SlimeGod/CrimsonSlimeSpawn.cs
+보스: Slime God,CrimulanPaladin,Crimulan Paladin,7500,9000,160000,42,12,,열,질병,,,NPCs/SlimeGod/CrimulanPaladin.cs
+보스: Slime God,EbonianPaladin,Ebonian Paladin,8000,9600,220000,40,10,,열,질병,,,NPCs/SlimeGod/EbonianPaladin.cs
+보스: Slime God,SlimeGodCore,The Slime God,420,420,,0,6,,열,질병,8골드,Y,NPCs/SlimeGod/SlimeGodCore.cs
+보스: Slime God,SplitCrimulanPaladin,Crimulan Paladin,1875,2250,80000,36,10,,열,질병,,,NPCs/SlimeGod/SplitCrimulanPaladin.cs
+보스: Slime God,SplitEbonianPaladin,Ebonian Paladin,2000,2400,110000,36,8,,열,질병,,,NPCs/SlimeGod/SplitEbonianPaladin.cs
+보스: Storm Weaver,StormWeaverHead,Storm Weaver,825000,825000,500000,180,150,,,전기,50골드,Y,NPCs/StormWeaver/StormWeaverHead.cs
+보스: Supreme Calamitas,BrimstoneHeart,Brimstone Heart,15000,,,0,0,,냉기,열,,,NPCs/SupremeCalamitas/BrimstoneHeart.cs
+보스: Supreme Calamitas,SepulcherHead,Sepulcher,300000 (리벤전스 345000),,,0,0,,,,,,NPCs/SupremeCalamitas/SepulcherHead.cs
+보스: Supreme Calamitas,SoulSeekerSupreme,Soul Seeker,28000,,,0,60,0.25,냉기,열,,,NPCs/SupremeCalamitas/SoulSeekerSupreme.cs
+보스: Supreme Calamitas,SupremeCalamitas,"Supreme Witch, Calamitas",750000,1150000,900000,210,100,0.25,냉기·질병,열,3플래티넘,Y,NPCs/SupremeCalamitas/SupremeCalamitas.cs
+보스: Supreme Calamitas,SupremeCataclysm,Cataclysm,138000,,,0,80,0.25,냉기,열,,,NPCs/SupremeCalamitas/SupremeCataclysm.cs
+보스: Supreme Calamitas,SupremeCatastrophe,Catastrophe,138000,,,0,80,0.25,냉기,열,,,NPCs/SupremeCalamitas/SupremeCatastrophe.cs
+보스: Yharon,Yharon,"Yharon, Dragon of Rebirth",1000000,1560000,740000,210,90,,냉기·질병,열,2플래티넘 50골드,Y,NPCs/Yharon/Yharon.cs
+산성비,AcidEel,Acid Eel,45,,,20,4,,전기,열·질병·물,2실버,,NPCs/AcidRain/AcidEel.cs
+산성비,BabyFlakCrab,Baby Flak Crab,5,,,0,5,,,,,,NPCs/AcidRain/BabyFlakCrab.cs
+산성비,BloodwormNormal,Bloodworm,5,,,0,0,,,,,,NPCs/AcidRain/BloodwormNormal.cs
+산성비,CragmawMire,Cragmaw Mire,4000,,,66,25,,전기,열·질병·물,2골드,,NPCs/AcidRain/CragmawMire.cs
+산성비,FlakCrab,Flak Crab,300,,,10,,,전기,열·질병·물,4실버,,NPCs/AcidRain/FlakCrab.cs
+산성비,GammaSlime,Gamma Slime,5000,,,110,25,,전기,열·질병·물,10실버,,NPCs/AcidRain/GammaSlime.cs
+산성비,IrradiatedSlime,Irradiated Slime,220,,,42,5,,전기,열·질병·물,2실버,,NPCs/AcidRain/IrradiatedSlime.cs
+산성비,Mauler,Mauler,90000,,,135,50,,전기,열·질병·물,20골드,,NPCs/AcidRain/Mauler.cs
+산성비,NuclearTerror,Nuclear Terror,90000,,,135,50,,전기,열·질병·물,20골드,,NPCs/AcidRain/NuclearTerror.cs
+산성비,NuclearToad,Nuclear Toad,60,,,15,4,,전기,열·질병·물,1실버,,NPCs/AcidRain/NuclearToad.cs
+산성비,Orthocera,Orthocera,280,,,45,15,,전기,열·질병·물,4실버,,NPCs/AcidRain/Orthocera.cs
+산성비,Radiator,Radiator,50,,,10,5,,전기,열·질병·물,1실버,,NPCs/AcidRain/Radiator.cs
+산성비,Skyfin,Skyfin,50,,,12,6,,전기,열·질병·물,2실버,,NPCs/AcidRain/Skyfin.cs
+산성비,SulphurousSkater,Sulphurous Skater,280,,,48,3,,전기,열·질병·물,4실버,,NPCs/AcidRain/SulphurousSkater.cs
+산성비,Trilobite,Trilobite,300,,,45,15,,전기,열·질병·물,4실버,,NPCs/AcidRain/Trilobite.cs
+심연,BabyCannonballJellyfish,Baby Cannonball Jellyfish,5,,,0,0,,전기,열·질병·물,,,NPCs/Abyss/BabyCannonballJellyfish.cs
+심연,Bloatfish,Bloatfish,7200,,,5,100,,질병·전기,열·물,30실버,,NPCs/Abyss/Bloatfish.cs
+심연,BobbitWormHead,Bobbit Worm,6000,,,150,50,,질병·전기,열·물,50실버,,NPCs/Abyss/BobbitWormHead.cs
+심연,BoxJellyfish,Box Jellyfish,100,,,44,8,,전기,열·질병·물,1실버,,NPCs/Abyss/BoxJellyfish.cs
+심연,CannonballJellyfish,Cannonball Jellyfish,400,,,50,0,,전기,열·질병·물,4실버,,NPCs/Abyss/CannonballJellyfish.cs
+심연,ChaoticPuffer,Chaotic Puffer,5600,,,,50,,질병·전기,열·물,30실버,,NPCs/Abyss/ChaoticPuffer.cs
+심연,ColossalSquid,Colossal Squid,130000,,,150,50,,질병·전기,열·물,25골드,,NPCs/Abyss/ColossalSquid.cs
+심연,Cuttlefish,Cuttlefish,160,,,34,8,,질병·전기,열·물,2실버,,NPCs/Abyss/Cuttlefish.cs
+심연,DevilFish,Devil Fish,800,,,90,999999,,질병·전기,열·물,5실버,,NPCs/Abyss/DevilFish.cs
+심연,DevilFishAlt,Devil Fish,800,,,90,999999,,질병·전기,열·물,5실버,,NPCs/Abyss/DevilFishAlt.cs
+심연,EidolonWyrmHead,Eidolon Wyrm,160000,,,170,70,,질병·전기,열·물,25골드,,NPCs/Abyss/EidolonWyrmHead.cs
+심연,GiantSquid,Giant Squid,1000,,,100,18,,질병·전기,열·물,10실버,,NPCs/Abyss/GiantSquid.cs
+심연,GulperEelHead,Gulper Eel,48000,,,135,10,,질병·전기,열·물,1골드,,NPCs/Abyss/GulperEelHead.cs
+심연,Laserfish,Laserfish,600,,,0,20,,질병·전기,열·물,10실버,,NPCs/Abyss/Laserfish.cs
+심연,LuminousCorvina,Luminous Corvina,800,,,10,18,,질병·전기,열·물,10실버,,NPCs/Abyss/LuminousCorvina.cs
+심연,MirageJelly,Mirage Jelly,6000,,,100,30,,,열·질병·전기·물,25실버,,NPCs/Abyss/MirageJelly.cs
+심연,MorayEel,Moray Eel,360,,,55,8,,전기,열·질병·물,4실버,,NPCs/Abyss/MorayEel.cs
+심연,OarfishHead,Oarfish,4000,,,60,10,,질병·전기,열·물,10실버,,NPCs/Abyss/OarfishHead.cs
+심연,ReaperShark,Reaper Shark,100000,,,160,70,,질병·전기,열·물,25골드,,NPCs/Abyss/ReaperShark.cs
+심연,SlabCrab,Slab Crab,300,,,20,999998,,전기,열·질병·물,2실버,,NPCs/Abyss/SlabCrab.cs
+심연,ToxicMinnow,Toxic Minnow,300,,,20,20,,전기,열·질병·물,4실버,,NPCs/Abyss/ToxicMinnow.cs
+심연,Viperfish,Viperfish,400,,,75,10,,질병·전기,열·물,4실버,,NPCs/Abyss/Viperfish.cs
+역병 정글,Melter,Melter,800,,,55,20,,열·냉기,질병,10실버,,NPCs/PlagueEnemies/Melter.cs
+역병 정글,PestilentSlime,Pestilent Slime,600,,,55,35,,열,질병,10실버,,NPCs/PlagueEnemies/PestilentSlime.cs
+역병 정글,PlagueCharger,Plague Charger,720,,,37,32,,전기,질병,5실버,,NPCs/PlagueEnemies/PlagueCharger.cs
+역병 정글,PlaguebringerMiniboss,Plaguebringer,8750,,,70,24,,전기,질병,1골드 50실버,,NPCs/PlagueEnemies/PlaguebringerMiniboss.cs
+역병 정글,Plagueshell,Plagueshell,1200,,,80,50,,열·냉기,질병,15실버,,NPCs/PlagueEnemies/Plagueshell.cs
+역병 정글,Viruling,Viruling,900,,,60,32,,열·냉기,질병,10실버,,NPCs/PlagueEnemies/Viruling.cs
+유황 바다,AnthozoanCrab,Anthozoan Crab,900,,,45,22,,전기,열·질병·물,8실버,,NPCs/SulphurousSea/AnthozoanCrab.cs
+유황 바다,AquaticUrchin,Aquatic Urchin,100 (하드모드 300),,,25 (하드모드 50),10,,전기,열·질병·물,3실버,,NPCs/SulphurousSea/AquaticUrchin.cs
+유황 바다,BelchingCoral,Belching Coral,1000,,,45,25,,전기,열·질병·물,8실버,,NPCs/SulphurousSea/BelchingCoral.cs
+유황 바다,Gnasher,Gnasher,50,,,25,30,,전기,열·질병·물,60코퍼,,NPCs/SulphurousSea/Gnasher.cs
+유황 바다,MicrobialCluster,Microbial Cluster,5,,,0,,,,,,,NPCs/SulphurousSea/MicrobialCluster.cs
+유황 바다,Sulflounder,Sulflounder,60,,,0,15,,전기,열·질병·물,80코퍼,,NPCs/SulphurousSea/Sulflounder.cs
+유황 바다,Toxicatfish,Toxicatfish,120,,,30,12,,전기,열·질병·물,1실버,,NPCs/SulphurousSea/Toxicatfish.cs
+유황 바다,Trasher,Trasher,200,,,50,22,,전기,열·질병·물,3실버,,NPCs/SulphurousSea/Trasher.cs
+유황 바위산,CalamityEye,Calamity Eye,140,,,40,12,,냉기·물,열,5실버,,NPCs/Crags/CalamityEye.cs
+유황 바위산,DespairStone,Despair Stone,180,,,40,38,,냉기·물,열,5실버,,NPCs/Crags/DespairStone.cs
+유황 바위산,HeatSpirit,Heat Spirit,50,,,33,8,,냉기·물,열,1실버,,NPCs/Crags/HeatSpirit.cs
+유황 바위산,InfernalCongealment,Infernal Congealment,250,,,40,30,,냉기·물,열,2실버,,NPCs/Crags/InfernalCongealment.cs
+유황 바위산,RenegadeWarlock,Renegade Warlock,300,,,50,16,,냉기·질병·물,열,5실버,,NPCs/Crags/RenegadeWarlock.cs
+유황 바위산,Scryllar,Scryllar,160,,,50,18,,냉기·물,열,5실버,,NPCs/Crags/Scryllar.cs
+유황 바위산,ScryllarRage,Scryllar,100,,,65,10,,냉기·물,열,5실버,,NPCs/Crags/ScryllarRage.cs
+유황 바위산,SoulSlurper,Soul Slurper,80,,,0,30,,냉기·물,열,5실버,,NPCs/Crags/SoulSlurper.cs
+일반 적,AeroSlime,Aero Slime,75,,,18,6,,열,질병,1실버,,NPCs/NormalNPCs/AeroSlime.cs
+일반 적,AuroraSpirit,Aurora Spirit,200,,,40,8,,열,냉기·질병,1실버,,NPCs/NormalNPCs/AuroraSpirit.cs
+일반 적,BloomSlime,Bloom Slime,2000,,,80,40,,열,질병,25실버,,NPCs/NormalNPCs/BloomSlime.cs
+일반 적,Bohldohr,Bohldohr,600,,,80,32,,물,질병,10실버,,NPCs/NormalNPCs/Bohldohr.cs
+일반 적,BucketZombie,Zombie,60,,,16,15,,열·냉기·질병,,1실버,,NPCs/NormalNPCs/BucketZombie.cs
+일반 적,CladCrab,Clad Crab,100,,,12,7,,열·냉기·질병,,2실버,,NPCs/NormalNPCs/CladCrab.cs
+일반 적,CloudElemental,Cloud Elemental,6000,,,38,18,,냉기,열·질병·전기·물,1골드 50실버,,NPCs/NormalNPCs/CloudElemental.cs
+일반 적,Cnidrion,Cnidrion,280,,,0,6,,냉기·질병·물,,25실버,,NPCs/NormalNPCs/Cnidrion.cs
+일반 적,CrawlerAmber,Amber Crawler,150,,,25,10,,냉기·질병·물,,1실버,,NPCs/NormalNPCs/CrawlerAmber.cs
+일반 적,CrawlerAmethyst,Amethyst Crawler,75,,,15,4,,열·냉기·질병,,60코퍼,,NPCs/NormalNPCs/CrawlerAmethyst.cs
+일반 적,CrawlerCrystal,Crystal Crawler,400,,,35,22,,열·냉기·질병,,5실버,,NPCs/NormalNPCs/CrawlerCrystal.cs
+일반 적,CrawlerDiamond,Diamond Crawler,180,,,24,10,,열·냉기·질병,,2실버,,NPCs/NormalNPCs/CrawlerDiamond.cs
+일반 적,CrawlerEmerald,Emerald Crawler,135,,,20,6,,열·냉기·질병,,1실버 20코퍼,,NPCs/NormalNPCs/CrawlerEmerald.cs
+일반 적,CrawlerRuby,Ruby Crawler,150,,,23,8,,열·냉기·질병,,1실버 60코퍼,,NPCs/NormalNPCs/CrawlerRuby.cs
+일반 적,CrawlerSapphire,Sapphire Crawler,120,,,18,6,,열·냉기·질병,,1실버,,NPCs/NormalNPCs/CrawlerSapphire.cs
+일반 적,CrawlerTopaz,Topaz Crawler,90,,,12,4,,열·냉기·질병,,60코퍼,,NPCs/NormalNPCs/CrawlerTopaz.cs
+일반 적,CrimulanBlightSlime,Crimulan Blight Slime,130,,,30,8,,열,질병,1실버,,NPCs/NormalNPCs/CrimulanBlightSlime.cs
+일반 적,CryoSlime,Cryo Slime,280,,,30,24,,열,냉기·질병,2실버,,NPCs/NormalNPCs/CryoSlime.cs
+일반 적,Cryon,Cryon,300,,,42,25,,열,냉기·질병,3실버,,NPCs/NormalNPCs/Cryon.cs
+일반 적,DivineSwine,Divine Swine,99999999,,,0,99999999,,,열·냉기·질병·전기·물,,,NPCs/NormalNPCs/DivineSwine.cs
+일반 적,EarthElemental,Earth Elemental,3800,,,50,20,,물,질병,1골드 50실버,,NPCs/NormalNPCs/EarthElemental.cs
+일반 적,EbonianBlightSlime,Ebonian Blight Slime,130,,,30,8,,열,질병,1실버,,NPCs/NormalNPCs/EbonianBlightSlime.cs
+일반 적,Eidolist,Eidolist,5000,,,0,,,질병·전기,열·물,30실버,,NPCs/NormalNPCs/Eidolist.cs
+일반 적,FearlessGoldfishWarrior,Fearless Goldfish Warrior,50 (하드모드 150),,,30 (하드모드 100),2 (하드모드 10),,질병·전기,열·물,1실버,,NPCs/NormalNPCs/FearlessGoldfishWarrior.cs
+일반 적,Frogfish,Frogfish,100,,,25,10,,전기,열·질병·물,1실버,,NPCs/NormalNPCs/Frogfish.cs
+일반 적,HorribleHog,Horrible Hog,700,,,20,14,,,,3골드,,NPCs/NormalNPCs/HorribleHog/HorribleHog.cs
+일반 적,IceClasper,Ice Clasper,500,,,32,12,,열,냉기·질병,5실버,,NPCs/NormalNPCs/IceClasper.cs
+일반 적,ImpiousImmolator,Impious Immolator,3000,,,0,30,,냉기·물,열·질병,50실버,,NPCs/NormalNPCs/ImpiousImmolator.cs
+일반 적,KingSlimeJewelRuby,Ruby Jewel,120,,,24,10,0.1,,질병,,,NPCs/NormalNPCs/KingSlimeJewelRuby.cs
+일반 적,MantisShrimp,Mantis Shrimp,60,,,200,10,,질병·전기,열·물,1실버,,NPCs/NormalNPCs/MantisShrimp.cs
+일반 적,OverloadedSoldier,Overloaded Soldier,300 (문로드 이후 3000),,,42 (문로드 이후 84),18,,물,질병,2실버,,NPCs/NormalNPCs/OverloadedSoldier.cs
+일반 적,PerennialSlime,Perennial Slime,360,,,35,20,,열,질병,2실버,,NPCs/NormalNPCs/PerennialSlime.cs
+일반 적,PhantomSpirit,Phantom Spirit,1500,,,70,40,,,질병,20실버,,NPCs/NormalNPCs/PhantomSpirit.cs
+일반 적,Piggy,Piggy,300,,,0,,,열·냉기·질병,,,,NPCs/NormalNPCs/Piggy.cs
+일반 적,PiggyGold,Gold Piggy,,,,,,,,,,,NPCs/NormalNPCs/PiggyGold.cs
+일반 적,PlanterasFreeTentacle,Plantera's Tentacle,500,,,60,20,,열·냉기·질병,,,,NPCs/NormalNPCs/PlanterasFreeTentacle.cs
+일반 적,ProfanedEnergyBody,Profaned Energy,2500,,,0,50,,냉기·물,열·질병,50실버,,NPCs/NormalNPCs/ProfanedEnergyBody.cs
+일반 적,Rimehound,Rimehound,80,,,10,4,,열·질병,냉기,2실버,,NPCs/NormalNPCs/Rimehound.cs
+일반 적,Rotdog,Rotdog,75,,,18,4,,열·냉기·질병,,1실버 50코퍼,,NPCs/NormalNPCs/Rotdog.cs
+일반 적,ScornEater,Scorn Eater,9000,,,90,38,,냉기·물,열·질병,75실버,,NPCs/NormalNPCs/ScornEater.cs
+일반 적,ShockstormShuttle,Shockstorm Shuttle,250,,,0,15,,전기,질병,5실버,,NPCs/NormalNPCs/ShockstormShuttle.cs
+일반 적,Shroomble,Shroomble,25,,,0,,,열·냉기·질병,,,,NPCs/NormalNPCs/Shroomble.cs
+일반 적,Stormlion,Stormlion,100,,,20,8,,냉기·질병·물,전기,2실버,,NPCs/NormalNPCs/Stormlion.cs
+일반 적,Sunskater,Sunskater,160,,,20,4,,냉기·질병·물,열,3실버,,NPCs/NormalNPCs/Sunskater.cs
+일반 적,SuperDummyNPC,Super Dummy,9999999,,,0,0,,,,,,NPCs/NormalNPCs/SuperDummyNPC.cs
+일반 적,WildBumblebirb,Draconic Swarmer,9375,11250,5000,90,20,,열·냉기·질병,,,,NPCs/NormalNPCs/WildBumblebirb.cs
+일반 적,WulfrumAmplifier,Wulfrum Amplifier,100 (제니스 시드 200),,,0,4,,전기,질병,1실버,,NPCs/NormalNPCs/WulfrumAmplifier.cs
+일반 적,WulfrumDrone,Wulfrum Drone,25,,,16,4,,전기,질병,80코퍼,,NPCs/NormalNPCs/WulfrumDrone.cs
+일반 적,WulfrumGyrator,Wulfrum Gyrator,25,,,15,5,,전기,질병,75코퍼,,NPCs/NormalNPCs/WulfrumGyrator.cs
+일반 적,WulfrumHovercraft,Wulfrum Hovercraft,25,,,15,4,,전기,질병,1실버,,NPCs/NormalNPCs/WulfrumHovercraft.cs
+일반 적,WulfrumRover,Wulfrum Rover,40,,,10,4,,전기,질병,75코퍼,,NPCs/NormalNPCs/WulfrumRover.cs
+해체기,BurrowerHitbox,Burrower,100,,,0,,,전기,열·냉기·질병·물,,,NPCs/Deconstructors/Burrower.cs

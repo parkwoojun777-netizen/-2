@@ -1,0 +1,187 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,방어력,치장,재료,제작대,제작조건,입수처,소스경로
+1,프리하드 초반,Blue,AcesApronOfAffection,Ace's Apron of Affection,,Y,Robe x1 + Love Potion x10 + Life Crystal x1,베틀,,,Items/Armor/Vanity/AcesApronOfAffection.cs
+1,프리하드 초반,Blue,AnahitaMask,Anahita Mask,,Y,,,,보스: Leviathan and Anahita,Items/Armor/Vanity/AnahitaMask.cs
+1,프리하드 초반,Blue,ApolloMask,Apollo Mask,,Y,,,,보스: Exo Mechs,Items/Armor/Vanity/ApolloMask.cs
+1,프리하드 초반,Blue,AquaticScourgeMask,Aquatic Scourge Mask,,Y,,,,보스: Aquatic Scourge,Items/Armor/Vanity/AquaticScourgeMask.cs
+1,프리하드 초반,Blue,AresMask,Ares Mask,,Y,,,,보스: Exo Mechs,Items/Armor/Vanity/AresMask.cs
+1,프리하드 초반,Blue,ArtemisMask,Artemis Mask,,Y,,,,보스: Exo Mechs,Items/Armor/Vanity/ArtemisMask.cs
+1,프리하드 초반,Blue,AshenHorns,Ashen Horns,,Y,,,,"보스: Supreme Witch, Calamitas",Items/Armor/Vanity/AshenHorns.cs
+1,프리하드 초반,Blue,AstrumAureusMask,Astrum Aureus Mask,,Y,,,,보스: Astrum Aureus,Items/Armor/Vanity/AstrumAureusMask.cs
+1,프리하드 초반,Blue,AstrumDeusMask,Astrum Deus Mask,,Y,,,,보스: Astrum Deus,Items/Armor/Vanity/AstrumDeusMask.cs
+1,프리하드 초반,Blue,BrimstoneElementalMask,Brimstone Elemental Mask,,Y,,,,보스: Brimstone Elemental,Items/Armor/Vanity/BrimstoneElementalMask.cs
+1,프리하드 초반,Blue,BumblefuckMask,Dragonfolly Mask,,Y,,,,보스: The Dragonfolly,Items/Armor/Vanity/BumblefuckMask.cs
+1,프리하드 초반,Blue,CalamitasCloneMask,Calamitas Clone Mask,,Y,,,,보스: Calamitas Clone,Items/Armor/Vanity/CalamitasCloneMask.cs
+1,프리하드 초반,Blue,CeaselessVoidMask,Ceaseless Void Mask,,Y,,,,보스: Ceaseless Void,Items/Armor/Vanity/CeaselessVoidMask.cs
+1,프리하드 초반,Blue,CrabulonMask,Crabulon Mask,,Y,,,,보스: Crabulon,Items/Armor/Vanity/CrabulonMask.cs
+1,프리하드 초반,Blue,CryogenMask,Cryogen Mask,,Y,,,,보스: Cryogen,Items/Armor/Vanity/CryogenMask.cs
+1,프리하드 초반,Blue,DesertProwlerHat,Desert Prowler Hat,2,,Stormlion Mandible x2 + Silk x8,베틀,,,Items/Armor/DesertProwler/DesertProwlerSet.cs
+1,프리하드 초반,Blue,DesertProwlerPants,Desert Prowler Pants,3,,Stormlion Mandible x1 + Silk x5,베틀,,,Items/Armor/DesertProwler/DesertProwlerSet.cs
+1,프리하드 초반,Blue,DesertProwlerShirt,Desert Prowler Shirt,4,,Stormlion Mandible x3 + Silk x10,베틀,,,Items/Armor/DesertProwler/DesertProwlerSet.cs
+1,프리하드 초반,Blue,DesertScourgeMask,Desert Scourge Mask,,Y,,,,보스: Desert Scourge,Items/Armor/Vanity/DesertScourgeMask.cs
+1,프리하드 초반,Blue,DevourerofGodsMask,Devourer of Gods Mask,,Y,,,,보스: The Devourer of Gods,Items/Armor/Vanity/DevourerofGodsMask.cs
+1,프리하드 초반,Blue,DraedonMask,Draedon Mask,,Y,,,,보스: Exo Mechs,Items/Armor/Vanity/DraedonMask.cs
+1,프리하드 초반,Blue,GodSlayerHornedHelm,God Slayer Horned Helm,,Y,,,,상점: Clothier (신을 먹는 자 처치),Items/Armor/Vanity/GodSlayerHornedHelm.cs
+1,프리하드 초반,Blue,GodSlayerVisage,God Slayer Visage,,Y,,,,상점: Clothier (신을 먹는 자 처치),Items/Armor/Vanity/GodSlayerVisage.cs
+1,프리하드 초반,Blue,HiveMindMask,Hive Mind Mask,,Y,,,,보스: The Hive Mind,Items/Armor/Vanity/HiveMindMask.cs
+1,프리하드 초반,Blue,LeviathanMask,Leviathan Mask,,Y,,,,보스: Leviathan and Anahita,Items/Armor/Vanity/LeviathanMask.cs
+1,프리하드 초반,Blue,MarniteArchitectHeadgear,Marnite Architect Headgear,4,,Gold/Platinum Crown x1 + Granite x5 + Marble x5,철/납 모루,,,Items/Armor/MarniteArchitect/MarniteArchitectSet.cs
+1,프리하드 초반,Blue,MarniteArchitectToga,Marnite Architect Toga,5,,Gold/Platinum Bar x2 + Silk x15 + Granite x15 + Marble x15,철/납 모루,,,Items/Armor/MarniteArchitect/MarniteArchitectSet.cs
+1,프리하드 초반,Blue,OldDukeMask,Old Duke Mask,,Y,,,,보스: The Old Duke,Items/Armor/Vanity/OldDukeMask.cs
+1,프리하드 초반,Blue,OldHunterHat,Old Hunter Hat,,Y,Desert Prowler Hat x1 + Black Ink x1,염료통,,,Items/Armor/Vanity/OldHunterSet.cs
+1,프리하드 초반,Blue,OldHunterPants,Old Hunter Pants,,Y,Desert Prowler Pants x1 + Black Ink x1,염료통,,,Items/Armor/Vanity/OldHunterSet.cs
+1,프리하드 초반,Blue,OldHunterShirt,Old Hunter Shirt,,Y,Desert Prowler Shirt x1 + Black Ink x1,염료통,,,Items/Armor/Vanity/OldHunterSet.cs
+1,프리하드 초반,Blue,PerforatorMask,Perforator Mask,,Y,,,,보스: The Perforators,Items/Armor/Vanity/PerforatorMask.cs
+1,프리하드 초반,Blue,PlaguebringerGoliathMask,Plaguebringer Goliath Mask,,Y,,,,보스: The Plaguebringer Goliath,Items/Armor/Vanity/PlaguebringerGoliathMask.cs
+1,프리하드 초반,Blue,PolterghastMask,Polterghast Mask,,Y,,,,보스: Polterghast,Items/Armor/Vanity/PolterghastMask.cs
+1,프리하드 초반,Blue,ProfanedGuardianMask,Profaned Guardian Mask,,Y,,,,보스: Profaned Guardians,Items/Armor/Vanity/ProfanedGuardianMask.cs
+1,프리하드 초반,Blue,ProvidenceMask,Providence Mask,,Y,,,,보스: Providence,Items/Armor/Vanity/ProvidenceMask.cs
+1,프리하드 초반,Blue,RavagerMask,Ravager Mask,,Y,,,,보스: Ravager,Items/Armor/Vanity/RavagerMask.cs
+1,프리하드 초반,Blue,SCalBoots,Calamitous Boots,,Y,,,,"보스: Supreme Witch, Calamitas",Items/Armor/Vanity/SCalBoots.cs
+1,프리하드 초반,Blue,SCalMask,Calamitous Hood,,Y,,,,"보스: Supreme Witch, Calamitas",Items/Armor/Vanity/SCalMask.cs
+1,프리하드 초반,Blue,SCalRobes,Calamitous Robes,,Y,,,,"보스: Supreme Witch, Calamitas",Items/Armor/Vanity/SCalRobes.cs
+1,프리하드 초반,Blue,SignusMask,Signus Mask,,Y,,,,보스: Signus,Items/Armor/Vanity/SignusMask.cs
+1,프리하드 초반,Blue,SilvaHelm,Silva Helm,,Y,,,,상점: Clothier (신을 먹는 자 처치),Items/Armor/Vanity/SilvaHelm.cs
+1,프리하드 초반,Blue,SilvaHornedHelm,Silva Horned Helm,,Y,,,,상점: Clothier (신을 먹는 자 처치),Items/Armor/Vanity/SilvaHornedHelm.cs
+1,프리하드 초반,Blue,SilvaMask,Silva Mask,,Y,,,,상점: Clothier (신을 먹는 자 처치),Items/Armor/Vanity/SilvaMask.cs
+1,프리하드 초반,Blue,SlimeGodMask,Slime God Mask,,Y,,,,보스: The Slime God,Items/Armor/Vanity/SlimeGodMask.cs
+1,프리하드 초반,Blue,SlimeGodMask2,Slime God Mask,,Y,,,,보스: The Slime God,Items/Armor/Vanity/SlimeGodMask2.cs
+1,프리하드 초반,Blue,SnowRuffianChestplate,Snow Ruffian Chestplate,4,,Boreal Wood x20 + Silk x6 + Flinx Fur x2,철/납 모루,,,Items/Armor/SnowRuffian/SnowRuffianChestplate.cs
+1,프리하드 초반,Blue,SnowRuffianGreaves,Snow Ruffian Greaves,3,,Boreal Wood x15 + Silk x5 + Flinx Fur x1,철/납 모루,,,Items/Armor/SnowRuffian/SnowRuffianGreaves.cs
+1,프리하드 초반,Blue,SnowRuffianMask,Snow Ruffian Mask,2,,Boreal Wood x10 + Silk x4 + Flinx Fur x1,철/납 모루,,,Items/Armor/SnowRuffian/SnowRuffianMask.cs
+1,프리하드 초반,Blue,StormWeaverMask,Storm Weaver Mask,,Y,,,,보스: Storm Weaver,Items/Armor/Vanity/StormWeaverMask.cs
+1,프리하드 초반,Blue,ThanatosMask,Thanatos Mask,,Y,,,,보스: Exo Mechs,Items/Armor/Vanity/ThanatosMask.cs
+1,프리하드 초반,Blue,TheCommandersCap,The Commander's Cap,,Y,Silk x5 + Gold/Platinum Bar x1 + Blue Dye x1,베틀,,,Items/Armor/Vanity/TheCommandersCap.cs
+1,프리하드 초반,Blue,TheFormalFootwear,The Formal Footwear,,Y,Silk x5 + Leather x2 + Gold/Platinum Bar x1 + Blue Dye x1,베틀,,,Items/Armor/Vanity/TheFormalFootwear.cs
+1,프리하드 초반,Blue,TheGrandGarment,The Grand Garment,,Y,Silk x5 + Leather x2 + Blue Dye x1,베틀,,,Items/Armor/Vanity/TheGrandGarment.cs
+1,프리하드 초반,Blue,WulfrumHat,Wulfrum Hat & Goggles,1,,Wulfrum Metal Scrap x10 + Energy Core x1,철/납 모루,,,Items/Armor/Wulfrum/WulfrumSet.cs
+1,프리하드 초반,Blue,WulfrumJacket,Wulfrum Jacket,2,,Wulfrum Metal Scrap x20 + Energy Core x1,철/납 모루,,,Items/Armor/Wulfrum/WulfrumSet.cs
+1,프리하드 초반,Blue,WulfrumOveralls,Wulfrum Overalls,1,,Wulfrum Metal Scrap x15 + Energy Core x1,철/납 모루,,,Items/Armor/Wulfrum/WulfrumSet.cs
+1,프리하드 초반,Blue,YharonMask,Yharon Mask,,Y,,,,보스: Yharon,Items/Armor/Vanity/YharonMask.cs
+2,프리하드 초중반,Green,SulphurousBreastplate,Sulphurous Breastplate,6,,Acidwood x20 + Sulphuric Scale x20,철/납 모루,,,Items/Armor/Sulphurous/SulphurousBreastplate.cs
+2,프리하드 초중반,Green,SulphurousHelmet,Sulphurous Helmet,5,,Acidwood x10 + Sulphuric Scale x10,철/납 모루,,,Items/Armor/Sulphurous/SulphurousHelmet.cs
+2,프리하드 초중반,Green,SulphurousLeggings,Sulphurous Leggings,5,,Acidwood x15 + Sulphuric Scale x15,철/납 모루,,,Items/Armor/Sulphurous/SulphurousLeggings.cs
+2,프리하드 초중반,Green,VictideBreastplate,Victide Breastplate,5,,Sea Remains x5,철/납 모루,,,Items/Armor/Victide/VictideBreastplate.cs
+2,프리하드 초중반,Green,VictideGreaves,Victide Greaves,4,,Sea Remains x4,철/납 모루,,,Items/Armor/Victide/VictideGreaves.cs
+2,프리하드 초중반,Green,VictideHeadMagic,Victide Hermit Helmet,2,,Sea Remains x3,철/납 모루,,,Items/Armor/Victide/VictideHeadMagic.cs
+2,프리하드 초중반,Green,VictideHeadMelee,Victide Shellmet,4,,Sea Remains x3,철/납 모루,,,Items/Armor/Victide/VictideHeadMelee.cs
+2,프리하드 초중반,Green,VictideHeadRanged,Victide Coral Turban,3,,Sea Remains x3,철/납 모루,,,Items/Armor/Victide/VictideHeadRanged.cs
+2,프리하드 초중반,Green,VictideHeadRogue,Victide Headcrab,3,,Sea Remains x3,철/납 모루,,,Items/Armor/Victide/VictideHeadRogue.cs
+2,프리하드 초중반,Green,VictideHeadSummon,Victide Mask,1,,Sea Remains x3,철/납 모루,,,Items/Armor/Victide/VictideHeadSummon.cs
+2,프리하드 초중반,Green,WulfrumFusionCannon,Experimental Wulfrum Fusion Array,,,,,,,Items/Armor/Wulfrum/WulfrumFusionCannon.cs
+3,프리하드 후반,Orange,AerospecBreastplate,Aerospec Breastplate,7,,Aerialite Bar x20 + Feather x2,철/납 모루,,,Items/Armor/Aerospec/AerospecBreastplate.cs
+3,프리하드 후반,Orange,AerospecHeadMagic,Aerospec Hat,3,,Aerialite Bar x10 + Feather x1,철/납 모루,,,Items/Armor/Aerospec/AerospecHeadMagic.cs
+3,프리하드 후반,Orange,AerospecHeadMelee,Aerospec Helm,7,,Aerialite Bar x10 + Feather x1,철/납 모루,,,Items/Armor/Aerospec/AerospecHeadMelee.cs
+3,프리하드 후반,Orange,AerospecHeadRanged,Aerospec Hood,5,,Aerialite Bar x10 + Feather x1,철/납 모루,,,Items/Armor/Aerospec/AerospecHeadRanged.cs
+3,프리하드 후반,Orange,AerospecHeadRogue,Aerospec Headgear,4,,Aerialite Bar x10 + Feather x1,철/납 모루,,,Items/Armor/Aerospec/AerospecHeadRogue.cs
+3,프리하드 후반,Orange,AerospecHeadSummon,Aerospec Helmet,2,,Aerialite Bar x10 + Feather x1,철/납 모루,,,Items/Armor/Aerospec/AerospecHeadSummon.cs
+3,프리하드 후반,Orange,AerospecLeggings,Aerospec Leggings,6,,Aerialite Bar x15 + Feather x2,철/납 모루,,,Items/Armor/Aerospec/AerospecLeggings.cs
+4,하드모드 초반,LightRed,StatigelArmor,Statigel Armor,10,,Purified Gel x12 + Blighted Gel x12,응고기(Solidifier),,,Items/Armor/Statigel/StatigelArmor.cs
+4,하드모드 초반,LightRed,StatigelGreaves,Statigel Greaves,8,,Purified Gel x10 + Blighted Gel x10,응고기(Solidifier),,,Items/Armor/Statigel/StatigelGreaves.cs
+4,하드모드 초반,LightRed,StatigelHeadMagic,Statigel Cap,5,,Purified Gel x8 + Blighted Gel x8,응고기(Solidifier),,,Items/Armor/Statigel/StatigelHeadMagic.cs
+4,하드모드 초반,LightRed,StatigelHeadMelee,Statigel Helm,9,,Purified Gel x8 + Blighted Gel x8,응고기(Solidifier),,,Items/Armor/Statigel/StatigelHeadMelee.cs
+4,하드모드 초반,LightRed,StatigelHeadRanged,Statigel Headgear,7,,Purified Gel x8 + Blighted Gel x8,응고기(Solidifier),,,Items/Armor/Statigel/StatigelHeadRanged.cs
+4,하드모드 초반,LightRed,StatigelHeadRogue,Statigel Mask,6,,Purified Gel x8 + Blighted Gel x8,응고기(Solidifier),,,Items/Armor/Statigel/StatigelHeadRogue.cs
+4,하드모드 초반,LightRed,StatigelHeadSummon,Statigel Hood,4,,Purified Gel x8 + Blighted Gel x8,응고기(Solidifier),,,Items/Armor/Statigel/StatigelHeadSummon.cs
+4,하드모드 초반,LightRed,TitanHeartBoots,Titan Heart Boots,10,,Astral Monolith x14 + Materials.Titan Heart x1,철/납 모루,,,Items/Armor/TitanHeart/TitanHeartBoots.cs
+4,하드모드 초반,LightRed,TitanHeartMantle,Titan Heart Mantle,14,,Astral Monolith x20 + Materials.Titan Heart x1,철/납 모루,,,Items/Armor/TitanHeart/TitanHeartMantle.cs
+4,하드모드 초반,LightRed,TitanHeartMask,Titan Heart Mask,8,,Astral Monolith x10 + Materials.Titan Heart x1,철/납 모루,,,Items/Armor/TitanHeart/TitanHeartMask.cs
+5,기계 보스 전후,Pink,DaedalusBreastplate,Daedalus Breastplate,19,,Cryonic Bar x24,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusBreastplate.cs
+5,기계 보스 전후,Pink,DaedalusHeadMagic,Daedalus Hood,8,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusHeadMagic.cs
+5,기계 보스 전후,Pink,DaedalusHeadMelee,Daedalus Helm,22,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusHeadMelee.cs
+5,기계 보스 전후,Pink,DaedalusHeadRanged,Daedalus Headgear,14,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusHeadRanged.cs
+5,기계 보스 전후,Pink,DaedalusHeadRogue,Daedalus Facemask,10,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusHeadRogue.cs
+5,기계 보스 전후,Pink,DaedalusHeadSummon,Daedalus Mask,3,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusHeadSummon.cs
+5,기계 보스 전후,Pink,DaedalusLeggings,Daedalus Leggings,15,,Cryonic Bar x18,미스릴/오리칼쿰 모루,,,Items/Armor/Daedalus/DaedalusLeggings.cs
+5,기계 보스 전후,Pink,ForbiddenCirclet,Forbidden Circlet,1,,Adamantite/Titanium Bar x10 + Forbidden Fragment x1,미스릴/오리칼쿰 모루,,,Items/Armor/ForbiddenCirclet.cs
+5,기계 보스 전후,Pink,LucisBoots,Luci's Boots,,Y,,,,상점: Steampunker,Items/Armor/Vanity/LucisBoots.cs
+5,기계 보스 전후,Pink,LucisHairstyle,Luci's Hairstyle,,Y,,,,상점: Steampunker,Items/Armor/Vanity/LucisHairstyle.cs
+5,기계 보스 전후,Pink,LucisMilitaryUniform,Luci's Military Uniform,,Y,,,,상점: Steampunker,Items/Armor/Vanity/LucisMilitaryUniform.cs
+5,기계 보스 전후,Pink,MolluskShelleggings,Mollusk Shelleggings,12,,Mollusk Husk x10 + Sea Prism x20,철/납 모루,,,Items/Armor/Mollusk/MolluskShelleggings.cs
+5,기계 보스 전후,Pink,MolluskShellmet,Mollusk Shellmet,15,,Mollusk Husk x6 + Sea Prism x15,철/납 모루,,,Items/Armor/Mollusk/MolluskShellmet.cs
+5,기계 보스 전후,Pink,MolluskShellplate,Mollusk Shellplate,18,,Mollusk Husk x15 + Sea Prism x25,철/납 모루,,,Items/Armor/Mollusk/MolluskShellplate.cs
+7,플랜테라 전후,Lime,BrimflameBoots,Brimflame Boots,13,,Unholy Core x10 + Ashes of Calamity x6,미스릴/오리칼쿰 모루,,,Items/Armor/Brimflame/BrimflameBoots.cs
+7,플랜테라 전후,Lime,BrimflameCowl,Brimflame Cowl,12,,Unholy Core x8 + Ashes of Calamity x4,미스릴/오리칼쿰 모루,,,Items/Armor/Brimflame/BrimflameCowl.cs
+7,플랜테라 전후,Lime,BrimflameRobes,Brimflame Robes,16,,Unholy Core x12 + Ashes of Calamity x8,미스릴/오리칼쿰 모루,,,Items/Armor/Brimflame/BrimflameRobes.cs
+7,플랜테라 전후,Lime,FathomSwarmerBoots,Fathom Swarmer Greaves,13,,Sea Remains x9 + Planty Mush x50 + Depth Cells x15,미스릴/오리칼쿰 모루,,,Items/Armor/FathomSwarmer/FathomSwarmerBoots.cs
+7,플랜테라 전후,Lime,FathomSwarmerBreastplate,Fathom Swarmer Breastplate,20,,Sea Remains x12 + Planty Mush x75 + Depth Cells x20,미스릴/오리칼쿰 모루,,,Items/Armor/FathomSwarmer/FathomSwarmerBreastplate.cs
+7,플랜테라 전후,Lime,FathomSwarmerVisage,Fathom Swarmer Visage,8,,Sea Remains x6 + Planty Mush x25 + Depth Cells x10,미스릴/오리칼쿰 모루,,,Items/Armor/FathomSwarmer/FathomSwarmerVisage.cs
+7,플랜테라 전후,Lime,HoodOfCalamity,Hood of Calamity,,Y,,,,보스: Calamitas Clone,Items/Armor/Vanity/HoodOfCalamity.cs
+7,플랜테라 전후,Lime,ReaverCuisses,Reaver Cuisses,18,,Perennial Bar x15,미스릴/오리칼쿰 모루,,,Items/Armor/Reaver/ReaverCuisses.cs
+7,플랜테라 전후,Lime,ReaverHeadExplore,Reaver Headgear,6,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Reaver/ReaverHeadExplore.cs
+7,플랜테라 전후,Lime,ReaverHeadMobility,Reaver Visage,13,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Reaver/ReaverHeadMobility.cs
+7,플랜테라 전후,Lime,ReaverHeadTank,Reaver Helm,28,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Reaver/ReaverHeadTank.cs
+7,플랜테라 전후,Lime,ReaverScaleMail,Reaver Scale Mail,24,,Perennial Bar x20,미스릴/오리칼쿰 모루,,,Items/Armor/Reaver/ReaverScaleMail.cs
+7,플랜테라 전후,Lime,RobesOfCalamity,Robes of Calamity,,Y,,,,보스: Calamitas Clone,Items/Armor/Vanity/RobesOfCalamity.cs
+7,플랜테라 전후,Lime,UmbraphileBoots,Umbraphile Boots,14,,Solar Veil x14 + Hallowed Bar x11,미스릴/오리칼쿰 모루,,,Items/Armor/Umbraphile/UmbraphileBoots.cs
+7,플랜테라 전후,Lime,UmbraphileHood,Umbraphile Hood,10,,Solar Veil x12 + Hallowed Bar x8,미스릴/오리칼쿰 모루,,,Items/Armor/Umbraphile/UmbraphileHood.cs
+7,플랜테라 전후,Lime,UmbraphileRegalia,Umbraphile Regalia,18,,Solar Veil x18 + Hallowed Bar x15,미스릴/오리칼쿰 모루,,,Items/Armor/Umbraphile/UmbraphileRegalia.cs
+8,골렘 이후,Yellow,HydrothermicArmor,Hydrothermic Armor,20,,Scoria Bar x20,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicArmor.cs
+8,골렘 이후,Yellow,HydrothermicHeadMagic,Hydrothermic Mask,9,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicHeadMagic.cs
+8,골렘 이후,Yellow,HydrothermicHeadMelee,Hydrothermic Helm,33,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicHeadMelee.cs
+8,골렘 이후,Yellow,HydrothermicHeadRanged,Hydrothermic Headgear,15,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicHeadRanged.cs
+8,골렘 이후,Yellow,HydrothermicHeadRogue,Hydrothermic Hood,12,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicHeadRogue.cs
+8,골렘 이후,Yellow,HydrothermicHeadSummon,Hydrothermic Helmet,6,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicHeadSummon.cs
+8,골렘 이후,Yellow,HydrothermicSubligar,Hydrothermic Subligar,14,,Scoria Bar x15,미스릴/오리칼쿰 모루,,,Items/Armor/Hydrothermic/HydrothermicSubligar.cs
+8,골렘 이후,Yellow,PlagueReaperMask,Plague Reaper Mask,11,,Necro Helmet x1 + Plague Cell Canister x15 + Nanites x11 || Ancient Necro Helmet x1 + Plague Cell Canister x15 + Nanites x11,미스릴/오리칼쿰 모루,,,Items/Armor/PlagueReaper/PlagueReaperMask.cs
+8,골렘 이후,Yellow,PlagueReaperStriders,Plague Reaper Striders,14,,Necro Greaves x1 + Plague Cell Canister x21 + Nanites x17,미스릴/오리칼쿰 모루,,,Items/Armor/PlagueReaper/PlagueReaperStriders.cs
+8,골렘 이후,Yellow,PlagueReaperVest,Plague Reaper Vest,19,,Necro Breastplate x1 + Plague Cell Canister x29 + Nanites x19,미스릴/오리칼쿰 모루,,,Items/Armor/PlagueReaper/PlagueReaperVest.cs
+8,골렘 이후,Yellow,PlaguebringerCarapace,Plaguebringer Carapace,13,,Bee Breastplate x1 + Alchemical Decanter x2 + Infected Armor Plating x7 + Plague Cell Canister x7,미스릴/오리칼쿰 모루,,,Items/Armor/Plaguebringer/PlaguebringerCarapace.cs
+8,골렘 이후,Yellow,PlaguebringerPistons,Plaguebringer Pistons,10,,Bee Greaves x1 + Flower Boots x1 + Infected Armor Plating x5 + Plague Cell Canister x5,미스릴/오리칼쿰 모루,,,Items/Armor/Plaguebringer/PlaguebringerPistons.cs
+8,골렘 이후,Yellow,PlaguebringerVisor,Plaguebringer Visor,9,,Bee Headgear x1 + Infected Armor Plating x4 + Plague Cell Canister x4,미스릴/오리칼쿰 모루,,,Items/Armor/Plaguebringer/PlaguebringerVisor.cs
+9,컬티스트/별 구역,Cyan,AstralBreastplate,Astral Breastplate,25,,Astral Bar x24,고대 조작기(Ancient Manipulator),,,Items/Armor/Astral/AstralBreastplate.cs
+9,컬티스트/별 구역,Cyan,AstralHelm,Astral Helm,17,,Astral Bar x12,고대 조작기(Ancient Manipulator),,,Items/Armor/Astral/AstralHelm.cs
+9,컬티스트/별 구역,Cyan,AstralLeggings,Astral Leggings,21,,Astral Bar x18,고대 조작기(Ancient Manipulator),,,Items/Armor/Astral/AstralLeggings.cs
+9,컬티스트/별 구역,Cyan,LunicCorpsBoots,Lunic Corps Boots,18,,Astral Bar x8 + Chlorophyte Bar x8,고대 조작기(Ancient Manipulator),,,Items/Armor/LunicCorps/LunicCorpsBoots.cs
+9,컬티스트/별 구역,Cyan,LunicCorpsHelmet,Lunic Corps Helmet,14,,Night Vision Helmet x1 + Astral Bar x6 + Chlorophyte Bar x6 + Glass x20,고대 조작기(Ancient Manipulator),,,Items/Armor/LunicCorps/LunicCorpsHelmet.cs
+9,컬티스트/별 구역,Cyan,LunicCorpsVest,Lunic Corps Vest,24,,Rover Drive x1 + Astral Bar x11 + Chlorophyte Bar x11,고대 조작기(Ancient Manipulator),,,Items/Armor/LunicCorps/LunicCorpsVest.cs
+10,문로드,Red,EmpyreanCloak,Empyrean Cloak,24,,Meld Blob x20 + Luminite Bar x16,고대 조작기(Ancient Manipulator),,,Items/Armor/Empyrean/EmpyreanCloak.cs
+10,문로드,Red,EmpyreanCuisses,Empyrean Cuisses,20,,Meld Blob x15 + Luminite Bar x12,고대 조작기(Ancient Manipulator),,,Items/Armor/Empyrean/EmpyreanCuisses.cs
+10,문로드,Red,EmpyreanMask,Empyrean Mask,16,,Meld Blob x10 + Luminite Bar x8,고대 조작기(Ancient Manipulator),,,Items/Armor/Empyrean/EmpyreanMask.cs
+12,프로비던스 이후,Turquoise,PrismaticGreaves,Prismatic Greaves,21,,Armored Shell x3 + Exodium Cluster x5 + Divine Geode x6 + Nanites x300,미스릴/오리칼쿰 모루,,,Items/Armor/Prismatic/PrismaticGreaves.cs
+12,프로비던스 이후,Turquoise,PrismaticHelmet,Prismatic Helmet,18,,Armored Shell x3 + Exodium Cluster x5 + Divine Geode x4 + Nanites x300,미스릴/오리칼쿰 모루,,,Items/Armor/Prismatic/PrismaticHelmet.cs
+12,프로비던스 이후,Turquoise,PrismaticRegalia,Prismatic Regalia,33,,Armored Shell x3 + Exodium Cluster x5 + Divine Geode x8 + Nanites x300,미스릴/오리칼쿰 모루,,,Items/Armor/Prismatic/PrismaticRegalia.cs
+12,프로비던스 이후,Turquoise,TarragonBreastplate,Tarragon Breastplate,36,,Uelibloom Bar x24 + Divine Geode x18,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonBreastplate.cs
+12,프로비던스 이후,Turquoise,TarragonHeadMagic,Tarragon Mask,16,,Uelibloom Bar x12 + Divine Geode x6,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonHeadMagic.cs
+12,프로비던스 이후,Turquoise,TarragonHeadMelee,Tarragon Helm,40,,Uelibloom Bar x12 + Divine Geode x6,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonHeadMelee.cs
+12,프로비던스 이후,Turquoise,TarragonHeadRanged,Tarragon Visage,28,,Uelibloom Bar x12 + Divine Geode x6,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonHeadRanged.cs
+12,프로비던스 이후,Turquoise,TarragonHeadRogue,Tarragon Helmet,24,,Uelibloom Bar x12 + Divine Geode x6,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonHeadRogue.cs
+12,프로비던스 이후,Turquoise,TarragonHeadSummon,Tarragon Horned Helm,10,,Uelibloom Bar x12 + Divine Geode x6,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonHeadSummon.cs
+12,프로비던스 이후,Turquoise,TarragonLeggings,Tarragon Leggings,24,,Uelibloom Bar x18 + Divine Geode x12,미스릴/오리칼쿰 모루,,,Items/Armor/Tarragon/TarragonLeggings.cs
+13,폴터가스트 이후,PureGreen,BloodflareBodyArmor,Bloodflare Body Armor,36,,Bloodstone x50 + Blood Orb x20 + Ruinous Soul x4,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareBodyArmor.cs
+13,폴터가스트 이후,PureGreen,BloodflareCuisses,Bloodflare Cuisses,28,,Bloodstone x35 + Blood Orb x15 + Ruinous Soul x3,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareCuisses.cs
+13,폴터가스트 이후,PureGreen,BloodflareHeadMagic,Bloodflare Hydra Hood,18,,Bloodstone x25 + Blood Orb x10 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareHeadMagic.cs
+13,폴터가스트 이후,PureGreen,BloodflareHeadMelee,Bloodflare Ram Mask,44,,Bloodstone x25 + Blood Orb x10 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareHeadMelee.cs
+13,폴터가스트 이후,PureGreen,BloodflareHeadRanged,Bloodflare Demon Helm,30,,Bloodstone x25 + Blood Orb x10 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareHeadRanged.cs
+13,폴터가스트 이후,PureGreen,BloodflareHeadRogue,Bloodflare Imp Mask,26,,Bloodstone x25 + Blood Orb x10 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareHeadRogue.cs
+13,폴터가스트 이후,PureGreen,BloodflareHeadSummon,Bloodflare Wyvern Helm,12,,Bloodstone x25 + Blood Orb x10 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,Items/Armor/Bloodflare/BloodflareHeadSummon.cs
+13,폴터가스트 이후,PureGreen,OmegaBlueChestplate,Omega Blue Chestplate,20,,Reaper Tooth x5 + Depth Cells x25 + Ruinous Soul x3,미스릴/오리칼쿰 모루,,,Items/Armor/OmegaBlue/OmegaBlueChestplate.cs
+13,폴터가스트 이후,PureGreen,OmegaBlueHelmet,Omega Blue Helmet,15,,Reaper Tooth x3 + Depth Cells x15 + Ruinous Soul x1,미스릴/오리칼쿰 모루,,,Items/Armor/OmegaBlue/OmegaBlueHelmet.cs
+13,폴터가스트 이후,PureGreen,OmegaBlueTentacles,Omega Blue Tentacles,15,,Reaper Tooth x4 + Depth Cells x20 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,Items/Armor/OmegaBlue/OmegaBlueTentacles.cs
+14,신을 먹는 자 이후,CosmicPurple,AncientGodSlayerChestplate,Ancient God Slayer Chestplate,,Y,,,,보스: Ceaseless Void; 보스: Signus; 보스: Storm Weaver,Items/Armor/Vanity/AncientGodSlayerChestplate.cs
+14,신을 먹는 자 이후,CosmicPurple,AncientGodSlayerHelm,Ancient God Slayer Helm,,Y,,,,보스: Ceaseless Void; 보스: Signus; 보스: Storm Weaver,Items/Armor/Vanity/AncientGodSlayerHelm.cs
+14,신을 먹는 자 이후,CosmicPurple,AncientGodSlayerLeggings,Ancient God Slayer Leggings,,Y,,,,보스: Ceaseless Void; 보스: Signus; 보스: Storm Weaver,Items/Armor/Vanity/AncientGodSlayerLeggings.cs
+14,신을 먹는 자 이후,CosmicPurple,FearmongerGreathelm,Fearmonger Greathelm,35,,Spooky Helmet x1 + Cosmilite Bar x8 + Ascendant Spirit Essence x2 + Soul of Fright x8,코스믹 모루(Cosmic Anvil),,,Items/Armor/Fearmonger/FearmongerGreathelm.cs
+14,신을 먹는 자 이후,CosmicPurple,FearmongerGreaves,Fearmonger Greaves,42,,Spooky Leggings x1 + Cosmilite Bar x10 + Ascendant Spirit Essence x2 + Soul of Fright x10,코스믹 모루(Cosmic Anvil),,,Items/Armor/Fearmonger/FearmongerGreaves.cs
+14,신을 먹는 자 이후,CosmicPurple,FearmongerPlateMail,Fearmonger Plate Mail,48,,Spooky Breastplate x1 + Cosmilite Bar x12 + Ascendant Spirit Essence x3 + Soul of Fright x12,코스믹 모루(Cosmic Anvil),,,Items/Armor/Fearmonger/FearmongerPlateMail.cs
+14,신을 먹는 자 이후,CosmicPurple,GodSlayerChestplate,God Slayer Chestplate,40,,Cosmilite Bar x20 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Armor/GodSlayer/GodSlayerChestplate.cs
+14,신을 먹는 자 이후,CosmicPurple,GodSlayerHeadMelee,God Slayer Horned Greathelm,50,,Cosmilite Bar x10 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),,,Items/Armor/GodSlayer/GodSlayerHeadMelee.cs
+14,신을 먹는 자 이후,CosmicPurple,GodSlayerHeadRanged,God Slayer Helmet,35,,Cosmilite Bar x10 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),,,Items/Armor/GodSlayer/GodSlayerHeadRanged.cs
+14,신을 먹는 자 이후,CosmicPurple,GodSlayerHeadRogue,God Slayer Mask,30,,Cosmilite Bar x10 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),,,Items/Armor/GodSlayer/GodSlayerHeadRogue.cs
+14,신을 먹는 자 이후,CosmicPurple,GodSlayerLeggings,God Slayer Leggings,30,,Cosmilite Bar x15 + Ascendant Spirit Essence x3,코스믹 모루(Cosmic Anvil),,,Items/Armor/GodSlayer/GodSlayerLeggings.cs
+14,신을 먹는 자 이후,CosmicPurple,SilvaArmor,Silva Armor,38,,Planty Mush x90 + Effulgent Feather x12 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Armor/Silva/SilvaArmor.cs
+14,신을 먹는 자 이후,CosmicPurple,SilvaHeadMagic,Silva Masked Cap,24,,Planty Mush x30 + Effulgent Feather x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),,,Items/Armor/Silva/SilvaHeadMagic.cs
+14,신을 먹는 자 이후,CosmicPurple,SilvaHeadSummon,Silva Horned Hood,18,,Planty Mush x30 + Effulgent Feather x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),,,Items/Armor/Silva/SilvaHeadSummon.cs
+14,신을 먹는 자 이후,CosmicPurple,SilvaLeggings,Silva Leggings,28,,Planty Mush x60 + Effulgent Feather x10 + Ascendant Spirit Essence x3,코스믹 모루(Cosmic Anvil),,,Items/Armor/Silva/SilvaLeggings.cs
+15,야론 이후,BurnishedAuric,AuricTeslaBodyArmor,Auric Tesla Body Armor,44,,God Slayer Chestplate x1 + Bloodflare Body Armor x1 + Tarragon Breastplate x1 + Auric Bar x20 || Silva Armor x1 + Bloodflare Body Armor x1 + Tarragon Breastplate x1 + Auric Bar x20,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaBodyArmor.cs
+15,야론 이후,BurnishedAuric,AuricTeslaCuisses,Auric Tesla Cuisses,42,,God Slayer Leggings x1 + Bloodflare Cuisses x1 + Tarragon Leggings x1 + Flying Carpet x1 + Auric Bar x15 || Silva Leggings x1 + Bloodflare Cuisses x1 + Tarragon Leggings x1 + Flying Carpet x1 + Auric Bar x15,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaCuisses.cs
+15,야론 이후,BurnishedAuric,AuricTeslaHeadMagic,Auric Tesla Wire-Hemmed Visage,24,,Silva Masked Cap x1 + Bloodflare Hydra Hood x1 + Tarragon Mask x1 + Auric Bar x10,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaHeadMagic.cs
+15,야론 이후,BurnishedAuric,AuricTeslaHeadMelee,Auric Tesla Royal Helm,54,,God Slayer Horned Greathelm x1 + Bloodflare Ram Mask x1 + Tarragon Helm x1 + Auric Bar x10,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaHeadMelee.cs
+15,야론 이후,BurnishedAuric,AuricTeslaHeadRanged,Auric Tesla Hooded Facemask,39,,God Slayer Helmet x1 + Bloodflare Demon Helm x1 + Tarragon Visage x1 + Auric Bar x10,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaHeadRanged.cs
+15,야론 이후,BurnishedAuric,AuricTeslaHeadRogue,Auric Tesla Plumed Helm,34,,God Slayer Mask x1 + Bloodflare Imp Mask x1 + Tarragon Helmet x1 + Auric Bar x10,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaHeadRogue.cs
+15,야론 이후,BurnishedAuric,AuricTeslaHeadSummon,Auric Tesla Space Helmet,18,,Silva Horned Hood x1 + Bloodflare Wyvern Helm x1 + Tarragon Horned Helm x1 + Auric Bar x10,코스믹 모루(Cosmic Anvil),,,Items/Armor/Auric/AuricTeslaHeadSummon.cs
+16,개발자/전용,HotPink,DemonshadeBreastplate,Demonshade Breastplate,50,,Shadowspec Bar x18,드레이돈의 용광로(Draedon's Forge),,,Items/Armor/Demonshade/DemonshadeBreastplate.cs
+16,개발자/전용,HotPink,DemonshadeGreaves,Demonshade Greaves,50,,Shadowspec Bar x15,드레이돈의 용광로(Draedon's Forge),,,Items/Armor/Demonshade/DemonshadeGreaves.cs
+16,개발자/전용,HotPink,DemonshadeHelm,Demonshade Helm,50,,Shadowspec Bar x12,드레이돈의 용광로(Draedon's Forge),,,Items/Armor/Demonshade/DemonshadeHelm.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,GemTechBodyArmor,Gem Tech Body Armor,31,,Exo Prism x16 + Solar Fragment x5 + Vortex Fragment x5 + Nebula Fragment x5 + Stardust Fragment x5 + Meld Blob x5 + Core of Calamity x2,드레이돈의 용광로(Draedon's Forge),,,Items/Armor/GemTech/GemTechBodyArmor.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,GemTechHeadgear,Gem Tech Headgear,14,,Exo Prism x10 + Solar Fragment x5 + Vortex Fragment x5 + Nebula Fragment x5 + Stardust Fragment x5 + Meld Blob x5 + Core of Calamity x2,드레이돈의 용광로(Draedon's Forge),,,Items/Armor/GemTech/GemTechHeadgear.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,GemTechSchynbaulds,Gem Tech Schynbaulds,24,,Exo Prism x12 + Solar Fragment x4 + Vortex Fragment x4 + Nebula Fragment x4 + Stardust Fragment x4 + Meld Blob x4 + Core of Calamity x2,드레이돈의 용광로(Draedon's Forge),,,Items/Armor/GemTech/GemTechSchynbaulds.cs

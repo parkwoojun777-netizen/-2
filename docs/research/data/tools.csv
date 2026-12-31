@@ -1,0 +1,56 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,곡괭이위력%,도끼위력%,망치위력%,재료,제작대,제작조건,입수처,소스경로
+0,시작,White,AcidwoodHammer,Acidwood Hammer,,,,Acidwood x8,작업대,,,Items/Tools/AcidwoodHammer.cs
+0,시작,White,DisgustingMeat,Disgusting Meat,,,,,,,드롭: Horrible Hog,Items/Tools/DisgustingMeat.cs
+0,시작,White,DriftwoodHammer,Driftwood Hammer,,,,Driftwood x8,작업대,,,Items/Tools/DriftwoodHammer.cs
+0,시작,White,MonolithHammer,Monolith Hammer,,,,Astral Monolith x8,작업대,,,Items/Tools/MonolithHammer.cs
+1,프리하드 초반,Blue,AntiCystOintment,Anti-Cyst Ointment,,,,Crimtane Bar x5 + Bottled Water x1,철/납 모루,,,Items/Tools/SpawnBlocker/AntiCystOintment.cs
+1,프리하드 초반,Blue,AntiTumorOintment,Anti-Tumor Ointment,,,,Demonite Bar x5 + Bottled Water x1,철/납 모루,,,Items/Tools/SpawnBlocker/AntiTumorOintment.cs
+1,프리하드 초반,Blue,BallAndChain,Ball and Chain,,,,Iron/Lead Bar x10 + Chain x1,철/납 모루,,,Items/Tools/BallAndChain.cs
+1,프리하드 초반,Blue,BleachBall,Bleach Ball,,,,Blighted Gel x5 + Calming Potion x1,철/납 모루,,,Items/Tools/SpawnBlocker/BleachBall.cs
+1,프리하드 초반,Blue,BrokenWaterFilter,Broken Water Filter,,,,,,,월드: 유황 바다; 낚시 상자: Hydrothermal Crate; 낚시 상자: Sulphurous Crate; 보스: Exo Mechs (제니스 시드 전용),Items/Tools/SpawnBlocker/BrokenWaterFilter.cs
+1,프리하드 초반,Blue,MarniteDeconstructor,Marnite Deconstructor,,,59,Sapphire x1 + Gold/Platinum Bar x3 + Granite x5 + Marble x5,철/납 모루,,,Items/Tools/MarniteDeconstructor.cs
+1,프리하드 초반,Blue,MarniteObliterator,Marnite Obliterator,59,,,Diamond x1 + Gold/Platinum Bar x3 + Granite x5 + Marble x5,철/납 모루,,,Items/Tools/MarniteObliterator.cs
+1,프리하드 초반,Blue,SirenproofEarMuffs,Sirenproof Earmuffs,,,,Flinx Fur x2 + Silk x5,철/납 모루,,,Items/Tools/SpawnBlocker/SirenproofEarMuffs.cs
+1,프리하드 초반,Blue,SuperDummy,Super Dummy,,,,Target Dummy x1 || Super Dummy x1,맨손,,,Items/Tools/SuperDummy.cs
+1,프리하드 초반,Blue,VoodooDemonVoodooDoll,Voodoo Demon Voodoo Doll,,,,Hellstone Bar x5 + Silk x5,철/납 모루,,,Items/Tools/SpawnBlocker/VoodooDemonVoodooDoll.cs
+1,프리하드 초반,Blue,WulfrumDiggingTurtle,Wulfrum Digging Turtle,,,,Wulfrum Metal Scrap x10 + Energy Core x1,맨손,,,Items/Tools/WulfrumDiggingTurtle.cs
+1,프리하드 초반,Blue,WulfrumDrill,Wulfrum Drill,35,,,Wulfrum Metal Scrap x15,철/납 모루,,,Items/Tools/WulfrumDrill.cs
+1,프리하드 초반,Blue,WulfrumScaffoldKit,Wulfrum Scaffold Kit,,,,Wulfrum Metal Scrap x10 + Energy Core x1,철/납 모루,,,Items/Tools/WulfrumScaffoldKit.cs
+1,프리하드 초반,Blue,WulfrumTreasurePinger,Wulfrum Treasure Pinger,,,,Wulfrum Metal Scrap x10,맨손,,,Items/Tools/WulfrumTreasurePinger.cs
+2,프리하드 초중반,Green,AggressiveVoucher,Aggressive Voucher,,,,,,,"상점: Shady Salesman (고블린 군대 처치, 홀수 달 위상)",Items/Tools/TinkerersVoucher.cs
+2,프리하드 초중반,Green,CombatVoucher,Combat Voucher,,,,,,,상점: Shady Salesman (고블린 군대 처치),Items/Tools/TinkerersVoucher.cs
+2,프리하드 초중반,Green,FellerofEvergreens,Feller of Evergreens,,100,,Silver/Tungsten Bar x18 + Rich Mahogany x18,철/납 모루,,,Items/Tools/FellerofEvergreens.cs
+2,프리하드 초중반,Green,GreatbayPickaxe,Greatbay Pickaxe,55,,,Sea Remains x3,철/납 모루,,,Items/Tools/GreatbayPickaxe.cs
+2,프리하드 초중반,Green,HurriedVoucher,Hurried Voucher,,,,,,,"상점: Shady Salesman (고블린 군대 처치, 짝수 달 위상)",Items/Tools/TinkerersVoucher.cs
+2,프리하드 초중반,Green,OddVoucher,Odd Voucher,,,,,,,"상점: Shady Salesman (고블린 군대 처치, 홀수 달 위상)",Items/Tools/TinkerersVoucher.cs
+2,프리하드 초중반,Green,ReefclawHamaxe,Reefclaw Hamaxe,,55,60,Sea Remains x2,철/납 모루,,,Items/Tools/ReefclawHamaxe.cs
+2,프리하드 초중반,Green,TheGift,The Gift,,,,,,,상점: Shady Salesman,Items/Tools/TheGift.cs
+2,프리하드 초중반,Green,UnbreakableVoucher,Unbreakable Voucher,,,,,,,"상점: Shady Salesman (고블린 군대 처치, 짝수 달 위상)",Items/Tools/TinkerersVoucher.cs
+3,프리하드 후반,Orange,AerialHamaxe,Aerial Hamaxe,,125,70,Aerialite Bar x10,철/납 모루,,,Items/Tools/AerialHamaxe.cs
+3,프리하드 후반,Orange,SkyfringePickaxe,Skyfringe Pickaxe,105,,,Aerialite Bar x15,철/납 모루,,,Items/Tools/SkyfringePickaxe.cs
+4,하드모드 초반,LightRed,AxeofPurity,Axe of Purity,,125,,Feller of Evergreens x1 + Purification Powder x20 + Pixie Dust x20 + Crystal Shard x10,철/납 모루,,,Items/Tools/AxeofPurity.cs
+4,하드모드 초반,LightRed,Bakidon,Bakidon,,,,Fallen Star x10 + Soul of Light x7 + Soul of Night x7 + Essence of Sunlight x5,데몬/크림슨 제단,,,Items/Tools/ClimateChange/Bakidon.cs
+4,하드모드 초반,LightRed,Cosmolight,Cosmolight,,,,Bakidon x1 + Sundial x1 + Astral Bar x12 + Solar Fragment x15 || Bakidon x1 + Moondial x1 + Astral Bar x12 + Solar Fragment x15,데몬/크림슨 제단,,,Items/Tools/ClimateChange/Cosmolight.cs
+4,하드모드 초반,LightRed,Gelpick,Gelpick,105,,,Purified Gel x18 + Blighted Gel x18,응고기(Solidifier),,,Items/Tools/Gelpick.cs
+5,기계 보스 전후,Pink,AbyssalWarhammer,Abyssal Warhammer,,,88,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,Items/Tools/AbyssalWarhammer.cs
+5,기계 보스 전후,Pink,AridArtifact,Arid Artifact,,,,Sand(종류 무관) x50 + Adamantite/Titanium Bar x10 + Ancient Cloth x3,미스릴/오리칼쿰 모루,,,Items/Tools/ClimateChange/AridArtifact.cs
+5,기계 보스 전후,Pink,InfernaCutter,Inferna Cutter,,135,,Axe of Purity x1 + Soul of Fright x8 + Essence of Havoc x3,미스릴/오리칼쿰 모루,,,Items/Tools/InfernaCutter.cs
+5,기계 보스 전후,Pink,MomentumCapacitor,Momentum Capacitor,,,,,,,상점: Bandit (기계 보스 3종 처치),Items/Tools/MomentumCapacitor.cs
+5,기계 보스 전후,Pink,ShardlightPickaxe,Shardlight Pickaxe,180,,,Cryonic Bar x18,미스릴/오리칼쿰 모루,,,Items/Tools/ShardlightPickaxe.cs
+5,기계 보스 전후,Pink,TorrentialTear,Torrential Tear,,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,Items/Tools/ClimateChange/TorrentialTear.cs
+7,플랜테라 전후,Lime,BeastialPickaxe,Beastial Pickaxe,200,,,Perennial Bar x15,미스릴/오리칼쿰 모루,,,Items/Tools/BeastialPickaxe.cs
+7,플랜테라 전후,Lime,BerserkerWaraxe,Berserker Waraxe,,180,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,Items/Tools/BerserkerWaraxe.cs
+8,골렘 이후,Yellow,SeismicHampick,Seismic Hampick,210,,95,Scoria Bar x15,미스릴/오리칼쿰 모루,,,Items/Tools/SeismicHampick.cs
+8,골렘 이후,Yellow,TectonicTruncator,Tectonic Truncator,,190,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Tools/TectonicTruncator.cs
+9,컬티스트/별 구역,Cyan,AstralHamaxe,Astral Hamaxe,,165,100,Astral Bar x18,고대 조작기(Ancient Manipulator),,,Items/Tools/AstralHamaxe.cs
+9,컬티스트/별 구역,Cyan,AstralPickaxe,Astral Pickaxe,220,,,Astral Bar x18,고대 조작기(Ancient Manipulator),,,Items/Tools/AstralPickaxe.cs
+10,문로드,Red,GenesisPickaxe,Genesis Pickaxe,225,,,Meld Blob x12 + Luminite Bar x10,고대 조작기(Ancient Manipulator),,,Items/Tools/GenesisPickaxe.cs
+10,문로드,Red,NormalityRelocator,Normality Relocator,,,,Rod of Discord x1 + Stardust Fragment x30 + Cinderplate x5 + Exodium Cluster x10,미스릴/오리칼쿰 모루,,,Items/Tools/NormalityRelocator.cs
+11,문로드 직후,Purple,RelicOfConvergence,Relic of Convergence,,,,,,,드롭: Guardian Healer,Items/Tools/RelicOfConvergence.cs
+11,문로드 직후,Purple,RelicOfResilience,Relic of Resilience,,,,,,,드롭: Guardian Defender,Items/Tools/RelicOfResilience.cs
+12,프로비던스 이후,Turquoise,BlossomPickaxe,Blossom Pickaxe,250,,,Uelibloom Bar x18,미스릴/오리칼쿰 모루,,,Items/Tools/BlossomPickaxe.cs
+12,프로비던스 이후,Turquoise,Grax,Grax,,180,110,Inferna Cutter x1 + 루나 해머도끼(종류 무관) x1 + Uelibloom Bar x10,미스릴/오리칼쿰 모루,,,Items/Tools/Grax.cs
+13,폴터가스트 이후,PureGreen,BobbitHook,Bobbit Hook,,,,,,,드롭: Bobbit Worm (폴터가스트 처치 후),Items/Tools/BobbitHook.cs
+16,개발자/전용,HotPink,CrystylCrusher,Crystyl Crusher,1000,,,루나 곡괭이(종류 무관) x1 + Blossom Pickaxe x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,Items/Tools/CrystylCrusher.cs
+16,개발자/전용,HotPink,SulphurousSeaWorldSideChanger,Sulphurous Sea World Side Changer,,,,,,,,Items/Tools/SulphurousSeaWorldSideChanger.cs
+17,엑소 메크/칼라미타스 이후,CalamityRed,BrimstoneLocus,Brimstone Locus,,,,Ashes of Annihilation x1 + Bloodstone x10,맨손,,,Items/Tools/BrimstoneLocus.cs

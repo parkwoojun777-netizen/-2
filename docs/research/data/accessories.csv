@@ -1,0 +1,227 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,방어력,치장,재료,제작대,제작조건,입수처,소스경로
+1,프리하드 초반,Blue,AncientFossil,Ancient Fossil,,,Silt/Slush x100,용광로,,,Items/Accessories/AncientFossil.cs
+1,프리하드 초반,Blue,BlackGlassBand,Black Glass Band,,,Gold/Platinum Bar x8 + Diamond x3 + Obsidian x35,철/납 모루,,,Items/Accessories/BlackGlassBand.cs
+1,프리하드 초반,Blue,CleansingJelly,Cleansing Jelly,,,,,,드롭: Mirage Jelly; 드롭: Blue Jellyfish,Items/Accessories/CleansingJelly.cs
+1,프리하드 초반,Blue,CoinofDeceit,Coin of Deceit,,,Copper/Tin Bar x12 + Demonite/Crimtane Bar x8,철/납 모루,,,Items/Accessories/CoinofDeceit.cs
+1,프리하드 초반,Blue,CrawCarapace,Craw Carapace,,,,,,드롭: Crawdad; 상점: Skeleton Merchant (초승달),Items/Accessories/CrawCarapace.cs
+1,프리하드 초반,Blue,CrownJewel,Crown Jewel,,,,,,드롭: King Slime; 보스: King Slime,Items/Accessories/CrownJewel.cs
+1,프리하드 초반,Blue,FishStocks,Fish Stocks,,,,,,상점: Shady Salesman,Items/Accessories/FishStocks.cs
+1,프리하드 초반,Blue,GiantShell,Giant Shell,4,,,,,드롭: Giant Shelly; 상점: Skeleton Merchant (상현 이후 달),Items/Accessories/GiantShell.cs
+1,프리하드 초반,Blue,GlimmeringRibbon,Glimmering Ribbon,,Y,Silk x10 + Fallen Star x3,베틀,,꾸러미: Starter Bag,Items/Accessories/Vanity/GlimmeringRibbon.cs
+1,프리하드 초반,Blue,IlmerisSpark,Ilmeris' Spark,,,,,,드롭: Cnidrion,Items/Accessories/IlmerisSpark.cs
+1,프리하드 초반,Blue,LifeJelly,Life Jelly,,,,,,드롭: Mirage Jelly; 드롭: Pink Jellyfish,Items/Accessories/LifeJelly.cs
+1,프리하드 초반,Blue,MarniteRepulsionShield,Marnite Repulsion Shield,2,,Gold/Platinum Bar x5 + Granite x15 + Marble x15,철/납 모루,,,Items/Accessories/MarniteRepulsionShield.cs
+1,프리하드 초반,Blue,RottenDogtooth,Rotten Dogtooth,,,,,,드롭: Rotdog,Items/Accessories/RottenDogtooth.cs
+1,프리하드 초반,Blue,RoverDrive,Rover Drive,,,,,,드롭: Wulfrum Rover; 낚시,Items/Accessories/RoverDrive.cs
+1,프리하드 초반,Blue,ScionsCurio,Scions Curio,,,,,,월드: 유황 바다; 낚시 상자: Hydrothermal Crate; 낚시 상자: Sulphurous Crate,Items/Accessories/ScionsCurio.cs
+1,프리하드 초반,Blue,ScuttlersJewel,Scuttler's Jewel,,,,,,드롭: Amber Crawler; 드롭: Amethyst Crawler; 드롭: Crystal Crawler; 드롭: Diamond Crawler; 드롭: Emerald Crawler; 드롭: Ruby Crawler,Items/Accessories/ScuttlersJewel.cs
+1,프리하드 초반,Blue,SharkyPlush,Sharky Plush,,Y,,,,꾸러미: Starter Bag; 드롭: Shark,Items/Accessories/Vanity/SharkyPlush.cs
+1,프리하드 초반,Blue,TheComb,The Comb,,Y,,,,상자: Oasis Crate; 상자: Oasis Crate Hard,Items/Accessories/Vanity/TheComb.cs
+1,프리하드 초반,Blue,ThePointer,The Pointer,,,Glass x1 + Copper/Tin Bar x2 + Iron/Lead Bar x3 + Mana Crystal x1,작업대,,,Items/Accessories/ThePointer.cs
+1,프리하드 초반,Blue,VitalJelly,Vital Jelly,,,,,,드롭: Mirage Jelly; 드롭: Green Jellyfish,Items/Accessories/VitalJelly.cs
+1,프리하드 초반,Blue,WulfrumAcrobaticsPack,Wulfrum Acrobatics Pack,,,Wulfrum Metal Scrap x10 + Energy Core x1 + Chain x3,철/납 모루,,,Items/Accessories/WulfrumAcrobaticsPack.cs
+1,프리하드 초반,Blue,WulfrumBattery,Wulfrum Battery,,,,,,드롭: Wulfrum Amplifier; 드롭: Wulfrum Drone; 드롭: Wulfrum Gyrator; 드롭: Wulfrum Hovercraft; 드롭: Wulfrum Rover; 낚시,Items/Accessories/WulfrumBattery.cs
+1,프리하드 초반,Blue,WulfrumBobber,Wulfrum Bobber,,,Wulfrum Metal Scrap x5,철/납 모루,,,Items/Accessories/WulfrumBobber.cs
+2,프리하드 초중반,Green,AbandonedWulfrumHelmet,Abandoned Wulfrum Helmet,,Y,,,,드롭: Wulfrum Amplifier; 낚시,Items/Accessories/Vanity/AbandonedWulfrumHelmet.cs
+2,프리하드 초중반,Green,AlluringBait,Alluring Bait,,,,,,낚시,Items/Accessories/AlluringBait.cs
+2,프리하드 초중반,Green,AmidiasPendant,Amidias' Pendant,,,,,,드롭: Giant Clam,Items/Accessories/AmidiasPendant.cs
+2,프리하드 초중반,Green,BatholithBangle,Batholith Bangle,,,Black Glass Band x1 + Shadow Scale/Tissue Sample x15 + Granite x45 + Amber x3 + Fallen Star x5,철/납 모루,,,Items/Accessories/BatholithBangle.cs
+2,프리하드 초중반,Green,EnchantedPearl,Enchanted Pearl,,,White Pearl x1 + Sea Prism x10 + Sea Remains x3,철/납 모루,,,Items/Accessories/EnchantedPearl.cs
+2,프리하드 초중반,Green,FungalClump,Fungal Clump,,,,,,보스: Crabulon,Items/Accessories/FungalClump.cs
+2,프리하드 초중반,Green,GhostBracelet,Ghost Bracelet,,Y,Silk x20,베틀,,꾸러미: Starter Bag; 드롭: Ghost,Items/Accessories/Vanity/GhostBracelet.cs
+2,프리하드 초중반,Green,GiantPearl,Giant Pearl,,,,,,드롭: Giant Clam,Items/Accessories/GiantPearl.cs
+2,프리하드 초중반,Green,HapuFruit,Ha-pu Fruit,,Y,,,,꾸러미: Starter Bag,Items/Accessories/Vanity/HapuFruit.cs
+2,프리하드 초중반,Green,Laudanum,Laudanum,,,,,,드롭: Horrible Hog; 월드: 지하 사당,Items/Accessories/Laudanum.cs
+2,프리하드 초중반,Green,OceanCrest,Ocean Crest,,,,,,보스: Desert Scourge,Items/Accessories/OceanCrest.cs
+2,프리하드 초중반,Green,ProtolithBangle,Protolith Bangle,,,Black Glass Band x1 + Shadow Scale/Tissue Sample x15 + Marble x45 + Ruby x3 + Lens x5,철/납 모루,,,Items/Accessories/ProtolithBangle.cs
+2,프리하드 초중반,Green,RaidersTalisman,Raider's Talisman,,,Leather x5 + Flinx Fur x5 + Obsidian x20,철/납 모루,,,Items/Accessories/RaidersTalisman.cs
+2,프리하드 초중반,Green,SandCloak,Sand Cloak,,,,,,보스: Desert Scourge,Items/Accessories/SandCloak.cs
+2,프리하드 초중반,Green,SeaSpiritAmulet,Sea Spirit Amulet,,,,,,낚시,Items/Accessories/SeaSpiritAmulet.cs
+2,프리하드 초중반,Green,ShieldoftheOcean,Shield of the Ocean,2,,Sea Remains x5 + Starfish x5,철/납 모루,,,Items/Accessories/ShieldoftheOcean.cs
+2,프리하드 초중반,Green,SilencingSheath,Silencing Sheath,,,Demonite/Crimtane Bar x8 + Silk x10 + Shadow Scale/Tissue Sample x3,팅커러의 작업장,,,Items/Accessories/SilencingSheath.cs
+2,프리하드 초중반,Green,SpiritGlyph,Spirit Glyph,,,Diamond x5 + Obsidian x15,철/납 모루,,,Items/Accessories/SpiritGlyph.cs
+2,프리하드 초중반,Green,SpringStool,Spring Stool,,,Portable Stool x1 + Copper/Tin Bar x3,철/납 모루,,,Items/Accessories/SpringStool.cs
+2,프리하드 초중반,Green,SunkenSinker,Sunken Sinker,,,Fishing Bobber x1 + Pearl Shard x1 + Navystone x5,철/납 모루,,,Items/Accessories/SunkenSinker.cs
+2,프리하드 초중반,Green,UnholyTonic,Unholy Tonic,,,Vile Powder x15 + Rotten Chunk x10,철/납 모루,,,Items/Accessories/UnholyTonic.cs
+2,프리하드 초중반,Green,ViciousTonic,Vicious Tonic,,,Vicious Powder x15 + Vertebrae x10,철/납 모루,,,Items/Accessories/ViciousTonic.cs
+2,프리하드 초중반,Green,VoltaicJelly,Voltaic Jelly,,,,,,드롭: Ghost Bell (사막 재앙 처치 후),Items/Accessories/VoltaicJelly.cs
+3,프리하드 후반,Orange,AcrobaticBobber,Acrobatic Bobber,,,Fishing Bobber x1 + Aerialite Bar x5,철/납 모루,,,Items/Accessories/AcrobaticBobber.cs
+3,프리하드 후반,Orange,AnechoicPlating,Anechoic Plating,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,Items/Accessories/AnechoicPlating.cs
+3,프리하드 후반,Orange,ArchaicPowder,Archaic Powder,,,Ancient Fossil x1 + Ancient Chisel x1 + Ancient Bone Dust x3 + Scorched Bone x10 + Bone x15,철/납 모루,,,Items/Accessories/ArchaicPowder.cs
+3,프리하드 후반,Orange,BloodstainedGlove,Bloodstained Glove,,,,,,보스: The Perforators,Items/Accessories/BloodstainedGlove.cs
+3,프리하드 후반,Orange,BloodyWormTooth,Bloody Worm Tooth,2,,Rotten Brain x1,팅커러의 작업장,,보스: The Perforators,Items/Accessories/BloodyWormTooth.cs
+3,프리하드 후반,Orange,CounterScarf,Counter Scarf,,,,,,상점: Clothier,Items/Accessories/CounterScarf.cs
+3,프리하드 후반,Orange,DepthCharm,Depths Charm,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,Items/Accessories/DepthCharm.cs
+3,프리하드 후반,Orange,FeatherCrown,Feather Crown,,,Gold/Platinum Crown x1 + Aerialite Bar x8 + Feather x8,철/납 모루,,,Items/Accessories/FeatherCrown.cs
+3,프리하드 후반,Orange,FilthyGlove,Filthy Glove,,,,,,보스: The Hive Mind,Items/Accessories/FilthyGlove.cs
+3,프리하드 후반,Orange,FrozenCube,Frozen Cube,,,,,,상점: Shady Salesman (해당 유물 발견+달 위상 5); 월드: 지하 사당,Items/Accessories/FrozenCube.cs
+3,프리하드 후반,Orange,FungalSymbiote,Fungal Symbiote,,,,,,상점: Shady Salesman (해당 유물 발견+달 위상 3); 월드: 지하 사당,Items/Accessories/FungalSymbiote.cs
+3,프리하드 후반,Orange,GladiatorsLocket,Gladiator's Locket,,,,,,상점: Shady Salesman (해당 유물 발견+달 위상 0); 월드: 지하 사당,Items/Accessories/GladiatorsLocket.cs
+3,프리하드 후반,Orange,HarpyRing,Harpy Ring,,,Aerialite Bar x5 + Feather x5,철/납 모루,,,Items/Accessories/HarpyRing.cs
+3,프리하드 후반,Orange,HeartofDarkness,Heart of Darkness,,,,,,"상점: Shady Salesman (스켈레트론 처치, 짝수 달 위상, 리벤전스 모드); 월드: 지하 사당",Items/Accessories/HeartofDarkness.cs
+3,프리하드 후반,Orange,HoneyDew,Honey Dew,,,Bottled Honey x10 + Bee Wax x3 + Jungle Spores x6,철/납 모루,,,Items/Accessories/HoneyDew.cs
+3,프리하드 후반,Orange,IVDripOnTheRocks,IV Drip on the Rocks,,,,,,상점: Bandit (Nurse 거주),Items/Accessories/IVDripOnTheRocks.cs
+3,프리하드 후반,Orange,InkBomb,Ink Bomb,,,,,,드롭: Colossal Squid; 드롭: Cuttlefish; 월드: 지하 사당,Items/Accessories/InkBomb.cs
+3,프리하드 후반,Orange,IronBoots,Iron Boots,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,Items/Accessories/IronBoots.cs
+3,프리하드 후반,Orange,LuxorsGift,Luxor's Gift,,,,,,상점: Shady Salesman (해당 유물 발견+달 위상 1); 월드: 지하 사당,Items/Accessories/LuxorsGift.cs
+3,프리하드 후반,Orange,MirageMirror,Mirage Mirror,,,Magic Mirror x1 + Black Lens x1 + Bone x50 || Ice Mirror x1 + Black Lens x1 + Bone x50,팅커러의 작업장,,,Items/Accessories/MirageMirror.cs
+3,프리하드 후반,Orange,OldDie,Old Die,,,,,,상점: Bandit; 드롭: Duke Fishron (제니스 시드 전용),Items/Accessories/OldDie.cs
+3,프리하드 후반,Orange,RottenBrain,Rotten Brain,,,Bloody Worm Tooth x1,팅커러의 작업장,,보스: The Hive Mind,Items/Accessories/RottenBrain.cs
+3,프리하드 후반,Orange,SkylineWings,Skyline Wings,,,Aerialite Bar x10 + Feather x5,철/납 모루,,,Items/Accessories/Wings/SkylineWings.cs
+3,프리하드 후반,Orange,StatMeter,Stat Meter,,,,,,상점: Goblin Tinkerer,Items/Accessories/StatMeter.cs
+3,프리하드 후반,Orange,StressPills,Stress Pills,,,,,,"상점: Shady Salesman (스켈레트론 처치, 홀수 달 위상, 리벤전스 모드); 월드: 지하 사당",Items/Accessories/StressPills.cs
+3,프리하드 후반,Orange,TeslasAmulet,Tesla's Amulet,,,Aerialite Bar x8 + Sea Prism x8 + Stormlion Mandible x4,철/납 모루,,,Items/Accessories/TeslasAmulet.cs
+3,프리하드 후반,Orange,TheBee,The Bee,,,,,,드롭: Queen Bee; 보스: Queen Bee,Items/Accessories/TheBee.cs
+3,프리하드 후반,Orange,TrinketofChi,Trinket of Chi,,,,,,상점: Shady Salesman (해당 유물 발견+달 위상 7); 월드: 지하 사당,Items/Accessories/TrinketofChi.cs
+3,프리하드 후반,Orange,UnstableGraniteCore,Unstable Granite Core,,,,,,상점: Shady Salesman (해당 유물 발견+달 위상 4); 월드: 지하 사당,Items/Accessories/UnstableGraniteCore.cs
+4,하드모드 초반,LightRed,AeroStone,Aero Stone,,,,,,드롭: Wyvern Head,Items/Accessories/AeroStone.cs
+4,하드모드 초반,LightRed,AmalgamatedBrain,Amalgamated Brain,,,Rotten Brain x1 + Brain of Confusion x1 + Soul of Night x3,철/납 모루,,,Items/Accessories/AmalgamatedBrain.cs
+4,하드모드 초반,LightRed,AquaticHeart,Aquatic Heart,,,,,,드롭: ???,Items/Accessories/AquaticHeart.cs
+4,하드모드 초반,LightRed,BloodyWormScarf,Bloody Worm Scarf,2,,Bloody Worm Tooth x1 + Worm Scarf x1 + Soul of Night x3,철/납 모루,,,Items/Accessories/BloodyWormScarf.cs
+4,하드모드 초반,LightRed,DeepDiver,Deep Diver,,,Sea Prism x25 + Mollusk Husk x5 + Cobalt/Palladium Bar x10,철/납 모루,,,Items/Accessories/DeepDiver.cs
+4,하드모드 초반,LightRed,FrostBarrier,Frost Barrier,10,,,,,드롭: Ice Clasper,Items/Accessories/FrostBarrier.cs
+4,하드모드 초반,LightRed,GiantTortoiseShell,Giant Tortoise Shell,6,,Giant Shell x1 + Turtle Shell x1,철/납 모루,,,Items/Accessories/GiantTortoiseShell.cs
+4,하드모드 초반,LightRed,HowlsHeart,Howl's Heart,,,,,,상점: Wizard,Items/Accessories/HowlsHeart.cs
+4,하드모드 초반,LightRed,JellyChargedBattery,Jelly-Charged Battery,,,Wulfrum Battery x1 + Voltaic Jelly x1 + Purified Gel x10 + Stormlion Mandible x2,철/납 모루,,,Items/Accessories/JellyChargedBattery.cs
+4,하드모드 초반,LightRed,ManaPolarizer,Mana Polarizer,,,,,,보스: The Slime God,Items/Accessories/ManaPolarizer.cs
+4,하드모드 초반,LightRed,OracleHeadphones,Oracle Headphones,,Y,,,,드롭: Shockstorm Shuttle; 꾸러미: Starter Bag,Items/Accessories/Vanity/OracleHeadphones.cs
+4,하드모드 초반,LightRed,RadiantOoze,Radiant Ooze,,,Blighted Gel x45 + Purified Gel x15,철/납 모루,,,Items/Accessories/RadiantOoze.cs
+4,하드모드 초반,LightRed,RogueEmblem,Rogue Emblem,,,Rogue Emblem x1 + Soul of Might x5 + Soul of Sight x5 + Soul of Fright x5,팅커러의 작업장,,드롭: Wall of Flesh; 보스: Wall of Flesh; 보스: The Hive Mind (제니스 시드 전용),Items/Accessories/RogueEmblem.cs
+4,하드모드 초반,LightRed,SlagsplitterPauldron,Slagsplitter Pauldron,,,Scorched Bone x12 + Ancient Bone Dust x4 + Essence of Havoc x8,철/납 모루,,,Items/Accessories/SlagsplitterPauldron.cs
+4,하드모드 초반,LightRed,SpelunkersAmulet,Spelunker's Amulet,,,Gold Dust x7 + Spelunker Potion x7,철/납 모루,,월드: 지하 사당,Items/Accessories/SpelunkersAmulet.cs
+4,하드모드 초반,LightRed,SupremeBaitTackleBoxFishingStation,Supreme Bait Tackle Box Fishing Station,,,Lavapro of Tackle Bag x1 + Master Bait x5 + Mollusk Husk x5,철/납 모루,,보스: Aquatic Scourge (제니스 시드 전용),Items/Accessories/SupremeBaitTackleBoxFishingStation.cs
+4,하드모드 초반,LightRed,ThePact,The Pact,,,,,,"상점: Shady Salesman (드레드노틸러스 처치, 블러드 문)",Items/Accessories/ThePact.cs
+4,하드모드 초반,LightRed,V8Engine,V8 Engine,,,Adamantite/Titanium Bar x5 + Mod Content.Item Type<Unholy Core>() x4,미스릴/오리칼쿰 모루,,,Items/Accessories/V8Engine.cs
+5,기계 보스 전후,Pink,Abaddon,Abaddon,,,,,,드롭: Red Devil,Items/Accessories/Abaddon.cs
+5,기계 보스 전후,Pink,AquaticEmblem,Aquatic Emblem,,,,,,보스: Aquatic Scourge,Items/Accessories/AquaticEmblem.cs
+5,기계 보스 전후,Pink,CorrosiveSpine,Corrosive Spine,,,,,,보스: Aquatic Scourge,Items/Accessories/CorrosiveSpine.cs
+5,기계 보스 전후,Pink,CryoStone,Cryo Stone,,,,,,보스: Cryogen,Items/Accessories/CryoStone.cs
+5,기계 보스 전후,Pink,ElectriciansGlove,Electrician's Glove,,,Filthy Glove x1 + Wire x100 + Mythril/Orichalcum Bar x5 || Bloodstained Glove x1 + Wire x100 + Mythril/Orichalcum Bar x5,미스릴/오리칼쿰 모루,,,Items/Accessories/ElectriciansGlove.cs
+5,기계 보스 전후,Pink,ElementalinaBottle,Elemental in a Bottle,,,,,,드롭: Sand Elemental,Items/Accessories/ElementalinaBottle.cs
+5,기계 보스 전후,Pink,EvasionScarf,Evasion Scarf,,,Counter Scarf x1 + Soul of Light x5 + Soul of Night x5 + Silk x15,미스릴/오리칼쿰 모루,,,Items/Accessories/EvasionScarf.cs
+5,기계 보스 전후,Pink,EyeoftheStorm,Eye of the Storm,,,,,,드롭: Cloud Elemental,Items/Accessories/EyeoftheStorm.cs
+5,기계 보스 전후,Pink,FlameLickedShell,Flame-Licked Shell,,,,,,보스: Brimstone Elemental,Items/Accessories/FlameLickedShell.cs
+5,기계 보스 전후,Pink,FrostFlare,Frost Flare,,,,,,보스: Cryogen,Items/Accessories/FrostFlare.cs
+5,기계 보스 전후,Pink,GrandGelatin,Grand Gelatin,,,Cleansing Jelly x1 + Life Jelly x1 + Vital Jelly x1 + Soul of Light x2 + Soul of Night x2,철/납 모루,,,Items/Accessories/GrandGelatin.cs
+5,기계 보스 전후,Pink,HallowedRune,Hallowed Rune,,,Spirit Glyph x1 + Hallowed Bar x18 + Soul of Fright x5 + Soul of Might x5 + Soul of Sight x5,미스릴/오리칼쿰 모루,,,Items/Accessories/HallowedRune.cs
+5,기계 보스 전후,Pink,LucisSight,Luci's Sight,,Y,,,,상점: Steampunker,Items/Accessories/Vanity/LucisSight.cs
+5,기계 보스 전후,Pink,NuclearFuelRod,Nuclear Fuel Rod,,,,,,드롭: Cragmaw Mire,Items/Accessories/NuclearFuelRod.cs
+5,기계 보스 전후,Pink,OasisElementalinaBottle,Oasis Elemental in a Bottle,,,,,,드롭: Sand Elemental,Items/Accessories/OasisElementalinaBottle.cs
+5,기계 보스 전후,Pink,OrnateShield,Ornate Shield,2,,Cryonic Bar x12 + Crystal Shard x20,미스릴/오리칼쿰 모루,,,Items/Accessories/OrnateShield.cs
+5,기계 보스 전후,Pink,PermafrostsConcoction,Permafrost's Concoction,,,,,,상점: Archmage,Items/Accessories/PermafrostsConcoction.cs
+5,기계 보스 전후,Pink,Popo,Magic Scarf and Hat,,Y,,,,상점: Archmage,Items/Accessories/Vanity/Popo.cs
+5,기계 보스 전후,Pink,RoseStone,Rose Stone,,,,,,보스: Brimstone Elemental,Items/Accessories/RoseStone.cs
+5,기계 보스 전후,Pink,RuinMedallion,Ruin Medallion,,,Coin of Deceit x1 + Unholy Core x4 + Essence of Havoc x2,미스릴/오리칼쿰 모루,,,Items/Accessories/RuinMedallion.cs
+5,기계 보스 전후,Pink,SoulofCryogen,Soul of Cryogen,,,,,,보스: Cryogen,Items/Accessories/Wings/SoulofCryogen.cs
+5,기계 보스 전후,Pink,StarlightWings,Starlight Wings,,,Soul of Flight x20 + Cryonic Bar x10,미스릴/오리칼쿰 모루,,,Items/Accessories/Wings/StarlightWings.cs
+5,기계 보스 전후,Pink,TheFirstShadowflame,The First Shadowflame,,,,,,드롭: Goblin Summoner,Items/Accessories/TheFirstShadowflame.cs
+5,기계 보스 전후,Pink,TheTransformer,The Transformer,,,Sea Prism x10 + Mythril/Orichalcum Bar x5 + Essence of Sunlight x2 + Essence of Havoc x2 + Essence of Eleum x2 + Soul of Light x3 + Soul of Night x3,미스릴/오리칼쿰 모루,,,Items/Accessories/TheTransformer.cs
+6,플랜테라 이전,LightPurple,AngelTreads,Angel Treads,,,Terraspark Boots x1 + Harpy Ring x1 + Essence of Sunlight x5 + Soul of Fright x1 + Soul of Might x1 + Soul of Sight x1,미스릴/오리칼쿰 모루,,,Items/Accessories/AngelTreads.cs
+6,플랜테라 이전,LightPurple,MOAB,MOAB,,,Frog Leg x1 + Horseshoe Bundle x1 + Jetpack x1 + Soul of Fright x1 + Soul of Might x1 + Soul of Sight x1,미스릴/오리칼쿰 모루,,,Items/Accessories/Wings/MOAB.cs
+7,플랜테라 전후,Lime,AbyssalDivingGear,Abyssal Diving Gear,,,Arctic Diving Gear x1 + Depths Charm x1 + Depth Cells x20 + Lumenyl x15,미스릴/오리칼쿰 모루,,,Items/Accessories/AbyssalDivingGear.cs
+7,플랜테라 전후,Lime,AbyssalMirror,Abyssal Mirror,,,Mirage Mirror x1 + Ink Bomb x1 + Depth Cells x20 + Lumenyl x15,미스릴/오리칼쿰 모루,,,Items/Accessories/AbyssalMirror.cs
+7,플랜테라 전후,Lime,AureateBooster,Aureate Booster,,,Soul of Flight x20 + Perennial Bar x10,미스릴/오리칼쿰 모루,,,Items/Accessories/Wings/AureateBooster.cs
+7,플랜테라 전후,Lime,Baroclaw,Baroclaw,,,Craw Carapace x1 + Depth Cells x20,미스릴/오리칼쿰 모루,,,Items/Accessories/Baroclaw.cs
+7,플랜테라 전후,Lime,BloomStone,Bloom Stone,,,,,,드롭: Plantera; 보스: Plantera,Items/Accessories/BloomStone.cs
+7,플랜테라 전후,Lime,ChaosStone,Chaos Stone,,,,,,보스: Calamitas Clone,Items/Accessories/ChaosStone.cs
+7,플랜테라 전후,Lime,DeadshotBrooch,Deadshot Brooch,,,Ranger Emblem x1 + Core of Calamity x2,미스릴/오리칼쿰 모루,,,Items/Accessories/DeadshotBrooch.cs
+7,플랜테라 전후,Lime,FeralBobber,Feral Bobber,,,Fishing Bobber x1 + Perennial Bar x5,미스릴/오리칼쿰 모루,,,Items/Accessories/FeralBobber.cs
+7,플랜테라 전후,Lime,GloveOfPrecision,Glove of Precision,,,,,,상점: Bandit (플랜테라 처치),Items/Accessories/GloveofPrecision.cs
+7,플랜테라 전후,Lime,GloveOfRecklessness,Glove of Recklessness,,,,,,상점: Bandit (플랜테라 처치),Items/Accessories/GloveOfRecklessness.cs
+7,플랜테라 전후,Lime,HadarianWings,Hadarian Wings,,,,,,드롭: Hadarian (아스트룸 아우레우스 처치 후),Items/Accessories/Wings/HadarianWings.cs
+7,플랜테라 전후,Lime,InfectedJewel,Infected Jewel,,,Crown Jewel x1 + Aureus Cell x10 + Starblight Soot x25,미스릴/오리칼쿰 모루,,,Items/Accessories/InfectedJewel.cs
+7,플랜테라 전후,Lime,InterstellarStompers,Interstellar Stompers,,,,,,보스: Astrum Aureus,Items/Accessories/InterstellarStompers.cs
+7,플랜테라 전후,Lime,LeviathanAmbergris,Leviathan Ambergris,,,,,,보스: Leviathan and Anahita,Items/Accessories/LeviathanAmbergris.cs
+7,플랜테라 전후,Lime,LivingDew,Living Dew,,,Honey Dew x1 + Living Shard x6 + Essence of Sunlight x5,미스릴/오리칼쿰 모루,,,Items/Accessories/LivingDew.cs
+7,플랜테라 전후,Lime,NecklaceofVexation,Necklace of Vexation,,,Avenger Emblem x1 + Perennial Bar x10,미스릴/오리칼쿰 모루,,,Items/Accessories/NecklaceofVexation.cs
+7,플랜테라 전후,Lime,PearlofEnthrallment,Pearl of Enthrallment,,,,,,보스: Leviathan and Anahita,Items/Accessories/PearlofEnthrallment.cs
+7,플랜테라 전후,Lime,Regenerator,Regenerator,,,,,,보스: Calamitas Clone,Items/Accessories/Regenerator.cs
+7,플랜테라 전후,Lime,SandSharkToothNecklace,Sand Shark Tooth Necklace,,,Shark Tooth Necklace x1 + Avenger Emblem x1 + Grand Scale x1,팅커러의 작업장,,보스: Desert Scourge (제니스 시드 전용),Items/Accessories/SandSharkToothNecklace.cs
+7,플랜테라 전후,Lime,StarbusterCore,Starbuster Core,,,,,,드롭: Stellar Culex (아스트룸 아우레우스 처치 후),Items/Accessories/StarbusterCore.cs
+7,플랜테라 전후,Lime,TheCommunity,The Community,,,,,,보스: Leviathan and Anahita,Items/Accessories/TheCommunity.cs
+7,플랜테라 전후,Lime,VampiricTalisman,Vampiric Talisman,,,Raider's Talisman x1 + Rotten Dogtooth x1 + Solar Veil x10 + Broken Bat Wing x1,미스릴/오리칼쿰 모루,,,Items/Accessories/VampiricTalisman.cs
+7,플랜테라 전후,Lime,VoidofCalamity,Void of Calamity,,,,,,보스: Calamitas Clone,Items/Accessories/VoidofCalamity.cs
+8,골렘 이후,Yellow,AlchemicalDecanter,Alchemical Decanter,,,Bottled Water x1 + Honey Comb x1 + Bee Wax x8 + Plague Cell Canister x15,미스릴/오리칼쿰 모루,,드롭: Queen Bee (제니스 시드 전용),Items/Accessories/AlchemicalDecanter.cs
+8,골렘 이후,Yellow,Apollyon,Apollyon,,,Abaddon x1 + Eye of the Golem x1 + Unholy Core x4 + Core of Calamity x2,미스릴/오리칼쿰 모루,,,Items/Accessories/Apollyon.cs
+8,골렘 이후,Yellow,AsgardsValor,Asgard's Valor,4,,Ornate Shield x1 + Hallowed Bar x5 + Core of Calamity x1,미스릴/오리칼쿰 모루,,,Items/Accessories/AsgardsValor.cs
+8,골렘 이후,Yellow,BloodPact,Blood Pact,,,,,,보스: Ravager,Items/Accessories/BloodPact.cs
+8,골렘 이후,Yellow,DiamondOfTheDeep,Diamond of the Deep,,,Sea Spirit Amulet x1 + Scoria Bar x5 + Abyss Gravel x20 + Pyre Mantle x20 + Voidstone x20 + Depth Cells x20 + Lumenyl x15,미스릴/오리칼쿰 모루,,,Items/Accessories/DiamondOfTheDeep.cs
+8,골렘 이후,Yellow,EtherealExtorter,Ethereal Extorter,,,,,,상점: Bandit (골렘 처치),Items/Accessories/EtherealExtorter.cs
+8,골렘 이후,Yellow,FleshTotem,Flesh Totem,,,,,,보스: Ravager,Items/Accessories/FleshTotem.cs
+8,골렘 이후,Yellow,HadalMantle,Hadal Mantle,,,Soul of Flight x20 + Scoria Bar x10,미스릴/오리칼쿰 모루,,,Items/Accessories/Wings/HadalMantle.cs
+8,골렘 이후,Yellow,PlaguedFuelPack,Plagued Fuel Pack,,,,,,드롭: Plaguebringer,Items/Accessories/PlaguedFuelPack.cs
+8,골렘 이후,Yellow,ShieldoftheHighRuler,Shield of the High Ruler,4,,Eo C Shield x1 + Cobalt Shield x1 + Life Alloy x4,미스릴/오리칼쿰 모루,,,Items/Accessories/ShieldoftheHighRuler.cs
+8,골렘 이후,Yellow,SigilofCalamitas,Sigil of Calamitas,,,Celestial Emblem x1 + Scoria Bar x8 + Ashes of Calamity x15,미스릴/오리칼쿰 모루,,,Items/Accessories/SigilofCalamitas.cs
+8,골렘 이후,Yellow,StarTaintedGenerator,Star-Tainted Generator,,,Jelly-Charged Battery x1 + Nuclear Fuel Rod x1 + Starbuster Core x1 + Life Alloy x3,미스릴/오리칼쿰 모루,,,Items/Accessories/StarTaintedGenerator.cs
+8,골렘 이후,Yellow,StatisBlessing,Statis' Blessing,,,Papyrus Scarab x1 + Pygmy Necklace x1 + Summoner Emblem x1 + Holy Water x30 + Essence of Sunlight x5,미스릴/오리칼쿰 모루,,,Items/Accessories/StatisBlessing.cs
+8,골렘 이후,Yellow,TheCamper,The Camper,10,,Shiny Stone x1 + Campfire x10 + Heart Lantern x5 + Sharpening Station x1 + Crystal Ball x1 + Ammo Box x1 + Bewitching Table x1 + 음식(종류 무관) x50,팅커러의 작업장,,,Items/Accessories/TheCamper.cs
+8,골렘 이후,Yellow,ToxicHeart,Toxic Heart,,,,,,보스: The Plaguebringer Goliath,Items/Accessories/ToxicHeart.cs
+8,골렘 이후,Yellow,VolcanicSinker,Volcanic Sinker,,,Fishing Bobber x1 + Scoria Bar x5,미스릴/오리칼쿰 모루,,,Items/Accessories/VolcanicSinker.cs
+9,컬티스트/별 구역,Cyan,DeificAmulet,Deific Amulet,,,Star Veil x1 + Sweetheart Necklace x1 + Astral Bar x10 || Bee Cloak x1 + Cross Necklace x1 + Panic Necklace x1 + Astral Bar x10,팅커러의 작업장,,,Items/Accessories/DeificAmulet.cs
+9,컬티스트/별 구역,Cyan,HideofAstrumDeus,Hide of Astrum Deus,,,,,,보스: Astrum Deus,Items/Accessories/HideofAstrumDeus.cs
+10,문로드,Red,AmbrosialAmpoule,Ambrosial Ampoule,,,Living Dew x1 + Radiant Ooze x1 + Life Alloy x3 + Solar Fragment x6,고대 조작기(Ancient Manipulator),,,Items/Accessories/AmbrosialAmpoule.cs
+10,문로드,Red,DarkMatterSheath,Dark Matter Sheath,,,Silencing Sheath x1 + Ruin Medallion x1 + Meld Blob x14,고대 조작기(Ancient Manipulator),,,Items/Accessories/DarkMatterSheath.cs
+10,문로드,Red,ExodusWings,Exodus Wings,,,Soul of Flight x20 + Meld Blob x14 + Luminite Bar x10,고대 조작기(Ancient Manipulator),,,Items/Accessories/Wings/ExodusWings.cs
+10,문로드,Red,HeartoftheElements,Heart of the Elements,,,Elemental in a Bottle x1 + Oasis Elemental in a Bottle x1 + Pearl of Enthrallment x1 + Eye of the Storm x1 + Rose Stone x1 + Stardust Fragment x6,고대 조작기(Ancient Manipulator),,보스: Brimstone Elemental (제니스 시드 전용),Items/Accessories/HeartoftheElements.cs
+10,문로드,Red,LittleE,Little E,,Y,,,,꾸러미: Starter Bag,Items/Accessories/Vanity/LittleE.cs
+10,문로드,Red,MoonWalkers,Moon Walkers,,,Angel Treads x1 + Soul of Flight x20 + Luminite Bar x10,고대 조작기(Ancient Manipulator),,,Items/Accessories/Wings/MoonWalkers.cs
+10,문로드,Red,StatisCurse,Statis' Curse,,,Statis' Blessing x1 + The First Shadowflame x1 + Stardust Fragment x6,고대 조작기(Ancient Manipulator),,,Items/Accessories/StatisCurse.cs
+10,문로드,Red,TheAbsorber,The Absorber,6,,Grand Gelatin x1 + Baroclaw x1 + Giant Tortoise Shell x1 + Mollusk Husk x5 + Meld Blob x14,고대 조작기(Ancient Manipulator),,,Items/Accessories/TheAbsorber.cs
+11,문로드 직후,Purple,AbyssalDivingSuit,Abyssal Diving Suit,,,Abyssal Diving Gear x1 + Anechoic Plating x1 + Luminite Bar x5 + Mollusk Husk x15,미스릴/오리칼쿰 모루,,,Items/Accessories/AbyssalDivingSuit.cs
+11,문로드 직후,Purple,BlunderBooster,Blunder Booster,,,Plagued Fuel Pack x1 + Effulgent Feather x8,미스릴/오리칼쿰 모루,,,Items/Accessories/BlunderBooster.cs
+11,문로드 직후,Purple,DaawnlightSpiritOrigin,Daawnlight Spirit Origin,,,Deadshot Brooch x1 + Mysterious Circuitry x15 + Dubious Plating x15 + Luminite Bar x10 + Vortex Fragment x5,미스릴/오리칼쿰 모루,,,Items/Accessories/DaawnlightSpiritOrigin.cs
+11,문로드 직후,Purple,DynamoStemCells,Dynamo Stem Cells,,,,,,보스: The Dragonfolly,Items/Accessories/DynamoStemCells.cs
+11,문로드 직후,Purple,FragmentsOfAnotherWorld,Fragments of Another World,,,Necroplasm x5 + Navyplate x25 + Exodium Cluster x25,미스릴/오리칼쿰 모루,,,Items/Accessories/FragmentsOfAnotherWorld.cs
+11,문로드 직후,Purple,MoonstoneCrown,Moonstone Crown,,,Feather Crown x1 + Luminite Bar x5 + Nebula Fragment x5 + Core of Calamity x2,고대 조작기(Ancient Manipulator),,,Items/Accessories/MoonstoneCrown.cs
+11,문로드 직후,Purple,StatisNinjaBelt,Statis' Ninja Belt,,,Master Ninja Gear x1 + Frog Flipper x1 + Purified Gel x25 + Necroplasm x5 || Tabi x1 + Black Belt x1 + Frog Gear x1 + Purified Gel x25 + Necroplasm x5,미스릴/오리칼쿰 모루,,,Items/Accessories/StatisNinjaBelt.cs
+11,문로드 직후,Purple,WarbanneroftheRighteous,Warbanner of the Righteous,,,,,,보스: Profaned Guardians,Items/Accessories/WarbanneroftheRighteous.cs
+12,프로비던스 이후,Turquoise,ArcFlashRing,Arc Flash Ring,,,,,,보스: Storm Weaver,Items/Accessories/ArcFlashRing.cs
+12,프로비던스 이후,Turquoise,BadgeofBravery,Badge of Bravery,,,Warrior Emblem x1 + Uelibloom Bar x12,미스릴/오리칼쿰 모루,,,Items/Accessories/BadgeofBravery.cs
+12,프로비던스 이후,Turquoise,BloodflareCore,Bloodflare Core,,,,,,보스: Ravager; 보스: Cryogen (제니스 시드 전용),Items/Accessories/BloodflareCore.cs
+12,프로비던스 이후,Turquoise,DivineProvidence,Divine Providence,,,,,,보스: Providence,Items/Accessories/DivineProvidence.cs
+12,프로비던스 이후,Turquoise,ElysianAegis,Elysian Aegis,5,,,,,보스: Providence,Items/Accessories/ElysianAegis.cs
+12,프로비던스 이후,Turquoise,ElysianWings,Elysian Wings,,,,,,보스: Providence,Items/Accessories/Wings/ElysianWings.cs
+12,프로비던스 이후,Turquoise,OccultSkullCrown,Occult Skull Crown,5,,Heart of Darkness x1 + Laudanum x1 + Stress Pills x1 + Twisting Nether x3,미스릴/오리칼쿰 모루,,드롭: Brain of Cthulhu (제니스 시드 전용),Items/Accessories/OccultSkullCrown.cs
+12,프로비던스 이후,Turquoise,ProfanedSoulArtifact,Profaned Soul Artifact,,,Divine Geode x5 + Havocplate x25 + Exodium Cluster x25,미스릴/오리칼쿰 모루,,,Items/Accessories/ProfanedSoulArtifact.cs
+12,프로비던스 이후,Turquoise,QuiverofNihility,Quiver of Nihility,,,화살통(종류 무관) x1 + Vortex Fragment x5 + Dark Plasma x3,미스릴/오리칼쿰 모루,,,Items/Accessories/QuiverofNihility.cs
+12,프로비던스 이후,Turquoise,SpectralVeil,Spectral Veil,,,,,,보스: Signus,Items/Accessories/SpectralVeil.cs
+12,프로비던스 이후,Turquoise,TarragonWings,Tarragon Wings,,,Soul of Flight x20 + Uelibloom Bar x10,미스릴/오리칼쿰 모루,,,Items/Accessories/Wings/TarragonWings.cs
+12,프로비던스 이후,Turquoise,TheEvolution,The Evolution,,,,,,보스: Ceaseless Void,Items/Accessories/TheEvolution.cs
+12,프로비던스 이후,Turquoise,XyksBlessingBlue,Xyk's Blessing (Blue),,Y,,,,드롭: Amber Crawler; 드롭: Amethyst Crawler; 드롭: Crystal Crawler; 드롭: Diamond Crawler; 드롭: Emerald Crawler; 드롭: Ruby Crawler,Items/Accessories/Vanity/XyksBlessingBlue.cs
+13,폴터가스트 이후,PureGreen,Affliction,Affliction,,,,,,보스: Polterghast,Items/Accessories/Affliction.cs
+13,폴터가스트 이후,PureGreen,AscendantInsignia,Ascendant Insignia,,,Soaring Insignia x1 + Effulgent Feather x5 + Divine Geode x5 + Soul of Flight x10,미스릴/오리칼쿰 모루,,,Items/Accessories/AscendantInsignia.cs
+13,폴터가스트 이후,PureGreen,OldDukeScales,Old Duke's Scales,,,,,,보스: The Old Duke,Items/Accessories/OldDukeScales.cs
+13,폴터가스트 이후,PureGreen,PhantomicArtifact,Phantomic Artifact,,,Hallowed Rune x1 + Ruinous Soul x5 + Onyxplate x25 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,Items/Accessories/PhantomicArtifact.cs
+13,폴터가스트 이후,PureGreen,ReaperToothNecklace,Reaper Tooth Necklace,,,Sand Shark Tooth Necklace x1 + Reaper Tooth x6 + Depth Cells x20,팅커러의 작업장,,,Items/Accessories/ReaperToothNecklace.cs
+13,폴터가스트 이후,PureGreen,V8000Engine,V8000 Engine,,,Mod Content.Item Type<V8 Engine>() x1 + Mod Content.Item Type<Ruinous Soul>() x5 + Nanites x200,미스릴/오리칼쿰 모루,,,Items/Accessories/V8000Engine.cs
+13,폴터가스트 이후,PureGreen,VoidStriders,Void Striders,,,Moon Walkers x1 + Armored Shell x3 + Twisting Nether x3 + Dark Plasma x3,고대 조작기(Ancient Manipulator),,,Items/Accessories/Wings/VoidStriders.cs
+14,신을 먹는 자 이후,CosmicPurple,AsgardianAegis,Asgardian Aegis,6,,Asgard's Valor x1 + Elysian Aegis x1 + Cosmilite Bar x10 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Accessories/AsgardianAegis.cs
+14,신을 먹는 자 이후,CosmicPurple,ChaliceOfTheBloodGod,Chalice of the Blood God,,,Blood Pact x1 + Charm of Myths x1 + Bloodstone x12 + Blood Orb x5 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Accessories/ChaliceOfTheBloodGod.cs
+14,신을 먹는 자 이후,CosmicPurple,CrushingEgo,Crushing Ego,,,Cosmilite Bar x10 + Elumplate x25 + Exodium Cluster x25,코스믹 모루(Cosmic Anvil),,,Items/Accessories/CrushingEgo.cs
+14,신을 먹는 자 이후,CosmicPurple,DarkSunRing,Dark Sun Ring,4,,Uelibloom Bar x10 + Darksun Fragment x20,코스믹 모루(Cosmic Anvil),,,Items/Accessories/DarkSunRing.cs
+14,신을 먹는 자 이후,CosmicPurple,EclipseMirror,Eclipse Mirror,,,Abyssal Mirror x1 + Dark Matter Sheath x1 + Darksun Fragment x20,코스믹 모루(Cosmic Anvil),,보스: Ceaseless Void (제니스 시드 전용),Items/Accessories/EclipseMirror.cs
+14,신을 먹는 자 이후,CosmicPurple,ElementalGauntlet,Elemental Gauntlet,,,Fire Gauntlet x1 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,보스: Storm Weaver (제니스 시드 전용),Items/Accessories/ElementalGauntlet.cs
+14,신을 먹는 자 이후,CosmicPurple,EtherealTalisman,Ethereal Talisman,,,Sigil of Calamitas x1 + Mana Flower 계열 x1 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,보스: Signus (제니스 시드 전용),Items/Accessories/EtherealTalisman.cs
+14,신을 먹는 자 이후,CosmicPurple,Nanotech,Nanotech,,,Rogue Emblem x1 + Vampiric Talisman x1 + Electrician's Glove x1 + Luminite Bar x8 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,보스: Signus (제니스 시드 전용),Items/Accessories/Nanotech.cs
+14,신을 먹는 자 이후,CosmicPurple,NebulousCore,Nebulous Core,,,,,,보스: The Devourer of Gods,Items/Accessories/NebulousCore.cs
+14,신을 먹는 자 이후,CosmicPurple,Nucleogenesis,Nucleogenesis,,,Star-Tainted Generator x1 + Statis' Curse x1 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,보스: Ceaseless Void (제니스 시드 전용),Items/Accessories/Nucleogenesis.cs
+14,신을 먹는 자 이후,CosmicPurple,PlanebreakersPouch,Planebreaker's Pouch,,,화살통(종류 무관) x1 + Deadshot Brooch x1 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,보스: Storm Weaver (제니스 시드 전용),Items/Accessories/PlanebreakersPouch.cs
+14,신을 먹는 자 이후,CosmicPurple,SilvaWings,Silva Wings,,,Soul of Flight x20 + Planty Mush x45 + Effulgent Feather x10 + Ascendant Spirit Essence x3,코스믹 모루(Cosmic Anvil),,,Items/Accessories/Wings/SilvaWings.cs
+14,신을 먹는 자 이후,CosmicPurple,StatisVoidSash,Statis' Void Sash,,,Statis' Ninja Belt x1 + Twisting Nether x10 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,Items/Accessories/StatisVoidSash.cs
+14,신을 먹는 자 이후,CosmicPurple,TheAmalgam,The Amalgam,,,Amalgamated Brain x1 + Ascendant Spirit Essence x4 + Ashes of Calamity x12 + Essence of Eleum x15 + Plague Cell Canister x15 + Depth Cells x20 + Armored Shell x4,코스믹 모루(Cosmic Anvil),,,Items/Accessories/TheAmalgam.cs
+14,신을 먹는 자 이후,CosmicPurple,TheSponge,The Sponge,,,Rover Drive x1 + Mysterious Circuitry x10 + Dubious Plating x20 + Cosmilite Bar x5 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Accessories/TheSponge.cs
+14,신을 먹는 자 이후,CosmicPurple,VeneratedLocket,Venerated Locket,,,,,,상점: Bandit (신을 먹는 자 처치),Items/Accessories/VeneratedLocket.cs
+15,야론 이후,BurnishedAuric,DragonScales,Dragon Scales,,,,,,상점: Bandit (야론 처치),Items/Accessories/DragonScales.cs
+15,야론 이후,BurnishedAuric,FadedIdolatry,Faded Idolatry,,,Yharon Soul Fragment x5 + Plagueplate x25 + Exodium Cluster x25,코스믹 모루(Cosmic Anvil),,,Items/Accessories/FadedIdolatry.cs
+15,야론 이후,BurnishedAuric,Radiance,Radiance,,,Ambrosial Ampoule x1 + Infected Jewel x1 + Auric Bar x5 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Accessories/Radiance.cs
+15,야론 이후,BurnishedAuric,RampartofDeities,Rampart of Deities,8,,Frozen Shield x1 + Deific Amulet x1 + Auric Bar x5 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,Items/Accessories/RampartofDeities.cs
+15,야론 이후,BurnishedAuric,SeraphTracers,Seraph Tracers,,,Void Striders x1 + Auric Bar x5 + Ascendant Spirit Essence x3,코스믹 모루(Cosmic Anvil),,,Items/Accessories/Wings/SeraphTracers.cs
+15,야론 이후,BurnishedAuric,WingsofRebirth,Wings of Rebirth,,,,,,보스: Yharon,Items/Accessories/Wings/WingsofRebirth.cs
+15,야론 이후,BurnishedAuric,YharimsGift,Yharim's Gift,10,,,,,보스: Yharon,Items/Accessories/YharimsGift.cs
+16,개발자/전용,HotPink,AngelicAlliance,Angelic Alliance,,,Hallowed 투구(종류 무관) x1 + Hallowed 갑옷 x1 + Hallowed 각반 x1 + Paladin's Shield x1 + True Excalibur x1 + Cross Necklace x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,Items/Accessories/AngelicAlliance.cs
+16,개발자/전용,HotPink,ProfanedSoulCrystal,Profaned Soul Crystal,,,Profaned Soul Artifact x1 + Shadowspec Bar x5 + Divine Geode x50 + Unholy Essence x100,프로페인드 도가니(Profaned Crucible),,보스: Providence,Items/Accessories/ProfanedSoulCrystal.cs
+16,개발자/전용,HotPink,ShatteredCommunity,Shattered Community,,,,,,유물화(Exhume): 브림스톤 마녀에게 The Community 강화; 보스: The Old Duke (제니스 시드 전용),Items/Accessories/ShatteredCommunity.cs
+16,개발자/전용,HotPink,TiredTail,Tired Tail,,,Armored Shell x3 + Sapphire x1,데몬/크림슨 제단,,,Items/Accessories/Wings/TiredTail.cs
+17,엑소 메크/칼라미타스 이후,CalamityRed,Calamity,Calamity,,,,,,"보스: Supreme Witch, Calamitas",Items/Accessories/Calamity.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,DraedonsHeart,Draedon's Heart,20,,,,,보스: Exo Mechs,Items/Accessories/DraedonsHeart.cs
+,특수(기술 재료/퀘스트),DarkOrange,XyksBlessingOrange,Xyk's Blessing (Orange),,Y,,,,,Items/Accessories/Vanity/XyksBlessingOrange.cs

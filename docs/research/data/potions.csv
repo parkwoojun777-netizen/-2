@@ -1,0 +1,61 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,버프,지속시간,체력회복,마나회복,재료,제작대,제작조건,입수처,소스경로
+1,프리하드 초반,Blue,AnechoicCoating,Anechoic Coating,AnechoicCoatingBuff,4분,,,Bottled Water x1 + Blood Orb x10,연금술대,,드롭: Cuttlefish; 드롭: Reaper Shark; 드롭: Frogfish; 드롭: Sulflounder,Items/Potions/AnechoicCoating.cs
+1,프리하드 초반,Blue,BaconOil,Bacon Oil,BaconOilBuff,6분,,,,,,상점: Shady Salesman (달 위상 전반),Items/Potions/Alcohol/BaconOil.cs
+1,프리하드 초반,Blue,Baguette,Baguette,Well Fed,5분,,,Hay x20,용광로,,,Items/Potions/Food/Baguette.cs
+1,프리하드 초반,Blue,BloodyMary,Bloody Mary,BloodyMaryBuff,6분,,,Bottle x10 + Bloody Tear x1,술통,,월드: 지하 사당,Items/Potions/Alcohol/BloodyMary.cs
+1,프리하드 초반,Blue,BottledPanacea,Bottled Panacea,,,,,,,,,Items/Potions/BottledPanacea.cs
+1,프리하드 초반,Blue,BoundingPotion,Bounding Potion,BoundingBuff,8분,,,Bottled Water x1 + Pink Gel x1 + Moonglow x1 || Bottled Water x1 + Blood Orb x10,병(연금) || 연금술대,,,Items/Potions/BoundingPotion.cs
+1,프리하드 초반,Blue,CalciumPotion,Calcium Potion,CalciumBuff,20분,,,Bottled Water x1 + Ancient Bone Dust x1 || Bottled Water x1 + Blood Orb x5,병(연금) || 연금술대,,상점: Skeleton Merchant (달 위상 전반),Items/Potions/CalciumPotion.cs
+1,프리하드 초반,Blue,DeliciousMeat,Delicious Meat,Plenty Satisfied,15분,,,,,,,Items/Potions/Food/DeliciousMeat.cs
+1,프리하드 초반,Blue,Jackfruit,Jackfruit,Well Fed,5분,,,,,,,Items/Potions/Food/Jackfruit.cs
+1,프리하드 초반,Blue,OldFashioned,Old Fashioned,OldFashionedBuff,6분,,,Bottle x10 + Grapefruit x1,술통,,,Items/Potions/Alcohol/OldFashioned.cs
+1,프리하드 초반,Blue,PurpleHaze,Purple Haze,PurpleHazeBuff,6분,,,Bottle x10 + Plum x1,술통,,드롭: Empress of Light (제니스 시드 전용),Items/Potions/Alcohol/PurpleHaze.cs
+1,프리하드 초반,Blue,Salak,Salak,Well Fed,5분,,,,,,,Items/Potions/Food/Salak.cs
+1,프리하드 초반,Blue,Screwdriver,Screwdriver,ScrewdriverBuff,6분,,,Bottle x10 + Diamond x1,술통,,,Items/Potions/Alcohol/Screwdriver.cs
+1,프리하드 초반,Blue,ShroomBowl,Shroom Bowl,Plenty Satisfied,10분,,,Bowl x1 + Shroomble x1,요리 냄비,,,Items/Potions/Food/ShroomBowl.cs
+1,프리하드 초반,Blue,TheElixir,The Elixir,,,,,,,,상점: Shady Salesman (홀수 달 위상),Items/Potions/TheElixir.cs
+1,프리하드 초반,Blue,TheSandwich,The Sandwich,Malnourished,10분,,,,,,상점: Shady Salesman (달 위상 후반),Items/Potions/Food/TheSandwich.cs
+1,프리하드 초반,Blue,Whiskey,Whiskey,WhiskeyBuff,6분,,,Bottle x10 + Spicy Pepper x1,술통,,,Items/Potions/Alcohol/Whiskey.cs
+2,프리하드 초중반,Green,Barberry,Barberry,Plenty Satisfied,5분,,,,,,,Items/Potions/Food/Barberry.cs
+2,프리하드 초중반,Green,Cometfruit,Cometfruit,Plenty Satisfied,5분,,,,,,,Items/Potions/Food/Cometfruit.cs
+2,프리하드 초중반,Green,HadalStew,Hadal Stew,,,100,,Abyss Gravel x3 + Coastal Demonfish x2 + Bowl x1 || Voidstone x3 + Coastal Demonfish x2 + Bowl x1,요리 냄비,,월드: 월드 생성 구조물; 월드: 지하 사당,Items/Potions/Food/HadalStew.cs
+2,프리하드 초중반,Green,Lotus,Lotus,Plenty Satisfied,5분,,,,,,,Items/Potions/Food/Lotus.cs
+2,프리하드 초중반,Green,Mangosteen,Mangosteen,Plenty Satisfied,5분,,,,,,,Items/Potions/Food/Mangosteen.cs
+2,프리하드 초중반,Green,SulphurskinPotion,Sulphurskin Potion,SulphurskinBuff,4분,,,Bottled Water x1 + Sulphurous Sand x1 + Waterleaf x1 || Bottled Water x1 + Blood Orb x5,병(연금) || 연금술대,,월드: 월드 생성 구조물,Items/Potions/SulphurskinPotion.cs
+2,프리하드 초중반,Green,TheConcoction,The Concoction,,,,,,,,상점: Shady Salesman (짝수 달 위상),Items/Potions/TheConcoction.cs
+3,프리하드 후반,Orange,PotionofOmniscience,Potion of Omniscience,Omniscience,15분,,,Hunter Potion x1 + Spelunker Potion x1 + Dangersense Potion x1 || Bottled Water x1 + Blood Orb x20,연금술대,,드롭: Golem (제니스 시드 전용),Items/Potions/PotionofOmniscience.cs
+3,프리하드 후반,Orange,ShadowPotion,Shadow Potion,ShadowBuff,8분,,,Bottled Water x1 + Shadowfish x1 + Blinkroot x1 || Bottled Water x1 + Blood Orb x10,병(연금) || 연금술대,,,Items/Potions/ShadowPotion.cs
+4,하드모드 초반,LightRed,Everclear,Everclear,EverclearBuff,6분,,,Bottle x20 + Black Lens x1 + Soul of Night x10,술통,,,Items/Potions/Alcohol/Everclear.cs
+4,하드모드 초반,LightRed,EvergreenGin,Evergreen Gin,EvergreenGinBuff,6분,,,Bottle x10 + Vine x3 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/EvergreenGin.cs
+4,하드모드 초반,LightRed,Fireball,Fireball,FireballBuff,6분,,,Bottle x10 + Living Fire Block x50 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/Fireball.cs
+4,하드모드 초반,LightRed,FlaskOfBrimstone,Flask of Brimstone,WeaponImbueBrimstone,20분,,,Bottled Water x1 + Ashes of Calamity x1,주입대,,,Items/Potions/FlaskOfBrimstone.cs
+4,하드모드 초반,LightRed,FlaskOfCrumbling,Flask of Crumbling,WeaponImbueCrumbling,20분,,,Bottled Water x1 + Essence of Sunlight x2,주입대,,,Items/Potions/FlaskOfCrumbling.cs
+4,하드모드 초반,LightRed,GrapeBeer,Grape Beer,GrapeBeerBuff,6분,,,Bottle x10 + Grapes x1,술통,,,Items/Potions/Alcohol/GrapeBeer.cs
+4,하드모드 초반,LightRed,Margarita,Margarita,MargaritaBuff,6분,,,Bottle x10 + Dark Shard x1 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/Margarita.cs
+4,하드모드 초반,LightRed,MoscowMule,Moscow Mule,MoscowMuleBuff,6분,,,Bottle x10 + Titan Heart x1,술통,,,Items/Potions/Alcohol/MoscowMule.cs
+4,하드모드 초반,LightRed,OddMushroom,Odd Mushroom,Trippy,60분,,,,,,상점: Truffle; 월드: 지하 사당; 보스: Crabulon (제니스 시드 전용),Items/Potions/Alcohol/OddMushroom.cs
+4,하드모드 초반,LightRed,PhotosynthesisPotion,Photosynthesis Potion,PhotosynthesisBuff,8분,,,Bottled Water x1 + Daybloom x3 + Essence of Sunlight x1 || Bottled Water x1 + Blood Orb x5 + Essence of Sunlight x1,연금술대,,월드: 거대 벌집,Items/Potions/PhotosynthesisPotion.cs
+4,하드모드 초반,LightRed,Rum,Rum,RumBuff,6분,,,Bottle x10 + Spider Fang x3,술통,,,Items/Potions/Alcohol/Rum.cs
+4,하드모드 초반,LightRed,SoaringPotion,Soaring Potion,Soaring,8분,,,Bottled Water x1 + Sunken Sailfish x1 + Soul of Flight x1 || Bottled Water x1 + Blood Orb x15 + Soul of Flight x1,연금술대,,,Items/Potions/SoaringPotion.cs
+4,하드모드 초반,LightRed,StarBeamRye,Star Beam Rye,StarBeamRyeBuff,6분,,,Bottle x10 + Starfruit x1,술통,,,Items/Potions/Alcohol/StarBeamRye.cs
+4,하드모드 초반,LightRed,Tequila,Tequila,TequilaBuff,6분,,,Bottle x10 + Stormlion Mandible x3 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/Tequila.cs
+4,하드모드 초반,LightRed,TequilaSunrise,Tequila Sunrise,TequilaSunriseBuff,6분,,,Bottle x10 + Light Shard x1 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/TequilaSunrise.cs
+4,하드모드 초반,LightRed,Vodka,Vodka,VodkaBuff,6분,,,Bottle x10 + Purified Gel x10 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/Vodka.cs
+4,하드모드 초반,LightRed,ZenPotion,Zen Potion,Zen,12분,,,Bottled Water x1 + Purified Gel x2 + Daybloom x3 || Bottled Water x1 + Blood Orb x5 + Purified Gel x2,연금술대,,월드: 월드 생성 구조물,Items/Potions/ZenPotion.cs
+4,하드모드 초반,LightRed,ZergPotion,Zerg Potion,Zerg,7분,,,Bottled Water x1 + Purified Gel x2 + Fireblossom x2 || Bottled Water x1 + Blood Orb x5 + Purified Gel x2,연금술대,,월드: 월드 생성 구조물,Items/Potions/ZergPotion.cs
+5,기계 보스 전후,Pink,CaribbeanRum,Caribbean Rum,CaribbeanRumBuff,6분,,,Bottle x20 + Ice Feather x1,술통,,,Items/Potions/Alcohol/CaribbeanRum.cs
+5,기계 보스 전후,Pink,Manhattan,Manhattan,ManhattanBuff,6분,,,Bottle x10 + Frost Core x1 + Starblight Soot x10,술통,,,Items/Potions/Alcohol/Manhattan.cs
+5,기계 보스 전후,Pink,RedWine,Red Wine,RedWineBuff,6분,,,Bottle x20 + Fire Feather x1,술통,,,Items/Potions/Alcohol/RedWine.cs
+5,기계 보스 전후,Pink,WhiteWine,White Wine,WhiteWineBuff,6분,,,Bottle x20 + Giant Harpy Feather x1,술통,,,Items/Potions/Alcohol/WhiteWine.cs
+7,플랜테라 전후,Lime,AstralInjection,Astral Injection,AstralInjectionBuff,6초,,,Super Mana Potion x15 + Aureus Cell x1 + Starblight Soot x4,병(연금),,,Items/Potions/AstralInjection.cs
+7,플랜테라 전후,Lime,AureusCell,Aureus Cell,MagicPower,8분,,,,,,보스: Astrum Aureus; 월드: 월드 생성 구조물; 드롭: King Slime (제니스 시드 전용),Items/Potions/AureusCell.cs
+7,플랜테라 전후,Lime,CinnamonRoll,Cinnamon Roll,CinnamonRollBuff,6분,,,Bottle x10 + Turtle Shell x1,술통,,,Items/Potions/Alcohol/CinnamonRoll.cs
+7,플랜테라 전후,Lime,GravityNormalizerPotion,Gravity Normalizer Potion,GravityNormalizerBuff,8분,,,Bottled Water x1 + Aldebaran Alewife x1 + Aureus Cell x1 || Bottled Water x1 + Blood Orb x10 + Aureus Cell x1,연금술대,,,Items/Potions/GravityNormalizerPotion.cs
+7,플랜테라 전후,Lime,Moonshine,Moonshine,MoonshineBuff,6분,,,Bottle x10 + Life Fruit x1 + Ancient Bone Dust x5,술통,,,Items/Potions/Alcohol/Moonshine.cs
+11,문로드 직후,Purple,BlasphemousDonut,Blasphemous Donut,Plenty Satisfied,60분,,,,,,드롭: Impious Immolator; 보스: Providence (제니스 시드 전용),Items/Potions/Food/BlasphemousDonut.cs
+11,문로드 직후,Purple,FlaskOfHolyFlames,Flask of Holy Flames,WeaponImbueHolyFlames,20분,,,Bottled Water x1 + Unholy Essence x1,주입대,,,Items/Potions/FlaskOfHolyFlames.cs
+11,문로드 직후,Purple,SupremeManaPotion,Supreme Mana Potion,,,,400,Super Mana Potion x15 + Necroplasm x1,병(연금),,,Items/Potions/SupremeManaPotion.cs
+12,프로비던스 이후,Turquoise,SupremeHealingPotion,Supreme Healing Potion,,,250,,Super Healing Potion x4 + Bloodstone x3,병(연금),,,Items/Potions/SupremeHealingPotion.cs
+13,폴터가스트 이후,PureGreen,CeaselessHungerPotion,Ceaseless Hunger Potion,CeaselessHunger,20초,,,Bottled Water x4 + Dark Plasma x1 || Bottled Water x8 + Blood Orb x10 + Dark Plasma x1,연금술대,,,Items/Potions/CeaselessHungerPotion.cs
+14,신을 먹는 자 이후,CosmicPurple,OmegaHealingPotion,Omega Healing Potion,,,300,,Supreme Healing Potion x20 + Ascendant Spirit Essence x1,병(연금),,보스: The Devourer of Gods; 보스: The Dragonfolly (제니스 시드 전용),Items/Potions/OmegaHealingPotion.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,LavaChickenBroth,Lava Chicken Broth,,,,,,,,보스: Exo Mechs,Items/Potions/Food/LavaChickenBroth.cs

@@ -1,0 +1,10 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,재료,제작대,제작조건,입수처,소스경로
+0,시작,White,ExoArmamentsKit,Exo Armaments Kit,,,,보스: Exo Mechs,Items/Mounts/ExoArmamentsKit.cs
+8,골렘 이후,Yellow,Brimrose,Brimrose,Unholy Core x10 + Bloodstone x20,미스릴/오리칼쿰 모루,,,Items/Mounts/Brimrose.cs
+8,골렘 이후,Yellow,ExoThrone,Exo Box,,,,보스: Exo Mechs,Items/Mounts/ExoThrone.cs
+8,골렘 이후,Yellow,FollyFeed,Folly Feed,,,,보스: The Dragonfolly,Items/Mounts/FollyFeed.cs
+8,골렘 이후,Yellow,GazeOfCrysthamyr,Gaze of Crysthamyr,DD2 Pet Dragon x1 + Soul of Night x10 + Darksun Fragment x10 + Exodium Cluster x25,코스믹 모루(Cosmic Anvil),,,Items/Mounts/GazeOfCrysthamyr.cs
+8,골렘 이후,Yellow,OnyxExcavatorKey,Onyx Excavator Key,,,,월드에 놓인 물체 채집: Onyx Excavator,Items/Mounts/OnyxExcavatorKey.cs
+8,골렘 이후,Yellow,SuspiciousLookingJellyBean,Suspicious Looking Jelly Bean,,,,보스: Astrum Aureus,Items/Mounts/SuspiciousLookingJellyBean.cs
+8,골렘 이후,Yellow,TundraLeash,Tundra Leash,,,,드롭: Rimehound,Items/Mounts/TundraLeash.cs
+14,신을 먹는 자 이후,CosmicPurple,TheCartofGods,The Cart of Gods,Cosmilite Bar x10 + Ascendant Spirit Essence x1 + Wire x60,코스믹 모루(Cosmic Anvil),,,Items/Mounts/Minecarts/TheCartofGods.cs

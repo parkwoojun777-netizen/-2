@@ -1,0 +1,93 @@
+﻿번호,대표 이름,별칭
+1,Downed,"GetDowned, BossDowned, GetBossDowned"
+2,Zone,"GetZone, InZone, GetInZone"
+3,Difficulty,"GetDifficulty, DifficultyActive, GetDifficultyActive"
+4,SetDifficulty,SetDifficultyActive
+5,AddDifficultyToUI,
+6,AddWorldScreenDifficulty,AddWorldSelectionDifficulty
+7,GetDarkness,"GetAbyssDarkness, GetDarknessIntensity"
+8,AddLight,"AddLightLevel, AddLightStrength, AddAbyssLight, AddAbyssLightLevel, AddAbyssLightStrength"
+9,BreathTick,"AbyssBreathTick, AddBreathTick, AddAbyssBreathTick"
+10,FlightMult,"FlightTimeMult, AddFlightMult, AddFlightTimeMult"
+11,InfiniteFlight,"AddInfiniteFlight, EnableInfiniteFlight, ToggleInfiniteFlight"
+12,GetRogueArmor,GetWearingRogueArmor
+13,SetRogueArmor,SetWearingRogueArmor
+14,GetPostMLSummonArmor,"GetWearingPostMLSummonArmor, GetPostMoonLordSummonArmor, GetWearingPostMoonLordSummonArmor, GetPostMLSummonerArmor, GetWearingPostMLSummonerArmor, GetPostMoonLordSummonerArmor, GetWearingPostMoonLordSummonerArmor"
+15,SetPostMLSummonArmor,"SetWearingPostMLSummonArmor, SetPostMoonLordSummonArmor, SetWearingPostMoonLordSummonArmor, SetPostMLSummonerArmor, SetWearingPostMLSummonerArmor, SetPostMoonLordSummonerArmor, SetWearingPostMoonLordSummonerArmor"
+16,GetRogueVelocity,
+17,AddRogueVelocity,ModifyRogueVelocity
+18,GetStealth,GetCurrentStealth
+19,GetMaxStealth,GetStealthCap
+20,AddMaxStealth,"ModifyMaxStealth, ModifyStealthCap"
+21,CanStealthStrike,StealthStrikeAvailable
+22,SetStealthProjectile,"SetStealthStrikeProjectile, SetProjectileStealth, SetProjectileStealthStrike"
+23,GetStealthProjectile,"GetStealthStrikeProjectile, GetProjectileStealth, GetProjectileStealthStrike"
+24,ConsumeStealth,"ConsumeStealthByAttacking, UseStealth"
+25,GetRage,"GetRageCurrent, GetCurrentRage"
+26,GetAdrenaline,"GetAdrenalineCurrent, GetCurrentAdrenaline"
+27,GetMaxRage,GetRageMax
+28,GetMaxAdrenaline,GetAdrenalineMax
+29,GetMaxCharge,GetChargeMax
+30,SetMaxCharge,SetChargeMax
+31,GetCharge,"GetCurrentCharge, GetChargeCurrent"
+32,SetCharge,"SetCurrentCharge, SetChargeCurrent"
+33,GetChargePerUse,
+34,SetChargePerUse,
+35,GetChargePerAltUse,GetChargePerUseAlt
+36,SetChargePerAltUse,SetChargeUseAlt
+37,GetChargeable,
+38,SetChargeable,
+39,GetRightClickListener,
+40,GetMouseWorldListener,
+41,GetRightClick,GetMouseRight
+42,GetMouseWorld,
+43,SetRightClickListener,
+44,SetMouseWorldListener,
+45,SetDR,SetDamageReduction
+46,SetDRSpecific,SetDamageReductionSpecfic
+47,GetDamageReduction,"GetDR, GetDRSpecific, GetDamageReductionSpecific"
+48,SetDefenseDamageNPC,SetNPCDefenseDamage
+49,GetDefenseDamageNPC,GetNPCDefenseDamage
+50,SetDefenseDamageProjectile,SetProjectileDefenseDamage
+51,GetDefenseDamageProjectile,GetProjectileDefenseDamage
+52,GetDebuffVulnerability,"GetDebuffVulnerabilities, GetVulnerableDebuffs, GetVulnerability, GetVulnerabilities"
+53,SetDebuffVulnerability,"SetDebuffVulnerabilities, SetVulnerableDebuffs, SetVulnerability, SetVulnerabilities"
+54,GetVanillaAIOverrideEnabled,
+55,SetVanillaAIOverrideEnabled,
+56,GetCalamityAI,GetNewAI
+57,SetCalamityAI,SetNewAI
+58,BossHealthBarVisible,"BossHealthBarsVisible, GetBossHealthBarVisible, GetBossHealthBarsVisible"
+59,SetBossHealthBarVisible,SetBossHealthBarsVisible
+60,SetShouldCloseBossHealthBar,
+61,GetShouldCloseBossHealthbar,
+62,NoDodges,"DodgesDisabled, GetDodgesDisabled"
+63,DisableDodges,"DisableAllDodges, SetDodgesDisabled"
+64,SetPlayerColdImmune,
+65,SetPlayerHeatImmune,
+66,SetPlayerDefenseDamageImmune,
+67,AcidRainActive,"IsAcidRainActive, GetAcidRainActive"
+68,StartAcidRain,
+69,StopAcidRain,
+70,AbominationnClearEvents,
+71,CreateEnchantment,RegisterEnchantment
+72,MakeItemExhumable,
+73,DeclareMiniboss,DeclareMinibossForHealthBar
+74,ExcludeBossFromHealthBar,
+75,DeclareOneToManyRelationshipForHealthBar,
+76,DeclareSpecialHPCalculationDecisionForHealthBar,
+77,CreateNameExtensionHandlerForHealthBar,
+78,GetBossRushEntries,
+79,SetBossRushEntries,
+80,CreateCustomDeathEffectForBossRush,
+81,LoadParticleInstances,
+82,RegisterModCooldowns,
+83,CreateCodebreakerDialogOption,
+84,RegisterDebuff,"AddToDebuffDisplay, AddDebuffDisplay, DisplayDebuff, DebuffIcon"
+85,RegisterNPCShop,"RegisterShop, RegisterTownNPCShop, AddNPCShop, AddShop, AddTownNPCShop"
+86,SetNewShopVariable,"SendNPCShopAlert, SendNPCAlert"
+87,BossHealthBoost,"GetBossHealthBoost, BossHealthMultiplier, GetBossHealthMultiplier"
+88,HasPermanentPowerup,"GetPermanentPowerup, GetPowerup, HasPermanentBooster, GetPermanentBooster, GetBooster"
+89,SetPermanentPowerup,"SetPowerup, SetPermanentBooster, SetBooster"
+90,RegisterAndroombaSolution,"RegisterAndroombaState, RegisterAndroomba, AddAndrombaSolution, AddAndroombaState, AddAndroomba"
+91,GetDebuffDamage,
+92,GetDebuffDamageFunction,

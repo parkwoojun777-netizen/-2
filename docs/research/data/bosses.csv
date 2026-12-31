@@ -1,0 +1,44 @@
+﻿진행순서,내부이름,표시이름,소스 체력(기본),소스 체력(리벤전스),소스 체력(보스러시),실제 체력: 전문가 1인,실제 체력: 리벤전스 1인,실제 체력: 데스 1인,접촉피해,방어력,피해감소,약점,저항,드롭 코인,소환 방법
+1.6,DesertScourgeHead,Desert Scourge,4000,5000,1150000,6400,8000,10200,40,4,,냉기·질병·물,,1골드,Desert Medallion
+1.61,GiantClam,Giant Clam,1250 (하드모드 7500),,,,,,50 (하드모드 100),10 (하드모드 35),,질병·전기,열·물,5골드 1골드,가라앉은 바다에 서식
+2.67,AcidRainT1,Acid Rain T1,,,,,,,,,,,,,Caustic Tear 또는 자연 발생
+2.7,Crabulon,Crabulon,3500,4400,500000,5600,7040,8976,40,8,,열·냉기·질병,,5골드,Decapodita Sprout
+3.98,HiveMind,The Hive Mind,5000,7000,350000,8000,11200,14280,40,8,,열·냉기·질병,,5골드,Teratoma
+3.99,PerforatorHive,The Perforator Hive,4000,5750,270000,6400,9200,11730,30,4,,열·냉기·질병,,5골드,Bloody Worm Food
+6.7,EbonianPaladin,Ebonian Paladin,8000,9600,220000,12800,15360,19584,40,10,,열,질병,,Overloaded Sludge
+6.7,CrimulanPaladin,Crimulan Paladin,7500,9000,160000,12000,14400,18360,42,12,,열,질병,,Overloaded Sludge
+8.5,Cryogen,Cryogen,25000,48000,300000,40000,76800,97920,69,15,0.3,열·물,냉기·질병,6골드,Cryo Key
+9.5,AquaticScourgeHead,Aquatic Scourge,80000,96000,1000000,128000,153600,195840,85,10,0.05,전기,열·질병·물,12골드,Seafood
+9.51,AcidRainT2,Acid Rain T2,,,,,,,,,,,,,Caustic Tear 또는 자연 발생
+9.52,CragmawMire,Cragmaw Mire,4000,,,6400,6400,9600,66,25,,전기,열·질병·물,2골드,산성비 2단계 이후
+10.5,BrimstoneElemental,Brimstone Elemental,30000,49200,500000,48000,78720,100368,56,15,0.2,냉기·물,열,12골드,Charred Idol
+11.7,CalamitasClone,Calamitas Clone,30000,46875,520000,48000,75000,95625,70,25,,냉기·물,열,15골드,Eye of Desolation
+12.09,GreatSandShark,Great Sand Shark,9200,11000,,14720,17600,26400,100,40,,열·냉기·질병·물,,5골드,Sandstorm's Core
+12.8,Leviathan,The Leviathan,50000,67500,600000,80000,108000,137700,100,40,0.1,질병·전기,열·물,7골드 50실버,Naiad's Warhorn
+12.8,Anahita,Anahita,25000,42000,260000,40000,67200,85680,50,20,,질병·전기,열·물,7골드 50실버,Naiad's Warhorn
+12.81,AstrumAureus,Astrum Aureus,75000,120000,740000,120000,192000,244800,80,40,0.1,열,질병,15골드,Astral Chunk
+14.5,PlaguebringerGoliath,The Plaguebringer Goliath,70000,105000,370000,112000,168000,214200,75,50,0.3,전기,질병,25골드,Abombination
+16.5,RavagerBody,Ravager,30000,54000,460000,48000,86400,110160,90,55,0.35,물,질병,25골드,Death Whistle
+17.5,AstrumDeusHead,Astrum Deus,150000,240000,650000,240000,384000,489600,120,20,0.1,열,질병,50골드,Starcore
+18.5,ProfanedGuardianCommander,Guardian Commander,80000,120000,200000,128000,192000,244800,120,40,0.3,냉기·물,열·질병,50골드,Profaned Shard
+18.5,ProfanedGuardianDefender,Guardian Defender,32000,48000,35000,64000,96000,144000,108,50,0.4,냉기·물,열·질병,,Profaned Shard
+18.5,ProfanedGuardianHealer,Guardian Healer,48000,72000,50000,96000,144000,216000,0,30,0.2,냉기·물,열·질병,,Profaned Shard
+18.6,Dragonfolly,Dragonfolly,150000,225000,300000,240000,360000,459000,80,40,0.1,열·냉기·질병,전기,50골드,Exotic Pheromones
+19,Providence,"Providence, the Profaned Goddess",250000,375000,1250000,400000,600000,765000,0,50,0.3,냉기·물,열·질병,1플래티넘 50골드,Profaned Core
+19.6,CeaselessVoid,Ceaseless Void,50000,78000,72000,80000,124800,159120,180,80,,,질병,50골드,Mark of Providence
+19.61,StormWeaverHead,Storm Weaver,825000,825000,500000,1320000,1320000,1683000,180,150,,,전기,50골드,Mark of Providence
+19.62,Signus,Signus,250000,375000,380000,400000,600000,765000,160,60,,,질병,50골드,Mark of Providence
+20,Polterghast,Polterghast,280000,420000,325000,448000,672000,856800,120,90,0.2,,,1플래티넘,Necroplasmic Beacon
+20.49,AcidRainT3,Acid Rain T3,,,,,,,,,,,,,Caustic Tear 또는 자연 발생
+20.491,Mauler,Mauler,90000,,,144000,144000,216000,135,50,,전기,열·질병·물,20골드,산성비 3단계
+20.492,NuclearTerror,Nuclear Terror,90000,,,144000,144000,216000,135,50,,전기,열·질병·물,20골드,산성비 3단계
+20.5,OldDuke,The Old Duke,400000,600000,400000,640000,960000,1224000,140,90,0.5,전기,열·질병·물,1플래티넘 50골드,Bloodworm
+21,DevourerofGodsHead,The Devourer of Gods,750000,900000,1500000,1200000,1440000,1836000,235,50,,전기,질병,1플래티넘 50골드,Cosmic Worm
+22,Yharon,"Yharon, Dragon of Rebirth",1000000,1560000,740000,1600000,2496000,3182400,210,90,,냉기·질병,열,2플래티넘 50골드,Blessed Phoenix Egg
+22.99,AresBody,XF-09 Ares,1000000,1495000,650000,1600000,2392000,3049800,0,100,0.35,전기,질병,1플래티넘,코드브레이커로 드레이돈 호출
+22.99,Artemis,XS-01 Artemis,1000000,1495000,650000,1600000,2392000,3049800,190,100,0.25,전기,질병,,코드브레이커로 드레이돈 호출
+22.99,Apollo,XS-03 Apollo,1000000,1495000,650000,1600000,2392000,3049800,240,100,0.25,전기,질병,1플래티넘,코드브레이커로 드레이돈 호출
+22.99,ThanatosHead,XM-05 Thanatos,800000,1150000,600000,1280000,1840000,2346000,240,100,0.9999,전기,질병,1플래티넘,코드브레이커로 드레이돈 호출
+23,SupremeCalamitas,"Supreme Witch, Calamitas",750000,1150000,900000,1200000,1840000,2346000,210,100,0.25,냉기·질병,열,3플래티넘,Ceremonial Urn
+25.99,BossRush,Boss Rush,,,,,,,,,,,,,Terminus
+,PrimordialWyrmHead,Primordial Wyrm,2500000,3000000,,4000000,4800000,6120000,300,999,0.9,질병·전기,열·물,5플래티넘,심연에서 카오스 상태가 되면 등장(선택 보스)

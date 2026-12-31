@@ -1,0 +1,63 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,재료,제작대,제작조건,입수처,소스경로
+1,프리하드 초반,Blue,AncientBoneDust,Ancient Bone Dust,,,,드롭: Overloaded Soldier; 드롭: 스켈레톤 종류; 보스: Ravager (제니스 시드 전용),Items/Materials/AncientBoneDust.cs
+1,프리하드 초반,Blue,AnodizedWulfrumMetal,Anodized Wulfrum Metal,Stormlion Mandible x1 + Wulfrum Metal Scrap x1 || Anodized Wulfrum Platform x2,작업대 || 맨손,,,Items/Materials/AnodizedWulfrumMetal.cs
+1,프리하드 초반,Blue,BlightedGel,Blighted Gel,,,,드롭: Crimulan Blight Slime; 드롭: Ebonian Blight Slime,Items/Materials/BlightedGel.cs
+1,프리하드 초반,Blue,EnergyCore,Energy Core,,,,드롭: Wulfrum Amplifier; 드롭: Wulfrum Drone; 드롭: Wulfrum Gyrator; 드롭: Wulfrum Hovercraft; 드롭: Wulfrum Rover; 낚시,Items/Materials/EnergyCore.cs
+1,프리하드 초반,Blue,StormlionMandible,Stormlion Mandible,,,,드롭: Stormlion,Items/Materials/StormlionMandible.cs
+1,프리하드 초반,Blue,WulfrumMetalScrap,Wulfrum Metal Scrap,Wulfrum Platform x2,맨손,,드롭: Wulfrum Amplifier; 드롭: Wulfrum Drone; 드롭: Wulfrum Gyrator; 드롭: Wulfrum Hovercraft; 드롭: Wulfrum Rover; 낚시,Items/Materials/WulfrumMetalScrap.cs
+2,프리하드 초중반,Green,BloodOrb,Blood Orb,,,,드롭: Horrible Hog (크툴루의 눈 처치 후); 드롭: Maggot Zombie (크툴루의 눈 처치 후); 드롭: The Bride / The Groom (크툴루의 눈 처치 후); 드롭: Blood Zombie / Drippler (크툴루의 눈 처치 후); 드롭: Clown; 드롭: Eyeball Flying Fish / Zombie Merman (크툴루의 눈 처치 후),Items/Materials/BloodOrb.cs
+2,프리하드 초중반,Green,PearlShard,Pearl Shard,,,,보스: Desert Scourge,Items/Materials/PearlShard.cs
+2,프리하드 초중반,Green,SeaRemains,Sea Remains,Pearl Shard x2 + Coral x2 + Starfish x2 + Seashell x2,용광로,,,Items/Materials/SeaRemains.cs
+2,프리하드 초중반,Green,SulphuricScale,Sulphuric Scale,,,,드롭: Acid Eel; 드롭: Nuclear Toad; 드롭: Radiator; 드롭: Skyfin,Items/Materials/SulphuricScale.cs
+2,프리하드 초중반,Green,WillOWisp,Will O Wisp,,,,,Items/Materials/WillOWisp.cs
+3,프리하드 후반,Orange,AerialiteBar,Aerialite Bar,Aerialite Ore x3,용광로,,,Items/Materials/AerialiteBar.cs
+4,하드모드 초반,LightRed,EssenceofEleum,Essence of Eleum,,,,보스: Cryogen; 드롭: Aurora Spirit; 드롭: Cryon; 드롭: Ice Clasper; 드롭: Rimehound (크라이오젠 처치 후); 꾸러미: Fleshy Geode,Items/Materials/EssenceofEleum.cs
+4,하드모드 초반,LightRed,EssenceofHavoc,Essence of Havoc,,,,보스: Brimstone Elemental; 보스: Calamitas Clone; 드롭: Calamity Eye (하드모드); 드롭: Despair Stone (하드모드); 드롭: Heat Spirit (하드모드); 드롭: Infernal Congealment,Items/Materials/EssenceofHavoc.cs
+4,하드모드 초반,LightRed,EssenceofSunlight,Essence of Sunlight,,,,드롭: Cloud Elemental; 드롭: Shockstorm Shuttle; 드롭: Sunskater; 꾸러미: Fleshy Geode; 꾸러미: Necromantic Geode; 드롭: Harpy (하드모드),Items/Materials/EssenceofSunlight.cs
+4,하드모드 초반,LightRed,PurifiedGel,Purified Gel,,,,보스: The Slime God,Items/Materials/PurifiedGel.cs
+4,하드모드 초반,LightRed,StarblightSoot,Starblight Soot,,,,드롭: Aries; 드롭: Astraglomerate; 드롭: Astral Probe; 드롭: Astral Slime; 드롭: Astralachnea; 드롭: Atlas,Items/Materials/StarblightSoot.cs
+4,하드모드 초반,LightRed,TitanHeart,Titan Heart,,,,드롭: Atlas,Items/Materials/TitanHeart.cs
+5,기계 보스 전후,Pink,CorrodedFossil,Corroded Fossil,,,,드롭: Flak Crab (폴터가스트 처치 후); 드롭: Orthocera (폴터가스트 처치 후); 드롭: Sulphurous Skater (폴터가스트 처치 후); 드롭: Trilobite (폴터가스트 처치 후); 드롭: Anthozoan Crab; 드롭: Belching Coral,Items/Materials/CorrodedFossil.cs
+5,기계 보스 전후,Pink,CryonicBar,Cryonic Bar,Cryonic Ore x4,아다만타이트/티타늄 용광로,,꾸러미: Fleshy Geode; 꾸러미: Necromantic Geode,Items/Materials/CryonicBar.cs
+5,기계 보스 전후,Pink,MolluskHusk,Mollusk Husk,,,,드롭: Clam; 드롭: Giant Clam (하드모드),Items/Materials/MolluskHusk.cs
+5,기계 보스 전후,Pink,UnholyCore,Unholy Core,Infernal Suevite x3 + Hellstone x2,지옥 용광로,,,Items/Materials/UnholyCore.cs
+7,플랜테라 전후,Lime,AshesofCalamity,Ashes of Calamity,,,,보스: Calamitas Clone,Items/Materials/AshesofCalamity.cs
+7,플랜테라 전후,Lime,DepthCells,Depth Cells,,,,드롭: Bloatfish (레비아탄 처치 후); 드롭: Bobbit Worm (레비아탄 처치 후); 드롭: Colossal Squid (레비아탄 처치 후); 드롭: Devil Fish (레비아탄 처치 후); 드롭: Giant Squid (레비아탄 처치 후); 드롭: Gulper Eel (레비아탄 처치 후),Items/Materials/DepthCells.cs
+7,플랜테라 전후,Lime,GrandScale,Grand Scale,,,,드롭: Great Sand Shark,Items/Materials/GrandScale.cs
+7,플랜테라 전후,Lime,LivingShard,Living Shard,,,,드롭: Plantera; 보스: Plantera,Items/Materials/LivingShard.cs
+7,플랜테라 전후,Lime,Lumenyl,Lumenyl,,,,드롭: Eidolon Wyrm (레비아탄 처치 후); 드롭: Luminous Corvina (레비아탄 처치 후); 드롭: Eidolist (레비아탄 처치 후); 보스: Primordial Wyrm,Items/Materials/Lumenyl.cs
+7,플랜테라 전후,Lime,PerennialBar,Perennial Bar,Perennial Ore x4,아다만타이트/티타늄 용광로,,꾸러미: Fleshy Geode; 꾸러미: Necromantic Geode,Items/Materials/PerennialBar.cs
+7,플랜테라 전후,Lime,SolarVeil,Solar Veil,,,,드롭: Reaper / Psycho (칼라미타스 클론 처치 후); 드롭: Vampire Bat / Vampire (칼라미타스 클론 처치 후),Items/Materials/SolarVeil.cs
+8,골렘 이후,Yellow,CoreofCalamity,Core of Calamity,Essence of Sunlight x1 + Essence of Havoc x1 + Essence of Eleum x1 + Ashes of Calamity x1 + Ectoplasm x1,미스릴/오리칼쿰 모루,,꾸러미: Fleshy Geode; 꾸러미: Necromantic Geode,Items/Materials/CoreofCalamity.cs
+8,골렘 이후,Yellow,InfectedArmorPlating,Infected Armor Plating,,,,보스: The Plaguebringer Goliath,Items/Materials/InfectedArmorPlating.cs
+8,골렘 이후,Yellow,LifeAlloy,Life Alloy,Cryonic Bar x1 + Perennial Bar x1 + Scoria Bar x1,미스릴/오리칼쿰 모루,,꾸러미: Fleshy Geode; 꾸러미: Necromantic Geode,Items/Materials/LifeAlloy.cs
+8,골렘 이후,Yellow,PlagueCellCanister,Plague Cell Canister,,,,드롭: Melter; 드롭: Pestilent Slime; 드롭: Plague Charger; 드롭: Plaguebringer; 드롭: Plagueshell; 드롭: Viruling,Items/Materials/PlagueCellCanister.cs
+8,골렘 이후,Yellow,ScoriaBar,Scoria Bar,Scoria Ore x4,아다만타이트/티타늄 용광로,,꾸러미: Fleshy Geode; 꾸러미: Necromantic Geode,Items/Materials/ScoriaBar.cs
+9,컬티스트/별 구역,Cyan,AstralBar,Astral Bar,Astral Ore x2 + Starblight Soot x3,고대 조작기(Ancient Manipulator),,,Items/Materials/AstralBar.cs
+9,컬티스트/별 구역,Cyan,MeldBlob,Meld Blob,,,,보스: Astrum Deus; 드롭: Drakanian / Solar Solenian / Solar Corite / Solar Sroller / Solar Drakomire Rider / Solar Drakomire; 드롭: Vortex Soldier / Vortex Larva / Vortex Hornet / Vortex Hornet Queen / Vortex Rifleman; 드롭: Nebula Brain / Nebula Soldier / Nebula Headcrab / Nebula Beast; 드롭: Stardust Soldier / Twinkle Popper / Flow Invader / Star Cell / Milkyway Weaver,Items/Materials/MeldBlob.cs
+11,문로드 직후,Purple,EffulgentFeather,Effulgent Feather,,,,보스: The Dragonfolly; 드롭: Draconic Swarmer,Items/Materials/EffulgentFeather.cs
+11,문로드 직후,Purple,Necroplasm,Necroplasm,,,,드롭: Overloaded Soldier (문로드 처치 후); 드롭: Phantom Spirit; 보스: Polterghast,Items/Materials/Necroplasm.cs
+11,문로드 직후,Purple,UnholyEssence,Unholy Essence,,,,드롭: Impious Immolator; 드롭: Profaned Energy; 드롭: Scorn Eater; 보스: Profaned Guardians; 보스: Providence,Items/Materials/UnholyEssence.cs
+12,프로비던스 이후,Turquoise,ArmoredShell,Armored Shell,,,,보스: Storm Weaver,Items/Materials/ArmoredShell.cs
+12,프로비던스 이후,Turquoise,Bloodstone,Bloodstone,,,,드롭: Calamity Eye (프로비던스 처치 후); 드롭: Despair Stone (프로비던스 처치 후); 드롭: Infernal Congealment (프로비던스 처치 후); 드롭: Renegade Warlock (프로비던스 처치 후); 드롭: Scryllar (프로비던스 처치 후); 드롭: Soul Slurper (프로비던스 처치 후),Items/Materials/Bloodstone.cs
+12,프로비던스 이후,Turquoise,DarkPlasma,Dark Plasma,,,,보스: Ceaseless Void,Items/Materials/DarkPlasma.cs
+12,프로비던스 이후,Turquoise,DivineGeode,Divine Geode,,,,보스: Providence; 보스: Profaned Guardians (제니스 시드 전용),Items/Materials/DivineGeode.cs
+12,프로비던스 이후,Turquoise,TwistingNether,Twisting Nether,,,,보스: Signus,Items/Materials/TwistingNether.cs
+12,프로비던스 이후,Turquoise,UelibloomBar,Uelibloom Bar,Uelibloom Ore x4,아다만타이트/티타늄 용광로,,,Items/Materials/UelibloomBar.cs
+13,폴터가스트 이후,PureGreen,ReaperTooth,Reaper Tooth,,,,드롭: Reaper Shark (폴터가스트 처치 후),Items/Materials/ReaperTooth.cs
+13,폴터가스트 이후,PureGreen,RuinousSoul,Ruinous Soul,,,,보스: Polterghast,Items/Materials/RuinousSoul.cs
+14,신을 먹는 자 이후,CosmicPurple,AscendantSpiritEssence,Ascendant Spirit Essence,Necroplasm x2 + Nightmare Fuel x5 + Endothermic Energy x5 + Darksun Fragment x2,미스릴/오리칼쿰 모루,,보스: Providence (제니스 시드 전용),Items/Materials/AscendantSpiritEssence.cs
+14,신을 먹는 자 이후,CosmicPurple,CosmiliteBar,Cosmilite Bar,,,,보스: The Devourer of Gods,Items/Materials/CosmiliteBar.cs
+14,신을 먹는 자 이후,CosmicPurple,DarksunFragment,Darksun Fragment,,,,드롭: Frankenstein / Swamp Thing / Fritz / Creature From The Deep (신을 먹는 자 처치 후); 드롭: The Possessed / Butcher / Dr. Man Fly (신을 먹는 자 처치 후); 드롭: Reaper / Psycho (신을 먹는 자 처치 후); 드롭: Vampire Bat / Vampire (신을 먹는 자 처치 후); 드롭: Eyezor (신을 먹는 자 처치 후); 드롭: Nailhead (신을 먹는 자 처치 후),Items/Materials/DarksunFragment.cs
+14,신을 먹는 자 이후,CosmicPurple,EndothermicEnergy,Endothermic Energy,,,,드롭: Nutcracker / Nutcracker Spinning / Elf Copter / Flocko (신을 먹는 자 처치 후); 드롭: Krampus / Yeti / Present Mimic (신을 먹는 자 처치 후); 드롭: Everscream (신을 먹는 자 처치 후); 드롭: Santa-NK1 (신을 먹는 자 처치 후); 드롭: Ice Queen (신을 먹는 자 처치 후),Items/Materials/EndothermicEnergy.cs
+14,신을 먹는 자 이후,CosmicPurple,NightmareFuel,Nightmare Fuel,,,,드롭: Splinterling (신을 먹는 자 처치 후); 드롭: Hellhound / Poltergeist (신을 먹는 자 처치 후); 드롭: Headless Horseman (신을 먹는 자 처치 후); 드롭: Mourning Wood (신을 먹는 자 처치 후); 드롭: Pumpking (신을 먹는 자 처치 후),Items/Materials/NightmareFuel.cs
+15,야론 이후,BurnishedAuric,AuricBar,Auric Bar,Auric Ore x50 + Yharon Soul Fragment x1,아다만타이트/티타늄 용광로,,,Items/Materials/AuricBar.cs
+15,야론 이후,BurnishedAuric,YharonSoulFragment,Yharon Soul Fragment,,,,보스: Yharon,Items/Materials/YharonSoulFragment.cs
+16,개발자/전용,HotPink,ShadowspecBar,Shadowspec Bar,Auric Bar x1 + Exo Prism x1 + Ashes of Annihilation x1,드레이돈의 용광로(Draedon's Forge),,,Items/Materials/ShadowspecBar.cs
+17,엑소 메크/칼라미타스 이후,CalamityRed,AshesofAnnihilation,Ashes of Annihilation,,,,"보스: Supreme Witch, Calamitas; 보스: Calamitas Clone (제니스 시드 전용)",Items/Materials/AshesofAnnihilation.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,ExoPrism,Exo Prism,,,,보스: Exo Mechs,Items/Materials/ExoPrism.cs
+17,엑소 메크/칼라미타스 이후,ExoticRainbow,MiracleMatter,Miracle Matter,Auric Bar x5 + Exo Prism x5 + Life Alloy x1 + Ascendant Spirit Essence x1 + Solar Fragment x3 + Vortex Fragment x3 + Nebula Fragment x3 + Stardust Fragment x3 + Meld Blob x3 + Core of Calamity x1,드레이돈의 용광로(Draedon's Forge),,,Items/Materials/MiracleMatter.cs
+,특수(기술 재료/퀘스트),DarkOrange,DubiousPlating,Dubious Plating,,,,드롭: Burrower; 월드: 드레이돈 연구소,Items/Materials/DubiousPlating.cs
+,특수(기술 재료/퀘스트),DarkOrange,MysteriousCircuitry,Mysterious Circuitry,,,,드롭: Laserfish; 드롭: Burrower; 월드: 드레이돈 연구소,Items/Materials/MysteriousCircuitry.cs
+,특수(기술 재료/퀘스트),DarkOrange,PlasmaDriveCore,Prototype Plasma Drive,,,,월드: 드레이돈 연구소,Items/Materials/PlasmaDriveCore.cs
+,특수(기술 재료/퀘스트),DarkOrange,SuspiciousScrap,Suspicious Scrap,,,,월드: 드레이돈 연구소,Items/Materials/SuspiciousScrap.cs

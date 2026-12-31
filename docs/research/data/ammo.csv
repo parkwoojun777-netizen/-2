@@ -1,0 +1,22 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,피해,탄약종류,재료,제작대,제작조건,입수처,소스경로
+0,시작,White,AstralSolution,Astral Solution,,,,,,상점: Steampunker (리믹스 월드 아님),Items/Ammo/AstralSolution.cs
+1,프리하드 초반,Blue,FlashRound,Flash Round,6,총알,Copper/Tin Bar x1 + Glass x1,철/납 모루,,,Items/Ammo/FlashRound.cs
+4,하드모드 초반,LightRed,MarksmanRound,Marksman Round,12,총알,Golden Bullet x999 + Gold Coin x1,철/납 모루,,,Items/Ammo/MarksmanRound.cs
+5,기계 보스 전후,Pink,CinderArrow,Cinder Arrow,17,화살,Hellfire Arrow x250 + Unholy Core x1,미스릴/오리칼쿰 모루,,,Items/Ammo/CinderArrow.cs
+5,기계 보스 전후,Pink,HallowPointRound,Hallow-Point Round,12,총알,Empty Bullet x100 + Hallowed Bar x1,작업대,,,Items/Ammo/HallowPointRound.cs
+5,기계 보스 전후,Pink,VeriumBolt,Verium Bolt,15,화살,Wooden Arrow x100 + Cryonic Bar x1,미스릴/오리칼쿰 모루,,,Items/Ammo/VeriumBolt.cs
+7,플랜테라 전후,Lime,DryadsTear,Dryad's Tear,18,총알,Crystal Bullet x100 + Living Shard x1,미스릴/오리칼쿰 모루,,,Items/Ammo/DryadsTear.cs
+7,플랜테라 전후,Lime,SproutingArrow,Sprouting Arrow,14,화살,Wooden Arrow x250 + Living Shard x1,미스릴/오리칼쿰 모루,,,Items/Ammo/SproutingArrow.cs
+8,골렘 이후,Yellow,BubonicRound,Bubonic Round,16,총알,Musket Ball x150 + Plague Cell Canister x1,미스릴/오리칼쿰 모루,,,Items/Ammo/BubonicRound.cs
+8,골렘 이후,Yellow,HailstormBullet,Hailstorm Bullet,9,총알,Musket Ball x333 + Essence of Eleum x1 + Ectoplasm x1,미스릴/오리칼쿰 모루,,,Items/Ammo/HailstormBullet.cs
+8,골렘 이후,Yellow,HyperiusBullet,Hyperius Bullet,12,총알,Musket Ball x333 + Life Alloy x1,미스릴/오리칼쿰 모루,,,Items/Ammo/HyperiusBullet.cs
+8,골렘 이후,Yellow,IcicleArrow,Icicle Arrow,6,화살,Wooden Arrow x250 + Essence of Eleum x1 + Ectoplasm x1,미스릴/오리칼쿰 모루,,,Items/Ammo/IcicleArrow.cs
+8,골렘 이후,Yellow,MortarRound,Mortar Round,8,총알,Empty Bullet x100 + Explosive Powder x4 + Scoria Bar x1,작업대,,,Items/Ammo/MortarRound.cs
+8,골렘 이후,Yellow,RubberMortarRound,Rubber Mortar Round,8,총알,Mortar Round x100 + Pink Gel x5,작업대,,,Items/Ammo/RubberMortarRound.cs
+11,문로드 직후,Purple,ElysianArrow,Elysian Arrow,20,화살,Holy Arrow x150 + Unholy Essence x1,미스릴/오리칼쿰 모루,,,Items/Ammo/ElysianArrow.cs
+11,문로드 직후,Purple,HolyFireBullet,Holy Fire Bullet,19,총알,Exploding Bullet x333 + Unholy Essence x1,미스릴/오리칼쿰 모루,,,Items/Ammo/HolyFireBullet.cs
+12,프로비던스 이후,Turquoise,BloodfireArrow,Bloodfire Arrow,19,화살,Bloodstone x1 + Blood Orb x1,미스릴/오리칼쿰 모루,,,Items/Ammo/BloodfireArrow.cs
+12,프로비던스 이후,Turquoise,BloodfireBullet,Bloodfire Bullet,17,총알,Bloodstone x1 + Blood Orb x1,미스릴/오리칼쿰 모루,,,Items/Ammo/BloodfireBullet.cs
+14,신을 먹는 자 이후,CosmicPurple,BloodRune,Blood Rune,1,전용 탄약,,,,상점: Archmage (Ice Barrage 소지),Items/Ammo/BloodRune.cs
+14,신을 먹는 자 이후,CosmicPurple,GodSlayerSlug,God Slayer Slug,18,총알,Luminite Bullet x999 + Cosmilite Bar x1,코스믹 모루(Cosmic Anvil),,,Items/Ammo/GodSlayerSlug.cs
+14,신을 먹는 자 이후,CosmicPurple,VanquisherArrow,Vanquisher Arrow,16,화살,Cosmilite Bar x1,코스믹 모루(Cosmic Anvil),,,Items/Ammo/VanquisherArrow.cs

@@ -1,0 +1,745 @@
+﻿직업,티어,단계(희귀도 기준),희귀도,내부이름,표시이름,기본피해,useTime,useAnimation,넉백,마나,추가치명타,투사체속도,탄약,센트리,재료,제작대,제작조건,입수처,비고,소스경로
+AllClass,4,하드모드 초반,LightRed,EvilSmasher,Evil Smasher,200,120,120,6,,,,,,,,,제단 제물: Pwnhammer를 데몬/크림슨 제단에 던지기,,Items/Weapons/Melee/EvilSmasher.cs
+Average,3,프리하드 후반,Orange,Aestheticus,Aestheticus,11,25,25,3,,,5,,,Aerialite Bar x5 + Sea Prism x10 + Fallen Star x5,철/납 모루,,,,Items/Weapons/Typeless/Aestheticus.cs
+Average,4,하드모드 초반,LightRed,LunicEye,Lunic Eye,32,22,22,4.5,,,12,,,Cobalt/Palladium Bar x10 + Starblight Soot x20,철/납 모루,,,,Items/Weapons/Typeless/LunicEye.cs
+Average,10,문로드,Red,EyeofMagnus,Eye of Magnus,60,22,22,5,,,12,,,Lunic Eye x1 + Nebula Fragment x12,고대 조작기(Ancient Manipulator),,드롭: Wall of Flesh (제니스 시드 전용),,Items/Weapons/Typeless/EyeofMagnus.cs
+Average,11,문로드 직후,Purple,RelicOfDeliverance,Relic of Deliverance,1700,35,35,,,55,,,,,,,보스: Profaned Guardians,,Items/Weapons/Typeless/RelicOfDeliverance.cs
+Average,12,프로비던스 이후,Turquoise,ClaretCannon,Claret Cannon,500,10,10,5.5,,,12,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Typeless/ClaretCannon.cs
+Average,12,프로비던스 이후,Turquoise,StratusSphere,Stratus Sphere,400,30,30,5.5,,,20,,,Nebula Arcanum x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Typeless/StratusSphere.cs
+Hybrid,14,신을 먹는 자 이후,CosmicPurple,PrismaticBreaker,Prismatic Breaker,425,13,13,7,,,14,,,Cosmic Rainbow x1 + Solstice Claymore x1 + Cosmilite Bar x8 + Endothermic Energy x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/PrismaticBreaker.cs
+Magic,1,프리하드 초반,Blue,IcicleStaff,Icicle Staff,10,7,14,2,6,,11,,,얼음 블록(종류 무관) x25 + Shiverthorn x3,철/납 모루,,,,Items/Weapons/Magic/IcicleStaff.cs
+Magic,1,프리하드 초반,Blue,WulfrumProsthesis,Wulfrum Prosthesis,18,24,24,3,10,,18,,,Wulfrum Metal Scrap x10,철/납 모루,,,,Items/Weapons/Magic/WulfrumProsthesis.cs
+Magic,2,프리하드 초중반,Green,AcidGun,Acid Gun,18,20,20,1.5,12,,14,,,Acidwood x15 + Sulphuric Scale x12,철/납 모루,,,,Items/Weapons/Magic/AcidGun.cs
+Magic,2,프리하드 초중반,Green,AquamarineStaff,Aquamarine Staff,17,22,22,2.5,10,,14,,,Amethyst Staff x1 + Pearl Shard x3 + Sea Prism x5 + Navystone x25 || Topaz Staff x1 + Pearl Shard x3 + Sea Prism x5 + Navystone x25,철/납 모루,,,,Items/Weapons/Magic/AquamarineStaff.cs
+Magic,2,프리하드 초중반,Green,CoralSpout,Coral Spout,9,26,26,2,30,,16,,,Sea Remains x2 + Coral x5,책장,,,,Items/Weapons/Magic/CoralSpout.cs
+Magic,2,프리하드 초중반,Green,FrostBolt,Frost Bolt,25,30,30,3.5,8,,8,,,얼음 블록(종류 무관) x20 + 눈 블록(종류 무관) x10 + Shiverthorn x2 + Sapphire x1,책장,,,,Items/Weapons/Magic/FrostBolt.cs
+Magic,2,프리하드 초중반,Green,HyphaeRod,Hyphae Rod,22,24,24,2,10,,1,,,,,,보스: Crabulon,,Items/Weapons/Magic/HyphaeRod.cs
+Magic,2,프리하드 초중반,Green,ParasiticSceptor,Parasitic Scepter,12,35,35,3,12,,10,,,Acidwood x15 + Sulphuric Scale x12,철/납 모루,,,,Items/Weapons/Magic/ParasiticSceptor.cs
+Magic,2,프리하드 초중반,Green,PlasmaRod,Plasma Rod,8,20,20,2.5,10,,11,,,,,,드롭: Tim; 드롭: Goblin Sorcerer,,Items/Weapons/Magic/PlasmaRod.cs
+Magic,2,프리하드 초중반,Green,SandstreamScepter,Sandstream Scepter,16,20,20,1,7,,11,,,,,,보스: Desert Scourge,,Items/Weapons/Magic/SandstreamScepter.cs
+Magic,2,프리하드 초중반,Green,SkyGlaze,Sky Glaze,10,25,25,3.5,9,,15,,,,,,드롭: Harpy,,Items/Weapons/Magic/SkyGlaze.cs
+Magic,2,프리하드 초중반,Green,VeeringWind,Veering Wind,16,36,36,10,14,,6,,,얼음 블록(종류 무관) x30 + Feather x3 + Fallen Star x5 + Cloud x10,책장,,,,Items/Weapons/Magic/VeeringWind.cs
+Magic,2,프리하드 초중반,Green,Waywasher,Waywasher,16,15,15,2.5,4,,12,,,,,,상점: Sea King,,Items/Weapons/Magic/Waywasher.cs
+Magic,3,프리하드 후반,Orange,AbyssShocker,Abyss Shocker,30,19,19,0.25,14,,14,,,,,,드롭: Box Jellyfish (스켈레트론 처치 후); 드롭: Mirage Jelly (스켈레트론 처치 후); 월드: 지하 사당,,Items/Weapons/Magic/AbyssShocker.cs
+Magic,3,프리하드 후반,Orange,BlackAnurian,Black Anurian,24,18,18,2.75,13,,8,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,,Items/Weapons/Magic/BlackAnurian.cs
+Magic,3,프리하드 후반,Orange,BloodBath,Blood Bath,24,15,30,5.75,12,,9,,,,,,보스: The Perforators,,Items/Weapons/Magic/BloodBath.cs
+Magic,3,프리하드 후반,Orange,FlareBolt,Flare Bolt,40,80,80,5,40,,6.5,,,Hellstone Bar x10 + Fireblossom x5 + Ruby x1,책장,,,,Items/Weapons/Magic/FlareBolt.cs
+Magic,3,프리하드 후반,Orange,HellwingStaff,Hellwing Staff,21,30,30,5,18,,9,,,Hellstone Bar x10 + Ash Wood x10,철/납 모루,,,,Items/Weapons/Magic/HellwingStaff.cs
+Magic,3,프리하드 후반,Orange,ManaRose,Mana Rose,20,38,38,3.25,15,,10,,,Nature's Gift x1 + Mana Crystal x1 + Moonglow x5 || Jungle Rose x1 + Mana Crystal x1 + Moonglow x5,철/납 모루,,,,Items/Weapons/Magic/ManaRose.cs
+Magic,3,프리하드 후반,Orange,PulsePistol,P-PLS: Pulse Pistol,42,64,64,3,25,,8,,,Mysterious Circuitry x5 + Dubious Plating x7 + Aerialite Bar x4 + Sea Prism x7,철/납 모루,드레이돈 병기 도면 1단계 해독,,,Items/Weapons/DraedonsArsenal/PulsePistol.cs
+Magic,3,프리하드 후반,Orange,ShaderainStaff,Shaderain Staff,19,34,34,0.25,14,,11,,,,,,보스: The Hive Mind,,Items/Weapons/Magic/ShaderainStaff.cs
+Magic,3,프리하드 후반,Orange,TheCauldron,The Cauldron,56,60,60,8,30,,12,,,Lava Bucket x1 + Hellstone Bar x8 + Obsidian x20 + Ash Block x20,철/납 모루,,,,Items/Weapons/Magic/TheCauldron.cs
+Magic,3,프리하드 후반,Orange,Tradewinds,Tradewinds,23,15,15,5,6,,25,,,Aerialite Bar x10,책장,,,,Items/Weapons/Magic/Tradewinds.cs
+Magic,4,하드모드 초반,LightRed,AbyssalTome,Abyssal Tome,22,25,25,6,15,,9,,,,,,보스: The Slime God,,Items/Weapons/Magic/AbyssalTome.cs
+Magic,4,하드모드 초반,LightRed,ClothiersWrath,Clothier's Wrath,36,22,22,3,15,,9,,,,,,드롭: Clothier (하드모드),,Items/Weapons/Magic/ClothiersWrath.cs
+Magic,4,하드모드 초반,LightRed,DeathValleyDuster,Death Valley Duster,130,50,50,8,38,,6.5,,,Spell Tome x1 + Sturdy Fossil x25 + Ancient Cloth x2,책장,,,,Items/Weapons/Magic/DeathValleyDuster.cs
+Magic,4,하드모드 초반,LightRed,EldritchTome,Eldritch Tome,32,7,21,3.5,13,5,12,,,,,,보스: The Slime God,,Items/Weapons/Magic/EldritchTome.cs
+Magic,4,하드모드 초반,LightRed,FrigidflashBolt,Frigidflash Bolt,95,20,20,6,20,,9,,,Frost Bolt x1 + Flare Bolt x1 + Essence of Havoc x5 + Essence of Eleum x5,책장,,,,Items/Weapons/Magic/FrigidflashBolt.cs
+Magic,4,하드모드 초반,LightRed,GloriousEnd,Glorious End,60,30,30,10,60,,7,,,,,,드롭: Nova,,Items/Weapons/Magic/GloriousEnd.cs
+Magic,4,하드모드 초반,LightRed,NightsRay,Night's Ray,20,20,20,3.25,15,,6,,,Vilethorn x1 + Magic Missile x1 + Wand of Frosting x1 + Amber Staff x1 + Purified Gel x10 || Crimson Rod x1 + Magic Missile x1 + Wand of Frosting x1 + Amber Staff x1 + Purified Gel x10,데몬/크림슨 제단,,,,Items/Weapons/Magic/NightsRay.cs
+Magic,4,하드모드 초반,LightRed,Serpentine,Serpentine,10,35,35,3,22,,10,,,,,,드롭: Sea Serpent,,Items/Weapons/Magic/Serpentine.cs
+Magic,5,기계 보스 전후,Pink,BelchingSaxophone,Belching Saxophone,32,12,24,2,16,,20,,,,,,드롭: Belching Coral,,Items/Weapons/Magic/BelchingSaxophone.cs
+Magic,5,기계 보스 전후,Pink,BrimroseStaff,Brimrose Staff,45,16,16,7,12,,6,,,Unholy Core x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/BrimroseStaff.cs
+Magic,5,기계 보스 전후,Pink,BurningSea,Burning Sea,56,20,20,3,8,,5,,,Spell Tome x1 + Unholy Core x8,책장,,,,Items/Weapons/Magic/BurningSea.cs
+Magic,5,기계 보스 전후,Pink,Downpour,Downpour,50,15,15,3,10,,14,,,,,,보스: Aquatic Scourge,,Items/Weapons/Magic/Downpour.cs
+Magic,5,기계 보스 전후,Pink,IcicleTrident,Icicle Trident,69,25,25,7,21,,12,,,,,,상점: Archmage,,Items/Weapons/Magic/IcicleTrident.cs
+Magic,5,기계 보스 전후,Pink,IonBlaster,Ion Blaster,24,7,7,6,12,,3,,,Adamantite/Titanium Bar x10 + Soul of Light x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/IonBlaster.cs
+Magic,5,기계 보스 전후,Pink,Miasma,Miasma,40,27,27,3,22,,10,,,Nimbus Rod x1 + Aquamarine Staff x1 + Corroded Fossil x10,철/납 모루,,,,Items/Weapons/Magic/Miasma.cs
+Magic,5,기계 보스 전후,Pink,Poseidon,Poseidon,52,49,49,6,30,,18,,,,,,드롭: Giant Clam,,Items/Weapons/Magic/Poseidon.cs
+Magic,5,기계 보스 전후,Pink,RelicofRuin,Relic of Ruin,21,35,35,4.25,16,,5,,,Spell Tome x1 + Adamantite/Titanium Bar x5 + Forbidden Fragment x2,책장,,,,Items/Weapons/Magic/RelicofRuin.cs
+Magic,5,기계 보스 전후,Pink,SeethingDischarge,Seething Discharge,40,60,60,6.75,30,,10,,,,,,보스: Brimstone Elemental,,Items/Weapons/Magic/SeethingDischarge.cs
+Magic,5,기계 보스 전후,Pink,ShadecrystalBarrage,Shadecrystal Barrage,24,7,14,5,40,,2,,,Crystal Storm x1 + Cryonic Bar x12,책장,,,,Items/Weapons/Magic/ShadecrystalBarrage.cs
+Magic,5,기계 보스 전후,Pink,SlitheringEels,Slithering Eels,50,40,40,3,20,,14,,,,,,드롭: Acid Eel (수중 재앙(Aquatic Scourge) 처치 후),,Items/Weapons/Magic/SlitheringEels.cs
+Magic,5,기계 보스 전후,Pink,SnowstormStaff,Snowstorm Staff,39,70,70,5,40,,7,,,,,,보스: Cryogen,,Items/Weapons/Magic/SnowstormStaff.cs
+Magic,5,기계 보스 전후,Pink,Vulcan,R-GSS: Vulcan,42,11,11,11,9,,14,,,Mysterious Circuitry x12 + Dubious Plating x8 + Mythril/Orichalcum Bar x10 + Soul of Might x20,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,,Items/Weapons/DraedonsArsenal/Vulcan.cs
+Magic,5,기계 보스 전후,Pink,WyvernsCall,Wyvern's Call,65,23,23,4.75,14,,35,,,Sky Glaze x1 + Mythril/Orichalcum Bar x5 + Soul of Flight x15,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/WyvernsCall.cs
+Magic,6,플랜테라 이전,LightPurple,ArcticBearPaw,Arctic Bear Paw,80,28,28,10,18,,27,,,,,,상점: Archmage (기계 보스 3종 처치),,Items/Weapons/Magic/ArcticBearPaw.cs
+Magic,6,플랜테라 이전,LightPurple,Cryophobia,Cryophobia,96,40,40,1.5,22,,6,,,,,,상점: Archmage (기계 보스 3종 처치),,Items/Weapons/Magic/Cryophobia.cs
+Magic,6,플랜테라 이전,LightPurple,GleamingMagnolia,Gleaming Magnolia,53,27,27,5.5,15,,14,,,Mana Rose x1 + Hallowed Bar x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/GleamingMagnolia.cs
+Magic,6,플랜테라 이전,LightPurple,SHPC,SHPC,117,60,60,3,30,,20,,,Prototype Plasma Drive x1 + Suspicious Scrap x4 + Mythril/Orichalcum Bar x10 + Soul of Fright x5 + Soul of Might x5 + Soul of Sight x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/SHPC.cs
+Magic,6,플랜테라 이전,LightPurple,ValkyrieRay,Valkyrie Ray,90,36,36,8.5,17,11,25,,,Hallowed Bar x12 + Aerialite Bar x6 + Ruby x1 + Soul of Fright x1 + Soul of Might x1 + Soul of Sight x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ValkyrieRay.cs
+Magic,7,플랜테라 전후,Lime,AlulaAustralis,Alula Australis,65,17,17,3,15,,13,,,,,,보스: Astrum Aureus,,Items/Weapons/Magic/AlulaAustralis.cs
+Magic,7,플랜테라 전후,Lime,AnahitasArpeggio,Anahita's Arpeggio,60,22,22,6.5,7,,13,,,,,,보스: Leviathan and Anahita,,Items/Weapons/Magic/AnahitasArpeggio.cs
+Magic,7,플랜테라 전후,Lime,ArtAttack,Art Attack,120,24,24,2,60,,12,,,Rainbow Rod x1 + Large Ruby x1 + Crystal Shard x1 + Ashes of Calamity x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ArtAttack.cs
+Magic,7,플랜테라 전후,Lime,AstralachneaStaff,Astralachnea Staff,55,21,21,6,16,,13,,,,,,드롭: Astralachnea (아스트룸 아우레우스 처치 후),,Items/Weapons/Magic/AstralachneaStaff.cs
+Magic,7,플랜테라 전후,Lime,Atlantis,Atlantis,81,25,25,5,15,,40,,,,,,보스: Leviathan and Anahita,,Items/Weapons/Magic/Atlantis.cs
+Magic,7,플랜테라 전후,Lime,EvergladeSpray,Everglade Spray,65,6,18,2,7,,10,,,Golden Shower x1 + Perennial Bar x10 || Cursed Flames x1 + Perennial Bar x10,책장,,,,Items/Weapons/Magic/EvergladeSpray.cs
+Magic,7,플랜테라 전후,Lime,HadalUrn,Hadal Urn,37,20,20,2.75,10,,8,,,Black Anurian x1 + Voidstone x20 + Depth Cells x15 + Bone x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/HadalUrn.cs
+Magic,7,플랜테라 전후,Lime,LashesofChaos,Lashes of Chaos,130,46,46,7.5,28,,22,,,,,,보스: Calamitas Clone,,Items/Weapons/Magic/LashesofChaos.cs
+Magic,7,플랜테라 전후,Lime,ShiftingSands,Shifting Sands,81,30,30,5,20,,7,,,Magic Missile x1 + Ancient Cloth x2 + Grand Scale x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ShiftingSands.cs
+Magic,7,플랜테라 전후,Lime,UndinesRetribution,Undine's Retribution,44,18,18,3.5,15,,12,,,Voidstone x30 + Depth Cells x30,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/UndinesRetribution.cs
+Magic,8,골렘 이후,Yellow,CountermeasureMitt,B-LSR: Countermeasure Mitt,45,11,11,4,3,,24,,,Mysterious Circuitry x15 + Dubious Plating x15 + Life Alloy x5 + Infected Armor Plating x10,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,,Items/Weapons/DraedonsArsenal/CountermeasureMitt.cs
+Magic,8,골렘 이후,Yellow,ForbiddenSun,Forbidden Sun,80,30,30,7,33,,13,,,Spell Tome x1 + Scoria Bar x10,책장,,,,Items/Weapons/Magic/ForbiddenSun.cs
+Magic,8,골렘 이후,Yellow,Hematemesis,Hematemesis,75,22,22,3.75,14,,10,,,,,,보스: Ravager,,Items/Weapons/Magic/Hematemesis.cs
+Magic,8,골렘 이후,Yellow,InfernalRift,Infernal Rift,50,2,30,7,25,25,28,,,Sky Fracture x1 + Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/InfernalRift.cs
+Magic,8,골렘 이후,Yellow,Keelhaul,Keelhaul,55,30,30,2,40,,15,,,,,,드롭: Giant Cursed Skull (레비아탄 처치 후),,Items/Weapons/Magic/Keelhaul.cs
+Magic,8,골렘 이후,Yellow,Photosynthesis,Photosynthesis,74,21,21,4,10,,6,,,Night's Ray x1 + Valkyrie Ray x1 + Living Shard x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Photosynthesis.cs
+Magic,8,골렘 이후,Yellow,PlagueStaff,Plague Staff,70,21,21,8,22,,16,,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Magic/PlagueStaff.cs
+Magic,8,골렘 이후,Yellow,PrimordialEarth,Primordial Earth,205,68,68,10,48,,4.5,,,Death Valley Duster x1 + Amber x5 + Ectoplasm x5,책장,,,,Items/Weapons/Magic/PrimordialEarth.cs
+Magic,8,골렘 이후,Yellow,TearsofHeaven,Tears of Heaven,43,20,20,5.5,15,,5.5,,,Frigidflash Bolt x1 + Water Bolt x1 + Sea Prism x15 + Ectoplasm x5,책장,,,,Items/Weapons/Magic/TearsofHeaven.cs
+Magic,8,골렘 이후,Yellow,Vesuvius,Vesuvius,55,15,15,3,8,,20,,,,,,보스: Ravager,,Items/Weapons/Magic/Vesuvius.cs
+Magic,8,골렘 이후,Yellow,Wingman,Wingman,82,15,15,1.5,8,,25,,,,,,드롭: Brain Scrambler / Gray Grunt / Giga Zapper / Ray Gunner / Scutlix Rider; 드롭: Martian Engineer,,Items/Weapons/Magic/Wingman.cs
+Magic,8,골렘 이후,Yellow,WintersFury,Winter's Fury,65,12,12,5,7,,16,,,,,,"상점: Archmage (에버스크림 처치, 산타-NK1 처치, 얼음 여왕 처치)",,Items/Weapons/Magic/WintersFury.cs
+Magic,9,컬티스트/별 구역,Cyan,AstralStaff,Astral Staff,245,18,18,5,26,15,15,,,Astral Bar x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Magic/AstralStaff.cs
+Magic,9,컬티스트/별 구역,Cyan,StarShower,Star Shower,60,14,14,3.25,15,25,28,,,,,,보스: Astrum Deus,,Items/Weapons/Magic/StarShower.cs
+Magic,10,문로드,Red,Apathanull,Apathanull,63,8,20,5.5,26,12,12,,,Spell Tome x1 + Meld Blob x18,책장,,,,Items/Weapons/Magic/Apathanull.cs
+Magic,10,문로드,Red,ApoctosisArray,Apoctosis Array,40,5,5,6,14,,3,,,Ion Blaster x1 + Solar Fragment x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Magic/ApoctosisArray.cs
+Magic,10,문로드,Red,ArchAmaryllis,Arch Amaryllis,58,23,23,7.5,23,,20,,,Gleaming Magnolia x1 + Nebula Fragment x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Magic/ArchAmaryllis.cs
+Magic,10,문로드,Red,PlasmaRifle,Plasma Rifle,120,40,40,4,40,,14,,,Toxic Flask x1 + Laser Rifle x1 + Vortex Fragment x6,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Magic/PlasmaRifle.cs
+Magic,10,문로드,Red,TheSwarmer,The Swarmer,36,12,12,0.25,14,,12,,,Bee Gun x1 + Wasp Gun x1 + Stardust Fragment x6,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Magic/TheSwarmer.cs
+Magic,11,문로드 직후,Purple,AuguroftheVoid,Augur of the Void,131,2,10,5.5,14,,30,,,Shadowflame Hex Doll x1 + Eldritch Tome x1 + Luminite Bar x5 + Life Alloy x5 + Nebula Fragment x5,책장,,,,Items/Weapons/Magic/AuguroftheVoid.cs
+Magic,11,문로드 직후,Purple,ChronomancersScythe,Chronomancer's Scythe,159,5,25,4,30,,24,,,Ice Sickle x1 + Fast Clock x1 + Luminite Bar x10 + Essence of Eleum x6,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ChronomancersScythe.cs
+Magic,11,문로드 직후,Purple,CosmicRainbow,Cosmic Rainbow,117,10,10,0.25,10,,18,,,Rainbow Gun x1 + Luminite Bar x5 + Crystal Shard x10 + Soul of Light x10,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Magic/CosmicRainbow.cs
+Magic,11,문로드 직후,Purple,Effervescence,Effervescence,60,15,15,3.75,20,,13,,,Bubble Gun x1 + Luminite Bar x5 + Shimmer Block x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Effervescence.cs
+Magic,11,문로드 직후,Purple,Genesis,Genesis,65,5,5,1.5,20,,6,,,Laser Rifle x1 + Luminite Bar x5 + Life Alloy x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Genesis.cs
+Magic,11,문로드 직후,Purple,MadAlchemistsCocktailGlove,Mad Alchemist's Cocktail Glove,240,15,15,2,12,,19,,,Toxic Flask x1 + Bottled Water x15 + Leather x5 + Effulgent Feather x5 + Core of Calamity x1,연금술대,,,,Items/Weapons/Magic/MadAlchemistsCocktailGlove.cs
+Magic,11,문로드 직후,Purple,NuclearFury,Nuclear Fury,91,25,25,5,30,,16,,,Razorblade Typhoon x1 + Poseidon x1 + Luminite Bar x5,책장,,,,Items/Weapons/Magic/NuclearFury.cs
+Magic,11,문로드 직후,Purple,Nucleosynthesis,Nucleosynthesis,70,4,16,7.5,30,,6,,,Photosynthesis x1 + Luminite Bar x5 + Life Alloy x5 + Nebula Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Nucleosynthesis.cs
+Magic,11,문로드 직후,Purple,RougeSlash,Rouge Slash,119,19,19,7.5,30,,24,,,,,,보스: The Dragonfolly,,Items/Weapons/Magic/RougeSlash.cs
+Magic,11,문로드 직후,Purple,UltraLiquidator,Ultra Liquidator,120,3,15,5,25,30,16,,,Infernal Rift x1 + Aqua Scepter x1 + Luminite Bar x5 + Nebula Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/UltraLiquidator.cs
+Magic,11,문로드 직후,Purple,UnstableCastersGauntlet,Unstable Caster's Gauntlet,320,20,20,3,0,,15,,,Luminite Bar x5 + Life Alloy x5 + Nebula Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/UnstableCastersGauntlet.cs
+Magic,12,프로비던스 이후,Turquoise,AethersWhisper,Aether's Whisper,600,24,24,5.5,30,,12,,,Plasma Rod x1 + Twisting Nether x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/AethersWhisper.cs
+Magic,12,프로비던스 이후,Turquoise,Biofusillade,Biofusillade,118,3,3,3,4,,20,,,Spell Tome x1 + Uelibloom Bar x12,책장,,,,Items/Weapons/Magic/Biofusillade.cs
+Magic,12,프로비던스 이후,Turquoise,EventHorizon,Event Horizon,138,45,45,3.5,45,,25,,,Star Shower x1 + Nuclear Fury x1 + Relic of Ruin x1 + Dark Plasma x3,책장,,,,Items/Weapons/Magic/EventHorizon.cs
+Magic,12,프로비던스 이후,Turquoise,MagneticMeltdown,Magnetic Meltdown,200,37,37,4,45,,18,,,Magnet Sphere x1 + Twisting Nether x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/MagneticMeltdown.cs
+Magic,12,프로비던스 이후,Turquoise,Mistlestorm,Mistlestorm,59,6,6,3.5,7,,24,,,Razorpine x1 + Leaf Blower x1 + Uelibloom Bar x10 + Dark Plasma x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Mistlestorm.cs
+Magic,12,프로비던스 이후,Turquoise,NanoPurge,Nano Purge,135,20,20,3,8,,16,,,Laser Machinegun x1 + Uelibloom Bar x10 + Nanites x100,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/NanoPurge.cs
+Magic,12,프로비던스 이후,Turquoise,PlasmaCaster,Plasma Caster,705,45,45,7,36,,5,,,Mysterious Circuitry x18 + Dubious Plating x12 + Uelibloom Bar x8 + Luminite Bar x4,미스릴/오리칼쿰 모루,드레이돈 병기 도면 4단계 해독,,,Items/Weapons/DraedonsArsenal/PlasmaCaster.cs
+Magic,12,프로비던스 이후,Turquoise,PurgeGuzzler,Purge Guzzler,152,38,38,4.5,14,,6,,,,,,보스: Providence,,Items/Weapons/Magic/PurgeGuzzler.cs
+Magic,12,프로비던스 이후,Turquoise,RecitationoftheBeast,Recitation of the Beast,60,22,22,8.5,22,20,10,,,Demon Scythe x1 + Bloodstone x20 + Essence of Havoc x8,책장,,,,Items/Weapons/Magic/RecitationoftheBeast.cs
+Magic,12,프로비던스 이후,Turquoise,SanguineFlare,Sanguine Flare,1050,25,25,8,36,,21,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/SanguineFlare.cs
+Magic,12,프로비던스 이후,Turquoise,TacticiansTrumpCard,Tactician's Trump Card,248,12,12,7,20,,13.5,,,Copper Shortsword x1 + Apathanull x1 + Flare Bolt x1 + Tradewinds x1 + Nuclear Fury x1 + Uelibloom Bar x10 + Dark Plasma x3 || Tin Shortsword x1 + Apathanull x1 + Flare Bolt x1 + Tradewinds x1 + Nuclear Fury x1 + Uelibloom Bar x10 + Dark Plasma x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/TacticiansTrumpCard.cs
+Magic,12,프로비던스 이후,Turquoise,Teslastaff,Teslastaff,166,10,10,0.25,10,,30,,,Thunder Zapper x1 + Copper/Tin Bar x20 + Essence of Sunlight x6 + Armored Shell x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Teslastaff.cs
+Magic,12,프로비던스 이후,Turquoise,ThePrince,The Prince,180,21,21,4.25,16,,23.5,,,Arch Amaryllis x1 + Divine Geode x15 + Unholy Essence x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ThePrince.cs
+Magic,12,프로비던스 이후,Turquoise,ThornBlossom,Thorn Blossom,120,23,23,2,27,,20,,,Arch Amaryllis x1 + Uelibloom Bar x10 + Unholy Essence x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ThornBlossom.cs
+Magic,12,프로비던스 이후,Turquoise,Viscera,Viscera,229,7,22,5,18,,6,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/Viscera.cs
+Magic,12,프로비던스 이후,Turquoise,Volterion,Volterion,890,80,80,2,90,,16,,,,,,보스: Storm Weaver,,Items/Weapons/Magic/Volterion.cs
+Magic,13,폴터가스트 이후,PureGreen,AlphaDraconis,Alpha Draconis,150,12,12,5.2,16,,8,,,Wyvern's Call x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/AlphaDraconis.cs
+Magic,13,폴터가스트 이후,PureGreen,DarkSpark,Dark Spark,60,10,10,0.25,12,,30,,,Last Prism x1 + Dark Plasma x10 + Ruinous Soul x20 + Divine Geode x30,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/DarkSpark.cs
+Magic,13,폴터가스트 이후,PureGreen,EidolicWail,Eidolic Wail,943,10,30,1,90,,14,,,,,,드롭: Eidolon Wyrm (폴터가스트 처치 후); 보스: Primordial Wyrm,,Items/Weapons/Magic/EidolicWail.cs
+Magic,13,폴터가스트 이후,PureGreen,EidolonStaff,Eidolon Staff,180,18,18,3,24,,12,,,,,,드롭: Eidolon Wyrm (폴터가스트 처치 후),,Items/Weapons/Magic/EidolonStaff.cs
+Magic,13,폴터가스트 이후,PureGreen,FatesReveal,Fate's Reveal,120,16,16,5.5,20,,1,,,,,,보스: Polterghast,,Items/Weapons/Magic/FatesReveal.cs
+Magic,13,폴터가스트 이후,PureGreen,GhastlyVisage,Ghastly Visage,120,27,27,5,36,,9,,,,,,보스: Polterghast,,Items/Weapons/Magic/GhastlyVisage.cs
+Magic,13,폴터가스트 이후,PureGreen,PhantasmalFury,Phantasmal Fury,190,3,45,20,120,,6,,,Spectre Staff x1 + Ruinous Soul x2 + Dark Plasma x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/PhantasmalFury.cs
+Magic,13,폴터가스트 이후,PureGreen,ShadowboltStaff,Shadowbolt Staff,285,8,24,5,72,,5,,,Shadowbeam Staff x1 + Ruinous Soul x2 + Armored Shell x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/ShadowboltStaff.cs
+Magic,13,폴터가스트 이후,PureGreen,VenusianTrident,Venusian Trident,1150,65,65,9,90,,13,,,Inferno Fork x1 + Ruinous Soul x2 + Twisting Nether x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Magic/VenusianTrident.cs
+Magic,13,폴터가스트 이후,PureGreen,VitriolicViper,Vitriolic Viper,2626,16,16,6.5,60,,20,,,,,,보스: The Old Duke,,Items/Weapons/Magic/VitriolicViper.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,FaceMelter,Face Melter,130,10,10,5,14,,20,,,The Axe x1 + Sparkle Guitar x1 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/FaceMelter.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,HyperdeathRiftScepter,Hyperdeath Rift Scepter,4100,50,50,4,50,,18,,,,,,보스: The Devourer of Gods,,Items/Weapons/Magic/HyperdeathRiftScepter.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,IceBarrage,Ice Barrage,2250,300,300,6,300,,2,Blood Rune,,Blizzard Staff x1 + Ice Rod x1 + Icicle Staff x1 + Cosmilite Bar x8 + Endothermic Energy x40,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/IceBarrage.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,LightGodsBrilliance,Light God's Brilliance,111,6,6,3,6,,25,,,Shadecrystal Barrage x1 + Abyssal Tome x1 + Holy Water x10 + Cosmilite Bar x8 + Nightmare Fuel x20 + Effulgent Feather x5 + Soul of Light x30,책장,,,,Items/Weapons/Magic/LightGodsBrilliance.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,NebulousCataclysm,Nebulous Cataclysm,530,30,30,6,120,,5,,,Nebula Arcanum x1 + Nebula Blaze x1 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/NebulousCataclysm.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,Omicron,Omicron,80,4,4,1.5,15,,6,,,Genesis x1 + Wingman x1 + Cosmilite Bar x8 + Endothermic Energy x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/Omicron.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,PrimordialAncient,Primordial Ancient,3825,72,72,14,104,,8,,,Primordial Earth x1 + Cosmilite Bar x8 + Endothermic Energy x20,책장,,,,Items/Weapons/Magic/PrimordialAncient.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,SoulPiercer,Soul Piercer,235,25,25,8,30,,6,,,Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/SoulPiercer.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,TeslaCannon,Tesla Cannon,1200,90,90,10,120,,5,,,Mysterious Circuitry x25 + Dubious Plating x15 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,,Items/Weapons/DraedonsArsenal/TeslaCannon.cs
+Magic,14,신을 먹는 자 이후,CosmicPurple,VoltaicClimax,Voltaic Climax,215,34,34,5,45,,12,,,Magnetic Meltdown x1 + Cosmilite Bar x8 + Darksun Fragment x8,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/VoltaicClimax.cs
+Magic,15,야론 이후,BurnishedAuric,AetherfluxCannon,Aetherflux Cannon,315,36,36,4,7,,24,,,Nano Purge x1 + Auric Bar x5 + Uelibloom Bar x12 + Divine Geode x8,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/AetherfluxCannon.cs
+Magic,15,야론 이후,BurnishedAuric,HeliumFlash,Helium Flash,3200,17,17,9.5,120,,15,,,Venusian Trident x1 + Forbidden Sun x1 + Auric Bar x5 + Solar Fragment x10 + Nebula Fragment x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/HeliumFlash.cs
+Magic,15,야론 이후,BurnishedAuric,PhoenixFlameBarrage,Phoenix Flame Barrage,140,15,30,3.5,40,,30,,,,,,보스: Yharon,,Items/Weapons/Magic/PhoenixFlameBarrage.cs
+Magic,15,야론 이후,BurnishedAuric,TheWand,The Wand,1,19,19,0.5,200,,24,,,,,,상점: Shady Salesman (야론 처치); 보스: The Devourer of Gods (제니스 시드 전용),,Items/Weapons/Magic/TheWand.cs
+Magic,15,야론 이후,BurnishedAuric,VoidVortex,Void Vortex,210,49,49,0.25,70,,12,,,Voltaic Climax x1 + Auric Bar x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Magic/VoidVortex.cs
+Magic,15,야론 이후,BurnishedAuric,YharimsCrystal,Yharim's Crystal,65,10,10,0.25,15,,30,,,,,,보스: Yharon,,Items/Weapons/Magic/YharimsCrystal.cs
+Magic,16,개발자/전용,HotPink,Apotheosis,Apotheosis,222,167,167,6.9,277,,42,,,Spell Tome x1 + Cosmic Discharge x1 + Void Eater Marionette x2 + Maw of Infinity x2 + Shadowspec Bar x5 + Cosmilite Bar x33 + Ascendant Spirit Essence x11,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/Apotheosis.cs
+Magic,16,개발자/전용,HotPink,Eternity,Eternity,840,120,120,0.25,300,,0,,,Heresy x1 + Shadowspec Bar x5 + Dark Plasma x20 + Unicorn Horn x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/Eternity.cs
+Magic,16,개발자/전용,HotPink,RainbowPartyCannon,Rainbow Party Cannon,170,24,24,3.5,60,,20,,,Cosmic Rainbow x1 + Celeb2 x1 + Confetti Cannon x1 + Shadowspec Bar x5 + Soul of Light x25 + Confetti x50,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/RainbowPartyCannon.cs
+Magic,16,개발자/전용,HotPink,StaffofBlushie,Staff of Blushie,1,30,30,1,200,,0,,,Sapphire Staff x1 + Shadowspec Bar x5 + Necroplasm x10,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/StaffofBlushie.cs
+Magic,16,개발자/전용,HotPink,Sylvestaff,Sylvestaff,140,20,20,5,30,,13.5,,,Rainbow Rod x1 + Gender Change Potion x1 + Gold/Platinum Bar x5 + Necroplasm x10 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/Sylvestaff.cs
+Magic,16,개발자/전용,HotPink,TheDanceofLight,The Dance of Light,515,2,8,4,26,20,14,,,Sky Fracture x1 + Lunar Flare x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/TheDanceofLight.cs
+Magic,17,엑소 메크/칼라미타스 이후,CalamityRed,GruesomeEminence,Gruesome Eminence,666,27,27,5,30,,9,,,,,,유물화(Exhume): 브림스톤 마녀에게 Ghastly Visage 강화,,Items/Weapons/Magic/GruesomeEminence.cs
+Magic,17,엑소 메크/칼라미타스 이후,CalamityRed,Heresy,Heresy,960,120,120,0.25,15,,0,,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Magic/Heresy.cs
+Magic,17,엑소 메크/칼라미타스 이후,CalamityRed,Rancor,Rancor,333,25,25,5,25,,9,,,,,,유물화(Exhume): 브림스톤 마녀에게 Burning Sea 강화,,Items/Weapons/Magic/Rancor.cs
+Magic,17,엑소 메크/칼라미타스 이후,ExoticRainbow,SubsumingVortex,Subsuming Vortex,460,20,20,5,28,,7,,,Augur of the Void x1 + Event Horizon x1 + Tears of Heaven x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/SubsumingVortex.cs
+Magic,17,엑소 메크/칼라미타스 이후,CalamityRed,Vehemence,Vehemence,6666,43,43,5.75,120,,16.5,,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Magic/Vehemence.cs
+Magic,17,엑소 메크/칼라미타스 이후,ExoticRainbow,VividClarity,Vivid Clarity,162,4,20,7.5,54,,6,,,Nucleosynthesis x1 + Phantasmal Fury x1 + Shadowbolt Staff x1 + Ultra Liquidator x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Magic/VividClarity.cs
+Melee,0,시작,White,AcidwoodSword,Acidwood Sword,12,18,18,3,,,,,,Acidwood x7,작업대,,,,Items/Weapons/Melee/AcidwoodSword.cs
+Melee,0,시작,White,DriftwoodSword,Driftwood Sword,,,,,,,,,,Driftwood x7,작업대,,,바닐라 Shadewood Sword 능력치 복제,Items/Weapons/Melee/DriftwoodSword.cs
+Melee,0,시작,White,MonolithSword,Monolith Sword,30,7,7,,,,,,,Astral Monolith x7,작업대,,,,Items/Weapons/Melee/MonolithSword.cs
+Melee,1,프리하드 초반,Blue,BurntSienna,Burnt Sienna,32,24,24,5.5,,,5,,,,,,드롭: Tomb Crawler,,Items/Weapons/Melee/BurntSienna.cs
+Melee,2,프리하드 초중반,Green,AmidiasTrident,Amidias' Trident,12,17,17,4.5,,,6,,,,,,상점: Sea King,,Items/Weapons/Melee/AmidiasTrident.cs
+Melee,2,프리하드 초중반,Green,MonstrousKnives,Monstrous Knives,8,21,21,3,,,15,,,Throwing Knife x50 + Life Crystal x1 + Lesser Healing Potion x5,철/납 모루,,,,Items/Weapons/Melee/MonstrousKnives.cs
+Melee,2,프리하드 초중반,Green,MycelialClaws,Mycelial Claws,28,7,7,3.75,,,,,,,,,보스: Crabulon,,Items/Weapons/Melee/MycelialClaws.cs
+Melee,2,프리하드 초중반,Green,Riptide,Riptide,12,25,25,1,,,18,,,Pearl Shard x3 + Sea Prism x7 + Navystone x10,철/납 모루,,,,Items/Weapons/Melee/Riptide.cs
+Melee,2,프리하드 초중반,Green,SeashineSword,Seashine Sword,22,40,,4,,,12,,,Pearl Shard x3 + Sea Prism x7 + Navystone x10,철/납 모루,,,,Items/Weapons/Melee/SeashineSword.cs
+Melee,2,프리하드 초중반,Green,SmokingComet,Smoking Comet,17,25,25,1.5,,,14,,,Diamond x5 + Amethyst x5 + Pink Gel x10 + Fallen Star x15 + Meteorite Bar x10,철/납 모루,,,,Items/Weapons/Melee/SmokingComet.cs
+Melee,2,프리하드 초중반,Green,TeardropCleaver,Teardrop Cleaver,33,24,24,5.5,,,,,,,,,드롭: Eye of Cthulhu; 보스: Eye of Cthulhu,,Items/Weapons/Melee/TeardropCleaver.cs
+Melee,2,프리하드 초중반,Green,UrchinMace,Urchin Mace,15,19,19,4,,,9,,,Sea Remains x3,철/납 모루,,,,Items/Weapons/Melee/UrchinMace.cs
+Melee,3,프리하드 후반,Orange,AirSpinner,Air Spinner,29,22,22,4,,,14,,,Aerialite Bar x10,철/납 모루,,,,Items/Weapons/Melee/AirSpinner.cs
+Melee,3,프리하드 후반,Orange,Aorta,Aorta,31,22,22,4.25,,,8,,,,,,보스: The Perforators,,Items/Weapons/Melee/Aorta.cs
+Melee,3,프리하드 후반,Orange,BallOFugu,Ball O' Fugu,25,20,20,8,,,12,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,,Items/Weapons/Melee/BallOFugu.cs
+Melee,3,프리하드 후반,Orange,BladecrestOathsword,Bladecrest Oathsword,35,53,53,3,,,6,,,,,,드롭: Demon / Voodoo Demon,,Items/Weapons/Melee/BladecrestOathsword.cs
+Melee,3,프리하드 후반,Orange,BrokenBiomeBlade,Broken Biome Blade,38,30,30,5,,,12,,,나무 검(종류 무관) x1 + Item Type<Aerialite Bar>() x10 + Hellstone Bar x10 + Dirt Block x50 + 돌 블록(종류 무관) x50,철/납 모루,,,,Items/Weapons/Melee/BrokenBiomeBlade.cs
+Melee,3,프리하드 후반,Orange,DepthCrusher,Depth Crusher,48,65,65,7.25,,,6,,,,,,드롭: Viperfish; 월드: 지하 사당,,Items/Weapons/Melee/DepthCrusher.cs
+Melee,3,프리하드 후반,Orange,GoldplumeSpear,Goldplume Spear,26,25,25,5.75,,,8,,,Aerialite Bar x10,철/납 모루,,,,Items/Weapons/Melee/GoldplumeSpear.cs
+Melee,3,프리하드 후반,Orange,PerfectDark,Perfect Dark,24,24,24,4.25,,,14.5,,,,,,보스: The Hive Mind,,Items/Weapons/Melee/PerfectDark.cs
+Melee,3,프리하드 후반,Orange,TaintedBlade,Tainted Blade,48,27,27,5,,,,,,Acidwood x10 + Shadow Scale/Tissue Sample x8 + Deathweed x2,철/납 모루,,,,Items/Weapons/Melee/TaintedBlade.cs
+Melee,3,프리하드 후반,Orange,VeinBurster,Vein Burster,38,41,41,4.25,,,16,,,,,,보스: The Perforators,,Items/Weapons/Melee/VeinBurster.cs
+Melee,3,프리하드 후반,Orange,WindBlade,Wind Blade,30,22,22,5,,,5,,,Aerialite Bar x10,철/납 모루,,,,Items/Weapons/Melee/WindBlade.cs
+Melee,4,하드모드 초반,LightRed,Carnage,Carnage,130,21,21,5.25,,,,,,,,,드롭: Wall of Flesh; 보스: Wall of Flesh,,Items/Weapons/Melee/Carnage.cs
+Melee,4,하드모드 초반,LightRed,FracturedArk,Fractured Ark,41,22,22,6.25,,,15,,,Enchanted Sword x1 + Purified Gel x10 + Copper/Tin Bar x10 || Terragrim x1 + Purified Gel x10 + Copper/Tin Bar x10,철/납 모루,,,,Items/Weapons/Melee/FracturedArk.cs
+Melee,4,하드모드 초반,LightRed,GeliticBlade,Gelitic Blade,38,30,30,5.25,,,16,,,Purified Gel x14 + Blighted Gel x14,응고기(Solidifier),,,,Items/Weapons/Melee/GeliticBlade.cs
+Melee,4,하드모드 초반,LightRed,Roxcalibur,Roxcalibur,180,40,40,13,,8,4,,,Hellstone Bar x25 + Soul of Night x10 + Essence of Havoc x5 + Obsidian x10 + 돌 블록(종류 무관) x100 + Amethyst x2,철/납 모루,,월드에 놓인 물체 채집: Rox,,Items/Weapons/Melee/Roxcalibur.cs
+Melee,4,하드모드 초반,LightRed,TheDarkMaster,The Dark Master,50,26,26,7,,,16,,,Beam Sword x1 + Light's Bane x1 + Soul of Night x20 + Essence of Havoc x3 + Ruby x1,철/납 모루,,,,Items/Weapons/Melee/TheDarkMaster.cs
+Melee,4,하드모드 초반,LightRed,TheGodsGambit,The God's Gambit,28,21,21,3.5,,,10,,,Purified Gel x14 + Blighted Gel x14,응고기(Solidifier),,,,Items/Weapons/Melee/TheGodsGambit.cs
+Melee,4,하드모드 초반,LightRed,TrueCausticEdge,Caustic Edge,100,28,28,6,,,12,,,Tainted Blade x1 + Cursed Flame/Ichor x8 + Spider Fang x8,철/납 모루,,,,Items/Weapons/Melee/TrueCausticEdge.cs
+Melee,5,기계 보스 전후,Pink,Avalanche,Avalanche,75,35,35,7.25,,,,,,,,,보스: Cryogen,,Items/Weapons/Melee/Avalanche.cs
+Melee,5,기계 보스 전후,Pink,Bonebreaker,Bonebreaker,55,23,23,7,,,16,,,Bone Javelin x150 + Corroded Fossil x15,철/납 모루,,,,Items/Weapons/Melee/Bonebreaker.cs
+Melee,5,기계 보스 전후,Pink,BrimstoneSword,Brimstone Sword,70,28,28,7.5,,,10,,,Unholy Core x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/BrimstoneSword.cs
+Melee,5,기계 보스 전후,Pink,CelestialClaymore,Celestial Claymore,50,24,24,5.25,,,0.1,,,,,,드롭: Corrupt Mimic; 드롭: Crimson Mimic; 드롭: Hallowed Mimic; 드롭: Jungle Mimic,,Items/Weapons/Melee/CelestialClaymore.cs
+Melee,5,기계 보스 전후,Pink,ClamCrusher,Clam Crusher,150,50,50,10,,,18,,,,,,드롭: Giant Clam,,Items/Weapons/Melee/ClamCrusher.cs
+Melee,5,기계 보스 전후,Pink,DarklightGreatsword,Darklight Greatsword,60,30,30,6,,,2,,,Cryonic Bar x12 + Soul of Light x1 + Soul of Night x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/DarklightGreatsword.cs
+Melee,5,기계 보스 전후,Pink,EarthenPike,Earthen Pike,85,25,25,7,,,8,,,,,,드롭: Earth Elemental,,Items/Weapons/Melee/EarthenPike.cs
+Melee,5,기계 보스 전후,Pink,FlarefrostBlade,Flarefrost Blade,125,29,29,6.25,,,11,,,Cryonic Bar x10 + Hellstone Bar x10 + Soul of Light x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/FlarefrostBlade.cs
+Melee,5,기계 보스 전후,Pink,ForbiddenOathblade,Forbidden Oathblade,58,50,50,4.5,,21,,,,Bladecrest Oathsword x1 + Old Lord Claymore x1 + Unholy Core x8 + Essence of Havoc x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/ForbiddenOathblade.cs
+Melee,5,기계 보스 전후,Pink,ForsakenSaber,Forsaken Saber,80,15,15,6,,,15,,,Adamantite/Titanium Bar x5 + Forbidden Fragment x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/ForsakenSaber.cs
+Melee,5,기계 보스 전후,Pink,Shimmerspark,Shimmerspark,41,25,25,3.5,,,12,,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Shimmerspark.cs
+Melee,5,기계 보스 전후,Pink,StarnightLance,Starnight Lance,80,23,23,6,,,6,,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/StarnightLance.cs
+Melee,5,기계 보스 전후,Pink,StormSaber,Storm Saber,38,23,23,6,,,12,,,,,,드롭: Cloud Elemental,,Items/Weapons/Melee/StormSaber.cs
+Melee,5,기계 보스 전후,Pink,SulphurousGrabber,Sulphurous Grabber,40,25,25,3.5,,,12,,,,,,드롭: Sulphurous Skater,,Items/Weapons/Melee/SulphurousGrabber.cs
+Melee,5,기계 보스 전후,Pink,YinYo,Yin-Yo,44,25,25,3.5,,,12,,,Valor x1 + Dark Shard x1 + Light Shard x1 + Soul of Light x7 + Soul of Night x7,철/납 모루,,,,Items/Weapons/Melee/YinYo.cs
+Melee,6,플랜테라 이전,LightPurple,Pwnagehammer,Pwnagehammer,140,50,50,10,,,22,,,Pwnhammer x1 + Hallowed Bar x7 + Soul of Fright x3 + Soul of Might x3 + Soul of Sight x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Pwnagehammer.cs
+Melee,6,플랜테라 이전,LightPurple,TrueBiomeBlade,Biome Blade,115,21,21,7.5,,,12,,,Broken Biome Blade x1 + Soul of Fright x1 + Soul of Might x1 + Soul of Sight x1 + Pixie Dust x2 + Starblight Soot x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/TrueBiomeBlade.cs
+Melee,7,플랜테라 전후,Lime,AbyssBlade,Abyss Blade,114,65,65,7.5,,,3,,,Depth Crusher x1 + Voidstone x20 + Depth Cells x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/AbyssBlade.cs
+Melee,7,플랜테라 전후,Lime,AstralScythe,Astral Scythe,80,20,20,6,,,5,,,,,,드롭: Mantis (아스트룸 아우레우스 처치 후),,Items/Weapons/Melee/AstralScythe.cs
+Melee,7,플랜테라 전후,Lime,Brimlash,Brimlash,60,30,30,6,,,10,,,Unholy Core x8 + Ashes of Calamity x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Brimlash.cs
+Melee,7,플랜테라 전후,Lime,FeralthornClaymore,Feralthorn Claymore,109,13,13,7.25,,,,,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/FeralthornClaymore.cs
+Melee,7,플랜테라 전후,Lime,Floodtide,Floodtide,85,24,24,6,,,18,,,Sea Remains x12 + Depth Cells x10 + Shark Fin x2,미스릴/오리칼쿰 모루,,낚시,,Items/Weapons/Melee/Floodtide.cs
+Melee,7,플랜테라 전후,Lime,Greentide,Greentide,81,30,30,7,,,10,,,,,,보스: Leviathan and Anahita,,Items/Weapons/Melee/Greentide.cs
+Melee,7,플랜테라 전후,Lime,HellionFlowerSpear,Hellion Flower Spear,100,20,20,7.5,,,8,,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/HellionFlowerSpear.cs
+Melee,7,플랜테라 전후,Lime,MantisClaws,Mantis Claws,75,25,25,0.25,,,,,,,,,드롭: Mantis Shrimp (플랜테라 처치 후),,Items/Weapons/Melee/MantisClaws.cs
+Melee,7,플랜테라 전후,Lime,Nebulash,Nebulash,85,18,18,2,,,24,,,,,,보스: Astrum Aureus,,Items/Weapons/Melee/Nebulash.cs
+Melee,7,플랜테라 전후,Lime,Oblivion,Oblivion,35,22,22,4,,,14,,,,,,보스: Calamitas Clone,,Items/Weapons/Melee/Oblivion.cs
+Melee,7,플랜테라 전후,Lime,Quagmire,Quagmire,54,22,22,3.5,,,10,,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Quagmire.cs
+Melee,7,플랜테라 전후,Lime,TitanArm,Titan Arm,200,20,20,80,,100,,,,,,,드롭: Atlas (아스트룸 아우레우스 처치 후),,Items/Weapons/Melee/TitanArm.cs
+Melee,7,플랜테라 전후,Lime,Tumbleweed,Tumbleweed,78,20,20,8,,,12,,,Sunfury x1 + Ancient Cloth x2 + Grand Scale x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Tumbleweed.cs
+Melee,7,플랜테라 전후,Lime,TyphonsGreed,Typhon's Greed,60,30,30,5,,,24,,,Voidstone x30 + Depth Cells x30,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/TyphonsGreed.cs
+Melee,8,골렘 이후,Yellow,AbsoluteZero,Absolute Zero,75,20,20,4,,,3,,,,,,"상점: Archmage (에버스크림 처치, 산타-NK1 처치, 얼음 여왕 처치)",,Items/Weapons/Melee/AbsoluteZero.cs
+Melee,8,골렘 이후,Yellow,AnarchyBlade,Anarchy Blade,120,19,19,7.5,,,,,,Breaker Blade x1 + Unholy Core x8 + Core of Calamity x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/AnarchyBlade.cs
+Melee,8,골렘 이후,Yellow,BlightedCleaver,Blighted Cleaver,52,28,28,8,,,16,,,Caustic Edge x1 + Broken Hero Sword x1 + Chlorophyte Bar x10 + Vial of Venom x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/BlightedCleaver.cs
+Melee,8,골렘 이후,Yellow,BotanicPiercer,Botanic Piercer,80,17,17,8.5,,,11,,,Chlorophyte Partisan x1 + Dark Lance x1 + Gungnir x1 + Living Shard x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/BotanicPiercer.cs
+Melee,8,골렘 이후,Yellow,BrinyBaron,Briny Baron,182,20,20,4,,,4,,,,,,드롭: Duke Fishron; 보스: Duke Fishron,,Items/Weapons/Melee/BrinyBaron.cs
+Melee,8,골렘 이후,Yellow,ExaltedOathblade,Exalted Oathblade,90,45,45,5.5,,31,,,,Forbidden Oathblade x1 + Broken Hero Sword x1 + Scoria Bar x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/ExaltedOathblade.cs
+Melee,8,골렘 이후,Yellow,FallenPaladinsHammer,Fallen Paladin's Hammer,315,57,57,20,,,27,,,Paladin's Hammer x1 + Pwnagehammer x1 + Scoria Bar x8 + Ashes of Calamity x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/FallenPaladinsHammer.cs
+Melee,8,골렘 이후,Yellow,FaultLine,Fault Line,75,22,22,4,,,14,,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/FaultLine.cs
+Melee,8,골렘 이후,Yellow,GalvanizingGlaive,Galvanizing Glaive,130,21,21,9,,,21,,,Mysterious Circuitry x12 + Dubious Plating x18 + Life Alloy x5 + Infected Armor Plating x10,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,,Items/Weapons/DraedonsArsenal/GalvanizingGlaive.cs
+Melee,8,골렘 이후,Yellow,HellfireFlamberge,Hellfire Flamberge,90,20,20,7.75,,,20,,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/HellfireFlamberge.cs
+Melee,8,골렘 이후,Yellow,Lucrecia,Lucrecia,124,34,34,8.25,,,10,,,Life Alloy x5 + Fallen Star x10 + Soul of Light x5 + Soul of Night x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Lucrecia.cs
+Melee,8,골렘 이후,Yellow,Pandemic,Pandemic,125,22,22,2.5,,,14,,,Hive Five x1 + Infected Armor Plating x6 + Plague Cell Canister x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Pandemic.cs
+Melee,8,골렘 이후,Yellow,SoulHarvester,Soul Harvester,77,22,22,7.5,,,18,,,Death Sickle x1 + Plague Cell Canister x10 + Cursed Flame x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/SoulHarvester.cs
+Melee,8,골렘 이후,Yellow,StygianShield,Stygian Shield,180,40,40,6,,,10,,,Ornate Shield x1 + Scoria Bar x6 + Hellstone Bar x6 + Living Shard x6,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/StygianShield.cs
+Melee,8,골렘 이후,Yellow,TrueArkoftheAncients,Ark of the Ancients,100,25,25,6.5,,,12,,,Fractured Ark x1 + Starfury x1 + Broken Hero Sword x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/TrueArkoftheAncients.cs
+Melee,8,골렘 이후,Yellow,UltimusCleaver,Ultimus Cleaver,130,20,20,8,,,,,,,,,보스: Ravager,,Items/Weapons/Melee/UltimusCleaver.cs
+Melee,8,골렘 이후,Yellow,Virulence,Virulence,100,15,15,5.5,,,9,,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Melee/Virulence.cs
+Melee,9,컬티스트/별 구역,Cyan,OmegaBiomeBlade,True Biome Blade,150,18,18,8,,,15,,,Biome Blade x1 + Astral Bar x18 + Life Alloy x6 + Core of Calamity x3,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/OmegaBiomeBlade.cs
+Melee,9,컬티스트/별 구역,Cyan,TheMicrowave,The Microwave,111,22,22,3,,,14,,,,,,보스: Astrum Deus,,Items/Weapons/Melee/TheMicrowave.cs
+Melee,10,문로드,Red,EntropicClaymore,Entropic Claymore,90,30,30,5.25,,,12,,,Meld Blob x18,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/EntropicClaymore.cs
+Melee,10,문로드,Red,Respiteblock,Respiteblock,70,10,20,9,,,1,,,Butcher's Chainsaw x1 + Solar Fragment x4 + Essence of Sunlight x13,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/Respiteblock.cs
+Melee,10,문로드,Red,StormRuler,Storm Ruler,80,25,25,6.25,,,20,,,Storm Saber x1 + Wind Blade x1 + Vortex Fragment x6,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/StormRuler.cs
+Melee,10,문로드,Red,TenebreusTides,Tenebreus Tides,120,14,14,4.5,,,12,,,Amidias' Trident x1 + Atlantis x1 + Influx Waver x1 + Lumenyl x50,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/TenebreusTides.cs
+Melee,11,문로드 직후,Purple,ArkoftheElements,Ark of the Elements,444,20,20,8.5,,10,16,,,Ark of the Ancients x1 + Luminite Bar x5 + Life Alloy x5 + Solar Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/ArkoftheElements.cs
+Melee,11,문로드 직후,Purple,GreatswordofJudgement,Greatsword of Judgement,225,20,20,7,,,5.5,,,Luminite Bar x7 + Shimmer Block x10 + Core of Calamity x1,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/GreatswordofJudgement.cs
+Melee,11,문로드 직후,Purple,RemsRevenge,Rem's Revenge,188,15,15,10,,,12,,,Blue Moon x1 + Luminite Bar x5 + Lumenyl x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/RemsRevenge.cs
+Melee,11,문로드 직후,Purple,SolsticeClaymore,Solstice Claymore,235,16,16,6.5,,,16,,,Beam Sword x1 + Astral Bar x18 + Luminite Bar x5 + Solar Fragment x5 + Stardust Fragment x5,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/SolsticeClaymore.cs
+Melee,11,문로드 직후,Purple,StellarContempt,Stellar Contempt,525,48,48,28,,,30,,,Fallen Paladin's Hammer x1 + Luminite Bar x5 + Solar Fragment x5 + Core of Calamity x2,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/StellarContempt.cs
+Melee,11,문로드 직후,Purple,Swordsplosion,Swordsplosion,48,30,30,7,,,16,,,Luminite Bar x5 + Life Alloy x10 + Effulgent Feather x15,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Swordsplosion.cs
+Melee,11,문로드 직후,Purple,VanishingPoint,Vanishing Point,240,45,45,9.5,,,12,,,Botanic Piercer x1 + Luminite Bar x5 + Life Alloy x5 + Solar Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/VanishingPoint.cs
+Melee,12,프로비던스 이후,Turquoise,BurningRevelation,Burning Revelation,300,20,20,7.5,,,16,,,,,,보스: Providence,,Items/Weapons/Melee/BurningRevelation.cs
+Melee,12,프로비던스 이후,Turquoise,DefiledGreatsword,Defiled Greatsword,111,28,28,9,,,16,,,Blighted Cleaver x1 + Uelibloom Bar x10 + Core of Calamity x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/DefiledGreatsword.cs
+Melee,12,프로비던스 이후,Turquoise,DevilsSunrise,Devil's Sunrise,420,5,25,4,,10,24,,,Terragrim x1 + Bloodstone x50 + Scorched Bone x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/DevilsSunrise.cs
+Melee,12,프로비던스 이후,Turquoise,EmpyreanKnives,Empyrean Knives,110,15,15,3,,,15,,,Vampire Knives x1 + Monstrous Knives x1 + Twisting Nether x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/EmpyreanKnives.cs
+Melee,12,프로비던스 이후,Turquoise,FourSeasonsGalaxia,Galaxia,250,18,18,9,,,24,,,True Biome Blade x1 + Armored Shell x1 + Twisting Nether x1 + Dark Plasma x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/FourSeasonsGalaxia.cs
+Melee,12,프로비던스 이후,Turquoise,GalactusBlade,Galactus Blade,185,27,27,17,,,13,,,Star Wrath x1 + Life Alloy x5 + Divine Geode x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/GalactusBlade.cs
+Melee,12,프로비던스 이후,Turquoise,Lacerator,Lacerator,222,20,20,7,,,16,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Lacerator.cs
+Melee,12,프로비던스 이후,Turquoise,LifehuntScythe,Lifehunt Scythe,156,18,18,7.5,,,12,,,Uelibloom Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/LifehuntScythe.cs
+Melee,12,프로비던스 이후,Turquoise,Mourningstar,Mourningstar,112,10,10,2.5,,,24,,,Solar Eruption x1 + Divine Geode x6 + Essence of Sunlight x6 + Essence of Havoc x6,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Mourningstar.cs
+Melee,12,프로비던스 이후,Turquoise,PulseDragon,Pulse Dragon,300,20,20,8,,,20,,,Mysterious Circuitry x12 + Dubious Plating x18 + Uelibloom Bar x8 + Luminite Bar x4,미스릴/오리칼쿰 모루,드레이돈 병기 도면 4단계 해독,,,Items/Weapons/DraedonsArsenal/PulseDragon.cs
+Melee,12,프로비던스 이후,Turquoise,SeekingScorcher,Seeking Scorcher,1170,55,55,8.5,,,12,,,Possessed Hatchet x1 + Divine Geode x5 + Unholy Essence x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/SeekingScorcher.cs
+Melee,12,프로비던스 이후,Turquoise,SkytideDragoon,Skytide Dragoon,365,35,35,12,,,,,,,,,보스: Storm Weaver,,Items/Weapons/Melee/SkytideDragoon.cs
+Melee,12,프로비던스 이후,Turquoise,Terratomere,Terratomere,120,21,21,7,,,60,,,Terra Blade x1 + Uelibloom Bar x18,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Terratomere.cs
+Melee,13,폴터가스트 이후,PureGreen,BansheeHook,Banshee Hook,250,21,21,8.5,,,42,,,,,,보스: Polterghast,,Items/Weapons/Melee/BansheeHook.cs
+Melee,13,폴터가스트 이후,PureGreen,CrescentMoon,Crescent Moon,1000,18,18,4,,,24,,,Blue Moon x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/CrescentMoon.cs
+Melee,13,폴터가스트 이후,PureGreen,DeathsAscension,Death's Ascension,500,24,24,9,,,12,,,Death Sickle x1 + Ruinous Soul x4 + Soul of Night x15 + Twisting Nether x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/DeathsAscension.cs
+Melee,13,폴터가스트 이후,PureGreen,InsidiousImpaler,Insidious Impaler,250,13,13,12,,,18,,,,,,보스: The Old Duke,,Items/Weapons/Melee/InsidiousImpaler.cs
+Melee,13,폴터가스트 이후,PureGreen,LionHeart,Lion Heart,960,15,15,5.5,,,0,,,,,,상점: Cyborg (폴터가스트 처치),,Items/Weapons/Melee/LionHeart.cs
+Melee,13,폴터가스트 이후,PureGreen,NeptunesBounty,Neptune's Bounty,420,65,65,9,,,3,,,Abyss Blade x1 + Reaper Tooth x6 + Ruinous Soul x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/NeptunesBounty.cs
+Melee,13,폴터가스트 이후,PureGreen,TerrorBlade,Terror Blade,560,18,18,8.5,,,20,,,,,,보스: Polterghast,,Items/Weapons/Melee/TerrorBlade.cs
+Melee,13,폴터가스트 이후,PureGreen,TheLastMourning,The Last Mourning,600,20,20,8.5,,,,,,The Horseman's Blade x1 + Soul of Night x30 + Reaper Tooth x5 + Ruinous Soul x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/TheLastMourning.cs
+Melee,13,폴터가스트 이후,PureGreen,VoidEdge,Void Edge,210,24,24,7,,,10,,,Hellfire Flamberge x1 + Necroplasm x15 + Ruinous Soul x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/VoidEdge.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,CosmicDischarge,Cosmic Discharge,450,15,15,0.5,,,24,,,,,,보스: The Devourer of Gods,,Items/Weapons/Melee/CosmicDischarge.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,CosmicShiv,Cosmic Shiv,155,30,30,9,,,2.4,,,Lightspeed x1 + Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/CosmicShiv.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,DevilsDevastation,Devil's Devastation,333,45,45,7.5,,41,,,,Exalted Oathblade x1 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/DevilsDevastation.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,EssenceFlayer,Essence Flayer,220,19,19,8,,,21,,,Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/EssenceFlayer.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,GalaxySmasher,Galaxy Smasher,1100,48,48,14,,,35,,,Stellar Contempt x1 + Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/GalaxySmasher.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,MawOfInfinity,Maw of Infinity,2080,33,33,8,,,12,,,,,,보스: The Devourer of Gods,,Items/Weapons/Melee/MawOfInfinity.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,Phaseslayer,Phaseslayer,1350,24,24,7,,,,,,Mysterious Circuitry x15 + Dubious Plating x25 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,,Items/Weapons/DraedonsArsenal/Phaseslayer.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,ScourgeoftheCosmos,Scourge of the Cosmos,380,16,16,5,,,20,,,Scourge of the Corruptor x1 + Bonebreaker x1 + Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/ScourgeoftheCosmos.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,StreamGouge,Stream Gouge,470,19,19,9.75,,,15,,,Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/StreamGouge.cs
+Melee,14,신을 먹는 자 이후,CosmicPurple,TheObliterator,The Obliterator,370,20,20,7.5,,,16,,,,,,보스: The Devourer of Gods,,Items/Weapons/Melee/TheObliterator.cs
+Melee,15,야론 이후,BurnishedAuric,ArkoftheCosmos,Ark of the Cosmos,1700,15,15,9.5,,15,28,,,Galaxia x1 + Ark of the Elements x1 + Auric Bar x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/ArkoftheCosmos.cs
+Melee,15,야론 이후,BurnishedAuric,Ataraxia,Ataraxia,325,10,10,2.5,,,10,,,Broken Hero Sword x1 + Auric Bar x5 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/Ataraxia.cs
+Melee,15,야론 이후,BurnishedAuric,DragonPow,Dragon Pow,333,20,20,9,,,13,,,Mourningstar x1 + Dao of Pow x1 + Flower Pow x1 + Flairon x1 + Ball O' Fugu x1 + Tumbleweed x1 + Auric Bar x5 + Yharon Soul Fragment x4,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/DragonPow.cs
+Melee,15,야론 이후,BurnishedAuric,Nadir,Nadir,365,18,18,8,,,12,,,Vanishing Point x1 + Auric Bar x5 + Darksun Fragment x8 + Twisting Nether x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/Nadir.cs
+Melee,15,야론 이후,BurnishedAuric,Orderbringer,Orderbringer,700,16,16,8,,,5.5,,,Greatsword of Judgement x1 + Auric Bar x5 + Life Alloy x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/Orderbringer.cs
+Melee,15,야론 이후,BurnishedAuric,TheBurningSky,The Burning Sky,147,8,8,2.5,,,14,,,,,,보스: Yharon,,Items/Weapons/Melee/TheBurningSky.cs
+Melee,15,야론 이후,BurnishedAuric,TheOracle,The Oracle,201,20,20,4,,,16,,,Burning Revelation x1 + The Obliterator x1 + Auric Bar x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Melee/TheOracle.cs
+Melee,16,개발자/전용,HotPink,DraconicDestruction,Draconic Destruction,350,34,34,7.25,,,14,,,Shadowspec Bar x5 + Solar Fragment x10 + Essence of Sunlight x3 + Essence of Eleum x3,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/DraconicDestruction.cs
+Melee,16,개발자/전용,HotPink,IllustriousKnives,Illustrious Knives,525,8,8,3,,,9,,,Empyrean Knives x1 + Shadowspec Bar x5 + Core of Calamity x2,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/IllustriousKnives.cs
+Melee,16,개발자/전용,HotPink,Ozzathoth,Ozzathoth,145,20,20,6,,,16,,,Terrarian x1 + Shadowspec Bar x5 + Core of Calamity x2,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/Ozzathoth.cs
+Melee,16,개발자/전용,HotPink,RedSun,Red Sun,400,10,40,4,,,15,,,Mandible Blade x1 + Forsaken Saber x1 + Shadowspec Bar x5 + Essence of Sunlight x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/RedSun.cs
+Melee,16,개발자/전용,HotPink,TriactisTruePaladinianMageHammerofMight,Triactis' True Paladinian Mage-Hammer of Might,2000,25,25,14,,,25,,,Galaxy Smasher x1 + Shadowspec Bar x5 + Life Alloy x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/TriactisTruePaladinianMageHammerofMight.cs
+Melee,17,엑소 메크/칼라미타스 이후,ExoticRainbow,Exoblade,Exoblade,915,49,49,9,,,9,,,Terratomere x1 + Lightspeed x1 + Entropic Claymore x1 + Flarefrost Blade x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/Exoblade.cs
+Melee,17,엑소 메크/칼라미타스 이후,CalamityRed,GaelsGreatsword,Gael's Greatsword,850,13,13,9,,,15,,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Melee/GaelsGreatsword.cs
+Melee,17,엑소 메크/칼라미타스 이후,ExoticRainbow,PhotonRipper,Photon Ripper,1400,5,25,12,,18,1,,,,,,보스: Exo Mechs,,Items/Weapons/Melee/PhotonRipper.cs
+Melee,17,엑소 메크/칼라미타스 이후,ExoticRainbow,SpineOfThanatos,Spine of Thanatos,128,24,24,8,,,1,,,,,,보스: Exo Mechs,,Items/Weapons/Melee/SpineOfThanatos.cs
+Melee,17,엑소 메크/칼라미타스 이후,CalamityRed,Violence,Violence,485,25,60,9,,,15,,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Melee/Violence.cs
+Ranged,0,시작,White,AcidwoodBow,Acidwood Bow,9,27,27,,,,,,,Acidwood x10,작업대,,,,Items/Weapons/Ranged/AcidwoodBow.cs
+Ranged,0,시작,White,DriftwoodBow,Driftwood Bow,,,,,,,,,,Driftwood x10,작업대,,,바닐라 Shadewood Bow 능력치 복제,Items/Weapons/Ranged/DriftwoodBow.cs
+Ranged,0,시작,White,MonolithBow,Monolith Bow,19,5,20,,,,9,,,Astral Monolith x10,작업대,,,,Items/Weapons/Ranged/MonolithBow.cs
+Ranged,1,프리하드 초반,Blue,SparkSpreader,Spark Spreader,16,12,48,1,,,6,젤,,Gold/Platinum Bar x10 + Ruby x1 + Gel x12,철/납 모루,,,,Items/Weapons/Ranged/SparkSpreader.cs
+Ranged,1,프리하드 초반,Blue,WulfrumBlunderbuss,Wulfrum Blunderbuss,11,55,55,2.25,,,15,,,Wulfrum Metal Scrap x10,철/납 모루,,,,Items/Weapons/Ranged/WulfrumBlunderbuss.cs
+Ranged,2,프리하드 초중반,Green,Barinade,Barinade,5,24,24,2.2,,,15,화살,,,,,보스: Desert Scourge,,Items/Weapons/Ranged/Barinade.cs
+Ranged,2,프리하드 초중반,Green,CrackshotColt,Crackshot Colt,18,35,35,2.25,,,14,총알,,Gold/Platinum Bar x8 + Stormlion Mandible x1 + Blood Orb x1 + Copper Coin x4,철/납 모루,,,,Items/Weapons/Ranged/CrackshotColt.cs
+Ranged,2,프리하드 초중반,Green,Fungicide,Fungicide,19,22,22,2.5,,,14,총알,,,,,보스: Crabulon,,Items/Weapons/Ranged/Fungicide.cs
+Ranged,2,프리하드 초중반,Green,MagnaCannon,Magna Cannon,25,30,30,2.5,,,12,,,Granite x25 + Meteorite Bar x12 + Diamond x3 + Sapphire x5,철/납 모루,,,,Items/Weapons/Ranged/MagnaCannon.cs
+Ranged,2,프리하드 초중반,Green,OpalStriker,Opal Striker,30,17,17,4,,,12,,,Marble x25 + Meteorite Bar x10 + Diamond x3 + Amber x3,철/납 모루,,,,Items/Weapons/Ranged/OpalStriker.cs
+Ranged,2,프리하드 초중반,Green,Pumpler,Pumpler,26,30,30,1.25,,,11,,,Illegal Gun Parts x1 + Pumpkin x30 + Pumpkin Seed x5,철/납 모루,,,,Items/Weapons/Ranged/Pumpler.cs
+Ranged,2,프리하드 초중반,Green,ReedBlowgun,Reed Blowgun,25,32,32,4.5,,,16,,,Sea Remains x2,철/납 모루,,,,Items/Weapons/Ranged/ReedBlowgun.cs
+Ranged,2,프리하드 초중반,Green,Shellshooter,Shellshooter,40,70,70,6,,15,2.5,화살,,,,,상점: Sea King,,Items/Weapons/Ranged/Shellshooter.cs
+Ranged,2,프리하드 초중반,Green,StormSurge,Storm Surge,18,18,18,5,,,12,,,Stormlion Mandible x1 + Pearl Shard x3 + Sea Prism x7 + Navystone x10,철/납 모루,,,,Items/Weapons/Ranged/StormSurge.cs
+Ranged,2,프리하드 초중반,Green,Toxibow,Toxibow,15,28,28,3,,,15,화살,,Acidwood x15 + Sulphuric Scale x12,철/납 모루,,,,Items/Weapons/Ranged/Toxibow.cs
+Ranged,3,프리하드 후반,Orange,AquashardShotgun,Aquashard Shotgun,12,30,30,5.5,,,30,총알,,Boomstick x1 + Aerialite Bar x2 + Sea Prism x10,철/납 모루,,,,Items/Weapons/Ranged/AquashardShotgun.cs
+Ranged,3,프리하드 후반,Orange,Archerfish,Archerfish,16,11,11,2,,,11,총알,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,,Items/Weapons/Ranged/Archerfish.cs
+Ranged,3,프리하드 후반,Orange,BulletFilledShotgun,Bullet-Filled Shotgun,1,75,75,0.25,,,18,총알,,Musket Ball x100 + Iron/Lead Bar x7 + Aerialite Bar x3,철/납 모루,,,,Items/Weapons/Ranged/BulletFilledShotgun.cs
+Ranged,3,프리하드 후반,Orange,Eviscerator,Eviscerator,60,60,60,7.5,,25,22,총알,,,,,보스: The Perforators,,Items/Weapons/Ranged/Eviscerator.cs
+Ranged,3,프리하드 후반,Orange,FirestormCannon,Firestorm Cannon,15,11,11,1.5,,,5.5,조명탄,,Flare Gun x1 + Hellstone Bar x10 + Illegal Gun Parts x1,철/납 모루,,,,Items/Weapons/Ranged/FirestormCannon.cs
+Ranged,3,프리하드 후반,Orange,FlurrystormCannon,Flurrystorm Cannon,10,16,16,1.2,,,18,눈덩이,,Snowball Cannon x1 + Illegal Gun Parts x1 + Aerialite Bar x10 + Bone x10 + Pearl Shard x10 || Ice Bow x1 + Illegal Gun Parts x1 + Aerialite Bar x10 + Bone x10 + Pearl Shard x10,철/납 모루,,,,Items/Weapons/Ranged/FlurrystormCannon.cs
+Ranged,3,프리하드 후반,Orange,Galeforce,Galeforce,13,20,20,3,,,20,화살,,Aerialite Bar x10,철/납 모루,,,,Items/Weapons/Ranged/Galeforce.cs
+Ranged,3,프리하드 후반,Orange,M1Garand,M1 Garand,75,40,40,2,,10,12,총알,,,,,상점: Arms Dealer (스켈레트론 처치),,Items/Weapons/Ranged/M1Garand.cs
+Ranged,3,프리하드 후반,Orange,Shadethrower,Shadethrower,21,10,40,1.5,,,8,젤,,,,,보스: The Hive Mind,,Items/Weapons/Ranged/Shadethrower.cs
+Ranged,3,프리하드 후반,Orange,ShortCircuit,P-TSL: Short Circuit,11,8,8,7,,,6,,,Mysterious Circuitry x7 + Dubious Plating x5 + Aerialite Bar x4 + Sea Prism x7,철/납 모루,드레이돈 병기 도면 1단계 해독,,,Items/Weapons/DraedonsArsenal/ShortCircuit.cs
+Ranged,3,프리하드 후반,Orange,SlagfireDouser,Slagfire Douser,5,30,30,2,,,13,,,,,,낚시 상자: Brimstone Crate; 낚시 상자: Slag Crate,,Items/Weapons/Ranged/SlagfireDouser.cs
+Ranged,4,하드모드 초반,LightRed,FlarewingBow,Flarewing Bow,31,35,35,1.5,,,18,화살,,Hellwing Bow x1 + Essence of Sunlight x5 + Living Fire Block x50 + Obsidian x10,철/납 모루,,,,Items/Weapons/Ranged/FlarewingBow.cs
+Ranged,4,하드모드 초반,LightRed,Goobow,Goobow,33,31,31,3,,,12,화살,,Purified Gel x14 + Blighted Gel x14,응고기(Solidifier),,,,Items/Weapons/Ranged/Goobow.cs
+Ranged,4,하드모드 초반,LightRed,GunkShot,Gunk Shot,22,35,35,3.5,,,5,총알,,Purified Gel x14 + Blighted Gel x14,응고기(Solidifier),,,,Items/Weapons/Ranged/GunkShot.cs
+Ranged,4,하드모드 초반,LightRed,LunarianBow,Lunarian Bow,27,22,22,2,,,8,화살,,Demon Bow x1 + The Bee's Knees x1 + Molten Fury x1 + Purified Gel x10 || Tendon Bow x1 + The Bee's Knees x1 + Molten Fury x1 + Purified Gel x10,데몬/크림슨 제단,,,,Items/Weapons/Ranged/LunarianBow.cs
+Ranged,4,하드모드 초반,LightRed,Meowthrower,Meowthrower,29,8,32,0.4,,,8,젤,,,,,드롭: Wall of Flesh; 보스: Wall of Flesh,,Items/Weapons/Ranged/Meowthrower.cs
+Ranged,4,하드모드 초반,LightRed,Needler,Needler,52,18,18,5.5,,,9,총알,,,,,드롭: Moss Hornet,,Items/Weapons/Ranged/Needler.cs
+Ranged,4,하드모드 초반,LightRed,NitroExpressRifle,Nitro Express Rifle,210,70,70,7.5,,10,12,총알,,Musket x1 + Essence of Sunlight x3 + Essence of Havoc x3 + Explosive Powder x5 || The Undertaker x1 + Essence of Sunlight x3 + Essence of Havoc x3 + Explosive Powder x5,철/납 모루,,,,Items/Weapons/Ranged/NitroExpressRifle.cs
+Ranged,4,하드모드 초반,LightRed,OverloadedBlaster,Overloaded Blaster,19,28,28,1.5,,,5,젤,,,,,보스: The Slime God,,Items/Weapons/Ranged/OverloadedBlaster.cs
+Ranged,4,하드모드 초반,LightRed,P90,P90,6,2,2,1.5,,,9,총알,,,,,상점: Arms Dealer (하드모드),,Items/Weapons/Ranged/P90.cs
+Ranged,4,하드모드 초반,LightRed,ThermoclineBlaster,Thermocline Blaster,45,16,16,2.25,,,12,총알,,Phoenix Blaster x1 + Essence of Havoc x5 + Essence of Eleum x5,철/납 모루,,,,Items/Weapons/Ranged/ThermoclineBlaster.cs
+Ranged,5,기계 보스 전후,Pink,AdamantiteParticleAccelerator,Adamantite Particle Accelerator,65,44,44,3,,,6,,,Adamantite Bar x10 + Soul of Light x3 + Soul of Night x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/AdamantiteParticleAccelerator.cs
+Ranged,5,기계 보스 전후,Pink,Arbalest,Arbalest,28,7,21,4,,,12,화살,,Mythril/Orichalcum Bar x10 + Cog x15 + Soul of Sight x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Arbalest.cs
+Ranged,5,기계 보스 전후,Pink,Barinautical,Barinautical,32,4,12,2,,,15,화살,,,,,보스: Aquatic Scourge,,Items/Weapons/Ranged/Barinautical.cs
+Ranged,5,기계 보스 전후,Pink,BrimstoneFury,Brimstone Fury,21,22,22,3.75,,,13,화살,,Unholy Core x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/BrimstoneFury.cs
+Ranged,5,기계 보스 전후,Pink,Buzzkill,Buzzkill,56,30,30,1,,21,20,,,Illegal Gun Parts x1 + Cog x15 + Soul of Fright x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Buzzkill.cs
+Ranged,5,기계 보스 전후,Pink,ClamorRifle,Clamor Rifle,36,15,15,2.5,,,15,총알,,,,,드롭: Giant Clam,,Items/Weapons/Ranged/ClamorRifle.cs
+Ranged,5,기계 보스 전후,Pink,CorrodedCaustibow,Corroded Caustibow,75,45,45,6,,20,5,화살,,Shellshooter x1 + Toxibow x1 + Corroded Fossil x10,철/납 모루,,,,Items/Weapons/Ranged/CorrodedCaustibow.cs
+Ranged,5,기계 보스 전후,Pink,DarkechoGreatbow,Darkecho Greatbow,45,33,33,4,,,12,화살,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/DarkechoGreatbow.cs
+Ranged,5,기계 보스 전후,Pink,DeepcoreGK2,Deepcore GK2,45,14,14,7,,,20,총알,,,,,상점: Demolitionist (기계 보스 1종 처치),,Items/Weapons/Ranged/DeepcoreGK2.cs
+Ranged,5,기계 보스 전후,Pink,FlakToxicannon,Flak Toxicannon,73,44,44,0.25,,,15,로켓,,,,,드롭: Flak Crab,,Items/Weapons/Ranged/FlakToxicannon.cs
+Ranged,5,기계 보스 전후,Pink,FrostbiteBlaster,Frostbite Blaster,50,7,21,5,,,9,총알,,,,,상점: Archmage,,Items/Weapons/Ranged/FrostbiteBlaster.cs
+Ranged,5,기계 보스 전후,Pink,Hellborn,Hellborn,300,30,30,2.5,,,12,,,,,,보스: Brimstone Elemental,,Items/Weapons/Ranged/Hellborn.cs
+Ranged,5,기계 보스 전후,Pink,HoarfrostBow,Hoarfrost Bow,36,29,29,4,,,12,화살,,,,,보스: Cryogen,,Items/Weapons/Ranged/HoarfrostBow.cs
+Ranged,5,기계 보스 전후,Pink,HolofibreImmolator,R-PMA: Holofibre Immolator,30,14,14,0.8,,,12,,,Mysterious Circuitry x12 + Dubious Plating x8 + Mythril/Orichalcum Bar x10 + Soul of Fright x20,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,,Items/Weapons/DraedonsArsenal/HolofibreImmolator.cs
+Ranged,5,기계 보스 전후,Pink,MidasPrime,Midas Prime,81,32,32,2.25,,,14,총알,,,,,드롭: Pirate Deadeye,,Items/Weapons/Ranged/MidasPrime.cs
+Ranged,5,기계 보스 전후,Pink,MineralMortar,Mineral Mortar,85,60,60,20,,,25,로켓,,Adamantite/Titanium Bar x13 + Forbidden Fragment x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/MineralMortar.cs
+Ranged,5,기계 보스 전후,Pink,PolarisParrotfish,Polaris Parrotfish,35,9,9,0.5,,,10,,,,,,낚시,,Items/Weapons/Ranged/PolarisParrotfish.cs
+Ranged,5,기계 보스 전후,Pink,SeasSearing,Sea's Searing,40,5,10,5,,,13,,,,,,보스: Aquatic Scourge,,Items/Weapons/Ranged/SeasSearing.cs
+Ranged,5,기계 보스 전후,Pink,SlagMagnum,Slag Magnum,36,15,15,4,,,12,총알,,,,,드롭: Earth Elemental,,Items/Weapons/Ranged/SlagMagnum.cs
+Ranged,5,기계 보스 전후,Pink,SpeedBlaster,Speed Blaster,40,10,10,2.25,,,20,,,Painter Paintball Gun x1 + Illegal Gun Parts x1 + Mythril/Orichalcum Bar x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/SpeedBlaster.cs
+Ranged,5,기계 보스 전후,Pink,TitaniumRailgun,Titanium Railgun,370,26,26,5,,,16,,,Titanium Bar x10 + Crystal Shard x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/TitaniumRailgun.cs
+Ranged,7,플랜테라 전후,Lime,Animosity,Animosity,39,31,31,2,,8,6.5,총알,,,,,보스: Calamitas Clone,,Items/Weapons/Ranged/Animosity.cs
+Ranged,7,플랜테라 전후,Lime,AuroraBlazer,Aurora Blazer,69,5,30,2,,,7.5,젤,,,,,보스: Astrum Aureus,,Items/Weapons/Ranged/AuroraBlazer.cs
+Ranged,7,플랜테라 전후,Lime,BladedgeRailbow,Bladedge Railbow,30,28,28,3.5,,,14,화살,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/BladedgeRailbow.cs
+Ranged,7,플랜테라 전후,Lime,BlossomFlux,Blossom Flux,18,4,16,0.15,,,10,화살,,,,,드롭: Plantera; 보스: Plantera,,Items/Weapons/Ranged/BlossomFlux.cs
+Ranged,7,플랜테라 전후,Lime,FlakKraken,Flak Kraken,78,63,63,0.25,,,15,로켓,,Flak Toxicannon x1 + Voidstone x20 + Depth Cells x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/FlakKraken.cs
+Ranged,7,플랜테라 전후,Lime,HavocsBreath,Havoc's Breath,62,5,35,1.5,,,8.5,젤,,,,,드롭: Cataclysmic Construct,,Items/Weapons/Ranged/HavocsBreath.cs
+Ranged,7,플랜테라 전후,Lime,Leviatitan,Leviatitan,89,18,18,5,,,13,총알,,,,,보스: Leviathan and Anahita,,Items/Weapons/Ranged/Leviatitan.cs
+Ranged,7,플랜테라 전후,Lime,Megalodon,Megalodon,58,4,4,2.5,,,2,총알,,Megashark x1 + Archerfish x1 + Depth Cells x15 + Planty Mush x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Megalodon.cs
+Ranged,7,플랜테라 전후,Lime,Sandblaster,Sandblaster,70,18,18,5,,,12,모래,,Sandgun x1 + Ancient Cloth x2 + Grand Scale x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Sandblaster.cs
+Ranged,7,플랜테라 전후,Lime,StellarCannon,Stellar Cannon,180,40,40,7,,16,3,,,,,,드롭: Nova (아스트룸 아우레우스 처치 후),,Items/Weapons/Ranged/StellarCannon.cs
+Ranged,8,골렘 이후,Yellow,ArcNovaDiffuser,Arc Nova Diffuser,125,9,9,4,,,12,,,Opal Striker x1 + Magna Cannon x1 + Core of Calamity x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/ArcNovaDiffuser.cs
+Ranged,8,골렘 이후,Yellow,Arietes41,Arietes 41,77,13,13,2.5,,,13,총알,,Thermocline Blaster x1 + Shroomite Bar x3 + Fallen Star x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Arietes41.cs
+Ranged,8,골렘 이후,Yellow,BlightSpewer,Blight Spewer,52,19,19,1.5,,,7,젤,,Spark Spreader x1 + Infected Armor Plating x5 + Plague Cell Canister x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/BlightSpewer.cs
+Ranged,8,골렘 이후,Yellow,ContinentalGreatbow,Continental Greatbow,45,24,24,4,,,17,화살,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/ContinentalGreatbow.cs
+Ranged,8,골렘 이후,Yellow,EternalBlizzard,Eternal Blizzard,67,18,18,3,,,11,화살,,,,,"상점: Archmage (에버스크림 처치, 산타-NK1 처치, 얼음 여왕 처치)",,Items/Weapons/Ranged/EternalBlizzard.cs
+Ranged,8,골렘 이후,Yellow,Helstorm,Helstorm,33,9,9,2,,,11.5,총알,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Helstorm.cs
+Ranged,8,골렘 이후,Yellow,Hydra,Hydra,44,66,66,10,,,10,총알,,Quad Barrel Shotgun x1 + Nanites x25 + Vial of Venom x25,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Hydra.cs
+Ranged,8,골렘 이후,Yellow,Malevolence,Malevolence,56,18,18,3,,,12,화살,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Ranged/Malevolence.cs
+Ranged,8,골렘 이후,Yellow,MarksmanBow,Marksman Bow,39,5,15,6,,10,10,화살,,Ectoplasm x13,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/MarksmanBow.cs
+Ranged,8,골렘 이후,Yellow,Nidhogg,B-GSS: Nidhogg,69,8,8,7,,,7,,,Mysterious Circuitry x18 + Dubious Plating x12 + Life Alloy x5 + Infected Armor Plating x10,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,,Items/Weapons/DraedonsArsenal/Nidhogg.cs
+Ranged,8,골렘 이후,Yellow,NullificationPistol,Nullification Pistol,190,18,18,0.1,,,8,,,,,,드롭: Brain Scrambler / Gray Grunt / Giga Zapper / Ray Gunner / Scutlix Rider; 드롭: Martian Walker,,Items/Weapons/Ranged/NullificationPistol.cs
+Ranged,8,골렘 이후,Yellow,OmniGun,The Omnigun,57,6,6,5,,,16,총알,,,,,상점: Shady Salesman (골렘 처치),,Items/Weapons/Ranged/OmniGun.cs
+Ranged,8,골렘 이후,Yellow,PestilentDefiler,Pestilent Defiler,105,37,37,9.5,,,12,총알,,Slag Magnum x1 + Infected Armor Plating x7 + Plague Cell Canister x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/PestilentDefiler.cs
+Ranged,8,골렘 이후,Yellow,PlagueTaintedSMG,Plague Tainted SMG,78,12,12,2,,,12,총알,,Black Hawk Remote x1 + Uzi x1 + Helstorm x1 + Infected Armor Plating x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/PlagueTaintedSMG.cs
+Ranged,8,골렘 이후,Yellow,RealmRavager,Realm Ravager,54,22,22,4,,,30,총알,,,,,보스: Ravager,,Items/Weapons/Ranged/RealmRavager.cs
+Ranged,8,골렘 이후,Yellow,RubicoPrime,Rubico Prime,450,50,50,10,,38,12,총알,,Nitro Express Rifle x1 + Illegal Gun Parts x1 + Scoria Bar x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/RubicoPrime.cs
+Ranged,8,골렘 이후,Yellow,TheBallista,The Ballista,88,28,28,8,,,20,화살,,Marrow x1 + Forbidden Fragment x1 + Ectoplasm x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/TheBallista.cs
+Ranged,8,골렘 이후,Yellow,TheHive,The Hive,92,34,34,3.5,,16,13,로켓,,Mineral Mortar x1 + Infected Armor Plating x7 + Plague Cell Canister x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/TheHive.cs
+Ranged,8,골렘 이후,Yellow,VernalBolter,Vernal Bolter,35,20,20,2.75,,,10,화살,,Lunarian Bow x1 + Hallowed Repeater x1 + Living Shard x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/VernalBolter.cs
+Ranged,8,골렘 이후,Yellow,WildfireBloom,Wildfire Bloom,62,8,8,3.25,,,10,젤,,Flamethrower x1 + Meowthrower x1 + Living Shard x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/WildfireBloom.cs
+Ranged,9,컬티스트/별 구역,Cyan,AstralBlaster,Astral Blaster,150,15,15,2.75,,25,12,총알,,Astral Bar x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/AstralBlaster.cs
+Ranged,9,컬티스트/별 구역,Cyan,StarSputter,Star Sputter,138,8,24,15,,,15,떨어진 별,,,,,보스: Astrum Deus,,Items/Weapons/Ranged/StarSputter.cs
+Ranged,10,문로드,Red,ConferenceCall,Conference Call,53,42,42,4.5,,,12,총알,,Tactical Shotgun x1 + Vortex Fragment x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/ConferenceCall.cs
+Ranged,10,문로드,Red,DeadSunsWind,Dead Sun's Wind,115,22,22,3.5,,,8,젤,,Meld Blob x18,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/DeadSunsWind.cs
+Ranged,10,문로드,Red,Scorpio,Scorpio,33,30,30,6.5,,,15,로켓,,Snowman Cannon x1 + Nebula Fragment x6 + Nanites x100,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/Scorpio.cs
+Ranged,10,문로드,Red,Shroomer,Shroomer,150,35,35,9.75,,35,10,총알,,Sniper Rifle x1 + Fungicide x1 + Stardust Fragment x6,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/Shroomer.cs
+Ranged,10,문로드,Red,SpectralstormCannon,Spectralstorm Cannon,85,11,11,1.5,,,10,조명탄,,Firestorm Cannon x1 + Solar Fragment x6 + Ectoplasm x10,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/SpectralstormCannon.cs
+Ranged,10,문로드,Red,Vortexpopper,Vortexpopper,30,21,21,3.25,,,50,총알,,Xenopopper x1 + Vortex Fragment x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/Vortexpopper.cs
+Ranged,11,문로드 직후,Purple,AstrealDefeat,Astreal Defeat,160,4,20,5.5,,,4,화살,,Spirit Flame x1 + Shadowflame Bow x1 + Luminite Bar x5 + Ashes of Calamity x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/AstrealDefeat.cs
+Ranged,11,문로드 직후,Purple,BarracudaGun,Barracuda Gun,52,20,20,1,,,15,,,Piranha Gun x1 + Luminite Bar x5 + Shark Fin x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/BarracudaGun.cs
+Ranged,11,문로드 직후,Purple,ChromaticEruption,Chromatic Eruption,94,6,6,3.5,,,9,젤,,Wildfire Bloom x1 + Luminite Bar x5 + Life Alloy x5 + Vortex Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/ChromaticEruption.cs
+Ranged,11,문로드 직후,Purple,ClockworkBow,Clockwork Bow,770,30,30,4.25,,,15,화살,,Luminite Bar x5 + Cog x50,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/ClockworkBow.cs
+Ranged,11,문로드 직후,Purple,GoldenEagle,Golden Eagle,88,18,18,3,,,20,총알,,,,,보스: The Dragonfolly,,Items/Weapons/Ranged/GoldenEagle.cs
+Ranged,11,문로드 직후,Purple,OnyxChainBlaster,Onyx Chain Blaster,58,15,15,4.5,,,24,총알,,Onyx Blaster x1 + Chain Gun x1 + Luminite Bar x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/OnyxChainBlaster.cs
+Ranged,11,문로드 직후,Purple,PlanetaryAnnihilation,Planetary Annihilation,66,22,22,5.5,,,12,화살,,Vernal Bolter x1 + Daedalus Stormbow x1 + Luminite Bar x5 + Life Alloy x5 + Vortex Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/PlanetaryAnnihilation.cs
+Ranged,11,문로드 직후,Purple,PridefulHuntersPlanarRipper,Prideful Hunter's Planar Ripper,79,5,5,1,,,15,총알,,P90 x1 + Uzi x1 + Luminite Bar x5 + Vortex Fragment x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/PridefulHuntersPlanarRipper.cs
+Ranged,11,문로드 직후,Purple,Shredder,Shredder,48,4,32,1.5,,,5,총알,,Frostbite Blaster x1 + Bullet-Filled Shotgun x1 + Luminite Bar x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Shredder.cs
+Ranged,11,문로드 직후,Purple,SuperradiantSlaughterer,Superradiant Slaughterer,100,30,30,1.75,,21,24,,,Buzzkill x1 + Speed Blaster x1 + Luminite Bar x5 + Life Alloy x5 + Vortex Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/SuperradiantSlaughterer.cs
+Ranged,12,프로비던스 이후,Turquoise,AngelicShotgun,Angelic Shotgun,92,26,26,3,,,12,총알,,Sunplate Block x75 + Divine Geode x15 + Essence of Sunlight x7,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/AngelicShotgun.cs
+Ranged,12,프로비던스 이후,Turquoise,ArterialAssault,Arterial Assault,256,6,40,4.25,,,30,화살,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/ArterialAssault.cs
+Ranged,12,프로비던스 이후,Turquoise,Auralis,Auralis,695,30,30,10,,,7.5,총알,,Sniper Rifle x1 + Uelibloom Bar x10 + Aureus Cell x5 + Starblight Soot x50,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Auralis.cs
+Ranged,12,프로비던스 이후,Turquoise,BlissfulBombardier,Blissful Bombardier,550,39,39,14,,,24,로켓,,,,,보스: Providence,,Items/Weapons/Ranged/BlissfulBombardier.cs
+Ranged,12,프로비던스 이후,Turquoise,BloodBoiler,Blood Boiler,120,5,25,4,,,9.5,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/BloodBoiler.cs
+Ranged,12,프로비던스 이후,Turquoise,CorinthPrime,Corinth Prime,140,30,30,8,,,12,총알,,Realm Ravager x1 + Vortex Beater x1 + Illegal Gun Parts x1 + Armored Shell x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/CorinthPrime.cs
+Ranged,12,프로비던스 이후,Turquoise,FreedomStar,Freedom Star,120,10,10,3,,,12,,,Mysterious Circuitry x12 + Dubious Plating x18 + Uelibloom Bar x8 + Luminite Bar x4,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/FreedomStar.cs
+Ranged,12,프로비던스 이후,Turquoise,HandheldTank,Handheld Tank,740,74,74,16,,15,6,로켓,,Rocket Launcher x1 + Iron/Lead Bar x50 + Divine Geode x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/HandheldTank.cs
+Ranged,12,프로비던스 이후,Turquoise,NettlevineGreatbow,Nettlevine Greatbow,73,18,18,3,,,16,화살,,Uelibloom Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/NettlevineGreatbow.cs
+Ranged,12,프로비던스 이후,Turquoise,OntologicalDespoiler,Ontological Despoiler,445,8,8,6,,25,12,,,Arc Nova Diffuser x1 + Nullification Pistol x1 + Illegal Gun Parts x1 + Dark Plasma x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/OntologicalDespoiler.cs
+Ranged,12,프로비던스 이후,Turquoise,PhalanxSurge,W-LSR: Phalanx Surge,175,30,30,4,,,5,,,Mysterious Circuitry x15 + Dubious Plating x15 + Uelibloom Bar x8 + Luminite Bar x4,미스릴/오리칼쿰 모루,드레이돈 병기 도면 4단계 해독,,,Items/Weapons/DraedonsArsenal/PhalanxSurge.cs
+Ranged,12,프로비던스 이후,Turquoise,PristineFury,Pristine Fury,60,3,15,5,,,11,젤,,,,,보스: Providence,,Items/Weapons/Ranged/PristineFury.cs
+Ranged,12,프로비던스 이후,Turquoise,Seadragon,Seadragon,154,3,3,2.5,,,2,총알,,Megalodon x1 + Necroplasm x9 + Sea Prism x10 + Armored Shell x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Seadragon.cs
+Ranged,12,프로비던스 이후,Turquoise,Spyker,Spyker,210,13,13,6,,,9,총알,,Needler x1 + Stynger x1 + Uelibloom Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Spyker.cs
+Ranged,12,프로비던스 이후,Turquoise,TelluricGlare,Telluric Glare,83,3,24,7.5,,,18,화살,,,,,보스: Providence,,Items/Weapons/Ranged/TelluricGlare.cs
+Ranged,12,프로비던스 이후,Turquoise,TheSevensStriker,The Sevens Striker,777,30,30,9,,,24,동전,,Coin Gun x1 + Platinum Coin x7 + Gold Coin x77 + Luminite Bar x12 + Twisting Nether x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/TheSevensStriker.cs
+Ranged,12,프로비던스 이후,Turquoise,TheStorm,The Storm,40,2,20,3.5,,,12,화살,,,,,보스: Storm Weaver,,Items/Weapons/Ranged/TheStorm.cs
+Ranged,13,폴터가스트 이후,PureGreen,DaemonsFlame,Daemon's Flame,162,12,12,4,,,20,화살,,,,,보스: Polterghast,,Items/Weapons/Ranged/DaemonsFlame.cs
+Ranged,13,폴터가스트 이후,PureGreen,FetidEmesis,Fetid Emesis,214,6,6,5,,,16,총알,,,,,보스: The Old Duke,,Items/Weapons/Ranged/FetidEmesis.cs
+Ranged,13,폴터가스트 이후,PureGreen,HalleysInferno,Halley's Inferno,444,5,25,5.5,,20,12,젤,,Elf Melter x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/HalleysInferno.cs
+Ranged,13,폴터가스트 이후,PureGreen,Monsoon,Monsoon,156,20,20,2.5,,,12,화살,,Tsunami x1 + Flarewing Bow x1 + Reaper Tooth x6 + Depth Cells x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/Monsoon.cs
+Ranged,13,폴터가스트 이후,PureGreen,PearlGod,Pearl God,160,9,9,3,,,14,총알,,Arietes 41 x1 + Life Alloy x5 + Ruinous Soul x2 + White Pearl x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/PearlGod.cs
+Ranged,13,폴터가스트 이후,PureGreen,SepticSkewer,Septic Skewer,933,30,30,3.5,,,18,,,,,,보스: The Old Duke,,Items/Weapons/Ranged/SepticSkewer.cs
+Ranged,13,폴터가스트 이후,PureGreen,Starfleet,Starfleet,3170,70,70,15,,,12,떨어진 별,,Super Star Cannon x1 + Ruinous Soul x4 + Fallen Star x15 + Stardust Fragment x5,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Ranged/Starfleet.cs
+Ranged,13,폴터가스트 이후,PureGreen,SulphuricAcidCannon,Sulphuric Acid Cannon,550,35,35,6,,,16,로켓,,,,,드롭: Mauler,,Items/Weapons/Ranged/SulphuricAcidCannon.cs
+Ranged,13,폴터가스트 이후,PureGreen,TauCannon,Tau Cannon,620,180,180,4,,,15,,,Arc Nova Diffuser x1 + Mysterious Circuitry x10 + Dubious Plating x15 + Astral Bar x10 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/TauCannon.cs
+Ranged,13,폴터가스트 이후,PureGreen,TheMaelstrom,The Maelstrom,550,45,45,3,,,20,화살,,The Storm x1 + Reaper Tooth x3 + Divine Geode x20 + Voidstone x50,미스릴/오리칼쿰 모루,,,,Items/Weapons/Ranged/TheMaelstrom.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Alluvion,Alluvion,96,15,30,4,,,12,화살,,Monsoon x1 + Cosmilite Bar x8 + Endothermic Energy x20 + Lumenyl x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Alluvion.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,AntiMaterielRifle,Anti-materiel Rifle,1818,60,60,9.5,,20,12,총알,,Shroomer x1 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/AntiMaterielRifle.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,CleansingBlaze,Cleansing Blaze,275,3,24,4,,,11,젤,,Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/CleansingBlaze.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Infinity,Infinity,75,1,4,1,,,6,총알,,Shredder x1 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Infinity.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Karasawa,Karasawa,2400,52,52,12,,,1,총알,,Large Ruby x1 + Mysterious Circuitry x15 + Dubious Plating x25 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Karasawa.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Norfleet,Norfleet,5678,70,70,15,,16,30,,,Stellar Cannon x1 + Cosmilite Bar x8 + Darksun Fragment x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Norfleet.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Onyxia,Onyxia,90,10,10,4.5,,,28,총알,,Onyx Chain Blaster x1 + Cosmilite Bar x8 + Darksun Fragment x8,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Onyxia.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,PulseRifle,A-PLS: Pulse Rifle,530,55,55,0.25,,,5,,,Mysterious Circuitry x20 + Dubious Plating x20 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,,Items/Weapons/DraedonsArsenal/PulseRifle.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Riftburst,Riftburst,91,12,12,3,,,20,화살,,Phantasm x1 + Cosmilite Bar x8 + Necroplasm x20 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Riftburst.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,SDFMG,SDFMG,118,3,3,2.75,,15,16,총알,,SDMG x1 + Cosmilite Bar x8 + Endothermic Energy x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/SDFMG.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,ScorchedEarth,Scorched Earth,550,60,60,6.5,,,15,로켓,,Scorpio x1 + Adamantite/Titanium Bar x15 + Darksun Fragment x10 + Solar Fragment x50,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/ScorchedEarth.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Starmageddon,Starmageddon,138,30,30,4,,,16,,,Starfleet x1 + Barracuda Gun x1 + Cosmilite Bar x8 + Darksun Fragment x8 + Exodium Cluster x15,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Starmageddon.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,TheAnomalysNanogun,The Anomaly's Nanogun,1600,,,4.5,,,5,,,Mysterious Circuitry x20 + Dubious Plating x20 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,사용 시간은 들고 쏘는 투사체가 결정,Items/Weapons/DraedonsArsenal/TheAnomalysNanogun.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,ThePack,The Pack,1000,53,53,7.5,,8,24,로켓,,Scorpio x1 + Marble Block x50 + Cosmilite Bar x8 + Endothermic Energy x20 + Armored Shell x4,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/ThePack.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,ThreadOfEradication,Thread of Eradication,1500,45,45,5,,,20,화살,,,,,보스: The Devourer of Gods,,Items/Weapons/Ranged/ThreadOfEradication.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,Ultima,Ultima,115,8,8,2,,,18,화살,,Pulse Bow x1 + Laser Rifle x1 + The Storm x1 + Cosmilite Bar x8 + Darksun Fragment x8 + Exodium Cluster x15,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Ultima.cs
+Ranged,14,신을 먹는 자 이후,CosmicPurple,UniversalGenesis,Universal Genesis,180,26,26,6.5,,,20,총알,,Conference Call x1 + Star Cloak x3 + Cosmilite Bar x5 + Ascendant Spirit Essence x4,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/UniversalGenesis.cs
+Ranged,15,야론 이후,BurnishedAuric,AcesHigh,Ace's High,325,3,12,6,,,24,총알,,Revolver x1 + Claret Cannon x1 + Fantasy Talisman x1 + Auric Bar x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/AcesHigh.cs
+Ranged,15,야론 이후,BurnishedAuric,ChickenCannon,Chicken Cannon,277,30,30,1.5,,,14.5,로켓,,,,,보스: Yharon,,Items/Weapons/Ranged/ChickenCannon.cs
+Ranged,15,야론 이후,BurnishedAuric,DragonsBreath,Dragon's Breath,328,30,30,4.5,,,3.5,젤,,,,,보스: Yharon,,Items/Weapons/Ranged/DragonsBreath.cs
+Ranged,15,야론 이후,BurnishedAuric,Drataliornus,Drataliornus,129,12,24,1,,,18,화살,,Blossom Flux x1 + Auric Bar x5 + Yharon Soul Fragment x4 + Effulgent Feather x12,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Drataliornus.cs
+Ranged,15,야론 이후,BurnishedAuric,Kingsbane,Kingsbane,249,3,3,2.5,,,2,총알,,Chain Gun x1 + P90 x1 + Auric Bar x5 + Life Alloy x3,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Kingsbane.cs
+Ranged,15,야론 이후,BurnishedAuric,Starmada,Starmada,4900,70,70,15,,,12,떨어진 별,,Starfleet x1 + Auric Bar x5 + Exodium Cluster x25,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/Starmada.cs
+Ranged,15,야론 이후,BurnishedAuric,TyrannysEnd,Tyranny's End,2150,60,60,9.5,,35,12,총알,,Rubico Prime x1 + Anti-materiel Rifle x1 + Auric Bar x5 + Life Alloy x3,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Ranged/TyrannysEnd.cs
+Ranged,16,개발자/전용,HotPink,Contagion,Contagion,880,20,20,5,,,20,화살,,Riftburst x1 + Shadowspec Bar x5 + Plague Cell Canister x20,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/Contagion.cs
+Ranged,16,개발자/전용,HotPink,HalibutCannon,Halibut Cannon,100,10,20,1,,,12,총알,,,,,보스: Primordial Wyrm,,Items/Weapons/Ranged/HalibutCannon.cs
+Ranged,16,개발자/전용,HotPink,SomaPrime,Soma Prime,705,5,5,2,,26,9,총알,,Kingsbane x1 + Venus Magnum x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/SomaPrime.cs
+Ranged,16,개발자/전용,HotPink,Svantechnical,Svantechnical,232,1,4,3.5,,,6,총알,,Infinity x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/Svantechnical.cs
+Ranged,16,개발자/전용,HotPink,Voidragon,Voidragon,1400,3,3,5,,,18,총알,,Seadragon x1 + Dragon's Breath x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/Voidragon.cs
+Ranged,17,엑소 메크/칼라미타스 이후,CalamityRed,Condemnation,Condemnation,2130,22,22,5,,,16,화살,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Ranged/Condemnation.cs
+Ranged,17,엑소 메크/칼라미타스 이후,ExoticRainbow,HeavenlyGale,Heavenly Gale,256,40,40,4,,,12,화살,,Planetary Annihilation x1 + Telluric Glare x1 + Clockwork Bow x1 + The Ballista x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/HeavenlyGale.cs
+Ranged,17,엑소 메크/칼라미타스 이후,ExoticRainbow,MagnomalyCannon,Magnomaly Cannon,279,15,15,9.5,,,15,로켓,,The Pack x1 + Scorched Earth x1 + Electrosphere Launcher x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/MagnomalyCannon.cs
+Ranged,17,엑소 메크/칼라미타스 이후,ExoticRainbow,Photoviscerator,Photoviscerator,495,10,10,2,,,6,젤,,Chromatic Eruption x1 + Halley's Inferno x1 + Dead Sun's Wind x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Ranged/Photoviscerator.cs
+Ranged,17,엑소 메크/칼라미타스 이후,ExoticRainbow,SurgeDriver,Surge Driver,140,28,28,8,,,11,총알,,,,,보스: Exo Mechs,,Items/Weapons/Ranged/SurgeDriver.cs
+Ranged,17,엑소 메크/칼라미타스 이후,ExoticRainbow,TheJailor,The Jailor,235,28,28,8,,,28,,,,,,보스: Exo Mechs,,Items/Weapons/Ranged/TheJailor.cs
+Rogue,0,시작,White,IronFrancisca,Iron Francisca,9,20,20,1,,,12,,,Iron Bar x7,철/납 모루,,,,Items/Weapons/Rogue/IronFrancisca.cs
+Rogue,0,시작,White,LeadTomahawk,Lead Tomahawk,9,20,20,1,,,12,,,Lead Bar x7,철/납 모루,,,,Items/Weapons/Rogue/LeadTomahawk.cs
+Rogue,0,시작,White,NastyCholla,Nasty Cholla,10,20,20,3,,,8,,,Cactus x8,작업대,,,,Items/Weapons/Rogue/NastyCholla.cs
+Rogue,0,시작,White,ThrowingBrick,Throwing Brick,14,25,25,5,,20,15,,,Red Brick x1,작업대,,꾸러미: Starter Bag,,Items/Weapons/Rogue/ThrowingBrick.cs
+Rogue,0,시작,White,WebBall,Web Ball,11,20,20,3,,,6.5,,,Cobweb x30,맨손,,,,Items/Weapons/Rogue/WebBall.cs
+Rogue,1,프리하드 초반,Blue,ContaminatedBile,Contaminated Bile,16,40,40,4.5,,,12,,,,,,드롭: Gnasher,,Items/Weapons/Rogue/ContaminatedBile.cs
+Rogue,1,프리하드 초반,Blue,GildedDagger,Gilded Dagger,14,18,18,1,,,15,,,Gold Bar x12,철/납 모루,,,,Items/Weapons/Rogue/GildedDagger.cs
+Rogue,1,프리하드 초반,Blue,GleamingDagger,Gleaming Dagger,14,18,18,1,,,15,,,Platinum Bar x12,철/납 모루,,,,Items/Weapons/Rogue/GleamingDagger.cs
+Rogue,1,프리하드 초반,Blue,Kylie,Kylie,12,25,25,9,,16,14,,,,,,상자: Wooden Crate; 상자: Wooden Crate Hard,,Items/Weapons/Rogue/Kylie.cs
+Rogue,1,프리하드 초반,Blue,UrchinStinger,Urchin Stinger,13,17,17,1.5,,,12,,,,,,드롭: Aquatic Urchin,,Items/Weapons/Rogue/UrchinStinger.cs
+Rogue,1,프리하드 초반,Blue,WulfrumKnife,Wulfrum Knife,11,4,10,1,,,4,,,Wulfrum Metal Scrap x10,철/납 모루,,,,Items/Weapons/Rogue/WulfrumKnife.cs
+Rogue,2,프리하드 초중반,Green,AntlionSkewer,Antlion Skewer,19,28,28,2,,,12,,,,,,드롭: Antlion,,Items/Weapons/Rogue/AntlionSkewer.cs
+Rogue,2,프리하드 초중반,Green,Crystalline,Crystalline,16,18,18,3,,4,10,,,Wulfrum Knife x1 + Diamond x3 + Fallen Star x3,철/납 모루,,,,Items/Weapons/Rogue/Crystalline.cs
+Rogue,2,프리하드 초중반,Green,FishboneBoomerang,Fishbone Boomerang,27,30,30,5.5,,,3,,,Sea Remains x2,철/납 모루,,드롭: Duke Fishron (제니스 시드 전용),,Items/Weapons/Rogue/FishboneBoomerang.cs
+Rogue,2,프리하드 초중반,Green,InfestedClawmerang,Infested Clawmerang,18,20,20,1.5,,,15,,,,,,보스: Crabulon,,Items/Weapons/Rogue/InfestedClawmerang.cs
+Rogue,2,프리하드 초중반,Green,LemonNade,Lemon 'nade,33,30,30,3,,,13,,,Lemon x1 + Bouncy Grenade x99,팅커러의 작업장,,,,Items/Weapons/Rogue/LemonNade.cs
+Rogue,2,프리하드 초중반,Green,MeteorFist,Meteor Fist,31,25,25,5.75,,,4,,,Meteorite Bar x10,철/납 모루,,,,Items/Weapons/Rogue/MeteorFist.cs
+Rogue,2,프리하드 초중반,Green,Mycoroot,Mycoroot,12,6,6,1.5,,,20,,,,,,보스: Crabulon,,Items/Weapons/Rogue/Mycoroot.cs
+Rogue,2,프리하드 초중반,Green,Pumpkaboom,Pumpkaboom,17,70,70,2,,,14,,,Grenade x15 + Pumpkin x30 + Pumpkin Seed x5,철/납 모루,,,,Items/Weapons/Rogue/Pumpkaboom.cs
+Rogue,2,프리하드 초중반,Green,SandDollar,Sand Dollar,26,15,15,3.5,,,14,,,,,,상점: Sea King,,Items/Weapons/Rogue/SandDollar.cs
+Rogue,2,프리하드 초중반,Green,ScourgeoftheDesert,Scourge of the Desert,12,24,24,3.5,,,12,,,,,,보스: Desert Scourge,,Items/Weapons/Rogue/ScourgeoftheDesert.cs
+Rogue,2,프리하드 초중반,Green,SeafoamBomb,Seafoam Bomb,12,25,25,8,,,8,,,Bomb x25 + Sea Prism x10 + Pearl Shard x1,철/납 모루,,,,Items/Weapons/Rogue/SeafoamBomb.cs
+Rogue,2,프리하드 초중반,Green,SludgeSplotch,Sludge Splotch,30,18,18,1,,,10,,,Blighted Gel x50 + Shadow Scale/Tissue Sample x8,맨손,,,,Items/Weapons/Rogue/SludgeSplotch.cs
+Rogue,2,프리하드 초중반,Green,SnapClam,Snap Clam,14,25,25,3,,,12,,,,,,상점: Sea King,,Items/Weapons/Rogue/SnapClam.cs
+Rogue,3,프리하드 후반,Orange,AerialTracker,P-LSR: Aerial Tracker,16,40,40,3,,,8,,,Mysterious Circuitry x5 + Dubious Plating x7 + Aerialite Bar x4 + Sea Prism x7,철/납 모루,드레이돈 병기 도면 1단계 해독,,,Items/Weapons/DraedonsArsenal/AerialTracker.cs
+Rogue,3,프리하드 후반,Orange,AshenStalactite,Ashen Stalactite,37,20,20,1,,,15,,,,,,드롭: Fire Imp,,Items/Weapons/Rogue/AshenStalactite.cs
+Rogue,3,프리하드 후반,Orange,BouncingEyeball,Bouncing Eyeball,16,23,23,3.5,,,10,,,,,,드롭: Eyeball Flying Fish / Zombie Merman,,Items/Weapons/Rogue/BouncingEyeball.cs
+Rogue,3,프리하드 후반,Orange,Cinquedea,Cinquedea,35,20,20,5,,8,10,,,,,,상점: Bandit,,Items/Weapons/Rogue/Cinquedea.cs
+Rogue,3,프리하드 후반,Orange,EnchantedAxe,Enchanted Axe,19,19,19,1,,,30,,,Iron Francisca x1 + Fallen Star x5 + Pearl Shard x10 + Bone x30 || Lead Tomahawk x1 + Fallen Star x5 + Pearl Shard x10 + Bone x30,철/납 모루,,,,Items/Weapons/Rogue/EnchantedAxe.cs
+Rogue,3,프리하드 후반,Orange,FeatherKnife,Feather Knife,22,30,30,2,,,25,,,Aerialite Bar x10,철/납 모루,,,,Items/Weapons/Rogue/FeatherKnife.cs
+Rogue,3,프리하드 후반,Orange,Glaive,Glaive,19,22,22,3,,6,13,,,,,,상점: Bandit,,Items/Weapons/Rogue/Glaive.cs
+Rogue,3,프리하드 후반,Orange,HardenedHoneycomb,Hardened Honeycomb,19,18,18,3,,,14,,,,,,드롭: Queen Bee; 보스: Queen Bee,,Items/Weapons/Rogue/HardenedHoneycomb.cs
+Rogue,3,프리하드 후반,Orange,InfernalKris,Infernal Kris,21,18,18,1,,,15,,,Hellstone Bar x10 + Ash Wood x10,철/납 모루,,,,Items/Weapons/Rogue/InfernalKris.cs
+Rogue,3,프리하드 후반,Orange,Lionfish,Lionfish,33,26,26,2.5,,,12,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,,Items/Weapons/Rogue/Lionfish.cs
+Rogue,3,프리하드 후반,Orange,MetalMonstrosity,Metal Monstrosity,28,45,45,12,,,7,,,Spiky Ball x500 + Spike x80,철/납 모루,,,,Items/Weapons/Rogue/MetalMonstrosity.cs
+Rogue,3,프리하드 후반,Orange,RotBall,Rot Ball,16,16,16,2.5,,8,16,,,,,,보스: The Hive Mind,,Items/Weapons/Rogue/RotBall.cs
+Rogue,3,프리하드 후반,Orange,ShinobiBlade,Shinobi Blade,24,10,10,1,,,10,,,,,,드롭: Dark Caster,,Items/Weapons/Rogue/ShinobiBlade.cs
+Rogue,3,프리하드 후반,Orange,SporeKnife,Spore Knife,18,20,20,1.75,,,15,,,Jungle Spores x12 + Stinger x8,철/납 모루,,,,Items/Weapons/Rogue/SporeKnife.cs
+Rogue,3,프리하드 후반,Orange,ToothBall,Tooth Ball,16,16,16,2.5,,8,16,,,,,,보스: The Perforators,,Items/Weapons/Rogue/ToothBall.cs
+Rogue,3,프리하드 후반,Orange,Turbulance,Turbulance,20,18,18,5,,,12,,,Aerialite Bar x10,철/납 모루,,,,Items/Weapons/Rogue/Turbulance.cs
+Rogue,3,프리하드 후반,Orange,WalkingCane,Walking Cane,40,16,16,6,,,20,,,,,,드롭: Deerclops; 보스: Deerclops,,Items/Weapons/Rogue/WalkingCane.cs
+Rogue,4,하드모드 초반,LightRed,AdamantiteThrowingAxe,Adamantite Throwing Axe,61,14,14,3.25,,,12,,,Adamantite Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/AdamantiteThrowingAxe.cs
+Rogue,4,하드모드 초반,LightRed,BlastBarrel,Blast Barrel,32,22,22,8,,,12,,,,,,드롭: Wall of Flesh; 보스: Wall of Flesh,,Items/Weapons/Rogue/BlastBarrel.cs
+Rogue,4,하드모드 초반,LightRed,CobaltKunai,Cobalt Kunai,49,12,12,2.5,,,14,,,Cobalt Bar x10,철/납 모루,,,,Items/Weapons/Rogue/CobaltKunai.cs
+Rogue,4,하드모드 초반,LightRed,CursedDagger,Cursed Dagger,45,18,18,4.5,,,19,,,,,,드롭: Clinger,,Items/Weapons/Rogue/CursedDagger.cs
+Rogue,4,하드모드 초반,LightRed,ElephantKiller,Elephant Killer,135,38,38,3,,,15,,,,,,드롭: Shady Salesman (하드모드),,Items/Weapons/Rogue/ElephantKiller.cs
+Rogue,4,하드모드 초반,LightRed,GelDart,Gel Dart,21,11,11,2.5,,,14,,,Purified Gel x14 + Blighted Gel x14,응고기(Solidifier),,,,Items/Weapons/Rogue/GelDart.cs
+Rogue,4,하드모드 초반,LightRed,IchorSpear,Ichor Spear,120,39,39,7,,,17,,,,,,드롭: Ichor Sticker,,Items/Weapons/Rogue/IchorSpear.cs
+Rogue,4,하드모드 초반,LightRed,MythrilKnife,Mythril Knife,66,12,12,1.75,,,12,,,Mythril Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/MythrilKnife.cs
+Rogue,4,하드모드 초반,LightRed,OrichalcumSpikedGemstone,Orichalcum Spiked Gemstone,40,13,13,2,,,12,,,Orichalcum Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/OrichalcumSpikedGemstone.cs
+Rogue,4,하드모드 초반,LightRed,PalladiumJavelin,Palladium Javelin,81,24,24,5.5,,,12,,,Palladium Bar x10,철/납 모루,,,,Items/Weapons/Rogue/PalladiumJavelin.cs
+Rogue,4,하드모드 초반,LightRed,TitaniumShuriken,Titanium Shuriken,38,9,9,3,,10,16,,,Titanium Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/TitaniumShuriken.cs
+Rogue,5,기계 보스 전후,Pink,BlazingStar,Blazing Star,75,15,15,3,,4,13,,,Glaive x1 + Hellstone Bar x5 + Essence of Havoc x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/BlazingStar.cs
+Rogue,5,기계 보스 전후,Pink,Brimblade,Brimblade,28,18,18,6.5,,,12,,,Unholy Core x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/Brimblade.cs
+Rogue,5,기계 보스 전후,Pink,BurningStrife,Burning Strife,73,25,25,0.25,,,8,,,,,,드롭: Goblin Summoner,,Items/Weapons/Rogue/BurningStrife.cs
+Rogue,5,기계 보스 전후,Pink,ConsecratedWater,Consecrated Water,48,29,29,4.5,,,15,,,Holy Water x100 + Adamantite/Titanium Bar x5 + Crystal Shard x10 + Soul of Light x7,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/ConsecratedWater.cs
+Rogue,5,기계 보스 전후,Pink,CrystalPiercer,Crystal Piercer,92,22,22,6,,,20,,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/CrystalPiercer.cs
+Rogue,5,기계 보스 전후,Pink,DesecratedWater,Desecrated Water,55,29,29,4.5,,,12,,,Unholy/Blood Water x100 + Adamantite/Titanium Bar x5 + Cursed Flame/Ichor x5 + Soul of Night x7,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/DesecratedWater.cs
+Rogue,5,기계 보스 전후,Pink,Equanimity,Equanimity,84,46,46,1,,,3,,,Fishbone Boomerang x1 + Dark Shard x1 + Light Shard x1 + Soul of Light x7 + Soul of Night x7,철/납 모루,,,,Items/Weapons/Rogue/Equanimity.cs
+Rogue,5,기계 보스 전후,Pink,GacruxianMollusk,Gacruxian Mollusk,36,26,26,5,,,15,,,,,,낚시,,Items/Weapons/Rogue/GacruxianMollusk.cs
+Rogue,5,기계 보스 전후,Pink,GraveGrimreaver,Grave Grimreaver,84,48,48,4,,,16.5,,,Sickle x1 + 묘비(종류 무관) x1 + Bone x50 + Cursed Flame x5 + Soul of Fright x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/GraveGrimreaver.cs
+Rogue,5,기계 보스 전후,Pink,IceStar,Ice Star,35,17,17,2.5,,3,14,,,,,,상점: Archmage,,Items/Weapons/Rogue/IceStar.cs
+Rogue,5,기계 보스 전후,Pink,Icebreaker,Icebreaker,60,14,14,6.75,,,16,,,,,,보스: Cryogen,,Items/Weapons/Rogue/Icebreaker.cs
+Rogue,5,기계 보스 전후,Pink,KelvinCatalyst,Kelvin Catalyst,50,30,30,4,,,8,,,Ice Star x1 + Avalanche x1 + Hoarfrost Bow x1 + Icebreaker x1 + Snowstorm Staff x1 + Essence of Eleum x10,철/납 모루,,,,Items/Weapons/Rogue/KelvinCatalyst.cs
+Rogue,5,기계 보스 전후,Pink,Prismalline,Prismalline,36,20,20,5,,4,16,,,Crystalline x1 + Mollusk Husk x5 + Sea Prism x5,철/납 모루,,,,Items/Weapons/Rogue/Prismalline.cs
+Rogue,5,기계 보스 전후,Pink,PulseGrenade,R-PLS: Pulse Grenade,123,75,75,8,,,16,,,Mysterious Circuitry x8 + Dubious Plating x12 + Mythril/Orichalcum Bar x10 + Soul of Sight x20,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,,Items/Weapons/DraedonsArsenal/PulseGrenade.cs
+Rogue,5,기계 보스 전후,Pink,ScourgeoftheSeas,Scourge of the Seas,50,24,24,3.5,,,10,,,,,,보스: Aquatic Scourge,,Items/Weapons/Rogue/ScourgeoftheSeas.cs
+Rogue,5,기계 보스 전후,Pink,SkyfinBombers,Skyfin Bombers,46,35,35,6.5,,,12,,,Contaminated Bile x1 + Corroded Fossil x15,철/납 모루,,,,Items/Weapons/Rogue/SkyfinBombers.cs
+Rogue,5,기계 보스 전후,Pink,SpearofPaleolith,Spear of Paleolith,70,27,27,6,,,6,,,Forbidden Fragment x2 + Adamantite/Titanium Bar x4,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/SpearofPaleolith.cs
+Rogue,5,기계 보스 전후,Pink,SpentFuelContainer,Spent Fuel Container,80,50,50,4.5,,,15,,,,,,드롭: Cragmaw Mire,,Items/Weapons/Rogue/SpentFuelContainer.cs
+Rogue,5,기계 보스 전후,Pink,StormfrontRazor,Stormfront Razor,38,20,20,7,,8,8.2,,,Cinquedea x1 + Mythril/Orichalcum Bar x6 + Essence of Sunlight x4 + Sea Prism x15 + Stormlion Mandible x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/StormfrontRazor.cs
+Rogue,5,기계 보스 전후,Pink,WaveSkipper,Wave Skipper,80,22,22,4,,,12,,,Scourge of the Desert x1 + Mollusk Husk x5 + Sea Prism x15 + Prism Shard x20,철/납 모루,,,,Items/Weapons/Rogue/WaveSkipper.cs
+Rogue,6,플랜테라 이전,LightPurple,Exorcism,Exorcism,222,96,96,12,,,6,,,Hallowed Bar x20 + Soul of Fright x3 + Soul of Might x3 + Soul of Sight x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/Exorcism.cs
+Rogue,6,플랜테라 이전,LightPurple,FrostyFlare,Frosty Flare,37,13,13,2,,,22,,,,,,상점: Archmage (기계 보스 3종 처치),,Items/Weapons/Rogue/FrostyFlare.cs
+Rogue,6,플랜테라 이전,LightPurple,SpearofDestiny,Spear of Destiny,70,41,41,2,,,10,,,Cursed Dagger x1 + Hallowed Bar x7 + Soul of Fright x5 + Soul of Might x5 + Soul of Sight x5 || Ichor Spear x1 + Hallowed Bar x7 + Soul of Fright x5 + Soul of Might x5 + Soul of Sight x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/SpearofDestiny.cs
+Rogue,7,플랜테라 전후,Lime,Apoctolith,Apoctolith,185,26,26,10,,20,18,,,Throwing Brick x100 + Voidstone x50 + Lumenyl x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/Apoctolith.cs
+Rogue,7,플랜테라 전후,Lime,AuroradicalThrow,Auroradical Throw,48,30,30,6,,,10,,,,,,보스: Astrum Aureus,,Items/Weapons/Rogue/AuroradicalThrow.cs
+Rogue,7,플랜테라 전후,Lime,BallisticPoisonBomb,Ballistic Poison Bomb,57,26,26,6.5,,,12,,,Seafoam Bomb x1 + Sulphurous Sand x10 + Voidstone x10 + Depth Cells x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/BallisticPoisonBomb.cs
+Rogue,7,플랜테라 전후,Lime,CrushsawCrasher,Crushsaw Crasher,57,18,18,7,,,13.5,,,,,,드롭: Catastrophic Construct,,Items/Weapons/Rogue/CrushsawCrasher.cs
+Rogue,7,플랜테라 전후,Lime,DeepWounder,Deep Wounder,132,25,25,3,,,17,,,,,,상점: Bandit (칼라미타스 클론 처치),,Items/Weapons/Rogue/DeepWounder.cs
+Rogue,7,플랜테라 전후,Lime,DuststormInABottle,Duststorm in a Bottle,110,28,28,4,,,14,,,Lemon 'nade x1 + Ancient Cloth x2 + Grand Scale x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/DuststormInABottle.cs
+Rogue,7,플랜테라 전후,Lime,LeonidProgenitor,Leonid Progenitor,57,15,15,3,,,12,,,,,,보스: Astrum Aureus,,Items/Weapons/Rogue/LeonidProgenitor.cs
+Rogue,7,플랜테라 전후,Lime,LeviathanTeeth,Leviathan Teeth,43,9,9,1,,,7.5,,,,,,보스: Leviathan and Anahita,,Items/Weapons/Rogue/LeviathanTeeth.cs
+Rogue,7,플랜테라 전후,Lime,MangroveChakram,Mangrove Chakram,84,14,14,7.5,,,16,,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/MangroveChakram.cs
+Rogue,7,플랜테라 전후,Lime,StellarKnife,Stellar Knife,69,9,9,4,,4,10,,,,,,드롭: Aries (아스트룸 아우레우스 처치 후),,Items/Weapons/Rogue/StellarKnife.cs
+Rogue,7,플랜테라 전후,Lime,TerrorTalons,Terror Talons,47,7,7,3,,,12,,,Chlorophyte Bar x5 + Leather x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/TerrorTalons.cs
+Rogue,7,플랜테라 전후,Lime,TotalityBreakers,Totality Breakers,64,28,28,5,,,12,,,Molotov Cocktail x50 + Solar Veil x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/TotalityBreakers.cs
+Rogue,7,플랜테라 전후,Lime,Whitewater,Whitewater,80,34,34,6.5,,,6,,,,,,보스: Leviathan and Anahita,,Items/Weapons/Rogue/Whitewater.cs
+Rogue,8,골렘 이후,Yellow,CorpusAvertor,Corpus Avertor,98,15,15,3,,,14,,,,,,보스: Ravager,,Items/Weapons/Rogue/CorpusAvertor.cs
+Rogue,8,골렘 이후,Yellow,CraniumSmasher,Cranium Smasher,140,20,20,4,,,20,,,,,,보스: Ravager,,Items/Weapons/Rogue/CraniumSmasher.cs
+Rogue,8,골렘 이후,Yellow,DefectiveSphere,Defective Sphere,85,13,13,5,,,15,,,,,,드롭: Deadly Sphere,,Items/Weapons/Rogue/DefectiveSphere.cs
+Rogue,8,골렘 이후,Yellow,DoomsdayDevice,Doomsday Device,240,55,55,12,,,12,,,,,,드롭: Brain Scrambler / Gray Grunt / Giga Zapper / Ray Gunner / Scutlix Rider; 드롭: Martian Officer,,Items/Weapons/Rogue/DoomsdayDevice.cs
+Rogue,8,골렘 이후,Yellow,DukesDecapitator,Duke's Decapitator,90,30,30,2,,,15,,,,,,드롭: Duke Fishron; 보스: Duke Fishron,,Items/Weapons/Rogue/DukesDecapitator.cs
+Rogue,8,골렘 이후,Yellow,EpidemicShredder,Epidemic Shredder,80,16,16,4.5,,,18,,,Chlorophyte Bar x20 + Nanites x150 + Plague Cell Canister x15,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/EpidemicShredder.cs
+Rogue,8,골렘 이후,Yellow,FantasyTalisman,Fantasy Talisman,45,25,25,6,,,18,,,Solar Veil x10 + Silk x10 + Ectoplasm x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/FantasyTalisman.cs
+Rogue,8,골렘 이후,Yellow,FrostcrushValari,Frostcrush Valari,81,19,19,12,,16,16,,,Kylie x1 + Cryonic Bar x6 + Ectoplasm x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/FrostcrushValari.cs
+Rogue,8,골렘 이후,Yellow,HeavenfallenStardisk,Heavenfallen Stardisk,160,40,40,8,,,10,,,,,,월드: 별 감염 지대 상자,,Items/Weapons/Rogue/HeavenfallenStardisk.cs
+Rogue,8,골렘 이후,Yellow,Malachite,Malachite,52,14,14,1.25,,,10,,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Rogue/Malachite.cs
+Rogue,8,골렘 이후,Yellow,PhantasmalRuin,Phantasmal Ruin,140,30,30,8,,,12,,,Spectre Bar x15 + Bone x35,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/PhantasmalRuin.cs
+Rogue,8,골렘 이후,Yellow,Plaguenade,Plaguenade,63,15,15,1.5,,,12,,,Beenade x100 + Plague Cell Canister x15,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/Plaguenade.cs
+Rogue,8,골렘 이후,Yellow,SamsaraSlicer,Samsara Slicer,80,30,30,4,,,25,,,Equanimity x1 + Brimblade x1 + Living Shard x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/SamsaraSlicer.cs
+Rogue,8,골렘 이후,Yellow,SubductionSlicer,Subduction Slicer,95,20,20,8.5,,,16,,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/SubductionSlicer.cs
+Rogue,8,골렘 이후,Yellow,SystemBane,System Bane,45,15,15,4,,,16,,,Mysterious Circuitry x20 + Dubious Plating x10 + Life Alloy x5 + Infected Armor Plating x10,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,,Items/Weapons/DraedonsArsenal/SystemBane.cs
+Rogue,8,골렘 이후,Yellow,TheSyringe,The Syringe,60,15,15,5,,,15,,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Rogue/TheSyringe.cs
+Rogue,9,컬티스트/별 구역,Cyan,RadiantStar,Radiant Star,55,12,12,5,,8,20,,,Prismalline x1 + Astral Bar x12 + Fallen Star x10 + Starblight Soot x15,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Rogue/RadiantStar.cs
+Rogue,9,컬티스트/별 구역,Cyan,RegulusRiot,Regulus Riot,100,24,24,4.5,,,8,,,,,,보스: Astrum Deus,,Items/Weapons/Rogue/RegulusRiot.cs
+Rogue,10,문로드,Red,ShardofAntumbra,Shard of Antumbra,111,17,17,8,,,14,,,Meld Blob x18,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Rogue/ShardofAntumbra.cs
+Rogue,10,문로드,Red,StarofDestruction,Star of Destruction,400,90,90,10,,,12,,,Meld Blob x18,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Rogue/StarofDestruction.cs
+Rogue,10,문로드,Red,UtensilPoker,Utensil Poker,333,15,45,8,,,12,,,,,,드롭: Moon Lord; 보스: Moon Lord,,Items/Weapons/Rogue/UtensilPoker.cs
+Rogue,11,문로드 직후,Purple,CelestialReaper,Celestial Reaper,140,31,31,6,,,20,,,,,,상점: Bandit (문로드 처치),,Items/Weapons/Rogue/CelestialReaper.cs
+Rogue,11,문로드 직후,Purple,LunarKunai,Lunar Kunai,102,10,10,2,,,22,,,Luminite Bar x5,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Rogue/LunarKunai.cs
+Rogue,11,문로드 직후,Purple,ProfanedPartisan,Profaned Partisan,300,21,21,8,,15,6,,,Spear of Paleolith x1 + Unholy Essence x25,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/ProfanedPartisan.cs
+Rogue,11,문로드 직후,Purple,ReboundingRainbow,Rebounding Rainbow,92,16,16,9,,,15,,,Samsara Slicer x1 + Luminite Bar x5 + Life Alloy x5 + Meld Blob x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/ReboundingRainbow.cs
+Rogue,12,프로비던스 이후,Turquoise,BloodsoakedCrasher,Bloodsoaked Crasher,245,24,24,3,,,9,,,Crushsaw Crasher x1 + Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/BloodsoakedCrasher.cs
+Rogue,12,프로비던스 이후,Turquoise,CosmicKunai,Cosmic Kunai,110,3,12,5,,,28,,,,,,보스: Signus,,Items/Weapons/Rogue/CosmicKunai.cs
+Rogue,12,프로비던스 이후,Turquoise,MoltenAmputator,Molten Amputator,200,25,25,2,,,,,,,,,보스: Providence,,Items/Weapons/Rogue/MoltenAmputator.cs
+Rogue,12,프로비던스 이후,Turquoise,RealityRupture,Reality Rupture,420,37,37,9,,,10,,,Spear of Destiny x1 + Armored Shell x1 + Twisting Nether x1 + Dark Plasma x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/RealityRupture.cs
+Rogue,12,프로비던스 이후,Turquoise,SealedSingularity,Sealed Singularity,220,30,30,3,,,13,,,Duststorm in a Bottle x1 + Dark Plasma x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/SealedSingularity.cs
+Rogue,12,프로비던스 이후,Turquoise,ShatteredDawn,Shattered Dawn,80,12,12,6,,10,25,,,Radiant Star x1 + Divine Geode x6,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/ShatteredDawn.cs
+Rogue,12,프로비던스 이후,Turquoise,TarragonThrowingDart,Tarragon Throwing Dart,380,11,11,4.5,,,15,,,Uelibloom Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/TarragonThrowingDart.cs
+Rogue,12,프로비던스 이후,Turquoise,TwistingThunder,Twisting Thunder,466,21,21,10,,12,13.69,,,Stormfront Razor x1 + Unholy Essence x15 + Armored Shell x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/TwistingThunder.cs
+Rogue,12,프로비던스 이후,Turquoise,WavePounder,Wave Pounder,75,56,56,0.25,,,16,,,Mysterious Circuitry x12 + Dubious Plating x18 + Uelibloom Bar x8 + Luminite Bar x4,미스릴/오리칼쿰 모루,드레이돈 병기 도면 4단계 해독,,,Items/Weapons/DraedonsArsenal/WavePounder.cs
+Rogue,13,폴터가스트 이후,PureGreen,DeepSeaDumbbell,Deep Sea Dumbbell,466,25,25,8,,,20,,,,,,드롭: Reaper Shark (폴터가스트 처치 후),,Items/Weapons/Rogue/DeepSeaDumbbell.cs
+Rogue,13,폴터가스트 이후,PureGreen,GhoulishGouger,Ghoulish Gouger,204,5,20,7.5,,,17,,,,,,보스: Polterghast,,Items/Weapons/Rogue/GhoulishGouger.cs
+Rogue,13,폴터가스트 이후,PureGreen,JawsOfOblivion,Jaws of Oblivion,159,15,15,1,,,25,,,Leviathan Teeth x1 + Reaper Tooth x6 + Lumenyl x15 + Ruinous Soul x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/JawsOfOblivion.cs
+Rogue,13,폴터가스트 이후,PureGreen,TheOldReaper,The Old Reaper,1420,50,50,4,,,10,,,,,,보스: The Old Duke,,Items/Weapons/Rogue/TheOldReaper.cs
+Rogue,13,폴터가스트 이후,PureGreen,ToxicantTwister,Toxicant Twister,272,40,40,4,,,20,,,,,,보스: The Old Duke,,Items/Weapons/Rogue/ToxicantTwister.cs
+Rogue,13,폴터가스트 이후,PureGreen,Valediction,Valediction,243,17,17,7,,,20,,,,,,드롭: Reaper Shark (폴터가스트 처치 후),,Items/Weapons/Rogue/Valediction.cs
+Rogue,13,폴터가스트 이후,PureGreen,Vega,Vega,500,20,20,1,,,30,,,Profaned Partisan x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Rogue/Vega.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,DimensionTearingDisk,Dimension-Tearing Disk,725,27,27,7,,,10.5,,,,,,보스: The Devourer of Gods,,Items/Weapons/Rogue/DimensionTearingDisk.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,ExecutionersBlade,Executioner's Blade,165,3,9,6.75,,,24,,,Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/ExecutionersBlade.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,GodsParanoia,Gods' Paranoia,163,29,29,5,,,10,,,Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/GodsParanoia.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,Hypothermia,Hypothermia,148,4,12,3,,16,8,,,Cosmilite Bar x8 + Endothermic Energy x20 + Ruinous Soul x6,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/Hypothermia.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,Penumbra,Penumbra,725,35,35,8,,16,9,,,Cosmilite Bar x8 + Nightmare Fuel x20 + Ruinous Soul x6,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/Penumbra.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,PlasmaGrenade,Plasma Grenade,860,30,30,3,,,11,,,Mysterious Circuitry x15 + Dubious Plating x25 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,,Items/Weapons/DraedonsArsenal/PlasmaGrenade.cs
+Rogue,14,신을 먹는 자 이후,CosmicPurple,TimeBolt,Time Bolt,303,20,20,4,,,16,,,Lunar Kunai x1 + Stellar Knife x1 + Gold Watch x1 + Cosmilite Bar x8 + Endothermic Energy x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/TimeBolt.cs
+Rogue,15,야론 이후,BurnishedAuric,DynamicPursuer,Dynamic Pursuer,2000,42,42,3,,,17,,,Dimension-Tearing Disk x1 + P-LSR: Aerial Tracker x1 + Auric Bar x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/DynamicPursuer.cs
+Rogue,15,야론 이후,BurnishedAuric,EclipsesFall,Eclipse's Fall,700,24,24,3.5,,,32,,,Vega x1 + Auric Bar x5 + Darksun Fragment x15,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/EclipsesFall.cs
+Rogue,15,야론 이후,BurnishedAuric,Seraphim,Seraphim,280,13,13,6,,,64,,,Shattered Dawn x1 + Auric Bar x5,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Rogue/Seraphim.cs
+Rogue,15,야론 이후,BurnishedAuric,TheFinalDawn,The Final Dawn,2500,15,15,4,,,1,,,,,,보스: Yharon,,Items/Weapons/Rogue/TheFinalDawn.cs
+Rogue,15,야론 이후,BurnishedAuric,Wrathwing,Wrathwing,592,13,13,5,,,28,,,,,,보스: Yharon,,Items/Weapons/Rogue/Wrathwing.cs
+Rogue,16,개발자/전용,HotPink,NanoblackReaper,Nanoblack Reaper,555,19,19,9,,,16,,,Molten Amputator x1 + Ghoulish Gouger x1 + Shadowspec Bar x5 + Endothermic Energy x40 + Plague Cell Canister x20 + Nanites x400,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Rogue/NanoblackReaper.cs
+Rogue,16,개발자/전용,HotPink,ScarletDevil,Scarlet Devil,8800,60,60,8,,20,30,,,Wrathwing x1 + Reality Rupture x1 + Shadowspec Bar x5 + Bloodstone x50 + Soul of Night x15,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Rogue/ScarletDevil.cs
+Rogue,17,엑소 메크/칼라미타스 이후,ExoticRainbow,Celestus,Celestus,280,22,22,6,,,25,,,Rebounding Rainbow x1 + Molten Amputator x1 + Subduction Slicer x1 + Enchanted Axe x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Rogue/Celestus.cs
+Rogue,17,엑소 메크/칼라미타스 이후,ExoticRainbow,RefractionRotor,Refraction Rotor,240,40,40,8.5,,,18,,,,,,보스: Exo Mechs,,Items/Weapons/Rogue/RefractionRotor.cs
+Rogue,17,엑소 메크/칼라미타스 이후,CalamityRed,Sacrifice,Sacrifice,300,9,9,4,,,16,,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Rogue/Sacrifice.cs
+Rogue,17,엑소 메크/칼라미타스 이후,ExoticRainbow,Supernova,Supernova,5200,70,70,18,,,16,,,Sealed Singularity x1 + Star of Destruction x1 + Totality Breakers x1 + Ballistic Poison Bomb x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Rogue/Supernova.cs
+Rogue,17,엑소 메크/칼라미타스 이후,ExoticRainbow,TheAtomSplitter,The Atom Splitter,296,25,25,7,,,24,,,,,,보스: Exo Mechs,,Items/Weapons/Rogue/TheAtomSplitter.cs
+Summon,0,시작,White,SquirrelSquireStaff,Squirrel Squire Staff,8,30,30,0.5,10,,1,,Y,Wood(종류 무관) x10 + Acorn x1,작업대,,꾸러미: Starter Bag,,Items/Weapons/Summon/SquirrelSquireStaff.cs
+Summon,1,프리하드 초반,Blue,EnchantedKnifeStaff,Enchanted Knife Staff,10,15,15,2,10,,1,,,,,,상자: Goodie Bag,,Items/Weapons/Summon/EnchantedKnifeStaff.cs
+Summon,1,프리하드 초반,Blue,FrostBlossomStaff,Frost Blossom Staff,15,36,36,2,10,,,,,얼음 블록(종류 무관) x50 + Boreal Wood x10 + Shiverthorn x5,철/납 모루,,,,Items/Weapons/Summon/FrostBlossomStaff.cs
+Summon,1,프리하드 초반,Blue,RustyBeaconPrototype,Rusty Beacon Prototype,7,30,30,0.5,10,,10,,Y,,,,월드: 유황 바다; 낚시 상자: Hydrothermal Crate; 낚시 상자: Sulphurous Crate,,Items/Weapons/Summon/RustyBeaconPrototype.cs
+Summon,1,프리하드 초반,Blue,SunSpiritStaff,Sun Spirit Staff,22,36,36,1.15,10,,,,,Amber x5 + Antlion Mandible x3 + Palm Wood x10,철/납 모루,,,,Items/Weapons/Summon/SunSpiritStaff.cs
+Summon,1,프리하드 초반,Blue,WulfrumController,Wulfrum Controller,19,36,36,0.5,10,,,,,Wulfrum Metal Scrap x10,철/납 모루,,,,Items/Weapons/Summon/WulfrumController.cs
+Summon,2,프리하드 초중반,Green,BrittleStarStaff,Brittle Star Staff,10,36,36,2,10,,,,,,,,보스: Desert Scourge,,Items/Weapons/Summon/BrittleStarStaff.cs
+Summon,2,프리하드 초중반,Green,CausticCroakerStaff,Caustic Croaker Staff,8,30,30,0.25,10,,10,,Y,,,,드롭: Nuclear Toad (수중 재앙(Aquatic Scourge) 처치 후),,Items/Weapons/Summon/CausticCroakerStaff.cs
+Summon,2,프리하드 초중반,Green,Cnidarian,Cnidarian,8,25,25,3,,,10,,,Sea Remains x2,철/납 모루,,,,Items/Weapons/Summon/Cnidarian.cs
+Summon,2,프리하드 초중반,Green,DeathstareRod,Deathstare Rod,20,36,36,2,10,,,,,,,,드롭: Eye of Cthulhu; 보스: Eye of Cthulhu,,Items/Weapons/Summon/DeathstareRod.cs
+Summon,2,프리하드 초중반,Green,EnchantedConch,Enchanted Conch,20,36,36,2,10,,,,,,,,상점: Sea King,,Items/Weapons/Summon/EnchantedConch.cs
+Summon,2,프리하드 초중반,Green,HarvestStaff,Harvest Staff,27,30,30,5,10,,0.1,,Y,Wood(종류 무관) x20 + Pumpkin x20 + Pumpkin Seed x5,철/납 모루,,,,Items/Weapons/Summon/HarvestStaff.cs
+Summon,2,프리하드 초중반,Green,PolypLauncher,Polyp Launcher,12,30,30,0.25,10,,10,,Y,,,,상점: Sea King,,Items/Weapons/Summon/PolypLauncher.cs
+Summon,2,프리하드 초중반,Green,PuffShroom,Puff Shroom,14,36,36,2,10,,,,,,,,보스: Crabulon,,Items/Weapons/Summon/PuffShroom.cs
+Summon,2,프리하드 초중반,Green,ScabRipper,Scab Ripper,10,36,36,0.5,10,,1,,,Crimtane Bar x5 + Tissue Sample x9 + Shadewood x20,철/납 모루,,,,Items/Weapons/Summon/ScabRipper.cs
+Summon,2,프리하드 초중반,Green,StormjawStaff,Stormjaw Staff,11,36,36,2,10,,,,,,,,드롭: Stormlion,,Items/Weapons/Summon/StormjawStaff.cs
+Summon,2,프리하드 초중반,Green,VileFeeder,Vile Feeder,10,36,36,0.5,10,,1,,,Demonite Bar x5 + Shadow Scale x9 + Ebonwood x20,철/납 모루,,,,Items/Weapons/Summon/VileFeeder.cs
+Summon,3,프리하드 후반,Orange,AqueousHunterDrone,P-PMA: Aqueous Hunter Drone,18,36,36,2.25,10,,10,,,Mysterious Circuitry x8 + Dubious Plating x4 + Aerialite Bar x4 + Sea Prism x7,철/납 모루,드레이돈 병기 도면 1단계 해독,,,Items/Weapons/DraedonsArsenal/AqueousHunterDrone.cs
+Summon,3,프리하드 후반,Orange,BelladonnaSpiritStaff,Belladonna Spirit Staff,22,36,36,1,10,,,,,Vine x4 + Jungle Spores x5 + Stinger x8 + Rich Mahogany x25,철/납 모루,,,,Items/Weapons/Summon/BelladonnaSpiritStaff.cs
+Summon,3,프리하드 후반,Orange,CinderBlossomStaff,Cinder Blossom Staff,16,36,36,2,10,,,,,Hellstone Bar x10 + Ash Wood x10 + Fireblossom x5,철/납 모루,,,,Items/Weapons/Summon/CinderBlossomStaff.cs
+Summon,3,프리하드 후반,Orange,DankStaff,Dank Staff,10,36,36,2.25,10,,,,,,,,보스: The Hive Mind,,Items/Weapons/Summon/DankStaff.cs
+Summon,3,프리하드 후반,Orange,EyeOfNight,Eye of Night,24,36,36,1,10,,,,,Vile Feeder x1 + Staff of Necrosteocytes x1 + Belladonna Spirit Staff x1 + Imp Staff x1 + Purified Gel x10 || Scab Ripper x1 + Staff of Necrosteocytes x1 + Belladonna Spirit Staff x1 + Imp Staff x1 + Purified Gel x10,데몬/크림슨 제단,,,,Items/Weapons/Summon/EyeOfNight.cs
+Summon,3,프리하드 후반,Orange,FleshOfInfidelity,Flesh of Infidelity,14,36,36,1,10,,,,,,,,보스: The Perforators,,Items/Weapons/Summon/FleshOfInfidelity.cs
+Summon,3,프리하드 후반,Orange,HerringStaff,Herring Staff,15,36,36,1.25,10,,,,,,,,월드: 심연(Abyss); 낚시; 낚시 상자: Hydrothermal Crate,,Items/Weapons/Summon/HerringStaff.cs
+Summon,3,프리하드 후반,Orange,StaffOfNecrosteocytes,Staff of Necrosteocytes,25,36,36,3.5,10,,,,,,,,드롭: Dark Caster,,Items/Weapons/Summon/StaffOfNecrosteocytes.cs
+Summon,4,하드모드 초반,LightRed,AncientIceChunk,Ancient Ice Chunk,25,36,36,2,10,,,,,,,,드롭: Ice Clasper,,Items/Weapons/Summon/AncientIceChunk.cs
+Summon,4,하드모드 초반,LightRed,BlackHawkRemote,Black Hawk Remote,25,36,36,1,10,,6,,,,,,드롭: Wall of Flesh; 보스: Wall of Flesh,,Items/Weapons/Summon/BlackHawkRemote.cs
+Summon,4,하드모드 초반,LightRed,BlightedSlimeStaff,Blighted Slime Staff,18,36,36,2,10,,,,,,,,보스: The Slime God,,Items/Weapons/Summon/BlightedSlimeStaff.cs
+Summon,4,하드모드 초반,LightRed,CausticStaff,Caustic Staff,18,36,36,2,10,,,,,Demonite/Crimtane Bar x10 + Cursed Flame/Ichor x10 + Soul of Night x10,데몬/크림슨 제단,,,,Items/Weapons/Summon/CausticStaff.cs
+Summon,4,하드모드 초반,LightRed,HauntedScroll,Haunted Scroll,25,36,36,3,10,,,,,Wood(종류 무관) x10 + Soul of Light x5 + Soul of Night x5 + Food Platter x3,철/납 모루,,,,Items/Weapons/Summon/HauntedScroll.cs
+Summon,4,하드모드 초반,LightRed,SlimePuppetStaff,Slime Puppet Staff,10,29,29,3.6,10,,10,,,Purified Gel x14 + Blighted Gel x14,응고기(Solidifier),,,,Items/Weapons/Summon/SlimePuppetStaff.cs
+Summon,5,기계 보스 전후,Pink,DaedalusGolemStaff,Daedalus Golem Staff,70,36,36,3,10,,,,,Cryonic Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/DaedalusGolemStaff.cs
+Summon,5,기계 보스 전후,Pink,DeepseaStaff,Deepsea Staff,32,36,36,2,10,,,,,,,,보스: Aquatic Scourge,,Items/Weapons/Summon/DeepseaStaff.cs
+Summon,5,기계 보스 전후,Pink,DormantBrimseeker,Dormant Brimseeker,42,36,36,3,10,,10,,,,,,보스: Brimstone Elemental,,Items/Weapons/Summon/DormantBrimseeker.cs
+Summon,5,기계 보스 전후,Pink,ForgottenApexWand,Forgotten Apex Wand,46,36,36,4,10,,,,,Adamantite/Titanium Bar x5 + Forbidden Fragment x2 + Amethyst x4,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/ForgottenApexWand.cs
+Summon,5,기계 보스 전후,Pink,GlacialEmbrace,Glacial Embrace,48,36,36,4.5,10,,10,,,,,,보스: Cryogen,,Items/Weapons/Summon/GlacialEmbrace.cs
+Summon,5,기계 보스 전후,Pink,IgneousExaltation,Igneous Exaltation,30,36,36,4.5,10,,10,,,Unholy Core x8 + Essence of Havoc x8,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/IgneousExaltation.cs
+Summon,5,기계 보스 전후,Pink,MountedScanner,Mounted Scanner,24,36,36,2,10,,1,,,Mysterious Circuitry x15 + Dubious Plating x5 + Mythril/Orichalcum Bar x10 + Soul of Fright x20,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,,Items/Weapons/DraedonsArsenal/MountedScanner.cs
+Summon,5,기계 보스 전후,Pink,OrthoceraShell,Orthocera Shell,42,30,30,2,10,,0,,Y,,,,드롭: Orthocera,,Items/Weapons/Summon/OrthoceraShell.cs
+Summon,5,기계 보스 전후,Pink,ShellfishStaff,Shellfish Staff,70,36,36,2,10,,,,,,,,드롭: Giant Clam,,Items/Weapons/Summon/ShellfishStaff.cs
+Summon,5,기계 보스 전후,Pink,TundraFlameBlossomsStaff,Tundra Flame Blossoms Staff,56,36,36,3,10,,,,,Cinder Blossom Staff x1 + Frost Blossom Staff x1 + Mythril/Orichalcum Bar x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/TundraFlameBlossomsStaff.cs
+Summon,6,플랜테라 이전,LightPurple,CryogenicStaff,Cryogenic Staff,30,30,30,4,10,,,,Y,,,,상점: Archmage (기계 보스 3종 처치),,Items/Weapons/Summon/CryogenicStaff.cs
+Summon,6,플랜테라 이전,LightPurple,VengefulSunStaff,Vengeful Sun Staff,38,36,36,1.25,10,,,,,Sun Spirit Staff x1 + Moon Stone x1 + Soul of Fright x3 + Soul of Might x3 + Soul of Sight x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/VengefulSunStaff.cs
+Summon,7,플랜테라 전후,Lime,AbandonedSlimeStaff,Abandoned Slime Staff,56,36,36,3,40,,,,,,,,드롭: Astral Slime (아스트룸 아우레우스 처치 후),,Items/Weapons/Summon/AbandonedSlimeStaff.cs
+Summon,7,플랜테라 전후,Lime,BorealisBomber,Borealis Bomber,34,20,20,5,10,,10,,,,,,보스: Astrum Aureus,,Items/Weapons/Summon/BorealisBomber.cs
+Summon,7,플랜테라 전후,Lime,DreadmineStaff,Dreadmine Staff,40,30,30,4.5,10,,10,,Y,Voidstone x30 + Depth Cells x30,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/DreadmineStaff.cs
+Summon,7,플랜테라 전후,Lime,EntropysVigil,Entropy's Vigil,38,36,36,2,10,,1,,,,,,보스: Calamitas Clone,,Items/Weapons/Summon/EntropysVigil.cs
+Summon,7,플랜테라 전후,Lime,GastricBelcherStaff,Gastric Belcher Staff,50,36,36,1,10,,,,,,,,보스: Leviathan and Anahita,,Items/Weapons/Summon/GastricBelcherStaff.cs
+Summon,7,플랜테라 전후,Lime,HivePod,Hive Pod,75,30,30,4,10,,,,Y,,,,드롭: Astraglomerate (아스트룸 아우레우스 처치 후),,Items/Weapons/Summon/HivePod.cs
+Summon,7,플랜테라 전후,Lime,SandSharknadoStaff,Sand Sharknado Staff,60,36,36,2,10,,,,,Forgotten Apex Wand x1 + Ancient Cloth x2 + Grand Scale x1,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/SandSharknadoStaff.cs
+Summon,7,플랜테라 전후,Lime,ViralSprout,Viral Sprout,24,36,36,2,10,,,,,Perennial Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/ViralSprout.cs
+Summon,8,골렘 이후,Yellow,AmphibiansGuitar,Amphibian's Guitar,54,36,36,,10,,,,,The Axe x1 + Frog x1 + Living Shard x8 + Core of Calamity x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/AmphibiansGuitar.cs
+Summon,8,골렘 이후,Yellow,FuelCellBundle,Fuel Cell Bundle,22,36,36,7,10,,11,,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Summon/FuelCellBundle.cs
+Summon,8,골렘 이후,Yellow,InfectedRemote,Infected Remote,50,36,36,5,10,,,,,,,,보스: The Plaguebringer Goliath,,Items/Weapons/Summon/InfectedRemote.cs
+Summon,8,골렘 이후,Yellow,PlantationStaff,Plantation Staff,58,36,36,1,10,,,,,Eye of Night x1 + Living Shard x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/PlantationStaff.cs
+Summon,8,골렘 이후,Yellow,PulseTurretRemote,Pulse Turret Remote,150,30,30,0.25,10,,1,,Y,Mysterious Circuitry x12 + Dubious Plating x18 + Life Alloy x5 + Infected Armor Plating x10,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,,Items/Weapons/DraedonsArsenal/PulseTurretRemote.cs
+Summon,8,골렘 이후,Yellow,ResurrectionButterfly,Resurrection Butterfly,66,36,36,1,10,,,,,Life Alloy x5 + Butterfly Dust x2 + Silk x40 + Ectoplasm x5,베틀,,,,Items/Weapons/Summon/ResurrectionButterfly.cs
+Summon,8,골렘 이후,Yellow,SpikecragStaff,Spikecrag Staff,25,30,30,2,10,,20,,Y,,,,보스: Ravager,,Items/Weapons/Summon/SpikecragStaff.cs
+Summon,8,골렘 이후,Yellow,WitherBlossomsStaff,Wither Blossoms Staff,50,36,36,3,10,,,,,Tundra Flame Blossoms Staff x1 + Plague Cell Canister x15,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/WitherBlossomsStaff.cs
+Summon,9,컬티스트/별 구역,Cyan,StarspawnHelixStaff,Starspawn Helix Staff,103,36,36,1.25,10,,,,,,,,보스: Astrum Deus,,Items/Weapons/Summon/StarspawnHelixStaff.cs
+Summon,11,문로드 직후,Purple,FlowersOfMortality,Flowers of Mortality,70,24,24,5,10,,10,,,Wither Blossoms Staff x1 + Luminite Bar x5 + Life Alloy x5 + Stardust Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/FlowersOfMortality.cs
+Summon,11,문로드 직후,Purple,LegionofCelestia,Legion of Celestia,50,24,24,5,10,,,,,Plantation Staff x1 + Smolstar x1 + Luminite Bar x5 + Life Alloy x5 + Stardust Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/LegionofCelestia.cs
+Summon,11,문로드 직후,Purple,SanctifiedSpark,Sanctified Spark,100,30,30,5,100,,,,Y,,,,드롭: Impious Immolator,,Items/Weapons/Summon/SanctifiedSpark.cs
+Summon,11,문로드 직후,Purple,TacticalPlagueEngine,Tactical Plague Engine,110,24,24,0.5,10,,7,,,Black Hawk Remote x1 + Fuel Cell Bundle x1 + Luminite Bar x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/TacticalPlagueEngine.cs
+Summon,12,프로비던스 이후,Turquoise,AquasScepter,Aqua's Scepter,65,30,30,6,50,,,,Y,Nimbus Rod x1 + Aqua Scepter x1 + Armored Shell x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/AquasScepter.cs
+Summon,12,프로비던스 이후,Turquoise,Cosmilamp,Cosmilamp,95,24,24,4,10,,,,,,,,보스: Signus,,Items/Weapons/Summon/Cosmilamp.cs
+Summon,12,프로비던스 이후,Turquoise,DazzlingStabberStaff,Dazzling Stabber Staff,69,24,24,2,10,,,,,,,,보스: Providence,,Items/Weapons/Summon/DazzlingStabberStaff.cs
+Summon,12,프로비던스 이후,Turquoise,DragonbloodDisgorger,Dragonblood Disgorger,222,24,24,4,10,,,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/DragonbloodDisgorger.cs
+Summon,12,프로비던스 이후,Turquoise,GuidelightofOblivion,Guidelight of Oblivion,75,30,30,5,10,,,,Y,,,,드롭: Scryllar (프로비던스 처치 후),,Items/Weapons/Summon/GuidelightofOblivion.cs
+Summon,12,프로비던스 이후,Turquoise,KingofConstellationsTenryu,"King of Constellations, Tenryū",175,24,24,2,10,,,,,Stardust Dragon Staff x1 + Dark Shard x1 + Light Shard x1 + Twisting Nether x3,책장,,,,Items/Weapons/Summon/KingofConstellationsTenryu.cs
+Summon,12,프로비던스 이후,Turquoise,SnakeEyes,Snake Eyes,160,24,24,3,12,,,,,Mysterious Circuitry x18 + Dubious Plating x12 + Uelibloom Bar x8 + Luminite Bar x4,미스릴/오리칼쿰 모루,드레이돈 병기 도면 4단계 해독,,,Items/Weapons/DraedonsArsenal/SnakeEyes.cs
+Summon,12,프로비던스 이후,Turquoise,StellarTorusStaff,Stellar Torus Staff,132,24,24,4,10,,,,,Xeno Staff x1 + Stardust Fragment x6 + Armored Shell x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/StellarTorusStaff.cs
+Summon,12,프로비던스 이후,Turquoise,ViridVanguard,Virid Vanguard,55,24,24,5,10,,,,,Igneous Exaltation x1 + Viral Sprout x1 + Uelibloom Bar x12,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/ViridVanguard.cs
+Summon,12,프로비던스 이후,Turquoise,VoidConcentrationStaff,Void Concentration Staff,200,24,24,4,10,,,,,,,,보스: Ceaseless Void,,Items/Weapons/Summon/VoidConcentrationStaff.cs
+Summon,13,폴터가스트 이후,PureGreen,CadaverousCarrion,Cadaverous Carrion,384,30,30,4,10,,,,Y,,,,보스: The Old Duke,,Items/Weapons/Summon/CadaverousCarrion.cs
+Summon,13,폴터가스트 이후,PureGreen,CalamarisLament,Calamari's Lament,120,24,24,0.25,10,,1,,,,,,드롭: Colossal Squid (폴터가스트 처치 후); 드롭: Moon Lord (제니스 시드 전용),,Items/Weapons/Summon/CalamarisLament.cs
+Summon,13,폴터가스트 이후,PureGreen,EtherealSubjugator,Ethereal Subjugator,160,24,24,1,10,,,,,,,,보스: Polterghast,,Items/Weapons/Summon/EtherealSubjugator.cs
+Summon,13,폴터가스트 이후,PureGreen,GammaHeart,Gamma Heart,93,24,24,3,10,,,,,,,,드롭: Nuclear Terror,,Items/Weapons/Summon/GammaHeart.cs
+Summon,13,폴터가스트 이후,PureGreen,MutatedTruffle,Mutated Truffle,250,24,24,5,10,,,,,,,,보스: The Old Duke,,Items/Weapons/Summon/MutatedTruffle.cs
+Summon,13,폴터가스트 이후,PureGreen,Sirius,Sirius,90,24,24,10,10,,,,,Vengeful Sun Staff x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/Sirius.cs
+Summon,13,폴터가스트 이후,PureGreen,WarloksMoonFist,Warloks' Moon Fist,450,24,24,2,10,,,,,Golem Fist x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Summon/WarloksMoonFist.cs
+Summon,14,신을 먹는 자 이후,CosmicPurple,CorvidHarbringerStaff,Corvid Harbinger Staff,99,24,24,2,10,,,,,Raven Staff x1 + Cosmilite Bar x8 + Nightmare Fuel x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Summon/CorvidHarbringerStaff.cs
+Summon,14,신을 먹는 자 이후,CosmicPurple,CosmicViperEngine,Cosmic Viper Engine,255,24,24,6,10,,10,,,Tactical Plague Engine x1 + Cosmilite Bar x10,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Summon/CosmicViperEngine.cs
+Summon,14,신을 먹는 자 이후,CosmicPurple,EndoHydraStaff,Endo Hydra Staff,190,24,24,3,10,,,,,Staff of the Frost Hydra x1 + Cosmilite Bar x8 + Endothermic Energy x20,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Summon/EndoHydraStaff.cs
+Summon,14,신을 먹는 자 이후,CosmicPurple,MirrorofKalandra,Mirror of Kalandra,256,24,24,4,10,,,,,Magic Mirror x1 + Cosmilite Bar x8 + Divine Geode x10 || Ice Mirror x1 + Cosmilite Bar x8 + Divine Geode x10,맨손,,,,Items/Weapons/Summon/MirrorofKalandra.cs
+Summon,14,신을 먹는 자 이후,CosmicPurple,PoleWarper,Pole Warper,207,24,24,8,12,,10,,,Mysterious Circuitry x25 + Dubious Plating x15 + Cosmilite Bar x8 + Ascendant Spirit Essence x2,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,,Items/Weapons/DraedonsArsenal/PoleWarper.cs
+Summon,14,신을 먹는 자 이후,CosmicPurple,VoidEaterMarionette,Void Eater Marionette,110,24,24,2,10,,8,,,,,,보스: The Devourer of Gods,,Items/Weapons/Summon/VoidEaterMarionette.cs
+Summon,15,야론 이후,BurnishedAuric,LiliesOfFinality,Lilies of Finality,512,24,24,5,10,,,,,,,,월드에 놓인 물체 채집: Lilies Of Finality,,Items/Weapons/Summon/LiliesOfFinality.cs
+Summon,15,야론 이후,BurnishedAuric,MidnightSunBeacon,Midnight Sun Beacon,176,24,24,1,10,,10,,,Xeno Staff x1 + Auric Bar x5 + Darksun Fragment x15,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Summon/MidnightSunBeacon.cs
+Summon,15,야론 이후,BurnishedAuric,SarosPossession,Saros Possession,66,24,24,1.15,10,,,,,Sirius x1 + Auric Bar x5 + Darksun Fragment x15,코스믹 모루(Cosmic Anvil),,,,Items/Weapons/Summon/SarosPossession.cs
+Summon,15,야론 이후,BurnishedAuric,YharonsKindleStaff,Yharon's Kindle Staff,325,24,24,7,10,,,,,,,,보스: Yharon,,Items/Weapons/Summon/YharonsKindleStaff.cs
+Summon,16,개발자/전용,HotPink,Endogenesis,Endogenesis,1300,24,24,4,80,,,,,Cryogenic Staff x1 + Blizzard Staff x1 + Shadowspec Bar x5 + Endothermic Energy x100 + Essence of Eleum x15,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Summon/Endogenesis.cs
+Summon,16,개발자/전용,HotPink,FlamsteedRing,Flamsteed Ring,1999,9,9,1,200,,10,,,Maw of Infinity x1 + Cosmic Viper Engine x1 + Vortex Booster x1 + Shadowspec Bar x5 + Cosmilite Bar x40,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Summon/FlamsteedRing.cs
+Summon,16,개발자/전용,HotPink,TemporalUmbrella,Temporal Umbrella,193,24,24,1,99,,,,,Virid Vanguard x1 + Saros Possession x1 + Umbrella x1 + Top Hat x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Summon/TemporalUmbrella.cs
+Summon,16,개발자/전용,HotPink,UniverseSplitter,Universe Splitter,9000,10,10,7,300,,10,,,Burrower Beacon x1 + Abombination x1 + Shadowspec Bar x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Summon/UniverseSplitter.cs
+Summon,17,엑소 메크/칼라미타스 이후,ExoticRainbow,AresExoskeleton,Ares' Exoskeleton,550,24,24,1,80,,10,,,,,,보스: Exo Mechs,,Items/Weapons/Summon/AresExoskeleton.cs
+Summon,17,엑소 메크/칼라미타스 이후,ExoticRainbow,AtlasMunitionsBeacon,Atlas Munitions Beacon,200,30,30,4.75,10,,10,,Y,,,,보스: Exo Mechs,,Items/Weapons/Summon/AtlasMunitionsBeacon.cs
+Summon,17,엑소 메크/칼라미타스 이후,CalamityRed,CindersOfLament,Cinders of Lament,1666,80,80,0.25,10,,10,,,,,,유물화(Exhume): 브림스톤 마녀에게 Entropy's Vigil 강화,,Items/Weapons/Summon/CindersOfLament.cs
+Summon,17,엑소 메크/칼라미타스 이후,ExoticRainbow,CosmicImmaterializer,Cosmic Immaterializer,560,24,24,0.25,10,,,,,Legion of Celestia x1 + Ethereal Subjugator x1 + Cosmilamp x1 + Calamari's Lament x1 + Miracle Matter x1,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Summon/CosmicImmaterializer.cs
+Summon,17,엑소 메크/칼라미타스 이후,CalamityRed,Metastasis,Metastasis,400,24,24,2,10,,,,,,,,유물화(Exhume): 브림스톤 마녀에게 Void Eater Marionette 강화,,Items/Weapons/Summon/Metastasis.cs
+Summon,17,엑소 메크/칼라미타스 이후,CalamityRed,Perdition,Perdition,375,30,30,4,10,,,,Y,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Summon/Perdition.cs
+Summon,17,엑소 메크/칼라미타스 이후,CalamityRed,Vigilance,Vigilance,115,24,24,4,10,,,,,,,,"보스: Supreme Witch, Calamitas",,Items/Weapons/Summon/Vigilance.cs
+TrueMelee,1,프리하드 초반,Blue,WulfrumScrewdriver,Wulfrum Screwdriver,12,24,24,3.75,,,1,,,Wulfrum Metal Scrap x10,철/납 모루,,,,Items/Weapons/Melee/WulfrumScrewdriver.cs
+TrueMelee,2,프리하드 초중반,Green,Basher,Basher,65,30,30,7,,,,,,Acidwood x15 + Sulphuric Scale x12,철/납 모루,,,,Items/Weapons/Melee/Basher.cs
+TrueMelee,2,프리하드 초중반,Green,SaharaSlicers,Sahara Slicers,20,12,12,6,,,3.3,,,,,,보스: Desert Scourge,,Items/Weapons/Melee/SaharaSlicers.cs
+TrueMelee,3,프리하드 후반,Orange,Auger,P-GSS: Auger,55,12,12,12,,,,,,Mysterious Circuitry x5 + Dubious Plating x7 + Aerialite Bar x4 + Sea Prism x7,철/납 모루,드레이돈 병기 도면 1단계 해독,,,Items/Weapons/DraedonsArsenal/Auger.cs
+TrueMelee,3,프리하드 후반,Orange,OldLordClaymore,Old Lord Claymore,100,90,90,10,,11,,,,,,,드롭: Bone Serpent,,Items/Weapons/Melee/OldLordClaymore.cs
+TrueMelee,3,프리하드 후반,Orange,SausageMaker,Sausage Maker,27,20,20,6.25,,,6,,,,,,보스: The Perforators,,Items/Weapons/Melee/SausageMaker.cs
+TrueMelee,3,프리하드 후반,Orange,YateveoBloom,Yateveo Bloom,30,22,22,5,,,12,,,Jungle Rose x1 + Rich Mahogany x15 + Jungle Spores x12 + Stinger x4 + Vine x2,철/납 모루,,,,Items/Weapons/Melee/YateveoBloom.cs
+TrueMelee,4,하드모드 초반,LightRed,CometQuasher,Comet Quasher,45,38,38,2.75,,,,,,Meteorite Bar x20 + Essence of Sunlight x4 + Fallen Star x5 + Starblight Soot x12,철/납 모루,,,,Items/Weapons/Melee/CometQuasher.cs
+TrueMelee,5,기계 보스 전후,Pink,Brimlance,Brimlance,50,19,19,7.5,,,12,,,,,,보스: Brimstone Elemental,,Items/Weapons/Melee/Brimlance.cs
+TrueMelee,5,기계 보스 전후,Pink,HydraulicVoltCrasher,Hydraulic Volt Crasher,75,4,16,12,,,46,,,Mysterious Circuitry x8 + Dubious Plating x12 + Mythril/Orichalcum Bar x10 + Soul of Sight x20,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,,Items/Weapons/DraedonsArsenal/HydraulicVoltCrasher.cs
+TrueMelee,5,기계 보스 전후,Pink,MajesticGuard,Majestic Guard,270,50,50,12,,,,,,Gold Broadsword x1 + Mythril/Orichalcum Bar x15 + Essence of Sunlight x3 + Essence of Havoc x3 + Essence of Eleum x3 || Platinum Broadsword x1 + Mythril/Orichalcum Bar x15 + Essence of Sunlight x3 + Essence of Havoc x3 + Essence of Eleum x3,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/MajesticGuard.cs
+TrueMelee,5,기계 보스 전후,Pink,SubmarineShocker,Submarine Shocker,90,16,16,7,,,2,,,,,,보스: Aquatic Scourge,,Items/Weapons/Melee/SubmarineShocker.cs
+TrueMelee,8,골렘 이후,Yellow,AegisBlade,Aegis Blade,152,16,16,4.25,,,14,,,,,,드롭: Golem; 보스: Golem,,Items/Weapons/Melee/AegisBlade.cs
+TrueMelee,8,골렘 이후,Yellow,Hellkite,Hellkite,570,71,71,13,,,,,,,,,드롭: Renegade Warlock (플랜테라 처치 후),,Items/Weapons/Melee/Hellkite.cs
+TrueMelee,8,골렘 이후,Yellow,Omniblade,Omniblade,100,12,12,6,,41,24,,,Katana x1 + Life Alloy x5 + Core of Calamity x2,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Omniblade.cs
+TrueMelee,8,골렘 이후,Yellow,VulcaniteLance,Vulcanite Lance,90,22,22,6.75,,,10,,,Scoria Bar x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/VulcaniteLance.cs
+TrueMelee,9,컬티스트/별 구역,Cyan,AstralPike,Astral Pike,90,13,13,8.5,,25,13,,,Astral Bar x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/AstralPike.cs
+TrueMelee,10,문로드,Red,BalefulHarvester,Baleful Harvester,150,90,90,8,,,,,,The Horseman's Blade x1 + Stardust Fragment x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/BalefulHarvester.cs
+TrueMelee,10,문로드,Red,GrandGuardian,Grand Guardian,360,35,35,9,,,,,,Majestic Guard x1 + Nebula Fragment x12,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/GrandGuardian.cs
+TrueMelee,11,문로드 직후,Purple,GildedProboscis,Gilded Proboscis,2090,65,65,15,,,13,,,,,,보스: The Dragonfolly,,Items/Weapons/Melee/GildedProboscis.cs
+TrueMelee,11,문로드 직후,Purple,Lightspeed,Lightspeed,200,20,20,2,,,10,,,Starlight x1 + Lucrecia x1 + Luminite Bar x5 + Life Alloy x5 + Solar Fragment x5,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/Lightspeed.cs
+TrueMelee,11,문로드 직후,Purple,StellarStriker,Stellar Striker,100,28,28,7.75,,,,,,Comet Quasher x1 + Luminite Bar x5,고대 조작기(Ancient Manipulator),,,,Items/Weapons/Melee/StellarStriker.cs
+TrueMelee,12,프로비던스 이후,Turquoise,HolyCollider,Holy Collider,2200,45,45,7.75,,,10,,,,,,보스: Providence,,Items/Weapons/Melee/HolyCollider.cs
+TrueMelee,12,프로비던스 이후,Turquoise,MirrorBlade,Mirror Blade,600,40,40,7,,,9,,,,,,보스: Ceaseless Void,,Items/Weapons/Melee/MirrorBlade.cs
+TrueMelee,12,프로비던스 이후,Turquoise,TheMutilator,The Mutilator,1005,30,30,8,,,10,,,Bloodstone x25 + Blood Orb x10,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/TheMutilator.cs
+TrueMelee,13,폴터가스트 이후,PureGreen,GalileoGladius,Galileo Gladius,600,8,8,10,,,10,,,Gladius x1 + Lumenyl x8 + Ruinous Soul x4 + Exodium Cluster x20,미스릴/오리칼쿰 모루,,,,Items/Weapons/Melee/GalileoGladius.cs
+TrueMelee,13,폴터가스트 이후,PureGreen,GrandDad,Grand Dad,5577,77,77,77,,,,,,,,,드롭: Eidolon Wyrm (폴터가스트 처치 후); 보스: Primordial Wyrm,,Items/Weapons/Melee/GrandDad.cs
+TrueMelee,13,폴터가스트 이후,PureGreen,PhosphorescentGauntlet,Phosphorescent Gauntlet,3200,40,40,9,,10,1,,,,,,드롭: Nuclear Terror,,Items/Weapons/Melee/PhosphorescentGauntlet.cs
+TrueMelee,14,신을 먹는 자 이후,CosmicPurple,Murasama,Murasama,2200,5,25,6.5,,61,24,,,,,,월드: 드레이돈 연구소,,Items/Weapons/Melee/Murasama.cs
+TrueMelee,15,야론 이후,BurnishedAuric,DragonRage,Dragon Rage,888,25,25,7.5,,,14,,,,,,보스: Yharon,,Items/Weapons/Melee/DragonRage.cs
+TrueMelee,16,개발자/전용,HotPink,Earth,Earth,4200,42,42,15,,,,,,Grand Guardian x1 + Stellar Striker x1 + Shadowspec Bar x5 + Life Alloy x5,드레이돈의 용광로(Draedon's Forge),,,,Items/Weapons/Melee/Earth.cs
+Typeless,1,프리하드 초반,Blue,Skynamite,Skynamite,,40,40,,,,5,,,Dynamite x1,하늘 방앗간(Sky Mill),,,폭발물(피해는 투사체에서 지정),Items/Weapons/Typeless/Skynamite.cs
+Typeless,3,프리하드 후반,Orange,StarStruckWater,Star Struck Water,20,15,15,3,,,14,,,Bottled Water x10 + Starblight Soot x2 + Astral Grass Seeds x1,맨손,,,,Items/Weapons/Typeless/StarStruckWater.cs
+Typeless,17,엑소 메크/칼라미타스 이후,CalamityRed,ColdheartIcicle,Coldheart Icicle,,,,,,,,,,,,,"보스: Supreme Witch, Calamitas",적 최대 체력의 1/200 고정 피해,Items/Weapons/Typeless/ColdheartIcicle.cs

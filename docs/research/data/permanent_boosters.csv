@@ -1,0 +1,15 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,재료,제작대,제작조건,입수처,소스경로
+2,프리하드 초중반,Green,MushroomPlasmaRoot,Mushroom Plasma Root,,,,보스: Crabulon,Items/PermanentBoosters/MushroomPlasmaRoot.cs
+4,하드모드 초반,LightRed,CometShard,Comet Shard,Meteorite Bar x10 + Fallen Star x10 + Starblight Soot x50,철/납 모루,,,Items/PermanentBoosters/CometShard.cs
+4,하드모드 초반,LightRed,ElectrolyteGelPack,Electrolyte Gel Pack,,,,보스: The Slime God,Items/PermanentBoosters/ElectrolyteGelPack.cs
+6,플랜테라 이전,LightPurple,SanguineTangerine,Sanguine Tangerine,Life Fruit x1 + Blood Orb x10 + Soul of Fright x5 + Soul of Might x5 + Soul of Sight x5,미스릴/오리칼쿰 모루,,,Items/PermanentBoosters/SanguineTangerine.cs
+7,플랜테라 전후,Lime,StarlightFuelCell,Starlight Fuel Cell,,,,보스: Astrum Aureus,Items/PermanentBoosters/StarlightFuelCell.cs
+8,골렘 이후,Yellow,InfernalBlood,Infernal Blood,,,,보스: Ravager,Items/PermanentBoosters/InfernalBlood.cs
+8,골렘 이후,Yellow,MiracleFruit,Miracle Fruit,Life Fruit x1 + Life Alloy x5 + Living Shard x12,미스릴/오리칼쿰 모루,,,Items/PermanentBoosters/MiracleFruit.cs
+10,문로드,Red,CelestialOnion,Celestial Onion,,,,드롭: Moon Lord; 보스: Moon Lord,Items/PermanentBoosters/CelestialOnion.cs
+10,문로드,Red,EtherealCore,Ethereal Core,Astral Bar x10 + Nebula Fragment x20 + Fallen Star x20,고대 조작기(Ancient Manipulator),,,Items/PermanentBoosters/EtherealCore.cs
+11,문로드 직후,Purple,RedLightningContainer,Red Lightning Container,,,,보스: The Dragonfolly,Items/PermanentBoosters/RedLightningContainer.cs
+12,프로비던스 이후,Turquoise,TaintedCloudberry,Tainted Cloudberry,Life Fruit x1 + Uelibloom Bar x10 + Divine Geode x8,미스릴/오리칼쿰 모루,,,Items/PermanentBoosters/TaintedCloudberry.cs
+13,폴터가스트 이후,PureGreen,Ectoheart,Ectoheart,,,,보스: Polterghast,Items/PermanentBoosters/Ectoheart.cs
+13,폴터가스트 이후,PureGreen,PhantomHeart,Phantom Heart,Ruinous Soul x5 + Necroplasm x25,미스릴/오리칼쿰 모루,,,Items/PermanentBoosters/PhantomHeart.cs
+15,야론 이후,BurnishedAuric,SacredStrawberry,Sacred Strawberry,Life Fruit x1 + Yharon Soul Fragment x5 + Ascendant Spirit Essence x1,코스믹 모루(Cosmic Anvil),,,Items/PermanentBoosters/SacredStrawberry.cs

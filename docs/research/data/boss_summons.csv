@@ -1,0 +1,32 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,재료,제작대,제작조건,입수처,소스경로
+0,시작,White,TheHousingContract,The Housing Contract,,,,상점: Shady Salesman (하드모드),Items/SummonItems/TownPets/TheHousingContract.cs
+1,프리하드 초반,Blue,Terminus,Terminus,,,,월드: 지하 사당,Items/SummonItems/Terminus.cs
+2,프리하드 초중반,Green,CausticTear,Caustic Tear,Sulphuric Scale x1,맨손,,,Items/SummonItems/Invasion/CausticTear.cs
+2,프리하드 초중반,Green,DecapoditaSprout,Decapodita Sprout,Glowing Mushroom x50,데몬/크림슨 제단,,,Items/SummonItems/DecapoditaSprout.cs
+2,프리하드 초중반,Green,DesertMedallion,Desert Medallion,Sand(종류 무관) x40 + Antlion Mandible x4 + Stormlion Mandible x2,데몬/크림슨 제단,,,Items/SummonItems/DesertMedallion.cs
+3,프리하드 후반,Orange,BloodyWormFood,Bloody Worm Food,Crimtane Bar x3 + Aerialite Bar x7 + Vertebrae x13,데몬/크림슨 제단,,,Items/SummonItems/BloodyWormFood.cs
+3,프리하드 후반,Orange,Teratoma,Teratoma,Demonite Bar x3 + Aerialite Bar x7 + Rotten Chunk x13,데몬/크림슨 제단,,,Items/SummonItems/Teratoma.cs
+4,하드모드 초반,LightRed,OverloadedSludge,Overloaded Sludge,Blighted Gel x40 + 오염/진홍 블록 x40,데몬/크림슨 제단,,,Items/SummonItems/OverloadedSludge.cs
+5,기계 보스 전후,Pink,CharredIdol,Charred Idol,Unholy Core x5 + Essence of Havoc x7 + Soul of Night x5,지옥 용광로,,,Items/SummonItems/CharredIdol.cs
+5,기계 보스 전후,Pink,CryoKey,Cryo Key,얼음 블록(종류 무관) x50 + Soul of Light x5 + Soul of Night x5 + Essence of Eleum x8,철/납 모루,,,Items/SummonItems/CryoKey.cs
+5,기계 보스 전후,Pink,Seafood,Seafood,Sulphurous Sand x20 + Starfish x10 + Shark Fin x5,철/납 모루,,,Items/SummonItems/Seafood.cs
+6,플랜테라 이전,LightPurple,EyeofDesolation,Eye of Desolation,Hellstone Bar x10 + Essence of Havoc x5,철/납 모루,,,Items/SummonItems/EyeofDesolation.cs
+7,플랜테라 전후,Lime,AstralChunk,Astral Chunk,Dubious Plating x8 + Fallen Star x20 + Starblight Soot x30,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,Items/SummonItems/AstralChunk.cs
+7,플랜테라 전후,Lime,NaiadsWarhorn,Naiad's Warhorn,Driftwood x10 + Abyss Gravel x15 + Lumenyl x10,미스릴/오리칼쿰 모루,,,Items/SummonItems/NaiadsWarhorn.cs
+7,플랜테라 전후,Lime,Portabulb,Portabulb,Vernal Soil x20 + Living Shard x3 + Essence of Sunlight x5,철/납 모루,,,Items/SummonItems/Portabulb.cs
+7,플랜테라 전후,Lime,SandstormsCore,Sandstorm's Core,Forbidden Fragment x3 + Core of Calamity x1,미스릴/오리칼쿰 모루,,,Items/SummonItems/SandstormsCore.cs
+8,골렘 이후,Yellow,Abombination,Abombination,Plague Cell Canister x20 + Mysterious Circuitry x12,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,Items/SummonItems/Abombination.cs
+8,골렘 이후,Yellow,DeathWhistle,Death Whistle,Solar Tablet Fragment x15 + Lihzahrd Brick x25,데몬/크림슨 제단,,,Items/SummonItems/DeathWhistle.cs
+8,골렘 이후,Yellow,MartianDistressRemote,Martian Distress Remote,,,,상점: Cyborg (골렘 처치),Items/SummonItems/Invasion/MartianDistressRemote.cs
+9,컬티스트/별 구역,Cyan,EidolonTablet,Eidolon Tablet,,,,드롭: Eidolist,Items/SummonItems/EidolonTablet.cs
+9,컬티스트/별 구역,Cyan,Starcore,Starcore,Astral Bar x8 + Aureus Cell x8 + Starblight Soot x25,고대 조작기(Ancient Manipulator),,,Items/SummonItems/Starcore.cs
+10,문로드,Red,ExoticPheromones,Exotic Pheromones,Life Alloy x5 + Solar Fragment x20,고대 조작기(Ancient Manipulator),,,Items/SummonItems/ExoticPheromones.cs
+11,문로드 직후,Purple,ProfanedCore,Profaned Core,,,,보스: Profaned Guardians,Items/SummonItems/ProfanedCore.cs
+11,문로드 직후,Purple,ProfanedShard,Profaned Shard,Luminite Bar x5 + Unholy Essence x25,미스릴/오리칼쿰 모루,,,Items/SummonItems/ProfanedShard.cs
+12,프로비던스 이후,Turquoise,MarkofProvidence,Mark of Providence,Luminite Bar x3 + Unholy Essence x40 + Solar Fragment x5,미스릴/오리칼쿰 모루,,보스: Providence,Items/SummonItems/MarkofProvidence.cs
+12,프로비던스 이후,Turquoise,NecroplasmicBeacon,Necroplasmic Beacon,Wood(종류 무관) x25 + Necroplasm x50,미스릴/오리칼쿰 모루,,,Items/SummonItems/NecroplasmicBeacon.cs
+13,폴터가스트 이후,PureGreen,BloodwormItem,Bloodworm,,,,상점: Sea King (올드 듀크 처치); 낚시; 드롭: The Destroyer (제니스 시드 전용),Items/SummonItems/BloodwormItem.cs
+14,신을 먹는 자 이후,CosmicPurple,CosmicWorm,Cosmic Worm,Armored Shell x1 + Twisting Nether x1 + Dark Plasma x1 || Luminite Bar x40 + Solar Fragment x10 + Vortex Fragment x10 + Nebula Fragment x10 + Stardust Fragment x10 + Meld Blob x10 + Necroplasm x40,미스릴/오리칼쿰 모루,,,Items/SummonItems/CosmicWorm.cs
+15,야론 이후,BurnishedAuric,NO,NO,,,,드롭: Bohldohr (최고위 마녀 칼라미타스 처치 후),Items/SummonItems/NO.cs
+15,야론 이후,BurnishedAuric,YharonEgg,Blessed Phoenix Egg,Life Alloy x10 + Effulgent Feather x15,미스릴/오리칼쿰 모루,,보스: Yharon (제니스 시드 전용),Items/SummonItems/YharonEgg.cs
+17,엑소 메크/칼라미타스 이후,CalamityRed,CeremonialUrn,Ceremonial Urn,Ashes of Annihilation x5 + Ashes of Calamity x15,저주받은 자의 제단(Altar of the Accursed),,,Items/SummonItems/CeremonialUrn.cs

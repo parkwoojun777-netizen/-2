@@ -1,0 +1,53 @@
+﻿구분,내부이름,표시이름,속성,적 대상 초당 피해(기본),움직일 때 초당 피해,비고,소스경로
+바닐라(칼라미티가 재정의),OnFire,On Fire!,열,6,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Poisoned,Poisoned,질병,6,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Frostburn,Frostburn,냉기,8,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Electrified,Electrified,전기,15,60,좌우로 움직이는 대상에게 4배,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Hellfire,Hellfire,열,15,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Shadowflame,Shadowflame,열,20,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),CursedInferno,Cursed Inferno,열,24,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Frostbite,Frostbite,냉기,25,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Oiled,Oiled,열,25,,"다른 열 지속 피해가 있을 때만 적용, 열 증폭을 2배로 받음",DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),AcidVenom,Acid Venom,질병,30,,,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Daybroken,Daybroken,열,100,,꽂힌 창 수에 따라 중첩,DataStructures/DebuffData.cs
+바닐라(칼라미티가 재정의),Burning,Burning,열,,,속성 분류용,DataStructures/DebuffData.cs
+칼라미티,StaticDischarge,Static Discharge,전기,2.5,10.0,좌우로 움직이는 대상에게 4배,Buffs/DamageOverTime/StaticDischarge.cs
+칼라미티,WeakBrimstoneFlames,Weak Brimstone Flames,열,5,,적에게는 걸리지 않음(플레이어용),Buffs/DamageOverTime/WeakBrimstoneFlames.cs
+칼라미티,WindChilled,Wind Chilled,냉기,6,,전용 계산식,Buffs/DamageOverTime/WindChilled.cs
+칼라미티,SnapClamDebuff,Clammed,,7.5,,붙은 조개 1마리당,Buffs/DamageOverTime/SnapClamDebuff.cs
+칼라미티,Irradiated,Irradiated,,10,,거는 수단에 따라 달라짐,Buffs/StatDebuffs/Irradiated.cs
+칼라미티,RiptideDebuff,Riptide,물,15,,,Buffs/DamageOverTime/RiptideDebuff.cs
+칼라미티,Vaporfied,Vaporfied,,15,,,Buffs/DamageOverTime/Vaporfied.cs
+칼라미티,Bane,Bane,,20,,"속성 증폭을 받지 않음, 전용 계산식",Buffs/DamageOverTime/Bane.cs
+칼라미티,BrainRot,Brain Rot,질병,20,,,Buffs/DamageOverTime/BrainRot.cs
+칼라미티,BurningBlood,Burning Blood,질병,20,,,Buffs/DamageOverTime/BurningBlood.cs
+칼라미티,SearingLava,Searing Lava,열,20,,열 증폭을 2배로 받음,Buffs/DamageOverTime/SearingLava.cs
+칼라미티,SagePoison,Sage Poison,질병,25,,전용 계산식,Buffs/DamageOverTime/SagePoison.cs
+칼라미티,BrimstoneFlames,Brimstone Flames,열,30,,,Buffs/DamageOverTime/BrimstoneFlames.cs
+칼라미티,DemonicFlames,Demonic Flames,열,30,,전용 계산식,Buffs/DamageOverTime/DemonicFlames.cs
+칼라미티,AstralInfectionDebuff,Astral Infection,질병,37.5,,,Buffs/DamageOverTime/AstralInfectionDebuff.cs
+칼라미티,VermillionFlux,Vermillion Flux,전기,37.5,150.0,좌우로 움직이는 대상에게 4배,Buffs/DamageOverTime/VermillionFlux.cs
+칼라미티,HeavyBleeding,Heavy Bleeding,,40,,,Buffs/DamageOverTime/HeavyBleeding.cs
+칼라미티,CrushDepth,Crush Depth,물,50,,,Buffs/DamageOverTime/CrushDepth.cs
+칼라미티,Plague,Plague,질병,50,,,Buffs/DamageOverTime/Plague.cs
+칼라미티,SmashedEvil,Smashed Evil,열·냉기·질병·전기·물,80,,모든 속성 증폭을 받음,Buffs/StatBuffs/SmashedEvil.cs
+칼라미티,ShellfishClaps,Shellfish Claps,,85,,붙은 조개 1마리당,Buffs/DamageOverTime/ShellfishClaps.cs
+칼라미티,AuricRebuke,Auric Rebuke,전기,100,400,좌우로 움직이는 대상에게 4배,Buffs/DamageOverTime/AuricRebuke.cs
+칼라미티,Nightwither,Nightwither,냉기,100,,,Buffs/DamageOverTime/Nightwither.cs
+칼라미티,HolyFlames,Holy Flames,열,150,,,Buffs/DamageOverTime/HolyFlames.cs
+칼라미티,HadopelagicPressure,Hadopelagic Pressure,물,175,,,Buffs/DamageOverTime/HadopelagicPressure.cs
+칼라미티,SulphuricPoisoning,Sulphuric Poisoning,질병,175,,,Buffs/DamageOverTime/SulphuricPoisoning.cs
+칼라미티,AbsorberAffliction,Absorber Affliction,질병,200,,,Buffs/StatDebuffs/AbsorberAffliction.cs
+칼라미티,ElementalMix,Elemental Mix,,200,,,Buffs/DamageOverTime/ElementalMix.cs
+칼라미티,Laceration,Laceration,,200,,,Buffs/DamageOverTime/Laceration.cs
+칼라미티,GodSlayerInferno,God Slayer Inferno,열,250,,,Buffs/DamageOverTime/GodSlayerInferno.cs
+칼라미티,Voidfrost,Voidfrost,냉기,250,,,Buffs/DamageOverTime/Voidfrost.cs
+칼라미티,Dragonfire,Dragonfire,열,480,,,Buffs/DamageOverTime/Dragonfire.cs
+칼라미티,Shred,Shred,,600,,"중첩 1개당(12프레임마다 120), 원거리 피해와 치명타 영향을 받음",Buffs/DamageOverTime/Shred.cs
+칼라미티,TrueVulnerabilityHex,True Vulnerability Hex,열,1332,,,Buffs/DamageOverTime/TrueVulnerabilityHex.cs
+칼라미티,VulnerabilityHex,Vulnerability Hex,열,1332,,,Buffs/DamageOverTime/VulnerabilityHex.cs
+칼라미티,MiracleBlight,Miracle Blight,,1500,,,Buffs/DamageOverTime/MiracleBlight.cs
+칼라미티,BanishingFire,Banishing Fire,열,2000,,대상 최대 체력에 비례해 커짐. 값은 최소치,Buffs/DamageOverTime/BanishingFire.cs
+칼라미티,HolyInferno,Holy Inferno,열,5000,,적에게는 걸리지 않음(플레이어용),Buffs/DamageOverTime/HolyInferno.cs
+칼라미티,GalvanicCorrosion,Galvanic Corrosion,전기,,,지속 피해 없음. 적을 느리게 함(전기 약점이면 효과 4배),Buffs/StatDebuffs/GalvanicCorrosion.cs
+칼라미티,WhisperingDeath,Whispering Death,질병,,,지속 피해 없음. 적이 주는 피해 감소,Buffs/StatDebuffs/WhisperingDeath.cs

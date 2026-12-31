@@ -1,0 +1,325 @@
+﻿구분,내부이름,"이름(내부이름 기준, 다르면 게임 이름)",칼라미티 적용 값,바닐라 값
+무기,AdamantiteGlaive,Adamantite Glaive,"피해 66, useTime/useAnimation 7, 투사체속도 18, 트루 밀리 판정","피해 49, useTime 25, 투사체속도 5"
+무기,AdamantiteRepeater,Adamantite Repeater,useTime/useAnimation 14,useTime 18
+무기,AdamantiteSword,Adamantite Sword,"피해 72, useTime/useAnimation 7, 사용 중 방향 전환 가능","피해 61, useTime 21"
+무기,DD2BetsyBow,Aerial Bane,피해 42,피해 39
+무기,AmberStaff,Amber Staff,"useTime 18, useAnimation 36, 재사용 대기 15","useTime/useAnimation 28, 재사용 대기 0"
+무기,AmethystStaff,Amethyst Staff,마나 2,마나 5
+무기,Anchor,Anchor,피해 107,피해 70
+무기,AquaScepter,Aqua Scepter,피해 배율 ×0.9,피해 27
+무기,CrimsonYoyo,Artery,피해 20,피해 17
+무기,Bananarang,Bananarang,피해 60,피해 45
+무기,BatScepter,Bat Scepter,피해 50,피해 45
+무기,BeamSword,Beam Sword,"피해 131, useAnimation 40, 넉백 8, 근접 공속 적용","피해 52, useTime 20, 넉백 6.5"
+무기,BeeGun,Bee Gun,피해 11,피해 9
+무기,Beenade,Beenade,"useTime 22, 투사체속도 10","useTime 15, 투사체속도 6"
+무기,BeesKnees,Bees Knees,"피해 21, useTime/useAnimation 35","피해 23, useTime 23"
+무기,Smolstar,Blade Staff,피해 9,피해 6
+무기,Bladetongue,Bladetongue,"피해 120, useTime/useAnimation 22, 사용 중 방향 전환 가능","피해 55, useTime 28"
+무기,BlizzardStaff,Blizzard Staff,피해 41,피해 58
+무기,SharpTears,Blood Thorn,피해 49,피해 34
+무기,BloodyMachete,Bloody Machete,피해 24,피해 20
+무기,Blowgun,Blowgun,"피해 40, 투사체속도 15","피해 27, 투사체속도 13"
+무기,BluePhaseblade,Blue Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,BluePhasesaber,Blue Phasesaber,피해 132,피해 48
+무기,BoneSword,Bone Sword,"피해 25, 사용 중 방향 전환 가능",피해 19
+무기,BookofSkulls,Book of Skulls,투사체속도 5.5,투사체속도 3.5
+무기,Boomstick,Boomstick,피해 11,피해 14
+무기,BreakerBlade,Breaker Blade,"피해 160, 사용 중 방향 전환 가능",피해 70
+무기,CandyCornRifle,Candy Corn Rifle,피해 80,피해 44
+무기,Cascade,Cascade,피해 31,피해 27
+무기,FireworksLauncher,Celebration,"피해 50, useTime/useAnimation 25","피해 25, useTime 30"
+무기,ChainGuillotines,Chain Guillotines,피해 75,피해 59
+무기,ChainGun,Chain Gun,피해 35,피해 31
+무기,ChainKnife,Chain Knife,피해 배율 ×1.34,피해 12
+무기,ChlorophyteClaymore,Chlorophyte Claymore,"피해 180, useTime/useAnimation 45, 투사체속도 22, 근접 공속 적용","피해 95, useTime 26, 투사체속도 8"
+무기,ChlorophytePartisan,Chlorophyte Partisan,"피해 80, 근접 공속 적용",피해 49
+무기,ChlorophyteSaber,Chlorophyte Saber,"피해 92, useTime/useAnimation 10, 근접 공속 적용","피해 57, useTime 16"
+무기,ChristmasTreeSword,Christmas Tree Sword,"피해 80, useTime/useAnimation 30, 사용 중 방향 전환 가능, 근접 공속 적용","피해 86, useTime 23"
+무기,TaxCollectorsStickOfDoom,Classy Cane,"피해 80, useTime/useAnimation 10, 사용 중 방향 전환 가능","피해 16, useTime 15"
+무기,ClockworkAssaultRifle,Clockwork Assault Rifle,피해 24,피해 17
+무기,CobaltNaginata,Cobalt Naginata,"피해 60, useTime/useAnimation 9, 투사체속도 12, 트루 밀리 판정","피해 44, useTime 28, 투사체속도 4.3"
+무기,CobaltRepeater,Cobalt Repeater,useTime/useAnimation 17,useTime 23
+무기,CobaltSword,Cobalt Sword,"피해 69, useTime/useAnimation 9","피해 40, useTime 19"
+무기,Code2,Code2,피해 43,피해 54
+무기,CoinGun,Coin Gun,useTime/useAnimation 12,useTime 8
+무기,CrystalBullet,Crystal Bullet,피해 6,피해 9
+무기,CrystalDart,Crystal Dart,피해 20,피해 14
+무기,CrystalStorm,Crystal Storm,피해 40,피해 32
+무기,CrystalVileShard,Crystal Vile Shard,피해 35,피해 25
+무기,CursedDart,Cursed Dart,피해 25,피해 9
+무기,Cutlass,Cutlass,"피해 90, useTime/useAnimation 11","피해 53, useTime 16"
+무기,DaedalusStormbow,Daedalus Stormbow,피해 30,피해 38
+무기,DaoofPow,Dao of Pow,피해 85,피해 50
+무기,DayBreak,Day Break,"피해 125, useTime/useAnimation 22","피해 150, useTime 16"
+무기,DeadlySphereStaff,Deadly Sphere Staff,피해 50,피해 40
+무기,DeathSickle,Death Sickle,"피해 65, 투사체속도 15, 근접 공속 적용","피해 57, 투사체속도 9"
+무기,DemonBow,Demon Bow,피해 12,피해 14
+무기,DemonScythe,Demon Scythe,피해 28,피해 35
+무기,StormTigerStaff,Desert Tiger Staff,피해 49,피해 41
+무기,ElfMelter,Elf Melter,투사체속도 +5,투사체속도 8.5
+무기,EmeraldStaff,Emerald Staff,피해 27,피해 19
+무기,EnchantedBoomerang,Enchanted Boomerang,피해 21,피해 17
+무기,EnchantedSword,Enchanted Sword,근접 공속 적용,
+무기,EndlessMusketPouch,Endless Musket Pouch,피해 8,피해 7
+무기,Excalibur,Excalibur,"피해 170, 트루 밀리 판정",피해 72
+무기,DyeTradersScimitar,Exotic Scimitar,"피해 24, 사용 중 방향 전환 가능",피해 20
+무기,FalconBlade,Falcon Blade,"useTime/useAnimation 13, 사용 중 방향 전환 가능",useTime 20
+무기,Flamarang,Flamarang,피해 40,피해 49
+무기,Flamelash,Flamelash,피해 36,피해 32
+무기,Flamethrower,Flamethrower,"피해 21, 투사체속도 +3","피해 35, 투사체속도 7"
+무기,FlowerPow,Flower Pow,피해 80,피해 65
+무기,FlowerofFire,Flower of Fire,피해 배율 ×0.78,피해 48
+무기,DD2SquireBetsySword,Flying Dragon,"피해 150, 근접 공속 적용",피해 180
+무기,FlyingKnife,Flying Knife,피해 45,피해 40
+무기,Frostbrand,Frostbrand,"피해 110, 근접 공속 적용",피해 49
+무기,Gatligator,Gatligator,useTime/useAnimation 6,useTime 7
+무기,MonkStaffT2,Ghastly Glaive,"피해 90, 트루 밀리 판정",피해 45
+무기,GoldShortsword,Gold Shortsword,"피해 17, 트루 밀리 판정",피해 12
+무기,GolemFist,Golem Fist,피해 150,피해 90
+무기,Gradient,Gradient,피해 39,피해 49
+무기,GreenPhaseblade,Green Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,GreenPhasesaber,Green Phasesaber,피해 132,피해 48
+무기,GrenadeLauncher,Grenade Launcher,피해 105,피해 60
+무기,Gungnir,Gungnir,"피해 130, 투사체속도 7, 트루 밀리 판정","피해 61, 투사체속도 5.6"
+무기,HallowedRepeater,Hallowed Repeater,useTime/useAnimation 12,useTime 17
+무기,Handgun,Handgun,useTime/useAnimation 20,useTime 15
+무기,HighVelocityBullet,High Velocity Bullet,피해 13,피해 11
+무기,HiveFive,Hive Five,피해 27,피해 24
+무기,IceBlade,Ice Blade,근접 공속 적용,
+무기,IceBoomerang,Ice Boomerang,"투사체속도 9, useTime/useAnimation 25","useTime 20, 투사체속도 11.5"
+무기,IceRod,Ice Rod,"투사체속도 20, useTime/useAnimation 6","useTime 9, 투사체속도 12"
+무기,IceSickle,Ice Sickle,"피해 75, 투사체속도 20, 근접 공속 적용","피해 50, 투사체속도 12"
+무기,IchorBullet,Ichor Bullet,피해 11,피해 13
+무기,InfernoFork,Inferno Fork,"피해 83, 투사체속도 11","피해 70, 투사체속도 8"
+무기,InfluxWaver,Influx Waver,"피해 80, useTime/useAnimation 25, 근접 공속 적용","피해 100, useTime 20"
+무기,IronShortsword,Iron Shortsword,"피해 10, 트루 밀리 판정",피해 8
+무기,KOCannon,KOCannon,피해 배율 ×3,피해 40
+무기,Keybrand,Keybrand,사용 중 방향 전환 가능,
+무기,Kraken,Kraken,피해 65,피해 95
+무기,LaserMachinegun,Laser Machinegun,피해 49,피해 60
+무기,LaserRifle,Laser Rifle,피해 46,피해 29
+무기,LastPrism,Last Prism,피해 57,피해 100
+무기,LeadShortsword,Lead Shortsword,"피해 11, 트루 밀리 판정",피해 9
+무기,LeafBlower,Leaf Blower,피해 61,피해 48
+무기,SoulDrain,Life Drain,피해 38,피해 35
+무기,LightDisc,Light Disc,"피해 80, 투사체속도 18","피해 60, 투사체속도 16"
+무기,MoonlordBullet,Luminite Bullet,피해 17,피해 20
+무기,LunarFlareBook,Lunar Flare Book,피해 110,피해 100
+무기,MoonlordTurretStaff,Lunar Portal Staff,피해 50,피해 100
+무기,MagicMissile,Magic Missile,"피해 23, useAnimation 20, useTime 10","피해 35, useTime/useAnimation 22"
+무기,MagicalHarp,Magical Harp,"피해 50, 투사체속도 12","피해 42, 투사체속도 4.5"
+무기,CorruptYoyo,Malaise,피해 20,피해 16
+무기,AntlionClaw,Mandible Blade,useTime/useAnimation 10,useTime 18
+무기,Marrow,Marrow,피해 60,피해 53
+무기,MedusaHead,Medusa Head,피해 75,피해 40
+무기,Meowmere,Meowmere,근접 공속 적용,
+무기,MiniNukeI,Mini Nuke I,피해 90,피해 75
+무기,MiniNukeII,Mini Nuke II,피해 90,
+무기,Minishark,Minishark,피해 4,피해 6
+무기,MoltenFury,Molten Fury,useTime/useAnimation 28,useTime 22
+무기,MushroomSpear,Mushroom Spear,"피해 100, useTime/useAnimation 32, 트루 밀리 판정","피해 60, useTime 40"
+무기,Musket,Musket,피해 22,피해 31
+무기,MythrilHalberd,Mythril Halberd,"피해 65, useTime/useAnimation 8, 투사체속도 15, 트루 밀리 판정","피해 45, useTime 26, 투사체속도 4.5"
+무기,MythrilRepeater,Mythril Repeater,useTime/useAnimation 16,useTime 20
+무기,MythrilSword,Mythril Sword,"피해 70, useTime/useAnimation 8, 사용 중 방향 전환 가능","피해 50, useTime 20"
+무기,NailGun,Nail Gun,피해 77,피해 85
+무기,NettleBurst,Nettle Burst,피해 65,피해 35
+무기,FairyQueenMagicItem,Nightglow,피해 54,피해 50
+무기,NightsEdge,Nights Edge,"피해 45, 트루 밀리 판정",피해 40
+무기,NorthPole,North Pole,근접 공속 적용,
+무기,OrangePhaseblade,Orange Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,OrangePhasesaber,Orange Phasesaber,피해 132,피해 48
+무기,OrichalcumHalberd,Orichalcum Halberd,"피해 128, 투사체속도 6, 트루 밀리 판정","피해 46, 투사체속도 4.5"
+무기,OrichalcumRepeater,Orichalcum Repeater,피해 50,피해 40
+무기,OrichalcumSword,Orichalcum Sword,"피해 175, 사용 중 방향 전환 가능",피해 59
+무기,PaladinsHammer,Paladins Hammer,"피해 95, 투사체속도 28","피해 90, 투사체속도 14"
+무기,PalladiumPike,Palladium Pike,"피해 120, 투사체속도 5.4, 트루 밀리 판정","피해 44, 투사체속도 4.4"
+무기,PalladiumRepeater,Palladium Repeater,피해 48,피해 37
+무기,PalladiumSword,Palladium Sword,피해 150,피해 49
+무기,PearlwoodBow,Pearlwood Bow,피해 32,피해 12
+무기,PearlwoodSword,Pearlwood Sword,"피해 45, 사용 중 방향 전환 가능",피해 30
+무기,PewMaticHorn,Pew Matic Horn,"피해 25, 투사체속도 15","피해 20, 투사체속도 14"
+무기,PhoenixBlaster,Phoenix Blaster,useTime/useAnimation 20,useTime 14
+무기,PlatinumShortsword,Platinum Shortsword,"피해 18, 트루 밀리 판정",피해 13
+무기,PoisonStaff,Poison Staff,피해 57,피해 43
+무기,PossessedHatchet,Possessed Hatchet,피해 135,피해 80
+무기,PsychoKnife,Psycho Knife,"피해 200, useTime/useAnimation 11, 사용 중 방향 전환 가능","피해 85, useTime 8"
+무기,PurpleClubberfish,Purple Clubberfish,"넉백 10, 사용 중 방향 전환 가능",넉백 8
+무기,PurplePhaseblade,Purple Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,PurplePhasesaber,Purple Phasesaber,피해 132,피해 48
+무기,PygmyStaff,Pygmy Staff,피해 60,피해 40
+무기,RainbowGun,Rainbow Gun,피해 60,피해 45
+무기,RainbowRod,Rainbow Rod,"피해 40, 넉백 8","피해 50, 넉백 6"
+무기,Rally,Rally,피해 18,피해 14
+무기,RavenStaff,Raven Staff,피해 36,피해 55
+무기,RazorbladeTyphoon,Razorblade Typhoon,피해 103,피해 85
+무기,Razorpine,Razorpine,피해 40,피해 48
+무기,RedPhaseblade,Red Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,RedPhasesaber,Red Phasesaber,피해 132,피해 48
+무기,RedRyder,Red Ryder,피해 24,피해 20
+무기,RedsYoyo,Reds Yoyo,피해 48,피해 70
+무기,PrincessWeapon,Resonance Scepter,피해 80,피해 70
+무기,RocketLauncher,Rocket Launcher,"피해 60, 투사체속도 9","피해 55, 투사체속도 5"
+무기,Sandgun,Sandgun,useTime/useAnimation 20,useTime 16
+무기,SapphireStaff,Sapphire Staff,피해 25,피해 18
+무기,ScourgeoftheCorruptor,Scourge of the Corruptor,피해 63,피해 70
+무기,Seedler,Seedler,"피해 45, 투사체속도 16, 근접 공속 적용","피해 50, 투사체속도 12"
+무기,ShadowFlameBow,Shadow Flame Bow,피해 55,피해 47
+무기,ShadowFlameHexDoll,Shadow Flame Hex Doll,"피해 40, 투사체속도 30","피해 32, 투사체속도 9"
+무기,ShadowFlameKnife,Shadow Flame Knife,피해 43,피해 38
+무기,ShadowbeamStaff,Shadowbeam Staff,피해 100,피해 80
+무기,Shotgun,Shotgun,피해 36,피해 24
+무기,SilverBullet,Silver Bullet,피해 8,피해 9
+무기,SilverShortsword,Silver Shortsword,"피해 14, 트루 밀리 판정",피해 9
+무기,MonkStaffT3,Sky Dragon's Fury,피해 225,피해 140
+무기,SkyFracture,Sky Fracture,피해 46,피해 38
+무기,SlapHand,Slap Hand,"피해 120, 사용 중 방향 전환 가능",피해 55
+무기,MonkStaffT1,Sleepy Octopod,"피해 83, 트루 밀리 판정(공속 미적용)",피해 50
+무기,SpaceGun,Space Gun,피해 23,피해 17
+무기,Spear,Spear,"피해 14, 트루 밀리 판정",피해 8
+무기,SpectreStaff,Spectre Staff,피해 72,피해 65
+무기,SpiritFlame,Spirit Flame,"useTime/useAnimation 20, 투사체속도 2","useTime 22, 투사체속도 3"
+무기,StaffofEarth,Staff of Earth,피해 150,피해 125
+무기,StarCannon,Star Cannon,useTime/useAnimation 18,useTime 12
+무기,StardustDragonStaff,Stardust Dragon Staff,피해 24,피해 40
+무기,ThunderSpear,Storm Spear,근접 공속 적용,
+무기,StylistKilLaKillScissorsIWish,Stylish Scissors,"피해 21, 사용 중 방향 전환 가능",피해 14
+무기,Stynger,Stynger,피해 75,피해 45
+무기,Swordfish,Swordfish,"피해 21, 트루 밀리 판정",피해 19
+무기,TacticalShotgun,Tactical Shotgun,피해 34,피해 29
+무기,TendonBow,Tendon Bow,피해 17,피해 19
+무기,TerraBlade,Terra Blade,피해 90,피해 85
+무기,Terragrim,Terragrim,"피해 13, 트루 밀리 판정(공속 미적용)",피해 17
+무기,EmpressBlade,Terraprisma,피해 68,피해 90
+무기,Terrarian,Terrarian,피해 90,피해 190
+무기,TheEyeOfCthulhu,The Eye Of Cthulhu,피해 80,피해 115
+무기,TheMeatball,The Meatball,피해 24,피해 17
+무기,TheRottedFork,The Rotted Fork,"피해 20, 트루 밀리 판정",피해 17
+무기,TheUndertaker,The Undertaker,피해 15,피해 19
+무기,ThunderStaff,Thunder Zapper,피해 15,피해 20
+무기,TitaniumRepeater,Titanium Repeater,피해 52,피해 43
+무기,TitaniumSword,Titanium Sword,"피해 185, 사용 중 방향 전환 가능",피해 61
+무기,TitaniumTrident,Titanium Trident,"피해 144, 투사체속도 6.5, 트루 밀리 판정","피해 48, 투사체속도 5"
+무기,TopazStaff,Topaz Staff,마나 2,마나 5
+무기,ToxicFlask,Toxic Flask,"피해 62, useTime/useAnimation 33","피해 52, useTime 45"
+무기,Toxikarp,Toxikarp,useTime/useAnimation 9,useTime 10
+무기,Trident,Trident,"피해 20, 트루 밀리 판정",피해 14
+무기,TrueExcalibur,True Excalibur,"피해 105, 트루 밀리 판정",피해 72
+무기,TrueNightsEdge,True Nights Edge,피해 99,피해 70
+무기,Tsunami,Tsunami,피해 45,피해 53
+무기,TungstenBullet,Tungsten Bullet,피해 8,피해 9
+무기,TungstenShortsword,Tungsten Shortsword,"피해 15, 트루 밀리 판정",피해 10
+무기,UnholyTrident,Unholy Trident,피해 배율 ×0.91,피해 88
+무기,Uzi,Uzi,useTime/useAnimation 8,useTime 9
+무기,ValkyrieYoyo,Valkyrie Yoyo,피해 48,피해 70
+무기,WaspGun,Wasp Gun,피해 41,피해 31
+무기,WaterBolt,Water Bolt,피해 23,피해 19
+무기,WhitePhaseblade,White Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,WhitePhasesaber,White Phasesaber,피해 132,피해 48
+무기,WoodenBoomerang,Wooden Boomerang,피해 16,피해 10
+무기,Yelets,Yelets,피해 53,피해 60
+무기,YellowPhaseblade,Yellow Phaseblade,"피해 36, 사용 중 방향 전환 가능",피해 26
+무기,YellowPhasesaber,Yellow Phasesaber,피해 132,피해 48
+무기,Zenith,Zenith,피해 210,피해 190
+무기,ZombieArm,Zombie Arm,"넉백 12, 사용 중 방향 전환 가능",넉백 5.5
+방어구,SquireGreatHelm,Squire's Great Helm,방어력 -1,방어력 13
+방어구,SquireGreaves,Squire's Greaves,방어력 -2,방어력 18
+방어구,SquirePlating,Squire's Plating,방어력 -4,방어력 27
+방어구,SquireAltShirt,Valhalla Knight's Breastplate,방어력 -3,방어력 24
+방어구,SquireAltPants,Valhalla Knight's Greaves,방어력 -3,방어력 24
+방어구,SquireAltHead,Valhalla Knight's Helm,방어력 -2,방어력 20
+도구,AdamantiteChainsaw,Adamantite Chainsaw,"피해 58, 도끼위력 90, 작업 범위 +0, 트루 밀리 판정(공속 미적용)","피해 33, 도끼위력 100, 작업 범위 -1"
+도구,AdamantiteDrill,Adamantite Drill,"피해 33, 작업 범위 +0, 트루 밀리 판정(공속 미적용)","피해 20, 작업 범위 -1"
+도구,AdamantitePickaxe,Adamantite Pickaxe,작업 범위 +1,작업 범위 0
+도구,AdamantiteWaraxe,Adamantite Waraxe,"useTime 10, 도끼위력 160, 작업 범위 +1","useTime 8, 도끼위력 100, 작업 범위 0"
+도구,AshWoodHammer,Ash Wood Hammer,"useTime 7, 망치위력 25","useTime 20, 망치위력 45"
+도구,AcornAxe,Axe of Regrowth,도끼위력 100,도끼위력 150
+도구,BloodLustCluster,Blood Lust Cluster,"useTime 13, 도끼위력 100","useTime 15, 도끼위력 75"
+도구,BonePickaxe,Bone Pickaxe,useTime 6,useTime 11
+도구,BorealWoodHammer,Boreal Wood Hammer,"useTime 11, 망치위력 25","useTime 23, 망치위력 35"
+도구,ButchersChainsaw,Butchers Chainsaw,"피해 100, useTime 3, 작업 범위 +0, 트루 밀리 판정(공속 미적용)","useTime 4, 작업 범위 -1"
+도구,CactusPickaxe,Cactus Pickaxe,useTime 9,useTime 16
+도구,CnadyCanePickaxe,Candy Cane Pickaxe,"useTime 9, 작업 범위 +1",useTime 16
+도구,ChlorophyteChainsaw,Chlorophyte Chainsaw,"피해 88, useTime 3, 도끼위력 120, 작업 범위 +1, 트루 밀리 판정(공속 미적용)","피해 50, useTime 4, 도끼위력 115, 작업 범위 0"
+도구,ChlorophyteDrill,Chlorophyte Drill,"피해 45, 작업 범위 +1, 트루 밀리 판정(공속 미적용)","피해 35, 작업 범위 0"
+도구,ChlorophyteGreataxe,Chlorophyte Greataxe,"도끼위력 165, 작업 범위 +2","도끼위력 115, 작업 범위 +1"
+도구,ChlorophyteJackhammer,Chlorophyte Jackhammer,"피해 58, useTime 5, 작업 범위 +1, 트루 밀리 판정(공속 미적용)","피해 45, useTime 4, 작업 범위 0"
+도구,ChlorophytePickaxe,Chlorophyte Pickaxe,작업 범위 +2,작업 범위 +1
+도구,ChlorophyteWarhammer,Chlorophyte Warhammer,"useTime 8, 작업 범위 +2","useTime 14, 작업 범위 +1"
+도구,CobaltChainsaw,Cobalt Chainsaw,"피해 42, useTime 4, 트루 밀리 판정(공속 미적용)","피해 23, useTime 7"
+도구,CobaltDrill,Cobalt Drill,"피해 13, useTime 5, 곡괭이위력 130, 트루 밀리 판정(공속 미적용)","피해 10, useTime 7, 곡괭이위력 110"
+도구,CobaltPickaxe,Cobalt Pickaxe,"useTime 9, 곡괭이위력 130","useTime 13, 곡괭이위력 110"
+도구,CobaltWaraxe,Cobalt Waraxe,"useTime 12, 도끼위력 125","useTime 13, 도끼위력 70"
+도구,CopperAxe,Copper Axe,"useTime 16, 도끼위력 50, 작업 범위 +0","useTime 21, 도끼위력 35, 작업 범위 -1"
+도구,CopperHammer,Copper Hammer,"useTime 12, 작업 범위 +0","useTime 23, 작업 범위 -1"
+도구,CopperPickaxe,Copper Pickaxe,"useTime 10, 작업 범위 +0","useTime 15, 작업 범위 -1"
+도구,DeathbringerPickaxe,Deathbringer Pickaxe,useTime 10,useTime 14
+도구,Drax,Drax,"피해 62, 작업 범위 +0, 트루 밀리 판정(공속 미적용)","피해 35, 작업 범위 -1"
+도구,EbonwoodHammer,Ebonwood Hammer,"useTime 9, 망치위력 25","useTime 20, 망치위력 40"
+도구,FleshGrinder,Flesh Grinder,"useTime 13, 망치위력 70","useTime 19, 망치위력 55"
+도구,GoldAxe,Gold Axe,"useTime 14, 도끼위력 80","useTime 18, 도끼위력 55"
+도구,GoldHammer,Gold Hammer,"useTime 9, 망치위력 60","useTime 23, 망치위력 55"
+도구,GoldPickaxe,Gold Pickaxe,useTime 9,useTime 17
+도구,Hammush,Hammush,"useTime 10, 작업 범위 +1","useTime 14, 작업 범위 0"
+도구,IronAxe,Iron Axe,"useTime 15, 도끼위력 60","useTime 19, 도끼위력 45"
+도구,IronHammer,Iron Hammer,"useTime 11, 망치위력 45","useTime 20, 망치위력 40"
+도구,IronPickaxe,Iron Pickaxe,useTime 8,useTime 13
+도구,LaserDrill,Laser Drill,"피해 50, useTime 4, 곡괭이위력 220","피해 35, useTime 6, 곡괭이위력 230"
+도구,LeadAxe,Lead Axe,"useTime 15, 도끼위력 60","useTime 19, 도끼위력 50"
+도구,LeadHammer,Lead Hammer,"useTime 11, 망치위력 45","useTime 19, 망치위력 43"
+도구,LeadPickaxe,Lead Pickaxe,"useTime 8, 곡괭이위력 40","useTime 12, 곡괭이위력 43"
+도구,LucyTheAxe,Lucy The Axe,"useTime/useAnimation 13, 작업 범위 +1","useTime 15, 작업 범위 0"
+도구,MeteorHamaxe,Meteor Hamaxe,망치위력 70,망치위력 60
+도구,MoltenHamaxe,Molten Hamaxe,"도끼위력 125, 망치위력 75","도끼위력 150, 망치위력 70"
+도구,MoltenPickaxe,Molten Pickaxe,useTime 10,useTime 18
+도구,MythrilChainsaw,Mythril Chainsaw,"피해 52, useTime 4, 도끼위력 80, 트루 밀리 판정(공속 미적용)","피해 29, useTime 6, 도끼위력 85"
+도구,MythrilDrill,Mythril Drill,"피해 20, useTime 4, 곡괭이위력 160, 트루 밀리 판정(공속 미적용)","피해 15, useTime 6, 곡괭이위력 150"
+도구,MythrilPickaxe,Mythril Pickaxe,"useTime 8, 곡괭이위력 160","useTime 10, 곡괭이위력 150"
+도구,MythrilWaraxe,Mythril Waraxe,"useTime 11, 도끼위력 140","useTime 10, 도끼위력 85"
+도구,NebulaDrill,Nebula Drill,"피해 70, useTime 3, 작업 범위 +3, 트루 밀리 판정(공속 미적용)","피해 50, useTime 2, 작업 범위 +2"
+도구,LunarHamaxeNebula,Nebula Hamaxe,"useTime 5, 도끼위력 175","useTime 7, 도끼위력 150"
+도구,NightmarePickaxe,Nightmare Pickaxe,"useTime 9, 곡괭이위력 66","useTime 15, 곡괭이위력 65"
+도구,OrichalcumChainsaw,Orichalcum Chainsaw,"피해 54, useTime 4, 도끼위력 80, 트루 밀리 판정(공속 미적용)","피해 31, useTime 5, 도끼위력 90"
+도구,OrichalcumDrill,Orichalcum Drill,"피해 22, useTime 4, 곡괭이위력 160, 트루 밀리 판정(공속 미적용)","피해 17, useTime 5, 곡괭이위력 165"
+도구,OrichalcumPickaxe,Orichalcum Pickaxe,"useTime 8, 곡괭이위력 160","useTime 9, 곡괭이위력 165"
+도구,OrichalcumWaraxe,Orichalcum Waraxe,"useTime 11, 도끼위력 140","useTime 9, 도끼위력 90"
+도구,PalladiumChainsaw,Palladium Chainsaw,"피해 44, useTime 4, 도끼위력 70, 트루 밀리 판정(공속 미적용)","피해 26, useTime 7, 도끼위력 75"
+도구,PalladiumDrill,Palladium Drill,"피해 15, useTime 5, 트루 밀리 판정(공속 미적용)","피해 12, useTime 7"
+도구,PalladiumPickaxe,Palladium Pickaxe,useTime 9,useTime 12
+도구,PalladiumWaraxe,Palladium Waraxe,도끼위력 125,도끼위력 75
+도구,PalmWoodHammer,Palm Wood Hammer,"useTime 11, 망치위력 25","useTime 23, 망치위력 35"
+도구,PearlwoodHammer,Pearlwood Hammer,"피해 36, useTime 4, useAnimation 20, 망치위력 25","피해 10, useTime 19, 망치위력 55"
+도구,PickaxeAxe,Pickaxe Axe,작업 범위 +1,작업 범위 0
+도구,PlatinumAxe,Platinum Axe,"useTime 14, 도끼위력 80","useTime 17, 도끼위력 60"
+도구,PlatinumHammer,Platinum Hammer,"useTime 9, 망치위력 60","useTime 21, 망치위력 59"
+도구,PlatinumPickaxe,Platinum Pickaxe,"useTime 9, 곡괭이위력 55","useTime 15, 곡괭이위력 59"
+도구,Pwnhammer,Pwnhammer,"useTime 11, 작업 범위 +1","useTime 14, 작업 범위 0"
+도구,RichMahoganyHammer,Rich Mahogany Hammer,"useTime 10, 망치위력 25","useTime 23, 망치위력 35"
+도구,Rockfish,Rockfish,"useTime 10, 망치위력 50","useTime 14, 망치위력 70"
+도구,SawtoothShark,Sawtooth Shark,"도끼위력 45, 트루 밀리 판정(공속 미적용)",도끼위력 70
+도구,ShadewoodHammer,Shadewood Hammer,"useTime 9, 망치위력 25","useTime 20, 망치위력 40"
+도구,SilverAxe,Silver Axe,"useTime 14, 도끼위력 70","useTime 18, 도끼위력 50"
+도구,SilverHammer,Silver Hammer,"useTime 10, 망치위력 55","useTime 19, 망치위력 45"
+도구,SilverPickaxe,Silver Pickaxe,곡괭이위력 50,곡괭이위력 45
+도구,SolarFlareDrill,Solar Flare Drill,"피해 70, useTime 3, 작업 범위 +3, 트루 밀리 판정(공속 미적용)","피해 50, useTime 2, 작업 범위 +2"
+도구,LunarHamaxeSolar,Solar Flare Hamaxe,"useTime 5, 도끼위력 175",
+도구,SpectreHamaxe,Spectre Hamaxe,"도끼위력 170, 작업 범위 +4","도끼위력 150, 작업 범위 +3"
+도구,SpectrePickaxe,Spectre Pickaxe,작업 범위 +4,작업 범위 +3
+도구,StardustDrill,Stardust Drill,"피해 70, useTime 3, 작업 범위 +3, 트루 밀리 판정(공속 미적용)","피해 50, useTime 2, 작업 범위 +2"
+도구,LunarHamaxeStardust,Stardust Hamaxe,"useTime 5, 도끼위력 175",
+도구,TheBreaker,The Breaker,"useTime 13, 망치위력 70","useTime 19, 망치위력 55"
+도구,TinAxe,Tin Axe,"useTime 16, 도끼위력 50","useTime 20, 도끼위력 40"
+도구,TinHammer,Tin Hammer,"useTime 12, 망치위력 35","useTime 21, 망치위력 38"
+도구,TinPickaxe,Tin Pickaxe,useTime 10,useTime 14
+도구,TitaniumChainsaw,Titanium Chainsaw,"피해 60, 도끼위력 90, 작업 범위 +0, 트루 밀리 판정(공속 미적용)","피해 34, 도끼위력 105, 작업 범위 -1"
+도구,TitaniumDrill,Titanium Drill,"피해 35, 곡괭이위력 180, 작업 범위 +0, 트루 밀리 판정(공속 미적용)","피해 27, 곡괭이위력 190, 작업 범위 -1"
+도구,TitaniumPickaxe,Titanium Pickaxe,"곡괭이위력 180, useTime 8, 작업 범위 +1","useTime 7, 곡괭이위력 190, 작업 범위 0"
+도구,TitaniumWaraxe,Titanium Waraxe,"도끼위력 160, useTime 10, 작업 범위 +1","useTime 7, 도끼위력 105, 작업 범위 0"
+도구,TungstenAxe,Tungsten Axe,"useTime 14, 도끼위력 70","useTime 18, 도끼위력 55"
+도구,TungstenHammer,Tungsten Hammer,"useTime 10, 망치위력 55","useTime 25, 망치위력 50"
+도구,TungstenPickaxe,Tungsten Pickaxe,useTime 11,useTime 19
+도구,VortexDrill,Vortex Drill,"피해 70, useTime 3, 작업 범위 +3, 트루 밀리 판정(공속 미적용)","피해 50, useTime 2, 작업 범위 +2"
+도구,LunarHamaxeVortex,Vortex Hamaxe,"useTime 5, 도끼위력 175",
+도구,WarAxeoftheNight,War Axe of the Night,"useTime 13, 도끼위력 100","useTime 15, 도끼위력 75"
+도구,WoodenHammer,Wooden Hammer,"useTime 11, 작업 범위 +0","useTime 25, 작업 범위 -1"

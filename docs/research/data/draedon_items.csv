@@ -1,0 +1,18 @@
+﻿티어,단계(희귀도 기준),희귀도,내부이름,표시이름,재료,제작대,제작조건,입수처,소스경로
+2,프리하드 초중반,Green,CodebreakerBase,Codebreaker Base,Charging Station x1 + Mysterious Circuitry x20 + Dubious Plating x35,철/납 모루,,,Items/DraedonMisc/CodebreakerBase.cs
+3,프리하드 후반,Orange,DecryptionComputer,Decryption Computer,Mysterious Circuitry x18 + Dubious Plating x10 + Wire x100 + Copper/Tin Bar x10 + Glass x15,철/납 모루,드레이돈 병기 도면 1단계 해독,,Items/DraedonMisc/DecryptionComputer.cs
+5,기계 보스 전후,Pink,LongRangedSensorArray,Long Ranged Sensor Array,Mysterious Circuitry x10 + Dubious Plating x10 + Mythril/Orichalcum Bar x10 + Wire x50,미스릴/오리칼쿰 모루,드레이돈 병기 도면 2단계 해독,,Items/DraedonMisc/LongRangedSensorArray.cs
+8,골렘 이후,Yellow,AdvancedDisplay,Advanced Display,Mysterious Circuitry x10 + Dubious Plating x10 + Life Alloy x3 + Glass x20,미스릴/오리칼쿰 모루,드레이돈 병기 도면 3단계 해독,,Items/DraedonMisc/AdvancedDisplay.cs
+12,프로비던스 이후,Turquoise,VoltageRegulationSystem,Voltage Regulation System,Mysterious Circuitry x10 + Dubious Plating x10 + Uelibloom Bar x10 + Luminite Bar x10,미스릴/오리칼쿰 모루,드레이돈 병기 도면 4단계 해독,,Items/DraedonMisc/VoltageRegulationSystem.cs
+15,야론 이후,BurnishedAuric,AuricQuantumCoolingCell,Auric Quantum Cooling Cell,Auric Bar x5 + Mysterious Circuitry x8 + Dubious Plating x8 + Endothermic Energy x40 + Essence of Eleum x6,코스믹 모루(Cosmic Anvil),드레이돈 병기 도면 5단계 해독,,Items/DraedonMisc/AuricQuantumCoolingCell.cs
+,특수(기술 재료/퀘스트),DarkOrange,DraedonPowerCell,Draedon Power Cell,,,,드롭: Repair Unit,Items/DraedonMisc/DraedonPowerCell.cs
+,특수(기술 재료/퀘스트),DarkOrange,DraedonsLogHell,Environmental Pollution Log,,,,월드: 드레이돈 연구소,Items/DraedonMisc/DraedonsLogHell.cs
+,특수(기술 재료/퀘스트),DarkOrange,DraedonsLogJungle,Plague Nanomachine Log,,,,월드: 드레이돈 연구소,Items/DraedonMisc/DraedonsLogJungle.cs
+,특수(기술 재료/퀘스트),DarkOrange,DraedonsLogPlanetoid,Low Orbit Study Log,,,,월드: 드레이돈 연구소,Items/DraedonMisc/DraedonsLogPlanetoid.cs
+,특수(기술 재료/퀘스트),DarkOrange,DraedonsLogSnowBiome,Cryonic Material Log,,,,월드: 드레이돈 연구소,Items/DraedonMisc/DraedonsLogSnowBiome.cs
+,특수(기술 재료/퀘스트),DarkOrange,DraedonsLogSunkenSea,Marine Biology Log,,,,월드: 드레이돈 연구소,Items/DraedonMisc/DraedonsLogSunkenSea.cs
+,특수(기술 재료/퀘스트),DarkOrange,EncryptedSchematicHell,Encrypted Schematic (Underworld),Mysterious Circuitry x10 + Dubious Plating x10 + Glass x50,철/납 모루,Hell 도면 획득,월드: 드레이돈 연구소,Items/DraedonMisc/EncryptedSchematicHell.cs
+,특수(기술 재료/퀘스트),DarkOrange,EncryptedSchematicIce,Encrypted Schematic (Ice),Mysterious Circuitry x10 + Dubious Plating x10 + Glass x50,철/납 모루,Ice 도면 획득,월드: 드레이돈 연구소,Items/DraedonMisc/EncryptedSchematicIce.cs
+,특수(기술 재료/퀘스트),DarkOrange,EncryptedSchematicJungle,Encrypted Schematic (Jungle),Mysterious Circuitry x10 + Dubious Plating x10 + Glass x50,철/납 모루,Jungle 도면 획득,월드: 드레이돈 연구소,Items/DraedonMisc/EncryptedSchematicJungle.cs
+,특수(기술 재료/퀘스트),DarkOrange,EncryptedSchematicPlanetoid,Encrypted Schematic (Planetoid),Mysterious Circuitry x10 + Dubious Plating x10 + Glass x50,철/납 모루,Planetoid 도면 획득,월드: 드레이돈 연구소,Items/DraedonMisc/EncryptedSchematicPlanetoid.cs
+,특수(기술 재료/퀘스트),DarkOrange,EncryptedSchematicSunkenSea,Schematic (Sunken Sea),Mysterious Circuitry x10 + Dubious Plating x10 + Glass x50,철/납 모루,Sunken Sea 도면 획득,월드: 드레이돈 연구소,Items/DraedonMisc/EncryptedSchematicSunkenSea.cs

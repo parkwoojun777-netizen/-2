@@ -1,0 +1,139 @@
+﻿NPC,내부이름,표시이름,지정가격,조건
+Archmage,FrostbiteBlaster,Frostbite Blaster,,
+Archmage,IcicleTrident,Icicle Trident,,
+Archmage,IceStar,Ice Star,,
+Archmage,ArcticBearPaw,Arctic Bear Paw,,기계 보스 3종 처치
+Archmage,CryogenicStaff,Cryogenic Staff,,기계 보스 3종 처치
+Archmage,FrostyFlare,Frosty Flare,,기계 보스 3종 처치
+Archmage,Cryophobia,Cryophobia,,기계 보스 3종 처치
+Archmage,AbsoluteZero,Absolute Zero,,"에버스크림 처치, 산타-NK1 처치, 얼음 여왕 처치"
+Archmage,EternalBlizzard,Eternal Blizzard,,"에버스크림 처치, 산타-NK1 처치, 얼음 여왕 처치"
+Archmage,WintersFury,Winter's Fury,,"에버스크림 처치, 산타-NK1 처치, 얼음 여왕 처치"
+Archmage,PermafrostsConcoction,Permafrost's Concoction,,
+Archmage,SuperManaPotion,Super Mana Potion,,
+Archmage,Popo,Magic Scarf and Hat,,
+Archmage,FrigidMonolith,Frigid Monolith,,
+Archmage,BloodRune,Blood Rune,,Ice Barrage 소지
+Bandit,Cinquedea,Cinquedea,,
+Bandit,Glaive,Glaive,,
+Bandit,OldDie,Old Die,,
+Bandit,TigerClimbingGear,Tiger Climbing Gear,,
+Bandit,ThiefsDime,Thief's Dime,,해적 침공 처치
+Bandit,MomentumCapacitor,Momentum Capacitor,,기계 보스 3종 처치
+Bandit,DeepWounder,Deep Wounder,,칼라미타스 클론 처치
+Bandit,GloveOfPrecision,Glove of Precision,,플랜테라 처치
+Bandit,GloveOfRecklessness,Glove of Recklessness,,플랜테라 처치
+Bandit,IVDripOnTheRocks,IV Drip on the Rocks,,Nurse 거주
+Bandit,EtherealExtorter,Ethereal Extorter,,골렘 처치
+Bandit,CelestialReaper,Celestial Reaper,,문로드 처치
+Bandit,VeneratedLocket,Venerated Locket,,신을 먹는 자 처치
+Bandit,DragonScales,Dragon Scales,,야론 처치
+Bandit,BearsEye,Bear's Eye,,
+Sea King,Shellshooter,Shellshooter,,
+Sea King,SnapClam,Snap Clam,,
+Sea King,SandDollar,Sand Dollar,,
+Sea King,Waywasher,Waywasher,,
+Sea King,AmidiasTrident,Amidias' Trident,,
+Sea King,EnchantedConch,Enchanted Conch,,
+Sea King,PolypLauncher,Polyp Launcher,,
+Sea King,TruffleWorm,Truffle Worm,gold: 25,하드모드
+Sea King,BloodwormItem,Bloodworm,platinum: 1,올드 듀크 처치
+Shady Salesman,TheConcoction,The Concoction,,짝수 달 위상
+Shady Salesman,TheElixir,The Elixir,,홀수 달 위상
+Shady Salesman,BaconOil,Bacon Oil,,달 위상 전반
+Shady Salesman,TheSandwich,The Sandwich,,달 위상 후반
+Shady Salesman,RageBait,Rage Bait,,짝수 달 위상
+Shady Salesman,TrustyOldRod,Trusty Old Rod,,홀수 달 위상
+Shady Salesman,CombatVoucher,Combat Voucher,,고블린 군대 처치
+Shady Salesman,AggressiveVoucher,Aggressive Voucher,,"고블린 군대 처치, 홀수 달 위상"
+Shady Salesman,OddVoucher,Odd Voucher,,"고블린 군대 처치, 홀수 달 위상"
+Shady Salesman,UnbreakableVoucher,Unbreakable Voucher,,"고블린 군대 처치, 짝수 달 위상"
+Shady Salesman,HurriedVoucher,Hurried Voucher,,"고블린 군대 처치, 짝수 달 위상"
+Shady Salesman,GluttonyBlender,Gluttony Blender,,
+Shady Salesman,GreedPot,Urn of Avarice,,
+Shady Salesman,FishStocks,Fish Stocks,,
+Shady Salesman,TheGift,The Gift,,
+Shady Salesman,ThePact,The Pact,,"드레드노틸러스 처치, 블러드 문"
+Shady Salesman,TheMonument,The Monument,,하드모드
+Shady Salesman,TheHousingContract,The Housing Contract,,하드모드
+Shady Salesman,OmniGun,The Omnigun,,골렘 처치
+Shady Salesman,TheWand,The Wand,,야론 처치
+Shady Salesman,GladiatorsLocket,Gladiator's Locket,,해당 유물 발견+달 위상 0
+Shady Salesman,LuxorsGift,Luxor's Gift,,해당 유물 발견+달 위상 1
+Shady Salesman,CrimsonEffigy,Crimson Effigy,,해당 유물 발견+달 위상 2
+Shady Salesman,FungalSymbiote,Fungal Symbiote,,해당 유물 발견+달 위상 3
+Shady Salesman,UnstableGraniteCore,Unstable Granite Core,,해당 유물 발견+달 위상 4
+Shady Salesman,FrozenCube,Frozen Cube,,해당 유물 발견+달 위상 5
+Shady Salesman,CorruptionEffigy,Corruption Effigy,,해당 유물 발견+달 위상 6
+Shady Salesman,TrinketofChi,Trinket of Chi,,해당 유물 발견+달 위상 7
+Shady Salesman,HeartofDarkness,Heart of Darkness,,"스켈레트론 처치, 짝수 달 위상, 리벤전스 모드"
+Shady Salesman,StressPills,Stress Pills,,"스켈레트론 처치, 홀수 달 위상, 리벤전스 모드"
+Merchant,WormholePotion,Wormhole Potion,,NPC 행복도 높음
+Merchant,MusicBox,Music Box,,
+Merchant,Flare,Flare,,조명탄 총 소지
+Merchant,BlueFlare,Blue Flare,,조명탄 총 소지
+Merchant,AngelStatue,Angel Statue,gold: 5,Bandit 거주
+Dye Trader,DefiledFlameDye,Defiled Flame Dye,,하드모드
+Dye Trader,DyeTradersScimitar,Dye Traders Scimitar,gold: 15,
+Demolitionist,DeepcoreGK2,Deepcore GK2,,기계 보스 1종 처치
+Arms Dealer,M1Garand,M1 Garand,,스켈레트론 처치
+Arms Dealer,P90,P90,,하드모드
+Arms Dealer,Revolver,Revolver,gold: 35,하드모드
+Arms Dealer,Uzi,Uzi,gold: 50,플랜테라 처치
+Stylist,StealthHairDye,Stealth Hair Dye,,로그 방어구 착용
+Stylist,WingTimeHairDye,Wing Time Hair Dye,,날개 착용
+Stylist,AdrenalineHairDye,Adrenaline Hair Dye,,리벤전스 모드
+Stylist,RageHairDye,Rage Hair Dye,,리벤전스 모드
+Stylist,StylistKilLaKillScissorsIWish,Stylist Kil La Kill Scissors I Wish,gold: 15,
+Cyborg,MartianDistressRemote,Martian Distress Remote,,골렘 처치
+Cyborg,LionHeart,Lion Heart,,폴터가스트 처치
+Dryad,CinderBlossomSeeds,Cinder Blossom Seeds,,스켈레트론 처치
+Dryad,CorruptSeeds,Corrupt Seeds,,"크림슨 월드, 묘지, 프리하드모드"
+Dryad,CrimsonSeeds,Crimson Seeds,,"커럽션 월드, 묘지, 프리하드모드"
+Dryad,AstralGrassSeeds,Astral Grass Seeds,,"블러드 문 아님, 하드모드"
+Dryad,JungleRose,Jungle Rose,gold: 3,
+Dryad,NaturesGift,Nature's Gift,gold: 15,
+Dryad,RomajedaOrchid,Romajeda Orchid,,
+Goblin Tinkerer,StatMeter,Stat Meter,,
+Goblin Tinkerer,Toolbox,Toolbox,,Mechanic 거주
+Mechanic,BuilderPotion,Builder Potion,gold: 2,NPC 행복도 높음
+Mechanic,CombatWrench,Combat Wrench,gold: 15,
+Clothier,CounterScarf,Counter Scarf,,
+Clothier,GoldenKey,Golden Key,gold: 15,하드모드
+Clothier,GodSlayerHornedHelm,God Slayer Horned Helm,,신을 먹는 자 처치
+Clothier,GodSlayerVisage,God Slayer Visage,,신을 먹는 자 처치
+Clothier,SilvaHelm,Silva Helm,,신을 먹는 자 처치
+Clothier,SilvaHornedHelm,Silva Horned Helm,,신을 먹는 자 처치
+Clothier,SilvaMask,Silva Mask,,신을 먹는 자 처치
+Painter,PainterPaintballGun,Painter Paintball Gun,gold: 15,
+Painter,CalamityCanvas2023,Calamity Canvas 2023,,
+Painter,CalamityCanvas2024,Calamity Canvas 2024,,
+Steampunker,AstralSolution,Astral Solution,,리믹스 월드 아님
+Steampunker,PurpleSolution,Purple Solution,,"묘지, 크림슨 월드, 리믹스 월드 아님"
+Steampunker,RedSolution,Red Solution,,"묘지, 커럽션 월드, 리믹스 월드 아님"
+Steampunker,LucisHairstyle,Luci's Hairstyle,,
+Steampunker,LucisMilitaryUniform,Luci's Military Uniform,,
+Steampunker,LucisBoots,Luci's Boots,,
+Steampunker,LucisSight,Luci's Sight,,
+Wizard,HowlsHeart,Howl's Heart,,
+Wizard,MagicMissile,Magic Missile,gold: 25,
+Wizard,ResilientCandle,Resilient Candle,,문로드 처치
+Wizard,SpitefulCandle,Spiteful Candle,,문로드 처치
+Wizard,VigorousCandle,Vigorous Candle,,문로드 처치
+Wizard,WeightlessCandle,Weightless Candle,,문로드 처치
+Witch Doctor,SunkenSeaFountain,Sunken Water Fountain,,
+Witch Doctor,SulphurousFountainItem,Sulphuric Water Fountain,,
+Witch Doctor,AbyssFountainItem,Abyss Water Fountain,,
+Witch Doctor,AstralFountainItem,Astral Water Fountain,,
+Witch Doctor,BrimstoneLavaFountainItem,Brimstone Lava Fountain,,
+Party Girl,GenderChangePotion,Gender Change Potion,,NPC 행복도 높음
+Princess,PrincessWeapon,Princess Weapon,platinum: 1,하드모드
+Princess,ForgivenessPainting,Forgiveness,gold: 15,Brimstone Witch 거주
+Princess,LanternCenter,Lantern Center,,
+Skeleton Merchant,CalciumPotion,Calcium Potion,,달 위상 전반
+Skeleton Merchant,SpelunkerFlare,Spelunker Flare,,"밤 또는 보름달, 조명탄 총 소지"
+Skeleton Merchant,Marrow,Marrow,gold: 25,"하드모드, 특정 달 위상"
+Skeleton Merchant,GiantShell,Giant Shell,gold: 15,상현 이후 달
+Skeleton Merchant,CrawCarapace,Craw Carapace,gold: 15,초승달
+Bestiary Girl,EmpressButterfly,Empress Butterfly,,도감 일정 비율 달성
+Truffle,OddMushroom,Odd Mushroom,,
