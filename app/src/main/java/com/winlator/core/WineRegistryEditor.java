@@ -62,12 +62,42 @@ public class WineRegistryEditor implements Closeable {
         return index != -1 ? index + 1 : NOT_FOUND;
     }
 
+    private static boolean isHexDigit(String str, int index) {
+        return index < str.length() && str.charAt(index) < 128 && Character.digit(str.charAt(index), 16) != -1;
+    }
+
+    /** Wine keeps its files in ASCII: other characters are written as "\x" and their hexadecimal number. */
     private static String escape(String str) {
-        return str.replace("\\", "\\\\").replace("\"", "\\\"");
+        StringBuilder result = new StringBuilder(str.length());
+        for (int i = 0; i < str.length(); i++) {
+            char chr = str.charAt(i);
+            if (chr < 128) {
+                if (chr == '\\' || chr == '"') result.append('\\');
+                result.append(chr);
+            }
+            else result.append(String.format(Locale.ENGLISH, isHexDigit(str, i+1) ? "\\x%04x" : "\\x%x", (int)chr));
+        }
+        return result.toString();
     }
 
     private static String unescape(String str) {
-        return str.replace("\\\"", "\"").replace("\\\\", "\\");
+        StringBuilder result = new StringBuilder(str.length());
+        for (int i = 0; i < str.length(); i++) {
+            char chr = str.charAt(i);
+            char next = chr == '\\' && i+1 < str.length() ? str.charAt(i+1) : 0;
+            if (next == '\\' || next == '"') {
+                result.append(next);
+                i++;
+            }
+            else if (next == 'x' && isHexDigit(str, i+2)) {
+                int end = i + 3;
+                while (end < i+6 && isHexDigit(str, end)) end++;
+                result.append((char)Integer.parseInt(str.substring(i+2, end), 16));
+                i = end - 1;
+            }
+            else result.append(chr);
+        }
+        return result.toString();
     }
 
     @Override

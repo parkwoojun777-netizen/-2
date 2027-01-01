@@ -118,6 +118,15 @@ public class Shortcut {
         catch (JSONException e) {}
     }
 
+    /** Like the other settings, the one of the container counts until this shortcut gets its own. */
+    public String getLanguage() {
+        return getExtra("language", container.getLanguage());
+    }
+
+    public void setLanguage(String language) {
+        putExtra("language", !language.equals(container.getLanguage()) ? language : null);
+    }
+
     public void saveData() {
         String content = "[Desktop Entry]\n";
         for (String line : FileUtils.readLines(file)) {

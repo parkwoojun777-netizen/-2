@@ -12,6 +12,8 @@ import com.winlator.container.GraphicsDrivers;
 import com.winlator.container.PictureMode;
 import com.winlator.container.SafeStart;
 import com.winlator.container.Shortcut;
+import com.winlator.core.AppUtils;
+import com.winlator.core.LocaleHelper;
 import com.winlator.inputcontrols.ControlsProfile;
 import com.winlator.inputcontrols.InputControlsManager;
 
@@ -56,6 +58,10 @@ public class UnityGameSettingsDialog extends ContentDialog {
         final Spinner sControlsProfile = findViewById(R.id.SControlsProfile);
         loadSpinner(sControlsProfile, profileNames, selectedPosition);
 
+        final Spinner sLanguage = findViewById(R.id.SLanguage);
+        LocaleHelper.loadWindowsLanguageSpinner(sLanguage, shortcut.getLanguage());
+        findViewById(R.id.BTHelpLanguage).setOnClickListener((v) -> AppUtils.showHelpBox(context, v, R.string.windows_language_help_content));
+
         final EditText etExecArgs = findViewById(R.id.ETExecArgs);
         etExecArgs.setText(shortcut.getExtra("execArgs"));
 
@@ -66,6 +72,7 @@ public class UnityGameSettingsDialog extends ContentDialog {
             shortcut.putExtra("screenSize", screenSizes.get(sScreenSize.getSelectedItemPosition()));
             PictureMode.set(shortcut, sPictureMode.getSelectedItemPosition());
             shortcut.putExtra("controlsProfile", profilePosition > 0 ? String.valueOf(profiles.get(profilePosition - 1).id) : null);
+            shortcut.setLanguage(LocaleHelper.getSelectedWindowsLanguage(sLanguage));
             shortcut.putExtra("execArgs", !execArgs.isEmpty() ? execArgs : null);
             SafeStart.reset(shortcut);
             shortcut.saveData();

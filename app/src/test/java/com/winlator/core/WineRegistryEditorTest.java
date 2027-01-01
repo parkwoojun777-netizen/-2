@@ -21,7 +21,8 @@ public class WineRegistryEditorTest {
     private static final String DESKTOP = "[Control Panel\\\\Desktop] 1758569987\n#time=1dc2bf8a77a09c8\n\"FontSmoothing\"=\"2\"\n\"LogPixels\"=dword:00000060\n\n";
     private static final String METRICS = "[Control Panel\\\\Desktop\\\\WindowMetrics] 1758569987\n#time=1dc2bf8a77a09c8\n"+
                                           "\"CaptionFont\"=hex:f5,ff,ff,ff,00,00,00,00,00,00,00,00,00,00,00,00,bc,02,00,00,00,\\\n  00,00,01,00,00\n\"MinWidth\"=\"154\"\n\n";
-    private static final String GAME = "[Software\\\\회사\\\\게임] 1758569995\n#time=1dc2bf8ac1b1044\n@=\"기본값\"\n\"경로\"=\"D:\\\\게임\\\\\\\"새 폴더\\\"\"\n";
+    /** The key "Software\회사\게임" the way Wine writes it, with the values "기본값" and "경로". */
+    private static final String GAME = "[Software\\\\\\xd68c\\xc0ac\\\\\\xac8c\\xc784] 1758569995\n#time=1dc2bf8ac1b1044\n@=\"\\xae30\\xbcf8\\xac12\"\n\"\\xacbd\\xb85c\"=\"D:\\\\\\xac8c\\xc784\\\\\\\"\\xc0c8 \\xd3f4\\xb354\\\"\"\n";
 
     @Rule
     public final TemporaryFolder folder = new TemporaryFolder();
@@ -67,8 +68,29 @@ public class WineRegistryEditorTest {
         }
         String expected = HEADER+DESKTOP+METRICS+GAME;
         expected = expected.replace("\"FontSmoothing\"=\"2\"", "\"FontSmoothing\"=\"0\"").replace("dword:00000060", "dword:00000078")
-                           .replace("\"경로\"=\"D:\\\\게임\\\\\\\"새 폴더\\\"\"", "\"경로\"=\"C:\\\\새 게임\"");
+                           .replace("D:\\\\\\xac8c\\xc784\\\\\\\"\\xc0c8 \\xd3f4\\xb354\\\"", "C:\\\\\\xc0c8 \\xac8c\\xc784");
         assertEquals(expected, read());
+    }
+
+    @Test
+    public void writesOtherLettersLikeWine() throws IOException {
+        String[][] items = {{"ＭＳ ゴシック", "MS Gothic"}, {"caf\u00e9 \u00e91", "\u00e9a\u00e9g"}, {"C:\\", "\\\\x41\\"}};
+        for (int i = 0; i < 2; i++) {
+            try (WineRegistryEditor editor = new WineRegistryEditor(file)) {
+                editor.setStringValues("Software\\Wine\\Fonts\\Replacements", items);
+            }
+        }
+        // The number has to have four digits when a character that could be one more digit follows.
+        assertTrue(read().endsWith("\n\"\\xff2d\\xff33 \\x30b4\\x30b7\\x30c3\\x30af\"=\"MS Gothic\"\n\"caf\\xe9 \\x00e91\"=\"\\x00e9a\\xe9g\"\n\"C:\\\\\"=\"\\\\\\\\x41\\\\\"\n"));
+
+        try (WineRegistryEditor editor = new WineRegistryEditor(file)) {
+            for (String[] item : items) assertEquals(item[1], editor.getStringValue("Software\\Wine\\Fonts\\Replacements", item[0]));
+        }
+
+        write(HEADER+"[Software\\\\Game] 1758569995\n\"Path\"=\"D:\\\\게임\"\n");
+        try (WineRegistryEditor editor = new WineRegistryEditor(file)) {
+            assertEquals("D:\\게임", editor.getStringValue("Software\\Game", "Path"));
+        }
     }
 
     @Test
@@ -80,7 +102,7 @@ public class WineRegistryEditorTest {
         }
         assertEquals(HEADER+DESKTOP.replace("\n\n", "\n\"Wallpaper\"=\"a.bmp\"\n\n")+
                      "[Control Panel\\\\Desktop\\\\WindowMetrics] 1758569987\n#time=1dc2bf8a77a09c8\n\"MinWidth\"=\"154\"\n\n"+
-                     GAME+"\"언어\"=\"한국어\"\n", read());
+                     GAME+"\"\\xc5b8\\xc5b4\"=\"\\xd55c\\xad6d\\xc5b4\"\n", read());
     }
 
     @Test

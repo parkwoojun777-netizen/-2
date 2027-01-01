@@ -58,6 +58,7 @@ import com.winlator.contentdialog.VKD3DConfigDialog;
 import com.winlator.contentdialog.VirGLConfigDialog;
 import com.winlator.contentdialog.WineD3DConfigDialog;
 import com.winlator.core.AppUtils;
+import com.winlator.core.AsianFonts;
 import com.winlator.core.DataDirPatcher;
 import com.winlator.core.DefaultVersion;
 import com.winlator.core.EnvVars;
@@ -857,6 +858,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             containerDataChanged = true;
         }
 
+        AsianFonts.install(this, new File(container.getRootDir(), ".wine/drive_c/windows/Fonts"));
         if (verifyUserRegistry()) containerDataChanged = true;
         if (extractDXWrapperFiles()) containerDataChanged = true;
 
@@ -918,6 +920,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             String guestExecutable = wineInfo.loaderName()+" explorer /desktop="+desktopName+","+xServer.screenInfo+" "+getWineStartCommand();
             guestProgramLauncherComponent.setGuestExecutable(guestExecutable);
 
+            LocaleHelper.setWindowsLanguage(rootFS.getRootDir(), envVars, shortcut != null ? shortcut.getLanguage() : container.getLanguage());
             envVars.putAll(container.getEnvVars());
             if (shortcut != null) envVars.putAll(shortcut.getExtra("envVars"));
             if (!envVars.has("WINEESYNC")) envVars.put("WINEESYNC", "1");
@@ -939,7 +942,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
 
             usesVortek = graphicsDriver[0].equals(GraphicsDrivers.VORTEK);
             settingsDescription = box64Preset+", "+graphicsDriver[0]+", "+graphicsDriver[1]+", "+container.getExtra("dxwrapper")+", "+audioDriver+", "+screenInfo+
-                (pictureMode != PictureMode.AUTOMATIC ? ", picture "+pictureMode : "")+(usesTurnip ? ", TU_DEBUG="+envVars.get("TU_DEBUG") : "");
+                (pictureMode != PictureMode.AUTOMATIC ? ", picture "+pictureMode : "")+(usesTurnip ? ", TU_DEBUG="+envVars.get("TU_DEBUG") : "")+
+                (envVars.has("LC_ALL") ? ", "+envVars.get("LC_ALL") : "");
         }
 
         environment = new XEnvironment(this, rootFS);

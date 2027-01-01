@@ -56,7 +56,7 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 | 이 소스의 알 수 없는 앱을 설치할 수 없습니다 | 그 화면의 **설정**을 눌러 설치를 허용합니다. |
 | Play 프로텍트가 차단함 | **세부정보 더보기 → 무시하고 설치하기**를 누릅니다. 실행 환경이 Android 9용 앱에서만 동작해 뜨는 경고입니다. |
 | 기존 패키지와 충돌 | 다른 컴퓨터에서 빌드한 유니런이 깔려 있는 경우입니다. 기존 유니런을 지우고 설치합니다. |
-| 패키지가 잘못되어, 파싱하는 중 문제 | 덜 받아진 파일입니다. APK(약 158MB)를 다시 받습니다. |
+| 패키지가 잘못되어, 파싱하는 중 문제 | 덜 받아진 파일입니다. APK(약 162MB)를 다시 받습니다. |
 | 휴대전화(태블릿)와 호환되지 않아서 | 안드로이드 8.0 미만이거나 64비트 ARM이 아닌 기기입니다. |
 
 ## 잘 안 될 때
@@ -71,6 +71,8 @@ APK는 먼저 기기에 저장한 뒤 **내 파일**(또는 Files) 앱의 다운
 | 불러오는 중에 멈추거나 꺼짐 | 11.3.7 이상으로 업데이트. 11.3.6 이하는 App UI 2 이상의 패키지(`AppUINativePlugin.dll`)가 든 게임이 항상 꺼지고, 11.3.5 이하는 Mono를 쓰는 게임이 메모리를 정리할 때 영원히 멈출 수 있습니다. |
 | 화면이 깜빡이거나 일부가 검게 빠짐 | 11.3.8 이상으로 업데이트. 11.3.7 이하는 아드레노 7xx·8xx 칩에 맞춘 그리기 설정이 실제로는 적용되지 않았고, 기기 자체 드라이버(Vortek)를 쓸 때는 다 그려지지 않은 화면을 보여 줄 수 있었습니다. 그래도 깜빡이면 게임 중 메뉴의 **화면 깜빡임 고치기**로 그리기 방식을 바꿉니다(자동 → 안전하게 그리기 → 기기 자체 드라이버). 게임 설정 창의 **화면 그리기 방식**에서도 바꿀 수 있습니다. |
 | 기기 자체 드라이버(Vortek)로 하는 게임이 해상도를 키우면 멈춤 | 11.3.8 이상으로 업데이트. |
+| 컨테이너로 연 Windows 화면에서 한글이나 일본어가 네모(□)로 나옴 | 11.4.0 이상으로 업데이트. 11.3.9 이하는 Windows 안에 영문 글꼴만 있었습니다. 이미 만든 컨테이너에도 다음에 열 때 글꼴이 들어갑니다. 한국어와 일본어 글꼴만 있으므로 중국어에서만 쓰는 한자는 네모로 나올 수 있습니다. |
+| 오래된 한국어·일본어 프로그램이나 텍스트 파일이 이상한 기호로 보임 | 게임 설정이나 컨테이너 편집 화면의 **Windows 언어**를 그 언어로 바꿉니다. Windows 언어를 따르는 게임도 그 언어로 나옵니다. 메모장에서 UTF-8로 저장된 파일만 깨지면 **파일 → 열기** 창에서 인코딩을 `UTF-8`로 고릅니다. |
 | 느림 | 호환성을 `성능 우선`으로 변경, 해상도 낮추기, 실행 인자의 `-force-gfx-direct` 삭제 |
 | 튕김, 멈춤 | 호환성을 `안정성 우선`으로 변경, 실행 인자에 `-force-gfx-direct` 유지 |
 | 클릭이 안 됨 | 11.3.9 이상으로 업데이트. 11.3.8 이하는 새 입력 방식을 쓰는 Unity 6 게임에 마우스가 전혀 전달되지 않았고, 화면에 왼쪽 클릭 버튼이 있으면 화면을 눌러도 클릭되지 않았습니다. |
@@ -98,11 +100,12 @@ JDK 17 이상과 Android SDK(플랫폼 35, NDK 24.0.8215888, CMake 3.22.1)가 �
 - `libsigfix.so`는 Box64와 함께 glibc 환경에서 동작하므로 NDK로 빌드하지 않습니다. `app/src/main/cpp/sigfix/build.sh`로 만들어 `app/src/main/assets/box64`에 넣습니다.
 - `unirun.ui.dll`은 Windows용 라이브러리라서 MinGW로 빌드합니다. `app/src/main/cpp/uisettings/build.sh`로 만들어 `app/src/main/assets/uisettings`에 넣습니다. Wine 10.10에 비어 있는 Windows 설정 클래스(`UISettings`, `AccessibilitySettings`)를 대신합니다.
 - `uniruninput.dll`도 MinGW로 빌드합니다. `app/src/main/cpp/mouseinput/build.sh`로 만들어 `app/src/main/assets/mouseinput`에 넣습니다. Wine 10.10에 비어 있는 마우스 포인터 함수(`EnableMouseInPointer`, `GetPointerInfo`, `IsMouseInPointerEnabled`)를 대신합니다. `user32.dll`이 이 함수들을 넘기도록 앱이 몇 바이트를 바꾸는데(`DllPatcher`), 바꿀 곳을 적은 `user32.json`은 같은 폴더의 `user32.py`로 만듭니다. `rootfs.tzst`의 Wine을 바꾸면 다시 만들어야 합니다.
+- 한국어·일본어 글꼴은 `app/src/main/assets/asianfonts/fonts.tzst`에 원본 그대로 들어 있습니다. 컨테이너에 넣을 때 Windows 프로그램이 찾는 이름(`MS Gothic`, `Malgun Gothic` 등)의 글꼴 파일로 바꿉니다(`AsianFonts`, `FontCollection`).
 - APK는 빌드한 컴퓨터의 디버그 키로 서명됩니다. 다른 컴퓨터에서 빌드한 APK로는 업데이트할 수 없습니다.
 
 ## 라이선스
 
-LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 29일까지 다음을 변경했습니다.
+LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/brunodev85/winlator-app) 커밋 `94a5a4e`이며, 2026년 12월 25일부터 2027년 1월 1일까지 다음을 변경했습니다.
 
 - 추가: `com.winlator.unity` 패키지, `UnityGamesFragment`, `UnityGameSettingsDialog`, `DataDirPatcher`, 관련 화면과 테스트, 한국어 번역
 - 수정: `MainActivity`, `LocaleHelper`, `TarCompressorUtils`, 메인 메뉴, 언어 목록, 앱 ID, 앱 이름과 로고
@@ -114,7 +117,10 @@ LGPL-2.1 ([LICENSE](LICENSE)). 원본은 [winlator-app](https://github.com/bruno
 - App UI 패키지가 든 게임의 오류(12월 28일): `uisettings.c`(`unirun.ui.dll`, Wine 12.0-rc3의 `dlls/windows.ui`를 바탕으로 작성), `UnityCrashMonitor` 추가, `WineUtils`, `UnityPlayerLog`, `StartReport`, `XServerDisplayActivity` 수정
 - 깜빡이는 화면(12월 28일): `TurnipOptions`, `PictureMode` 추가, `TurnipConfigDialog`, `UnityGameSettingsDialog`, `SafeStart`, `XServerDisplayActivity`, `VortekRendererComponent`, `WindowManager`, `vortekrenderer`(`xwindow_swapchain.c`, `request_handler.c`, `texture_decoder.c`, `vk_context.c`, `vulkan_helper.c`, `vortek.h`) 수정
 - 클릭과 내 버튼(12월 29일): `mouseinput.c`(`uniruninput.dll`, Wine 12.0-rc3의 `dlls/win32u`를 바탕으로 작성), `DllPatcher`, `InputSender`, `ControlElementSettings`, `ControlsEditorToolbar`, `KeyPickerDialog` 추가, `TouchpadView`를 다시 작성, `InputControlsView`, `ControlElement`, `Binding`, `ControlsProfile`, `InputControlsManager`, `ControlsEditorActivity`, `ExternalControllerBindingsActivity`, `XServerDisplayActivity`, `SettingsFragment`, `AppUtils`, `WineUtils`, `GLRenderer`, X 서버(`XServer`, `Pointer`, `GrabManager`, `InputDeviceManager`, `GrabRequests`, `WindowRequests`) 수정
+- 한국어·일본어 글꼴과 Windows 언어(1월 1일): `AsianFonts`, `FontCollection` 추가, `WineUtils`, `WineRegistryEditor`, `LocaleHelper`, `Container`, `ContainerManager`, `Shortcut`, `ContainerDetailFragment`, `ShortcutSettingsDialog`, `UnityGameSettingsDialog`, `XServerDisplayActivity` 수정
 
 포함된 오픈소스: Wine, Box64([ptitSeb](https://github.com/ptitSeb/box64)), Mesa, DXVK, VKD3D, CNC DDraw, [Termux Pacman](https://github.com/termux-pacman/glibc-packages)의 GLIBC 패치.
+
+포함된 글꼴: BIZ UDGothic·BIZ UDPGothic(The BIZ UDGothic Project Authors), 나눔고딕·나눔고딕코딩(NAVER Corporation). SIL Open Font License 1.1 ([전문](app/src/main/assets/asianfonts/LICENSE.txt)).
 
 Unity는 Unity Technologies의 상표이며, 이 앱은 Unity Technologies와 관련이 없습니다.

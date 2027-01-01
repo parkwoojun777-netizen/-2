@@ -289,6 +289,8 @@
     <string name="controls_profile">Perfil de Controle</string>
     <string name="do_you_want_to_reset_configurations">Deseja redefinir as configurações?</string>
     <string name="the_settings_have_been_changed_do_you_want_to_restart_the_app">As configurações foram alteradas. Deseja reiniciar o aplicativo?</string>
+    <string name="windows_language">Idioma do Windows</string>
+    <string name="windows_language_help_content">O Windows e os jogos que seguem o idioma dele usam este idioma. Escolha coreano ou japonês também quando um programa ou arquivo de texto antigo mostrar caracteres estranhos em vez de letras coreanas ou japonesas.</string>
     <string name="hud_mode">Modo HUD</string>
     <string name="simple_fps">Simples (FPS)</string>
     <string name="full">Completo</string>

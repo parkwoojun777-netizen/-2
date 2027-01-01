@@ -22,6 +22,7 @@ import com.winlator.container.DXWrapperPicker;
 import com.winlator.core.EnvVars;
 import com.winlator.container.GraphicsDriverPicker;
 import com.winlator.core.FileUtils;
+import com.winlator.core.LocaleHelper;
 import com.winlator.core.StringUtils;
 import com.winlator.core.WineUtils;
 import com.winlator.inputcontrols.ControlsProfile;
@@ -79,6 +80,10 @@ public class ShortcutSettingsDialog extends ContentDialog {
         final View vAudioDriverConfig = findViewById(R.id.BTAudioDriverConfig);
         vAudioDriverConfig.setTag(shortcut.getExtra("audioDriverConfig", shortcut.container.getAudioDriverConfig()));
         vAudioDriverConfig.setOnClickListener((v) -> (new AudioDriverConfigDialog(v)).show());
+
+        final Spinner sLanguage = findViewById(R.id.SLanguage);
+        LocaleHelper.loadWindowsLanguageSpinner(sLanguage, shortcut.getLanguage());
+        findViewById(R.id.BTHelpLanguage).setOnClickListener((v) -> AppUtils.showHelpBox(context, v, R.string.windows_language_help_content));
 
         final CheckBox cbForceFullscreen = findViewById(R.id.CBForceFullscreen);
         cbForceFullscreen.setChecked(shortcut.getExtra("forceFullscreen", "0").equals("1"));
@@ -174,6 +179,7 @@ public class ShortcutSettingsDialog extends ContentDialog {
             shortcut.putExtra("audioDriver", !audioDriver.equals(shortcut.container.getAudioDriver())? audioDriver : null);
             shortcut.putExtra("audioDriverConfig", !audioDriverConfig.equals(shortcut.container.getAudioDriverConfig()) ? audioDriverConfig : null);
             shortcut.putExtra("forceFullscreen", cbForceFullscreen.isChecked() ? "1" : null);
+            shortcut.setLanguage(LocaleHelper.getSelectedWindowsLanguage(sLanguage));
 
             String wincomponents = ContainerDetailFragment.getWinComponents(getContentView());
             shortcut.putExtra("wincomponents", !wincomponents.equals(shortcut.container.getWinComponents()) ? wincomponents : null);

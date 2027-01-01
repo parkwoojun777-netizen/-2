@@ -6,6 +6,7 @@ import com.winlator.core.DataDirPatcher;
 import com.winlator.core.EnvVars;
 import com.winlator.core.FileUtils;
 import com.winlator.core.KeyValueSet;
+import com.winlator.core.LocaleHelper;
 import com.winlator.core.WineInfo;
 import com.winlator.core.WineThemeManager;
 import com.winlator.widget.FrameRating;
@@ -226,6 +227,15 @@ public class Container {
             else extraData.remove(name);
         }
         catch (JSONException e) {}
+    }
+
+    /** See LocaleHelper.setWindowsLanguage */
+    public String getLanguage() {
+        return getExtra("language", LocaleHelper.DEFAULT_WINDOWS_LANGUAGE);
+    }
+
+    public void setLanguage(String language) {
+        putExtra("language", !language.equals(LocaleHelper.DEFAULT_WINDOWS_LANGUAGE) ? language : null);
     }
 
     public String getWineVersion() {

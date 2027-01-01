@@ -377,6 +377,8 @@
     <string name="controls_profile">Controls Profile</string>
     <string name="do_you_want_to_reset_configurations">Do you want to reset the configurations?</string>
     <string name="the_settings_have_been_changed_do_you_want_to_restart_the_app">The settings have been changed. Do you want to restart the app?</string>
+    <string name="windows_language">Windows Language</string>
+    <string name="windows_language_help_content">Windows, and games that follow its language, use this language. Choose Korean or Japanese also when an old program or text file shows strange characters instead of Korean or Japanese letters.</string>
     <string name="hud_mode">HUD Mode</string>
     <string name="simple_fps">Simple (FPS)</string>
     <string name="full">Full</string>

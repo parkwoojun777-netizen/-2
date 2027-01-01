@@ -45,6 +45,7 @@ import com.winlator.core.Callback;
 import com.winlator.container.DXWrapperPicker;
 import com.winlator.core.EnvVars;
 import com.winlator.core.FileUtils;
+import com.winlator.core.LocaleHelper;
 import com.winlator.container.GraphicsDriverPicker;
 import com.winlator.core.KeyValueSet;
 import com.winlator.core.PreloaderDialog;
@@ -153,6 +154,10 @@ public class ContainerDetailFragment extends Fragment {
         vAudioDriverConfig.setTag(isEditMode() ? container.getAudioDriverConfig() : "");
         vAudioDriverConfig.setOnClickListener((v) -> (new AudioDriverConfigDialog(v)).show());
 
+        final Spinner sLanguage = view.findViewById(R.id.SLanguage);
+        LocaleHelper.loadWindowsLanguageSpinner(sLanguage, isEditMode() ? container.getLanguage() : LocaleHelper.DEFAULT_WINDOWS_LANGUAGE);
+        view.findViewById(R.id.BTHelpLanguage).setOnClickListener((v) -> AppUtils.showHelpBox(context, v, R.string.windows_language_help_content));
+
         final Spinner sHUDMode = view.findViewById(R.id.SHUDMode);
         sHUDMode.setSelection(isEditMode() ? container.getHUDMode() : FrameRating.Mode.DISABLED.ordinal());
 
@@ -200,6 +205,7 @@ public class ContainerDetailFragment extends Fragment {
                 byte startupSelection = (byte)sStartupSelection.getSelectedItemPosition();
                 String box64Preset = Box64PresetManager.getSpinnerSelectedId(sBox64Preset);
                 String desktopTheme = getDesktopTheme(view);
+                String language = LocaleHelper.getSelectedWindowsLanguage(sLanguage);
 
                 if (isEditMode()) {
                     container.setName(name);
@@ -219,6 +225,7 @@ public class ContainerDetailFragment extends Fragment {
                     container.setStartupSelection(startupSelection);
                     container.setBox64Preset(box64Preset);
                     container.setDesktopTheme(desktopTheme);
+                    container.setLanguage(language);
                     container.saveData();
 
                     saveWineRegistryKeys(view);
@@ -256,6 +263,8 @@ public class ContainerDetailFragment extends Fragment {
                     manager.createContainerAsync(data, (container) -> {
                         if (container != null) {
                             this.container = container;
+                            container.setLanguage(language);
+                            container.saveData();
                             saveWineRegistryKeys(view);
                         }
                         preloaderDialog.close();

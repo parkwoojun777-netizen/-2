@@ -102,6 +102,8 @@ public abstract class WineUtils {
                 setupSystemFonts(registryEditor);
                 FileUtils.writeString(corefontsAddedFile, String.valueOf(System.currentTimeMillis()));
             }
+
+            AsianFonts.register(registryEditor);
         }
 
         // The input of new Unity versions gets the mouse only through functions which user32.dll of this Wine does not have.
@@ -122,6 +124,7 @@ public abstract class WineUtils {
             registryEditor.setStringValue("Software\\Winlator\\WFM\\ContextMenu\\7-Zip", "Extract to Folder", "Z:\\opt\\apps\\7-Zip\\7zG.exe x \"%FILE%\" -r -o\"%DIR%\\%BASENAME%\" -y");
             registryEditor.setStringValue("Software\\Wine\\AddonsURL", null, "https://raw.githubusercontent.com/brunodev85/winlator/main/wine_addons/");
             registryEditor.setStringValue("Software\\Wine\\Drivers", "Graphics", "x11");
+            AsianFonts.addReplacements(registryEditor);
         }
     }
 

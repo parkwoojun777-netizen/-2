@@ -155,6 +155,7 @@ public class ContainerManager {
             dstContainer.setStartupSelection(srcContainer.getStartupSelection());
             dstContainer.setBox64Preset(srcContainer.getBox64Preset());
             dstContainer.setDesktopTheme(srcContainer.getDesktopTheme());
+            dstContainer.setLanguage(srcContainer.getLanguage());
             if (!finishContainer(dstContainer)) FileUtils.delete(tempDir);
         }
     }

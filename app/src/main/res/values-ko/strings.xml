@@ -303,6 +303,8 @@
     <string name="controls_profile">조작 버튼 프로필</string>
     <string name="do_you_want_to_reset_configurations">설정을 초기화할까요?</string>
     <string name="the_settings_have_been_changed_do_you_want_to_restart_the_app">설정이 변경되었습니다. 앱을 다시 시작할까요?</string>
+    <string name="windows_language">Windows 언어</string>
+    <string name="windows_language_help_content">Windows와 Windows 언어를 따르는 게임이 이 언어로 나옵니다. 오래된 프로그램이나 텍스트 파일의 한국어·일본어가 이상한 기호로 보일 때도 그 언어로 바꾸세요.</string>
     <string name="hud_mode">성능 표시</string>
     <string name="simple_fps">간단히 (FPS)</string>
     <string name="full">전체</string>
