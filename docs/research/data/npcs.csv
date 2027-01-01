@@ -52,7 +52,7 @@
 보스: Calamitas Clone,Cataclysm,Cataclysmic Construct,7000,10000,80000,54,10,,냉기·물,열,,,NPCs/CalClone/Cataclysm.cs
 보스: Calamitas Clone,Catastrophe,Catastrophic Construct,7000,10000,80000,54,10,,냉기·물,열,,,NPCs/CalClone/Catastrophe.cs
 보스: Calamitas Clone,SoulSeeker,Soul Seeker,2500 (데스 1500),,,0,10,,냉기·물,열,,,NPCs/CalClone/SoulSeeker.cs
-보스: Ceaseless Void,CeaselessVoid,Ceaseless Void,50000,78000,72000,180,80,,,질병,50골드,Y,NPCs/CeaselessVoid/CeaselessVoid.cs
+보스: Ceaseless Void,CeaselessVoid,Ceaseless Void,50000,78000,72000,180,80,0.5,,질병,50골드,Y,NPCs/CeaselessVoid/CeaselessVoid.cs
 보스: Ceaseless Void,DarkEnergy,Dark Energy,12000 (보스 러시 20000),,,120,50,,,질병,,,NPCs/CeaselessVoid/DarkEnergy.cs
 보스: Crabulon,CrabShroom,Crab Shroom,15,,,18,,,열·냉기·질병,,,,NPCs/Crabulon/CrabShroom.cs
 보스: Crabulon,Crabulon,Crabulon,3500,4400,500000,40,8,,열·냉기·질병,,5골드,Y,NPCs/Crabulon/Crabulon.cs
@@ -99,7 +99,7 @@
 보스: Polterghast,PolterPhantom,Polterghast,62500,75000,60000,180,45,0.1,,질병,,,NPCs/Polterghast/PolterPhantom.cs
 보스: Polterghast,Polterghast,Polterghast,280000,420000,325000,120,90,0.2,,,1플래티넘,Y,NPCs/Polterghast/Polterghast.cs
 보스: Polterghast,PolterghastHook,Polterghast Hook,50000,,,0,,,,,,,NPCs/Polterghast/PolterghastHook.cs
-보스: Primordial Wyrm,PrimordialWyrmHead,Primordial Wyrm,2500000,3000000,,300,999,0.9,질병·전기,열·물,5플래티넘,Y,NPCs/PrimordialWyrm/PrimordialWyrmHead.cs
+보스: Primordial Wyrm,PrimordialWyrmHead,Primordial Wyrm,2500000,3000000,,300,100,0.4,질병·전기,열·물,5플래티넘,Y,NPCs/PrimordialWyrm/PrimordialWyrmHead.cs
 보스: Profaned Guardians,ProfanedGuardianCommander,Guardian Commander,80000,120000,200000,120,40,0.3,냉기·물,열·질병,50골드,Y,NPCs/ProfanedGuardians/ProfanedGuardianCommander.cs
 보스: Profaned Guardians,ProfanedGuardianDefender,Guardian Defender,32000,48000,35000,108,50,0.4,냉기·물,열·질병,,,NPCs/ProfanedGuardians/ProfanedGuardianDefender.cs
 보스: Profaned Guardians,ProfanedGuardianHealer,Guardian Healer,48000,72000,50000,0,30,0.2,냉기·물,열·질병,,,NPCs/ProfanedGuardians/ProfanedGuardianHealer.cs
@@ -121,9 +121,9 @@
 보스: Slime God,SlimeGodCore,The Slime God,420,420,,0,6,,열,질병,8골드,Y,NPCs/SlimeGod/SlimeGodCore.cs
 보스: Slime God,SplitCrimulanPaladin,Crimulan Paladin,1875,2250,80000,36,10,,열,질병,,,NPCs/SlimeGod/SplitCrimulanPaladin.cs
 보스: Slime God,SplitEbonianPaladin,Ebonian Paladin,2000,2400,110000,36,8,,열,질병,,,NPCs/SlimeGod/SplitEbonianPaladin.cs
-보스: Storm Weaver,StormWeaverHead,Storm Weaver,825000,825000,500000,180,150,,,전기,50골드,Y,NPCs/StormWeaver/StormWeaverHead.cs
+보스: Storm Weaver,StormWeaverHead,Storm Weaver,825000,825000,500000,180,150,0.999999,,전기,50골드,Y,NPCs/StormWeaver/StormWeaverHead.cs
 보스: Supreme Calamitas,BrimstoneHeart,Brimstone Heart,15000,,,0,0,,냉기,열,,,NPCs/SupremeCalamitas/BrimstoneHeart.cs
-보스: Supreme Calamitas,SepulcherHead,Sepulcher,300000 (리벤전스 345000),,,0,0,,,,,,NPCs/SupremeCalamitas/SepulcherHead.cs
+보스: Supreme Calamitas,SepulcherHead,Sepulcher,300000 (리벤전스 345000),,,0,0,0.999999,,,,,NPCs/SupremeCalamitas/SepulcherHead.cs
 보스: Supreme Calamitas,SoulSeekerSupreme,Soul Seeker,28000,,,0,60,0.25,냉기,열,,,NPCs/SupremeCalamitas/SoulSeekerSupreme.cs
 보스: Supreme Calamitas,SupremeCalamitas,"Supreme Witch, Calamitas",750000,1150000,900000,210,100,0.25,냉기·질병,열,3플래티넘,Y,NPCs/SupremeCalamitas/SupremeCalamitas.cs
 보스: Supreme Calamitas,SupremeCataclysm,Cataclysm,138000,,,0,80,0.25,냉기,열,,,NPCs/SupremeCalamitas/SupremeCataclysm.cs

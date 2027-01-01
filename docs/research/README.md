@@ -2,7 +2,7 @@
 
 테라리아 칼라미티 모드에 **공학자 직업, 스킬트리, 새 무기**를 더하는 애드온을 만들기 전에 모은 자료다. 모드 코드는 아직 없다.
 
-조사일: 2026-12-31. 칼라미티 [공개 소스 2.2.2](https://github.com/CalamityTeam/CalamityModPublic)(커밋 `1a8cebd`)를 기준으로 했다. 마지막 버전은 2.2.4다.
+조사일: 2026-12-31(9번 노트는 2027-01-01). 칼라미티 [공개 소스 2.2.2](https://github.com/CalamityTeam/CalamityModPublic)(커밋 `1a8cebd`)를 기준으로 했다. 마지막 버전은 2.2.4다.
 
 ## 먼저 볼 것
 
@@ -25,10 +25,11 @@
 | [6. 비슷한 모드](06-prior-art.md) | 공학자 모드, 스킬트리 모드, 참고할 공개 소스 |
 | [7. 바닐라 기준](07-vanilla-baseline.md) | 센트리 규칙과 수치, 칼라미티가 바꾼 값 |
 | [8. 설계에 쓸 조사 결과](08-engineer-design-notes.md) | 빈자리, 정해야 할 것, 위험 |
+| [9. 보스 체력과 필요 DPS](09-boss-hp-and-dps.md) | 바닐라와 칼라미티 보스 45종의 난이도별 체력, 목표 처치 시간, 필요 DPS |
 
 ## 데이터 표
 
-`data/` 폴더의 CSV 18개다. 엑셀이나 구글 스프레드시트로 바로 열 수 있다.
+`data/` 폴더의 CSV 19개다. 엑셀이나 구글 스프레드시트로 바로 열 수 있다.
 
 | 파일 | 행 | 내용 |
 |---|---|---|
@@ -45,6 +46,7 @@
 | [mounts.csv](data/mounts.csv) | 9 | 탈것 |
 | [boss_summons.csv](data/boss_summons.csv) | 31 | 보스와 이벤트 소환 아이템 |
 | [bosses.csv](data/bosses.csv) | 43 | 보스와 이벤트: 순서, 난이도별 체력, 약점 |
+| [boss_hp_dps.csv](data/boss_hp_dps.csv) | 65 | 모든 보스의 난이도별 체력과 필요 DPS, 미니보스와 이벤트 보스의 체력 |
 | [npcs.csv](data/npcs.csv) | 241 | 칼라미티 NPC 전체 |
 | [town_npc_shops.csv](data/town_npc_shops.csv) | 138 | 마을 NPC가 파는 물건과 조건 |
 | [debuffs.csv](data/debuffs.csv) | 52 | 지속 피해 상태이상 |
@@ -57,7 +59,7 @@
 - **피해는 소스의 기본값이다.** 발사 수, 관통, 치명타가 빠져 있어 초당 피해와 다르다.
 - **빈칸은 소스에서 값을 찾지 못한 것이다.** 다른 아이템의 값을 복사해 쓰는 무기 등이 그렇다.
 - "제니스 시드 전용"은 Get fixed boi 월드에서만 나온다는 뜻이다. "처치 후", "하드모드"는 얻는 조건이다.
-- `npcs.csv`의 체력은 소스 값이다. 전문가 이상에서는 배율이 더 붙는다. `bosses.csv`에는 난이도별 실제 체력이 따로 있다.
+- `npcs.csv`의 체력은 소스 값이다. 전문가 이상에서는 배율이 더 붙는다. `bosses.csv`에는 난이도별 실제 체력이 따로 있고, 부위까지 더한 체력은 `boss_hp_dps.csv`에 있다.
 
 ## 조사 방법과 한계
 
