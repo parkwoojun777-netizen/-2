@@ -71,6 +71,11 @@
 | 저항 | 0.5배 |
 | 젖은 적에게 전기 | 배율 +100%p |
 | 젖은 적에게 냉기 / 열 | 배율 +100%p / −50%p |
+| 젤이 묻은 적(Slimed)에게 열 | 배율 +100%p |
+| 방사능에 걸린 적(Irradiated)에게 질병 | 배율 +100%p |
+| 벌레형 보스와 Creeper | 모든 지속 피해가 4분의 1 |
+
+벌레형 보스는 Desert Scourge, Eater of Worlds, The Perforators의 벌레, Aquatic Scourge, Astrum Deus, Storm Weaver다. The Destroyer는 들어 있지 않다.
 
 **전기가 공학자에게 가장 잘 맞는다.**
 
